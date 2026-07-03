@@ -225,6 +225,19 @@ class Encoder(ABC):
     def encode(self, image: np.ndarray) -> np.ndarray:
         """Encode a 2-D image into a 1-D embedding of length ``embedding_dim``."""
 
+    @property
+    def is_reference_geometry(self) -> bool:
+        """Whether this encoder IS the real frozen perceptual geometry H1 is about.
+
+        This is a STRUCTURAL caution, not a comment, so it cannot be forgotten:
+        smoothness / coherence results from a non-reference encoder carry **no
+        evidential weight for H1** -- they only validate plumbing. The reference
+        DINOv2 encoder overrides this to ``True``; every stub leaves it ``False``.
+        Downstream diagnostics query this and refuse to interpret their output as
+        evidence when it is ``False``.
+        """
+        return False
+
 
 def _avg_pool2d(img: np.ndarray, out_h: int, out_w: int) -> np.ndarray:
     """Average-pool a 2-D image to (out_h, out_w). Size-agnostic, dependency-free."""
@@ -263,6 +276,10 @@ class StubEncoder(Encoder):
     def embedding_dim(self) -> int:
         return self._embedding_dim
 
+    @property
+    def is_reference_geometry(self) -> bool:
+        return False  # explicit: a stub is plumbing, never evidence for H1
+
     def encode(self, image: np.ndarray) -> np.ndarray:
         img = np.asarray(image, dtype=np.float32)
         if img.ndim != 2:
@@ -296,6 +313,12 @@ class DINOv2Encoder(Encoder):
             "pinned Lexical Consensus weights; variant/embedding type are a "
             "deliberate later decision. Use StubEncoder to close the loop now."
         )
+
+    @property
+    def is_reference_geometry(self) -> bool:
+        # True: THIS is the frozen geometry H1 is about. Only diagnostics run
+        # against this encoder produce results with evidential weight for H1.
+        return True
 
     @property
     def embedding_dim(self) -> int:  # pragma: no cover - placeholder
