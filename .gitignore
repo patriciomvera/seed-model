@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Logs crudos de experimentos (no versionar)
+experiment/logs/*
+!experiment/logs/.gitkeep
+
+# Node (por si acaso)
+node_modules/
+
+# OS / editor
+.DS_Store
+.vscode/
