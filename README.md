@@ -46,21 +46,28 @@ perceive → predict next latent → act → measure error → correct.
 
 ## The central hypothesis
 
-**H1 — One geometry, two boundaries.**
-The perceptual-coherence gradient that governs *lexical acquisition* in Lexical
-Consensus (native categories easiest; coherent overextensions still learnable;
-arbitrary far-disjunctive concepts degrading toward chance) also governs
-*one-step predictive accuracy* in an action-conditioned forward model built on the
-**same frozen geometry**.
+**H1 — Geometry bounds prediction (two milestones, one frozen geometry).**
+The through-line: the same frozen perceptual geometry that governed what Lexical
+Consensus could *name* also governs what a forward model built on it can *anticipate*.
+**"Same frozen geometry" means the same encoder *weights*, not the same input** (see
+[v0.1 percept construction](#v01-percept-construction); PREREGISTRATION §1.5). The claim
+is asked at two milestones:
 
-In one sentence: the same geometry that decides what can be *named* decides what can
-be *anticipated*.
+- **v0.1 — geometric continuity.** With the agent seeing only first-person *distance
+  profiles* (no visual identity), one-step predictive accuracy is bounded by the **local
+  continuity of the perceptual manifold under ego-motion**: smooth interiors easiest,
+  near-surface harder, object/occlusion borders hardest. Framing question: *can
+  prediction begin before objects have names?*
+- **v0.2 — lexical-tier transfer.** With tiered visual content in the world, the Lexical
+  Consensus perceptual-coherence gradient (native easiest; coherent overextensions still
+  learnable; far-disjunctive toward chance) also governs one-step predictive accuracy. In
+  one sentence: *the same geometry that decides what can be named decides what can be
+  anticipated.*
 
-This is novel only because no prior work inherited this exact gradient. The
-prediction mechanism itself (forward models, efference copy / corollary discharge,
-latent prediction) is old and well known — it is **not** the contribution. The
-contribution is the *transfer of the gradient across the representation/dynamics
-boundary*, and the demonstration that it is bounded by geometry.
+This is novel only because no prior work inherited this exact geometry. The prediction
+mechanism itself (forward models, efference copy / corollary discharge, latent
+prediction) is old and well known — it is **not** the contribution. The contribution is
+the demonstration that predictive accuracy is *bounded by the inherited geometry*.
 
 H1 may be false. It is entirely possible that naming and predicting are bounded by
 *different* geometric structure. That outcome is not a failure of the project — it is
@@ -78,32 +85,34 @@ the paper should be ready to lead with it.
 ## v0.1 percept construction
 
 H1 is only testable once it is precise *what the agent perceives* and *what "the next
-latent" is*. This section pins that down; without it, the claim that the acquisition
-gradient transfers to a forward model is unevaluable.
+latent" is*. Without it, the claim that geometry bounds prediction is unevaluable.
 
-- **The substrate is the same frozen latent space as Lexical Consensus.** The 2D world
-  is populated with visual content whose latent representation is produced by the
-  inherited frozen encoder (or retrieved from the cached embedding table). No new
-  perceptual representation is learned.
-- **The percept is a local view.** At each step the agent observes a local window of the
-  scene; its perceptual state is the frozen-latent encoding of that window.
-- **The next latent is the encoding of the window after one action.** The forward model
-  predicts the latent of the agent's *next* local view, conditioned on the current
-  latent and the action taken. Prediction and evaluation live entirely in the frozen
-  latent space (JEPA-minimal — no pixel reconstruction).
-- **Tiers enter through scene content, not through the dynamics.** The Lexical Consensus
-  concept tiers — native categories, coherent overextensions, (optionally
-  mid-disjunctive,) far-disjunctive content — control *which kinds of visual content*
-  appear along the agent's trajectory. The forward model's prediction error is then read
-  out *per tier*. This is the operational bridge by which a gradient measured for
-  *acquisition* can be measured again for *prediction*.
+- **The substrate is the same frozen encoder weights as Lexical Consensus.** No gradients
+  flow into it; no new perceptual representation is learned. What changes between
+  milestones is the *input*, not the weights.
+- **The percept is a first-person distance profile, encoded.** At each step the agent
+  casts rays across a forward field of view and observes only the vector of distances to
+  the first surface each ray hits (SCHEMA.md). That distance profile is rendered to a
+  horizon strip and passed through the frozen encoder; the agent's perceptual state is
+  that frozen latent. Object and wall identity are never given — walls and objects are
+  indistinguishable except by the geometry of the distance profile.
+- **The next latent is the encoding of the horizon after one action.** The forward model
+  predicts the latent of the agent's *next* first-person view, conditioned on the current
+  latent and the action (move / turn the viewpoint). Prediction and evaluation live
+  entirely in the frozen latent space (JEPA-minimal — no pixel reconstruction).
+- **No lexical tiers in v0.1; they enter in v0.2.** Because the v0.1 input carries no
+  visual identity, the Lexical Consensus concept tiers (native / coherent-overextension /
+  far-disjunctive) are not present. v0.1's independent variable is instead the
+  **geometric-continuity stratum** (interior / near-surface / border). The tiers re-enter
+  only in v0.2, when tiered visual content is built into the world and prediction error is
+  read out *per tier*.
 
 **Generalization, not memorization.** A static, finite world can be *memorized*:
 state–action–next-state lookup drives training error to zero without any predictive
 structure. Therefore the success criterion is **not** low training residual. Success is
 **reduced prediction error on held-out configurations** — held-out trajectories,
 held-out positions, held-out scene layouts, and (where the design allows) held-out
-objects and concept pairs. To shut the memorization door properly, the train/test split
+objects (and, in v0.2, concept pairs). To shut the memorization door properly, the train/test split
 is made at the **scene-layout level**, not only at the transition level: no exact
 state–action–next-state transition seen in training may appear in test, and held-out
 layouts are scenes the agent never trained on at all. A model that only fits seen
@@ -116,17 +125,20 @@ transitions has not learned a forward model; it has learned the map.
 Following the proxy discipline of the predecessor work. Do not inspect results until
 all five fields are committed to git.
 
-| Field | H1 |
+The v0.1 fields below are the **geometric-continuity** form of H1; the v0.2
+lexical-tier form is registered in PREREGISTRATION.md (§5).
+
+| Field | H1 (v0.1 — geometric continuity) |
 |---|---|
-| **Construct** | Predictability of a percept as a function of its position in the frozen perceptual geometry. |
-| **Proxy** | One-step prediction error in the frozen latent space (latent cosine distance / MSE between predicted and actual next latent), stratified by the **same concept tiers** used in Lexical Consensus. |
-| **Expected direction** | Error lowest for native-category content, intermediate for coherent overextensions, highest (toward a geometry-set floor) for arbitrary far-disjunctive content — the acquisition gradient, re-expressed on the time axis. |
-| **Falsification criterion** | If error does **not** track the perceptual-coherence tiers — flat across tiers after adequate training, or tracking *semantic* relatedness rather than *perceptual* distance — H1 fails. (Direct echo of the Lexical Consensus perceptual-vs-semantic dissociation.) |
+| **Construct** | Predictability of a percept as a function of its local continuity in the frozen perceptual geometry. |
+| **Proxy** | One-step prediction error in the frozen latent space (latent cosine distance / MSE between predicted and actual next latent), stratified by **geometric-continuity stratum** (interior / near-surface / border). |
+| **Expected direction** | Error lowest for smooth interiors, intermediate near surfaces, highest at object/occlusion borders — the geometry's local-continuity gradient, read out on the time axis. |
+| **Falsification criterion** | If error does **not** track the continuity strata — flat across strata after adequate training, surviving the shuffled-geometry control — H1 fails. |
 | **Proxy limitation** | Latent error conflates encoder fidelity with dynamics learnability. Must be disentangled by the shuffled-geometry control below. |
 
 **Abandonment criterion (write it down, honor it).**
-We drop H1 if prediction error is flat across perceptual tiers after adequate
-training *and* that flatness survives the shuffled-geometry control — i.e. the
+We drop H1 if prediction error is flat across geometric-continuity strata after
+adequate training *and* that flatness survives the shuffled-geometry control — i.e. the
 structure we hoped to find is not there, and what structure exists is not geometric.
 
 ---
@@ -134,8 +146,8 @@ structure we hoped to find is not there, and what structure exists is not geomet
 ## Falsification controls (in the repo from day one, not bolted on later)
 
 1. **Shuffled geometry.** Re-run the whole pipeline with the latent space permuted /
-   randomized. If the tier effect survives, it is an artifact of the setup, not of
-   the geometry. The effect *must* vanish here for H1 to mean anything.
+   randomized. If the stratum effect (continuity gradient) survives, it is an artifact
+   of the setup, not of the geometry. The effect *must* vanish here for H1 to mean anything.
 2. **Dumb baseline.** A copy-last-latent predictor (predict that the next latent
    equals the current one). The model must beat it clearly, or we are not measuring
    prediction — we are measuring a static scene holding still.
@@ -187,7 +199,7 @@ seed-world-model/
 │   └── corollary.py           # ego-motion discounting (subtract the self)
 │
 ├── eval/
-│   ├── tiers.py               # the Lexical Consensus concept tiers, reused verbatim
+│   ├── tiers.py               # the Lexical Consensus concept tiers, reused verbatim (v0.2)
 │   ├── controls.py            # shuffled geometry, copy-last baseline, homogeneous pools
 │   └── residual.py            # structure of the prediction residual
 │
@@ -229,19 +241,24 @@ two papers.
 
 Each step inherits the previous machinery and breaks exactly one assumption.
 
-- **v0.1 — ego-motion subtraction.** The agent learns which part of perceptual change
-  is caused by its own movement, and subtracts it. Self/world *individuation* is not yet
-  claimed here — in a static world nothing changes without the agent moving, so there is
-  no non-self change to individuate against. v0.1 builds the base; it does not complete
-  the distinction. *(this repo)*
-- **v0.2 — world dynamics.** Objects that move on their own. Residuals that remain *after*
+- **v0.1 — ego-motion subtraction (distance-only substrate).** The agent learns which
+  part of perceptual change is caused by its own movement, and subtracts it. Self/world
+  *individuation* is not yet claimed here — in a static world nothing changes without the
+  agent moving, so there is no non-self change to individuate against. v0.1 builds the
+  base; it does not complete the distinction. *(this repo)*
+- **v0.2 — lexical-tier transfer (tiered visual content).** Build visual material
+  organized by the Lexical Consensus tiers into the world and read prediction error out
+  *per tier* — the full "the geometry that names also anticipates" test. Requires tiered
+  content (textures/images and their frozen-latent encodings); the piece deferred from
+  v0.1.
+- **v0.3 — world dynamics.** Objects that move on their own. Residuals that remain *after*
   ego-motion subtraction become the first candidates for non-self change — this is where
   self-vs-world individuation actually begins. First real test of "predict the evolution
   of the environment."
-- **v0.3 — the second fold.** A second agent. The first must distinguish it from a
+- **v0.4 — the second fold.** A second agent. The first must distinguish it from a
   passive object: its residual is **non-physical *and* reactive** (it changes in
   response to what the first agent does). This is the first heartbeat of the social,
-  and it presupposes v0.1 and v0.2 are solid.
+  and it presupposes v0.1 through v0.3 are solid.
 - **Beyond — consensus and its ceiling.** Two agents stabilizing a shared reference
   across distinct geometries, with a predicted **geometric ceiling** on mutual
   intelligibility (the overlap of their perceptual substrates). This is where the
@@ -256,8 +273,8 @@ Lexical Consensus measured what can be *acquired* under frozen perceptual geomet
 and showed the limit was set by the geometry of the perceptual substrate — not by
 semantic relatedness, and not by the metric used to define concept tiers. Seed World
 Model asks the adjacent question on the time axis: is what can be *predicted* bounded
-by the same geometry? Same frozen substrate, same tiers, same pre-registration and
-falsification discipline — a new dependent variable.
+by the same geometry? Same frozen substrate (encoder weights), same falsification
+discipline; the concept tiers re-enter in v0.2 — a new dependent variable.
 
 ---
 

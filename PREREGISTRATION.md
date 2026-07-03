@@ -3,9 +3,12 @@
 **Version:** 0.1-draft
 **Status:** NOT YET FROZEN. This document becomes binding at the git commit that
 removes every `[SPECIFY BEFORE FREEZE]` marker below. No experimental run, and no
-inspection of any tier-stratified result, may precede that commit.
-**Predecessor:** Lexical Consensus (frozen perceptual geometry and concept tiers
-inherited verbatim).
+inspection of any stratified result, may precede that commit.
+**Predecessor:** Lexical Consensus. v0.1 inherits the **frozen encoder weights**
+(the perceptual geometry), with no gradients ever flowing into it. It does **not**
+inherit the Lexical Consensus concept tiers: those require tiered visual content that
+is **not present** in v0.1's distance-only input. The concept tiers enter only in
+**v0.2** (see §1.5).
 
 ---
 
@@ -39,12 +42,54 @@ Seed World Model asks the adjacent question on the time axis: **is what can be
 
 ---
 
+## 1.5 Program structure: two milestones, one frozen geometry
+
+An external review caught a scoping imprecision in an earlier draft: it framed the
+Lexical Consensus concept tiers (native / coherent-overextension / far-disjunctive) as
+the independent variable for v0.1. But the v0.1 world the code implements gives the
+agent **only first-person distance profiles** from raycasting in a closed 2D world — no
+visual identity, no image content, no CIFAR-like material. The LC tiers are therefore
+**not present in the v0.1 input**, and no lexical-tier transfer can be measured there.
+The program is split accordingly.
+
+**"Same frozen geometry" means same encoder *weights*, not same input *manifold*.**
+Both milestones read the world through the *identical* frozen encoder inherited from
+Lexical Consensus (no gradients ever flow into it). What differs is *what is fed to it*:
+v0.1 feeds distance-derived first-person views of an identity-free world; v0.2 feeds
+tiered visual content. Holding the weights fixed while changing the input is precisely
+what separates a property of the *geometry* from a property of the *stimulus set*.
+
+**v0.1 — distance-only geometric substrate (current; complete in itself).** The agent
+observes only first-person distance profiles; object/wall identity is never given (walls
+and objects are indistinguishable except by the geometry of the distance profile — see
+SCHEMA.md §4). **No Lexical Consensus tier claim is made in this milestone.** The
+construct measured is **local latent continuity under ego-motion**: the sensitivity of
+the frozen encoder to smooth interiors, nearby surfaces, and object/background or
+occlusion borders. The candidate geometric hypothesis stratifies predictive difficulty
+as **interior / smooth < near-surface < border / occlusion discontinuity**. This
+milestone stands on its own and can be published independently. Its framing question:
+*Can prediction begin before objects have names?*
+
+**v0.2 — LC-tiered visual-content transfer (future; committed direction, NOT required
+to close v0.1).** The Lexical Consensus tier-transfer hypothesis is tested only in a
+future condition where scene content contains visual material organized by the same
+registered LC tiers (native / coherent-overextension / far-disjunctive). **Only there**
+are the LC tiers treated as the inherited independent variable. This requires building
+tiered visual content into the world (textures/images and their frozen-latent encodings)
+— real work deferred to v0.2. Nothing in v0.1 depends on it. (In the renumbered roadmap,
+world dynamics becomes v0.3 and the second agent v0.4.)
+
+---
+
 ## 2. Scope
 
 **In scope (v0.1).** A single agent with the inherited frozen perceptual geometry, in
 a static 2D world, whose action is to move its viewpoint, learning to predict the next
 latent percept conditioned on its action (one-step), with ego-motion subtracted
 (corollary discharge). The dependent variable is the structure of its prediction error.
+The agent's observation is a first-person **distance profile** (raycasting); object and
+wall identity are not provided, so the Lexical Consensus concept tiers are **not
+present** in the v0.1 input (§1.5).
 
 **Explicitly out of scope — not claimed, not tested in v0.1:**
 - A *full* world model. In a static world, LeCun's first criterion (predict the
@@ -56,63 +101,70 @@ latent percept conditioned on its action (one-step), with ego-motion subtracted
 - Conceptualization or "understanding." We test whether the agent **detects** geometric
   structure in its error, not whether it forms concepts.
 - Planning or action-on-environment.
+- Any lexical-tier claim. The native / coherent-overextension / far-disjunctive tiers
+  are absent from v0.1's distance-only input; testing their transfer is v0.2 (§1.5).
 
 ---
 
 ## 3. Hypotheses
 
-**H1 (primary).** The perceptual-coherence gradient that bounds lexical acquisition
-also bounds one-step predictive accuracy, on the same frozen geometry.
-*Registered prediction:* monotonic ordinal prediction error,
-`native < coherent-overextension < far-disjunctive`.
+**H1 (primary, v0.1) — geometric-continuity gradient.** One-step predictive accuracy in
+the frozen latent space is bounded by the **local continuity of the perceptual manifold
+under ego-motion**. *Registered prediction:* monotonic ordinal prediction error,
+**interior / smooth < near-surface < border / occlusion discontinuity**. This is the
+v0.1 form of "geometry bounds prediction"; it makes no reference to lexical tiers, which
+are absent from the input.
 
-**H1-dissociation (registered sub-prediction; inherits Lexical Consensus's strongest
-control).** Where perceptual distance and semantic relatedness disagree, prediction
-error tracks **perceptual** distance, not semantic relatedness.
+**H1-border (registered sub-prediction, v0.1).** At object/background transitions and
+occlusion edges — where an object edge sweeps into or out of the field of view,
+producing a real step in the distance profile — prediction error is elevated relative to
+smooth interiors. This is the hardest stratum of the continuity gradient and its most
+diagnostic test.
 
-**H1-border (registered sub-prediction).** At object/background transitions (occlusion
-edges), some otherwise-nameable categories will show elevated prediction error —
-*nameable-but-not-locally-predictable* cases — indicating that naming and predicting
-are bounded by **related but distinct** geometric properties (category *separability*
-vs local *continuity* of the manifold). This is the dissociation outcome the author
-considers most probable.
+**H1-dissociation (v0.2, deferred).** Where perceptual distance and semantic relatedness
+disagree, prediction error tracks **perceptual** distance, not semantic relatedness.
+This requires tiered visual content carrying semantic identity and is therefore a
+**v0.2** hypothesis (§1.5); it is not testable on v0.1's identity-free distance input.
 
-**H0.** Prediction error is independent of perceptual tier (flat), or tracks a
-non-geometric variable (e.g. frequency, semantic relatedness) that survives the
-geometry controls in §6.
+**H0 (v0.1).** One-step prediction error is independent of the geometric-continuity
+stratum (flat across interior / near-surface / border), or tracks a non-geometric
+variable (e.g. frequency) that survives the geometry controls in §6.
 
 ---
 
 ## 4. Variables
 
-- **Independent variable:** perceptual tier — native / coherent-overextension /
-  far-disjunctive — inherited verbatim from Lexical Consensus, not redefined.
+- **Independent variable (v0.1):** geometric-continuity stratum — **interior / smooth**,
+  **near-surface**, **border / occlusion discontinuity** — derived from the geometry of
+  the first-person distance profile, not from lexical tiers. (The LC tiers native /
+  coherent-overextension / far-disjunctive are the **v0.2** independent variable,
+  inherited verbatim there; §1.5.)
 - **Dependent variable:** one-step prediction error in the frozen latent space.
   - Primary metric: latent cosine distance between predicted and actual next latent.
   - Secondary metric: latent MSE. `[SPECIFY BEFORE FREEZE: confirm primary/secondary]`
-- **Stratification:** by tier (all hypotheses); additionally by region
-  (object-interior vs object-border) for H1-border.
+- **Stratification:** by continuity stratum / region (interior vs near-surface vs
+  border-occlusion).
 
 ---
 
 ## 5. The five fields
 
-| Field | H1 | H1-dissociation | H1-border |
+| Field | H1 (v0.1 — geometric continuity) | H1-dissociation (v0.2) | H1-border (v0.1) |
 |---|---|---|---|
-| **Construct** | Predictability of a percept as a function of its position in the frozen geometry. | Whether the predictability boundary is *perceptual* or *semantic*. | Whether the predicting-boundary coincides with or diverges from the naming-boundary. |
-| **Proxy** | One-step latent prediction error, stratified by tier. | Prediction error on a stimulus set where perceptual and semantic distance are deliberately decorrelated. | Prediction error at object-interior vs object-border regions, for matched nameable categories. |
-| **Expected direction** | Error rises monotonically across tiers. | Error follows perceptual distance; semantic distance adds no predictive power once perceptual distance is controlled. | Border error > interior error for categories that are well-separated (nameable) but cross discontinuously under motion. |
-| **Falsification criterion** | Error flat across tiers after adequate training, surviving the shuffled-geometry control. | Error tracks semantic relatedness rather than perceptual distance. | No interior/border gap, or the gap is uncorrelated with manifold continuity. |
-| **Proxy limitation** | Latent error conflates encoder fidelity with dynamics learnability — disentangled by C1. | Tier construction may carry residual confounds — addressed by C4. | Border jumps may be encoder artifacts if "background" lacks a stable representation — gated by C5. |
+| **Construct** | Predictability of a percept as a function of its local continuity in the frozen geometry. | Whether the predictability boundary is *perceptual* or *semantic*. | Whether the predicting-boundary coincides with or diverges from the naming-boundary. |
+| **Proxy** | One-step latent prediction error, stratified by continuity stratum (interior / near-surface / border). | Prediction error on tiered stimuli where perceptual and semantic distance are deliberately decorrelated. | Prediction error at object-interior vs object-border regions. |
+| **Expected direction** | Error rises monotonically interior → near-surface → border. | Error follows perceptual distance; semantic distance adds no predictive power once perceptual distance is controlled. | Border error > interior error where surfaces cross discontinuously under motion. |
+| **Falsification criterion** | Error flat across strata after adequate training, surviving the shuffled-geometry control. | Error tracks semantic relatedness rather than perceptual distance. | No interior/border gap, or the gap is uncorrelated with manifold continuity. |
+| **Proxy limitation** | Latent error conflates encoder fidelity with dynamics learnability — disentangled by C1. | Requires v0.2 tiered content; not measurable on v0.1's identity-free input. | Border jumps may be encoder artifacts if "background" lacks a stable representation — gated by C5. |
 
 ---
 
 ## 6. Controls and baselines (mandatory; committed with the code, not added post hoc)
 
 - **C1 — Shuffled geometry.** Re-run with the latent geometry permuted/randomized. The
-  tier effect **must vanish**. If it survives, the effect is an artifact of the setup,
-  not of the geometry, and H1's geometric interpretation is invalidated *regardless* of
-  how clean the raw gradient looks.
+  stratum effect (continuity gradient) **must vanish**. If it survives, the effect is an
+  artifact of the setup, not of the geometry, and H1's geometric interpretation is
+  invalidated *regardless* of how clean the raw gradient looks.
 - **C2 — Dumb baseline.** A copy-last-latent predictor. The model must beat it by a
   pre-set margin `[SPECIFY BEFORE FREEZE]`; otherwise we are measuring a static scene
   holding still, not prediction.
@@ -164,7 +216,7 @@ geometry controls in §6.
 
 ## 8. Outcome-neutral quality gates
 
-A run is admissible — *before its tier results are examined* — only if all hold:
+A run is admissible — *before its stratum results are examined* — only if all hold:
 1. The frozen geometry received no gradients (verified, logged).
 2. The model beats the C2 dumb baseline by the pre-set margin.
 3. The model degrades under the C6 action-shuffle (i.e. it is genuinely
@@ -181,12 +233,12 @@ A run failing any gate is fixed and re-run; its tier results are not interpreted
 
 | Observed outcome | Interpretation | Action (none is "abandon the line") |
 |---|---|---|
-| Monotonic gradient; vanishes under C1 shuffle | H1 supported — ordinal transfer of the gradient to prediction | Report as primary result |
-| Gradient **and** error tracks perceptual (not semantic) distance | Strong H1 — one geometric substrate, two faculties | Headline finding |
+| Monotonic gradient across strata; vanishes under C1 shuffle | H1 supported — predictive difficulty tracks manifold continuity | Report as primary v0.1 result |
+| Gradient holds, and (in v0.2) error tracks perceptual not semantic distance | Strong H1 — one geometric substrate, two faculties | Headline finding (spans v0.1 → v0.2) |
 | Partial gradient **with** interior/border dissociations | Two *related but distinct* boundaries (separability vs continuity) | Reframe paper around the dissociation — the most-expected outcome |
-| Flat across tiers, after adequate training, surviving C1 | **H1 falsified** — naming and predicting do **not** share a geometric boundary | Positive finding; report it; next version asks *why* |
-| Error floors at *all* tiers (task too easy for v0.1) | v0.1 underpowered to express the gradient | Methodological contribution stands; move the gradient test to v0.2 (dynamics) |
-| Tier effect **survives** C1 shuffle | Artifact, not geometry | Geometric claim withheld; debug pipeline before any interpretation |
+| Flat across strata, after adequate training, surviving C1 | **H1 falsified** — continuity does **not** bound prediction here | Positive finding; report it; next version asks *why* |
+| Error floors at *all* strata (v0.1's distance-only substrate too impoverished to express the continuity gradient) | v0.1 underpowered to express the gradient | Methodological contribution stands; carry the test to richer input in v0.2 (tiered visual content) |
+| Stratum effect **survives** C1 shuffle | Artifact, not geometry | Geometric claim withheld; debug pipeline before any interpretation |
 
 Note that the third and fourth rows — the ones an unguarded mind would most want to
 soften into "the effect is just subtle" or "it'll show up later" — are exactly the ones
@@ -198,16 +250,18 @@ this table fixes in advance, so they cannot be softened after the fact.
 
 Any analysis not specified above is **exploratory** and will be labeled as such in the
 paper. Explicitly flagged as exploratory if they arise: anything concerning a second
-agent, environment dynamics, or concept formation. Exploratory findings may motivate the
-next pre-registration; they do not count as confirmation of H1.
+agent, environment dynamics, lexical-tier transfer (v0.2), or concept formation.
+Exploratory findings may motivate the next pre-registration; they do not count as
+confirmation of H1.
 
 ---
 
 ## 11. Amendments (append-only)
 
-Any change after the freeze commit is recorded here with date and rationale. The frozen
-text above is never edited; amendments only add.
+Any change after the freeze commit — and any substantive pre-freeze revision — is
+recorded here with date and rationale. The frozen text above is never edited; amendments
+only add.
 
 | Date | Change | Rationale |
 |---|---|---|
-| — | — | — |
+| 2026-07-03 | Scoped v0.1 to a **distance-only geometric-continuity** hypothesis; moved the Lexical Consensus **tier-transfer** hypothesis (and H1-dissociation) to a future **v0.2** milestone with tiered visual content; renumbered the roadmap (world dynamics → v0.3, second agent → v0.4); clarified that "same frozen geometry" = same **encoder weights**, not same **input manifold**. | External review caught that v0.1's implemented input contains **no LC-tiered content** — the agent observes only distance profiles — so a lexical-tier transfer gradient is not measurable in v0.1. Pre-freeze scoping/framing correction. |
