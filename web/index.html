@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seed World Model — v0.1 replay</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <h1>Seed World Model <span class="ver">v0.1</span></h1>
+      <p class="tagline">Perceptual loop — a static 2D world, one agent, a first-person horizon of distances.</p>
+    </header>
+
+    <!-- Error banner (hidden unless the replay fails to load). -->
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <section class="grid">
+      <!-- God view: the researcher's ground-truth top-down. -->
+      <div class="panel panel--godview">
+        <div class="panel__label">God view <span class="panel__sub">· world ground truth</span></div>
+        <canvas id="godview" class="canvas"></canvas>
+      </div>
+
+      <!-- Reserved latent panel: deliberately empty. -->
+      <div class="panel panel--latent">
+        <div class="panel__label">Latent space</div>
+        <div id="latent-placeholder" class="placeholder">
+          <div class="placeholder__box">
+            <div class="placeholder__title">latent space + prediction error</div>
+            <div class="placeholder__note">reserved for when the predictor exists</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizon strip: what the agent perceives. -->
+      <div class="panel panel--horizon">
+        <div class="panel__label">Horizon
+          <span class="panel__sub">· what the agent perceives — distance only, object and wall indistinguishable</span>
+        </div>
+        <canvas id="horizon" class="canvas canvas--strip"></canvas>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="playpause" class="btn" aria-label="Play or pause">▶</button>
+      <input id="scrub" class="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Scrub timeline" />
+      <div id="readout" class="readout">step — / —</div>
+    </section>
+
+    <p id="caption" class="caption"></p>
+  </main>
+
+  <!-- Classic scripts (no build step, no modules). Render defines globals used by replay. -->
+  <script src="js/render.js"></script>
+  <script src="js/replay.js"></script>
+</body>
+</html>
