@@ -132,10 +132,19 @@ Columns are laid left→right after applying the ray-ordering reversal in §4
 
 ### 2.5 `trajectory_source`
 
-A string recording, **in the data**, how the poses were generated — e.g.
-`"random_walk"`. This is a **perceptual-loop demo, NOT learned behavior**: v0.1
-has no predictor and no policy. Recording the source keeps that honest; a future
-version with a trained agent would set a different value here.
+A string recording, **in the data**, how the poses were generated. This is a
+**perceptual-loop demo, NOT learned behavior**: v0.1 has no predictor and no
+policy. Recording the source keeps that honest; a future version with a trained
+agent would set a different value here.
+
+Known values:
+
+- `"random_walk"` — random turn + forward move, boundary-clamp only. The agent
+  could **ghost through interior objects** (a movement bug). Retired.
+- `"random_walk_with_slide"` — **current.** Random turn + collision-aware forward
+  move: the agent slides against walls **and** object edges (tangent projection)
+  and never ends a step inside a polygon. Same contract shape (pose + distances);
+  only *how the poses were produced* changed.
 
 ---
 
@@ -190,6 +199,17 @@ counter-clockwise (agent's left). The god-view segment for ray `i` runs from
 
 Append-only. Each change to fields, types, ordering, or render params gets a
 dated entry; the definitions above always describe the **current** version.
+
+### v0.1 — 2026-07-06 — new `trajectory_source` value (contract shape unchanged)
+
+- `trajectory_source` may now be `"random_walk_with_slide"`, recording that poses
+  come from the **collision-aware** random walk: the agent slides against walls and
+  object edges (tangent projection) instead of ghosting through interior objects.
+  The previous `"random_walk"` (boundary-clamp only) is retired; see §2.5.
+- **No change to the contract shape** — steps are still `pose{x,y,heading}` +
+  `distances[n_rays]`, header fields unchanged. Only *how poses are generated*
+  changed, which is exactly what this field exists to record. `example_run.json`
+  regenerated so the live site no longer shows the agent passing through objects.
 
 ### v0.1 — 2026-07-03 — initial replay contract
 

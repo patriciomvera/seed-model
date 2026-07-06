@@ -2,13 +2,14 @@
 """Generate the committed web replay by driving a random walk (REPLAY_SCHEMA v0.1).
 
 Spawns the agent in the demo scene and, each step, applies a small random turn +
-forward move (using the existing Agent.turned / moved_forward helpers, respecting
-the world clamp so the agent never leaves the plane), casts the percept, and
-records (pose, distances). The sequence is written straight to
-web/public/replays/example_run.json so the site has real data to render.
+forward move (using Agent.turned and the collision-aware Agent.moved_forward_sliding,
+so the agent slides against walls AND interior objects instead of ghosting through
+them), casts the percept, and records (pose, distances). The sequence is written
+straight to web/public/replays/example_run.json so the site has real data to render.
 
-This is a PERCEPTUAL-LOOP DEMO, not learned behavior: v0.1 has no predictor and
-no policy. That is recorded in the file via trajectory_source="random_walk".
+This is a PERCEPTUAL-LOOP DEMO, not learned behavior: v0.1 has no predictor and no
+policy. That is recorded in the file via trajectory_source="random_walk_with_slide"
+-- the "_with_slide" suffix records that poses come from the collision-aware walk.
 
 Usage:
     python scripts/generate_replay.py [--steps N] [--seed S] [--out PATH]
@@ -37,7 +38,12 @@ DEFAULT_SEED: int = 0
 MAX_TURN_DEG: float = 20.0       # per-step turn drawn from +/- this
 MIN_FORWARD: float = 0.2         # per-step forward move, world units
 MAX_FORWARD: float = 0.6
-WALL_MARGIN: float = 0.3         # keep the (point) agent this far off walls
+# Demo-only visual standoff: keep the (point) agent roughly this far off ALL
+# surfaces (walls + objects) so the god-view isn't grazing edges. It is a
+# DIRECTIONAL stop distance layered on top of eps-only collision, NOT a body
+# radius (the point-agent assumption is unchanged); a grazing approach can still
+# end nearer than this. The collision core itself defaults to a tiny eps.
+SURFACE_CLEARANCE: float = 0.3
 
 DEFAULT_OUT = os.path.join(_REPO_ROOT, "web", "public", "replays", "example_run.json")
 
@@ -51,9 +57,9 @@ def random_walk_steps(scene, sensor, n_steps, seed):
         percept = perceive(scene.world, agent, sensor)
         yield agent, percept.distances  # record BEFORE moving
         agent = agent.turned(float(rng.uniform(-max_turn, max_turn)))
-        agent = agent.moved_forward(
+        agent = agent.moved_forward_sliding(
             float(rng.uniform(MIN_FORWARD, MAX_FORWARD)),
-            world=scene.world, margin=WALL_MARGIN,
+            scene.world, clearance=SURFACE_CLEARANCE,
         )
 
 
@@ -75,7 +81,7 @@ def main() -> None:
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     write_replay(args.out, scene.world, sensor, renderer, steps,
-                 trajectory_source="random_walk")
+                 trajectory_source="random_walk_with_slide")
 
     size_kb = os.path.getsize(args.out) / 1024.0
     print(f"wrote {len(steps)} steps -> {args.out} ({size_kb:.1f} KB)")

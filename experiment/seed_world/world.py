@@ -59,6 +59,18 @@ DEFAULT_MAX_RANGE: float = 1.0e3   # a ray sees nothing beyond this distance
 # Numerical tolerance for treating a ray as parallel to a segment (no crossing).
 _EPS: float = 1.0e-12
 
+# Collision: how far *before* a surface the (point) agent is allowed to stop, in
+# world units. This is a NUMERICAL guard, not a body radius: landing exactly on an
+# edge makes both the raycast and the point-in-polygon test ambiguous under float
+# rounding and can silently break the "never inside a polygon / never outside the
+# world" invariant. Stopping a hair short keeps every step unambiguously valid.
+_CONTACT_EPS: float = 1.0e-6
+
+# Slide is iterative (advance -> project onto tangent -> re-check for a second
+# contact, e.g. sliding into a corner). Bounded so a concave trap can never loop
+# forever; on exhaustion we keep the last valid position (see ``slide_move``).
+_MAX_SLIDE_ITERS: int = 8
+
 Point = Tuple[float, float]
 
 
@@ -87,6 +99,28 @@ class Polygon:
         """Return the closed loop of edges as ((ax, ay), (bx, by)) pairs."""
         vs = self.vertices
         return tuple((vs[i], vs[(i + 1) % len(vs)]) for i in range(len(vs)))
+
+    def contains_point(self, x: float, y: float) -> bool:
+        """True if (x, y) is strictly inside this polygon (even-odd ray crossing).
+
+        Used by the collision invariant (the agent must never END a step inside a
+        polygon). A point exactly on an edge is ambiguous under floating point, but
+        the collision solver always stops a contact-epsilon short of every edge, so
+        the query is only ever made from clearly-outside points.
+        """
+        vs = self.vertices
+        n = len(vs)
+        inside = False
+        j = n - 1
+        for i in range(n):
+            xi, yi = vs[i]
+            xj, yj = vs[j]
+            if (yi > y) != (yj > y):
+                x_cross = (xj - xi) * (y - yi) / (yj - yi) + xi
+                if x < x_cross:
+                    inside = not inside
+            j = i
+        return inside
 
 
 def square(center: Point, size: float, angle: float = 0.0, kind: str = "square") -> Polygon:
@@ -174,6 +208,10 @@ class World:
         return (min(max(x, margin), self.width - margin),
                 min(max(y, margin), self.height - margin))
 
+    def point_inside_any_object(self, x: float, y: float) -> bool:
+        """True if (x, y) lies inside any static object polygon."""
+        return any(obj.contains_point(x, y) for obj in self.objects)
+
 
 # ---------------------------------------------------------------------------
 # Agent: pose (position + heading). Perception config is separate (Sensor).
@@ -183,10 +221,16 @@ class World:
 class Agent:
     """The agent's pose: position (x, y) and heading (radians, +x = 0, CCW).
 
-    Movement helpers return NEW agents (immutable). They implement translation
-    and rotation only; collision handling against objects belongs to the future
-    action module. ``moved_forward`` optionally clamps to a world so the agent
-    cannot cross the outer boundary.
+    Movement helpers return NEW agents (immutable). Two flavors:
+
+    - Pure pose kinematics, world-unaware: :meth:`turned` (rotate in place) and
+      :meth:`moved_forward` (translate; optionally *clamp* to a world's outer box).
+      These know nothing about interior objects.
+    - Collision-aware locomotion, world-aware: :meth:`moved_forward_sliding`, which
+      treats the world boundary AND every object edge as one set of solid surfaces
+      and slides along them (see :func:`slide_move`). This is what the agent should
+      use to move; the pure helpers remain for probes (e.g. finite-difference
+      ego-motion) and for the boundary-only clamp guarantee.
     """
 
     x: float
@@ -208,12 +252,155 @@ class Agent:
 
     def moved_forward(self, distance: float, world: Optional[World] = None,
                       margin: float = 0.0) -> "Agent":
-        """Translate ``distance`` along the heading; clamp to ``world`` if given."""
+        """Translate ``distance`` along the heading; clamp to ``world`` if given.
+
+        PURE POSE HELPER. With ``world=None`` this is the raw, unrestricted move.
+        With a ``world`` it only clamps to the outer box (axis-aligned), so it
+        passes straight through interior objects. For real locomotion that respects
+        objects, use :meth:`moved_forward_sliding`.
+        """
         dx, dy = self.direction
         nx, ny = self.x + dx * distance, self.y + dy * distance
         if world is not None:
             nx, ny = world.clamp(nx, ny, margin=margin)
         return replace(self, x=nx, y=ny)
+
+    def moved_forward_sliding(self, distance: float, world: World, *,
+                              clearance: float = _CONTACT_EPS,
+                              max_iters: int = _MAX_SLIDE_ITERS) -> "Agent":
+        """Translate ``distance`` along the heading with hard collision + slide.
+
+        World-aware: the agent advances until it would cross a surface (the world
+        boundary OR any object edge, treated identically), stops just before it,
+        and slides the residual motion along that surface's tangent — re-checking
+        for a further contact (e.g. sliding into a corner) up to ``max_iters``.
+
+        ``clearance`` is how far before a surface the agent stops. It defaults to a
+        tiny numerical contact epsilon (a true POINT agent, no body radius — the
+        v0.1 assumption). A caller may raise it for a visible standoff; that is a
+        directional stop distance, not a circular radius. See :func:`slide_move`.
+        """
+        dx, dy = self.direction
+        nx, ny = slide_move(world, self.x, self.y, dx * distance, dy * distance,
+                            clearance=clearance, max_iters=max_iters)
+        return replace(self, x=nx, y=ny)
+
+
+# ---------------------------------------------------------------------------
+# Collision + slide: one system over the SAME geometry the raycast uses.
+#
+# Walls (the world box) and object polygon edges are unified into a single set of
+# solid segments (``World.all_segments`` -- exactly what ``perceive`` casts against)
+# and treated identically. The old "can't leave the plane" clamp becomes a special
+# case: the four walls are just four more segments. The agent is a POINT (no body
+# radius, v0.1) -- collision means "never cross an edge, never end inside a polygon."
+# ---------------------------------------------------------------------------
+
+def _nearest_surface_hit(ox: float, oy: float, dx: float, dy: float,
+                         seg: np.ndarray, max_dist: float) -> Tuple[float, int]:
+    """Nearest segment crossed by the ray (ox,oy)->+(dx,dy)*t within ``max_dist``.
+
+    Same ray/segment solve as :func:`_cast_ray`, but returns BOTH the hit distance
+    and the *index* of the hit segment (so the caller can read its tangent), or
+    ``(inf, -1)`` if nothing is crossed. Rays parallel to a segment (denom ~ 0) do
+    not count as hits -- which is exactly what lets the agent slide ALONG a surface
+    it is already touching without spuriously re-colliding with it.
+    """
+    ax, ay = seg[:, 0], seg[:, 1]
+    ex = seg[:, 2] - ax
+    ey = seg[:, 3] - ay
+
+    denom = dx * ey - dy * ex          # cross(D, E)
+    wx = ax - ox
+    wy = ay - oy
+
+    safe = np.abs(denom) > _EPS
+    denom_safe = np.where(safe, denom, 1.0)
+
+    t = (wx * ey - wy * ex) / denom_safe
+    u = (wx * dy - wy * dx) / denom_safe
+
+    valid = safe & (t >= 0.0) & (t <= max_dist) & (u >= 0.0) & (u <= 1.0)
+    if not valid.any():
+        return (math.inf, -1)
+    t_masked = np.where(valid, t, np.inf)
+    idx = int(np.argmin(t_masked))
+    return (float(t_masked[idx]), idx)
+
+
+def slide_move(world: World, x: float, y: float, mx: float, my: float, *,
+               clearance: float = _CONTACT_EPS,
+               max_iters: int = _MAX_SLIDE_ITERS) -> Point:
+    """Move a point by (mx, my) through ``world``, colliding-and-sliding on contact.
+
+    Geometry core behind :meth:`Agent.moved_forward_sliding`. Returns the final
+    ``(x, y)``, guaranteed inside the world and outside every object polygon.
+
+    Algorithm (collide-and-slide, bounded):
+      1. Cast the residual motion as a ray against all surfaces.
+      2. If nothing is crossed, apply the whole residual and stop.
+      3. Otherwise advance up to ``clearance`` *before* the contact (never past it,
+         never backward), then project the leftover motion onto the hit edge's
+         TANGENT and loop to re-check that slide for a second contact.
+
+    The current-x / current-y clamp of the old boundary logic is only the correct
+    slide for axis-aligned surfaces; angled edges (triangles) need this genuine
+    tangent projection, of which the axis clamp is a special case.
+
+    Robustness:
+      - ``clearance`` (>= a tiny floor) keeps the agent strictly off every surface,
+        so it never lands exactly on an edge (ambiguous under float rounding).
+      - Iterations are bounded by ``max_iters``. Every position reached is already
+        valid (we only ever advance up to just-before-contact), so if the budget is
+        exhausted (e.g. a concave corner) we simply keep that last valid position
+        and drop the unresolved residual -- we NEVER apply an unchecked move.
+      - Aiming exactly at a vertex has no unique tangent; we deterministically take
+        the nearest edge's tangent, guarding every normalization against divide-by-
+        zero (zero-length residual or degenerate edge -> stop).
+    """
+    eps = max(float(clearance), _CONTACT_EPS)
+    seg = world._segment_array()
+
+    px, py = float(x), float(y)
+    rx, ry = float(mx), float(my)
+
+    for _ in range(max_iters):
+        rlen = math.hypot(rx, ry)
+        if rlen <= _EPS:                       # nothing left to move
+            break
+        dx, dy = rx / rlen, ry / rlen
+
+        dist, idx = _nearest_surface_hit(px, py, dx, dy, seg, rlen)
+        if math.isinf(dist):                   # clear path: take the whole residual
+            px += rx
+            py += ry
+            break
+
+        # Advance up to `eps` before the contact point (never past, never backward).
+        advance = dist - eps
+        if advance < 0.0:
+            advance = 0.0
+        px += dx * advance
+        py += dy * advance
+
+        # Project the UNCONSUMED motion onto the hit edge's tangent (the slide).
+        ax, ay, bx, by = seg[idx]
+        elx, ely = bx - ax, by - ay
+        elen = math.hypot(elx, ely)
+        if elen <= _EPS:                       # degenerate edge: no tangent -> stop
+            break
+        tx, ty = elx / elen, ely / elen
+        residual = rlen - advance              # >= 0
+        along = (dx * tx + dy * ty) * residual  # signed tangential component
+        rx, ry = along * tx, along * ty
+        # loop: the projected slide is re-cast for a second contact (corner)
+
+    # Hard invariants — the guarantee that makes the instrument clean. Every step
+    # ends inside the world and outside every object polygon.
+    assert world.contains(px, py), f"slide left the world: ({px}, {py})"
+    assert not world.point_inside_any_object(px, py), \
+        f"slide ended inside an object: ({px}, {py})"
+    return (px, py)
 
 
 # ---------------------------------------------------------------------------
@@ -530,7 +717,7 @@ def plot_horizon(percept: Percept, sensor: Sensor = DEFAULT_SENSOR, ax=None):
 __all__ = [
     "DEFAULT_FOV_DEG", "DEFAULT_N_RAYS", "DEFAULT_MAX_RANGE",
     "Polygon", "square", "triangle", "equilateral_triangle",
-    "World", "Agent", "Sensor", "DEFAULT_SENSOR", "Percept",
+    "World", "Agent", "slide_move", "Sensor", "DEFAULT_SENSOR", "Percept",
     "perceive", "Scene", "DEMO_SCENE",
     "render_debug", "plot_horizon",
 ]
