@@ -100,3 +100,61 @@ shown and becomes one it *acts within*.
 curiosity objective needs **no new machinery**, only the closing of the loop — feeding the
 predictor's own error back in as the drive for the next action. Until then, the random
 walk stands, on purpose.
+
+---
+
+## 2026-07-06 — Two kinds of emergence (and why the instinct discipline earns the claim)
+
+*(Conceptual framing, not a v0.1 result: this names a distinction the program is built
+around and points at the one design constraint that follows from it — the locality law in
+`INSTINCT.md`.)*
+
+The word "emergence" is doing two different jobs in this program, and conflating them would
+muddy both. Kept distinct:
+
+**1. Emergence from rules.** Fixed, hard-coded local rules that — *when many agents
+interact* — produce collective complexity **no individual contains**. The canonical case is
+the **starling murmuration**. Reynolds' **boids** (1987) reproduce it from three purely
+local rules — **separation, alignment, cohesion** — with no leader and no global
+choreographer. The empirical work on *real* flocks sharpens the point: **Ballerini,
+Cavagna, Giardina et al.** (the STARFLAG studies) found each bird attends to a **fixed
+small number of nearest neighbors (~6–7)** — a *topological*, not metric, interaction —
+again with **no leader and no global plan**. The "dance" exists **only in the interaction**,
+never in any bird's head. **No learning is involved**: the complexity comes entirely from
+many agents following fixed local rules.
+
+**2. Emergence from learning.** Behavioral or perceptual structure that appears because the
+agent **learns from its own prediction error** — **self/world individuation, grounding,
+tuned ego-motion subtraction**. This is **ontogeny**, not rule-interaction: the structure
+is built in *one* agent over its experience, not summoned from *many* agents interacting.
+**This is the heart of H1** (see `PREREGISTRATION.md`).
+
+**The architecture keeps these two apart, and that separation is a strength.** `instinct.py`
+is the substrate of **rule-emergence** (fixed local rules); the **learned world model** is
+the substrate of **learning-emergence** (structure from prediction error). Because they are
+physically separate, neither can be mistaken for the other, and each can be reasoned about
+on its own terms.
+
+**The long-horizon territory unique to this program is their *interaction*.** Not
+rule-emergence alone, and not learning-emergence alone, but **collective emergence over
+agents that individually learn to distinguish self from world** — murmuration-type
+dynamics among agents each of which has *learned* an ego-model. **Neither neighbor occupies
+this ground**: pure rule-emergence work (Reynolds, and the flocking literature) has **no
+learning**; planning world-models (**DINO-WM**, see `FRAMING.md`) have **no emergent
+collective**. The intersection is the open direction.
+
+**Why the "explicit, minimal instinct" discipline earns the right to claim emergence.** A
+murmuration is *demonstrably* emergent for one reason only: the rules are **explicit,
+minimal, and none of them mentions the global shape**. That is what lets anyone confirm the
+flock's form was *not* written into any bird. If the rules were **buried or mixed together**,
+a skeptic could fairly say the pattern had been **programmed in unnoticed** — and would be
+right to withhold the word "emergent." So the **anti-self-deception discipline is not
+housekeeping; it is what licenses the emergence claim itself.**
+
+**What follows — the one binding constraint.** For future collective emergence to be
+*possible at all*, every instinct rule must be **local by construction**. That is stated as
+**binding design law in `INSTINCT.md`** (the inclusion test, Gate 2): a rule may depend only
+on the agent's own state and its immediate perceptual neighborhood, never on global world
+state. This document holds the **reason**; `INSTINCT.md` holds the **operational rule**.
+The constraint is imposed even in v0.1 — where a single agent makes it invisible — precisely
+because it is cheap now and impossible to retrofit once global assumptions have crept in.
