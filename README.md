@@ -16,6 +16,35 @@ also bounds *prediction*.
 
 ---
 
+## Documentation map
+
+Each document has one job; the split *is* the argument (see
+[Repository structure](#repository-structure)). Start with the preregistration — it is the
+only place success is defined.
+
+- **[PREREGISTRATION.md](PREREGISTRATION.md)** — empirical hypotheses, gates, falsification
+  criteria. **The primary claim**; defines success (PSS / ADI / the H1 gradient). *(freeze
+  discipline)*
+- **[PROTOCOL.md](PROTOCOL.md)** — north-star / program direction. Ambition as direction,
+  never a claim in a paper.
+- **[FRAMING.md](FRAMING.md)** — positioning and ethological motivation (phylogeny frozen /
+  ontogeny learned), stated with caveats.
+- **[INSTINCT.md](INSTINCT.md)** — executable boundary on preinstalled behavior
+  (`instinct.py`) + emergence-auditability.
+- **[PROBES.md](PROBES.md)** — internal diagnostics (linear-decodability probes).
+- **[BENCHMARKS.md](BENCHMARKS.md)** — external calibration (Two-Room).
+
+Three honest lines to carry while reading:
+
+- **Two-Room is external calibration, not the primary claim.**
+- **Probes are internal diagnostics, not success criteria** — recoverability = decodability,
+  not causal use.
+- **Planning (B01-C/D) is future work outside v0.1.**
+
+*(2026-07-07: added PROBES.md and BENCHMARKS.md, and this map.)*
+
+---
+
 ## What this is
 
 A single agent, with a **frozen perceptual geometry** inherited intact from Lexical
@@ -182,7 +211,12 @@ predictive layer.
 ```
 seed-world-model/
 ├── README.md                  # this file
-├── PREREGISTRATION.md         # the five fields, frozen, git-dated before any run
+├── PREREGISTRATION.md         # empirical hypotheses/gates/falsification — the primary claim
+├── PROTOCOL.md                # north-star / program direction (not a claim)
+├── FRAMING.md                 # positioning + ethological motivation
+├── INSTINCT.md                # executable preinstalled-behavior boundary + emergence-auditability
+├── PROBES.md                  # internal diagnostics (decodability probes, not success criteria)
+├── BENCHMARKS.md              # external calibration (Two-Room; does not define the claim)
 │
 ├── geometry/                  # LAYER 1 — INHERITED, FROZEN, DO NOT RETRAIN
 │   ├── README.md              # provenance: which Lexical Consensus artifact, which commit
