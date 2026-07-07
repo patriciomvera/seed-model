@@ -143,6 +143,22 @@ this ground**: pure rule-emergence work (Reynolds, and the flocking literature) 
 learning**; planning world-models (**DINO-WM**, see `FRAMING.md`) have **no emergent
 collective**. The intersection is the open direction.
 
+---
+
+## 2026-07-07 — Why measure predictive skill at all (inspiration for PSS)
+
+*(Motivation, not a claim. Points at the origin of the metric; the metric itself and its
+scoping limit live in `PREREGISTRATION.md` §6.5.)*
+
+The **Predictive Skill Score** (`PREREGISTRATION.md` §6.5) is inspired by the
+**predictive-processing / active-inference** framing — the picture of a perceiver as a
+system that predicts its own next input and is driven by where those predictions fail (the
+same amoeba-following-a-gradient image as the agent-motivation entry above). That framing
+is held here as **direction only**. In the paper, PSS is a **modest operational metric**
+(*does the model beat copy-last, and does that depend on its own action?*): compatible with,
+but **not evidence for**, active inference's strong free-energy claims — the discipline is
+fixed in `PREREGISTRATION.md` §6.5.7, so the inspiration never leaks into a claim.
+
 **Why the "explicit, minimal instinct" discipline earns the right to claim emergence.** A
 murmuration is *demonstrably* emergent for one reason only: the rules are **explicit,
 minimal, and none of them mentions the global shape**. That is what lets anyone confirm the
