@@ -126,3 +126,28 @@ not illustration for its own sake but the Umwelt rendered visible.
 *Note on citations:* the references above (DINO-WM; LeWorldModel; the ethology lineage) are
 recorded here as the intended positioning for the paper; exact bibliographic details are
 to be confirmed at write-up.
+
+---
+
+## 2026-07-07 — Shared encoder: alignment by inheritance vs emergent consensus
+
+A framing trap to name before it can bite the **multi-agent / lexical-consensus line**
+(v0.4+). All agents read the world through the **same frozen encoder** — the shared,
+inherited perceptual apparatus (the phylogeny "seed" above). This does **not** break each
+agent's locality: sharing the *apparatus* gives no agent access to another's state (the
+locality argument lives in `INSTINCT.md`, 2026-07-07 shared-encoder entry).
+
+The trap is interpretive. When agents that share an encoder **converge** — behave or
+represent alike — that convergence is, by default, **alignment by shared predisposition**:
+they *started* aligned because they were built with the same perceptual bias. It is **not**
+**emergent social consensus** — agreement *reached through interaction* — unless the
+shared-encoder null is first ruled out. Reporting shared-inheritance convergence as
+"emergent agreement" would be the social-science analogue of the over-attribution error the
+three caveats above already guard against: naming a mechanism (common inheritance) as a
+richer phenomenon (consensus) it has not earned.
+
+**Discipline for the eventual paper:** any "the agents converged / agreed" claim must
+positively exclude the shared-encoder explanation before it may be called emergent or
+social. Cross-linked to the operational rule in `INSTINCT.md`; recorded here because it is
+**paper-facing positioning** for the lexical-consensus work, not an architectural
+constraint.

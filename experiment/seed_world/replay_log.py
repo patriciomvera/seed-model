@@ -100,6 +100,9 @@ def _ray_ordering_json() -> Dict:
 
 def build_replay(world: World, sensor: Sensor, renderer: HorizonRenderer,
                  steps: Iterable[Step], *, trajectory_source: str = "random_walk",
+                 instinct_version: str = None,
+                 instinct_manifest_hash: str = None,
+                 policy_source: str = None,
                  distance_decimals: int = DEFAULT_DISTANCE_DECIMALS,
                  pose_decimals: int = DEFAULT_POSE_DECIMALS) -> Dict:
     """Build the replay document (header + steps) per REPLAY_SCHEMA v0.1.
@@ -108,6 +111,13 @@ def build_replay(world: World, sensor: Sensor, renderer: HorizonRenderer,
     length ``sensor.n_rays`` on every step (raw world units, ordered right->left
     as produced by ``perceive``). Nothing is reordered here -- the writer logs
     ``distances`` exactly as given, so the contract's ordering is preserved.
+
+    ``instinct_version`` / ``instinct_manifest_hash`` / ``policy_source`` are
+    run-provenance metadata (REPLAY_SCHEMA.md 2.6): the exact preinstalled
+    instinct (``seed_world/instinct.py``) that drove the trajectory. They extend
+    the ``trajectory_source`` discipline and do not touch the per-step contract.
+    Left ``None`` when a caller records no instinct provenance (honestly "unknown"
+    rather than a fabricated value).
     """
     n_rays = int(sensor.n_rays)
 
@@ -134,6 +144,11 @@ def build_replay(world: World, sensor: Sensor, renderer: HorizonRenderer,
         "render": render_to_json(renderer),
         "ray_ordering": _ray_ordering_json(),
         "trajectory_source": trajectory_source,
+        # Run provenance: which preinstalled instinct produced these poses
+        # (REPLAY_SCHEMA.md 2.6). None = not recorded for this run.
+        "instinct_version": instinct_version,
+        "instinct_manifest_hash": instinct_manifest_hash,
+        "policy_source": policy_source,
     }
     return {"header": header, "steps": steps_json}
 
@@ -141,12 +156,18 @@ def build_replay(world: World, sensor: Sensor, renderer: HorizonRenderer,
 def write_replay(path: str, world: World, sensor: Sensor,
                  renderer: HorizonRenderer, steps: Iterable[Step],
                  *, trajectory_source: str = "random_walk",
+                 instinct_version: str = None,
+                 instinct_manifest_hash: str = None,
+                 policy_source: str = None,
                  distance_decimals: int = DEFAULT_DISTANCE_DECIMALS,
                  pose_decimals: int = DEFAULT_POSE_DECIMALS) -> Dict:
     """Build the replay document and write it to ``path`` as JSON. Returns it."""
     document = build_replay(
         world, sensor, renderer, steps,
         trajectory_source=trajectory_source,
+        instinct_version=instinct_version,
+        instinct_manifest_hash=instinct_manifest_hash,
+        policy_source=policy_source,
         distance_decimals=distance_decimals, pose_decimals=pose_decimals,
     )
     with open(path, "w", encoding="utf-8") as fh:

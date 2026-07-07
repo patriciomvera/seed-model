@@ -153,3 +153,28 @@ def test_write_replay_produces_a_file(tmp_path):
         doc = json.load(fh)
     assert len(doc["steps"]) == 6
     assert doc["header"]["schema_version"] == REPLAY_SCHEMA_VERSION
+
+
+def test_provenance_fields_present_and_default_null():
+    # The three instinct-provenance header fields exist; unset -> null (honest
+    # "unknown"), never fabricated. Per-step contract is unchanged.
+    world, sensor, renderer = known_scene()
+    doc = build_replay(world, sensor, renderer, walk_steps(world, sensor, 2))
+    header = doc["header"]
+    for field in ("instinct_version", "instinct_manifest_hash", "policy_source"):
+        assert field in header
+        assert header[field] is None
+
+
+def test_provenance_fields_recorded_when_given():
+    world, sensor, renderer = known_scene()
+    doc = build_replay(
+        world, sensor, renderer, walk_steps(world, sensor, 2),
+        instinct_version="0.1", instinct_manifest_hash="deadbeef",
+        policy_source="instinct.random_walk_with_surface_clearance")
+    header = doc["header"]
+    assert header["instinct_version"] == "0.1"
+    assert header["instinct_manifest_hash"] == "deadbeef"
+    assert header["policy_source"] == "instinct.random_walk_with_surface_clearance"
+    # Still a valid, JSON-round-tripping document.
+    assert json.loads(json.dumps(doc)) == doc

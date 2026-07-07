@@ -46,6 +46,9 @@ not stored.
 | `render` | object | Everything JS needs to reproduce the horizon strip **identically**. |
 | `ray_ordering` | object | The right→left convention + mirror warning, machine-readable. |
 | `trajectory_source` | string | How the poses were produced, e.g. `"random_walk"`. |
+| `instinct_version` | string \| null | Version of the preinstalled instinct (`seed_world/instinct.py`) that drove the run. Run provenance (§2.6). |
+| `instinct_manifest_hash` | string \| null | SHA-256 of the `INSTINCT_MANIFEST`, tying the run to the exact instinct declaration used (§2.6). |
+| `policy_source` | string \| null | Which preinstalled policy produced the motion, e.g. `"instinct.random_walk_with_surface_clearance"` (§2.6). |
 
 ### 2.1 `world`
 
@@ -146,6 +149,37 @@ Known values:
   and never ends a step inside a polygon. Same contract shape (pose + distances);
   only *how the poses were produced* changed.
 
+### 2.6 Instinct provenance — `instinct_version`, `instinct_manifest_hash`, `policy_source`
+
+Three header fields that record, **in the data**, the exact **preinstalled
+instinct** (`experiment/seed_world/instinct.py`) that produced the motion. They
+**extend the `trajectory_source` discipline** (§2.5): where `trajectory_source`
+says *how the poses were mechanically produced* (e.g. collision-aware walk),
+these say *which hard-coded, non-learned behavior drove it*. v0.1 has no
+predictor and no learned policy — the motion is instinct — and recording it keeps
+that honest and forensically traceable.
+
+```json
+"instinct_version": "0.1",
+"instinct_manifest_hash": "b73d6f…e75e",
+"policy_source": "instinct.random_walk_with_surface_clearance"
+```
+
+| Field | Source | Meaning |
+|---|---|---|
+| `instinct_version` | `instinct.INSTINCT_VERSION` | Version of the instinct layer; bumps when preinstalled behavior changes. |
+| `instinct_manifest_hash` | `instinct.manifest_hash()` | SHA-256 over the canonical `INSTINCT_MANIFEST` serialization. Any change to a rule (a parameter, a name, a declared information source, the version) changes this digest, so a run is tied to the *exact* instinct it used. |
+| `policy_source` | `instinct.POLICY_SOURCE` | Human-readable name of the composed policy that produced the poses. |
+
+- These are **run-provenance metadata only**. The **per-step contract is
+  unchanged** — steps are still `pose{x,y,heading}` + `distances[n_rays]`.
+- They are **not needed to render** the god-view or the horizon strip; the
+  frontend may surface them (e.g. a provenance caption) but reads them
+  **dynamically from the header** — no field is hard-coded, so a value change
+  needs no JS change.
+- **Nullable.** A writer that records no instinct provenance leaves them `null`
+  (honestly "unknown"), rather than a fabricated value.
+
 ---
 
 ## 3. Steps (one per time step)
@@ -199,6 +233,24 @@ counter-clockwise (agent's left). The god-view segment for ray `i` runs from
 
 Append-only. Each change to fields, types, ordering, or render params gets a
 dated entry; the definitions above always describe the **current** version.
+
+### v0.1 — 2026-07-07 — instinct provenance header fields (per-step contract unchanged)
+
+- Added three **run-provenance** header fields — `instinct_version`,
+  `instinct_manifest_hash`, `policy_source` — recording the exact preinstalled
+  instinct (`experiment/seed_world/instinct.py`) that drove the run; see §2.6.
+  They extend the `trajectory_source` discipline: `trajectory_source` records how
+  poses were mechanically produced, these record which hard-coded (non-learned)
+  behavior drove them.
+- **No change to the per-step contract** — steps remain `pose{x,y,heading}` +
+  `distances[n_rays]`. The new fields are header-only metadata and are nullable
+  (`null` when a run records no instinct provenance).
+- Motivated by an external-review point: the instinct/audit separation affects how
+  data is generated and recorded, so the provenance must land in the contract
+  **before** DINOv2/embeddings are added.
+- `example_run.json` regenerated: **steps are byte-identical** to the previous
+  version (same seed, same instinct, unchanged RNG draw order); only the three
+  header provenance fields are added. The frontend needs no change.
 
 ### v0.1 — 2026-07-06 — new `trajectory_source` value (contract shape unchanged)
 

@@ -7,9 +7,13 @@ so the agent slides against walls AND interior objects instead of ghosting throu
 them), casts the percept, and records (pose, distances). The sequence is written
 straight to web/public/replays/example_run.json so the site has real data to render.
 
-This is a PERCEPTUAL-LOOP DEMO, not learned behavior: v0.1 has no predictor and no
-policy. That is recorded in the file via trajectory_source="random_walk_with_slide"
--- the "_with_slide" suffix records that poses come from the collision-aware walk.
+This is a PERCEPTUAL-LOOP DEMO, not learned behavior: v0.1 has no predictor. The
+motion comes from the PREINSTALLED instinct (seed_world/instinct.py), not learning.
+That is recorded in the file header: trajectory_source="random_walk_with_slide"
+(the "_with_slide" suffix records the collision-aware walk), plus the instinct
+provenance -- instinct_version, instinct_manifest_hash, and
+policy_source="instinct.random_walk_with_surface_clearance" -- tying the run to the
+exact instinct that produced it.
 
 Usage:
     python scripts/generate_replay.py [--steps N] [--seed S] [--out PATH]
@@ -28,38 +32,46 @@ sys.path.insert(0, os.path.join(_REPO_ROOT, "experiment"))
 
 import numpy as np  # noqa: E402
 
+from seed_world.instinct import (  # noqa: E402
+    INSTINCT_VERSION,
+    POLICY_SOURCE,
+    SURFACE_CLEARANCE,
+    manifest_hash,
+    random_walk_action,
+)
 from seed_world.perception import HorizonRenderer  # noqa: E402
 from seed_world.replay_log import write_replay  # noqa: E402
 from seed_world.world import DEMO_SCENE, Sensor, perceive  # noqa: E402
 
-# --- Named random-walk parameters (all configurable) -----------------------
+# --- Demo-run parameters (how long / which seed; NOT instinct) --------------
 DEFAULT_STEPS: int = 300
 DEFAULT_SEED: int = 0
-MAX_TURN_DEG: float = 20.0       # per-step turn drawn from +/- this
-MIN_FORWARD: float = 0.2         # per-step forward move, world units
-MAX_FORWARD: float = 0.6
-# Demo-only visual standoff: keep the (point) agent roughly this far off ALL
-# surfaces (walls + objects) so the god-view isn't grazing edges. It is a
-# DIRECTIONAL stop distance layered on top of eps-only collision, NOT a body
-# radius (the point-agent assumption is unchanged); a grazing approach can still
-# end nearer than this. The collision core itself defaults to a tiny eps.
-SURFACE_CLEARANCE: float = 0.3
+# The preinstalled behavior itself — the random-walk magnitudes and the
+# surface-clearance standoff — lives in seed_world/instinct.py (the authoritative
+# source of truth), NOT here. This script is a pure consumer: it imports the
+# instinct and records which instinct it used in the replay header.
 
 DEFAULT_OUT = os.path.join(_REPO_ROOT, "web", "public", "replays", "example_run.json")
 
 
 def random_walk_steps(scene, sensor, n_steps, seed):
-    """Yield (agent, distances) for a clamped random walk from the spawn pose."""
+    """Yield (agent, distances) for the preinstalled random walk from spawn.
+
+    The action each step comes from ``instinct.random_walk_action`` — a function
+    of the agent's own RNG alone (no world, no percept). The world enters only
+    afterward, through the collision core (world physics), which resolves the
+    surface-clearance standoff. Instinct decision and world enforcement stay
+    separate (see instinct.py / INSTINCT.md Gate 2).
+    """
     rng = np.random.default_rng(seed)
     agent = scene.spawn_agent()
-    max_turn = math.radians(MAX_TURN_DEG)
     for _ in range(n_steps):
         percept = perceive(scene.world, agent, sensor)
         yield agent, percept.distances  # record BEFORE moving
-        agent = agent.turned(float(rng.uniform(-max_turn, max_turn)))
+        turn_rad, forward = random_walk_action(rng)
+        agent = agent.turned(turn_rad)
         agent = agent.moved_forward_sliding(
-            float(rng.uniform(MIN_FORWARD, MAX_FORWARD)),
-            scene.world, clearance=SURFACE_CLEARANCE,
+            forward, scene.world, clearance=SURFACE_CLEARANCE,
         )
 
 
@@ -81,7 +93,10 @@ def main() -> None:
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     write_replay(args.out, scene.world, sensor, renderer, steps,
-                 trajectory_source="random_walk_with_slide")
+                 trajectory_source="random_walk_with_slide",
+                 instinct_version=INSTINCT_VERSION,
+                 instinct_manifest_hash=manifest_hash(),
+                 policy_source=POLICY_SOURCE)
 
     size_kb = os.path.getsize(args.out) / 1024.0
     print(f"wrote {len(steps)} steps -> {args.out} ({size_kb:.1f} KB)")
