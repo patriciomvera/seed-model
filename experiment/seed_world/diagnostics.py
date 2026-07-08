@@ -64,8 +64,10 @@ from seed_world.world import (
     Agent,
     DEFAULT_SENSOR,
     Sensor,
+    WALL_ENTITY_ID,
     World,
     perceive,
+    raycast_entity_ids,
 )
 
 # ---------------------------------------------------------------------------
@@ -128,6 +130,45 @@ DEFAULT_TAIL_DOMINANCE_RATIO: float = 10.0  # flag a regime whose p99/mean excee
 DEFAULT_N_TOP_POSES: int = 12               # size of the high-sensitivity pose map (/denom)
 DEFAULT_DX_FLOOR: float = _EPS              # drop ONLY exact-degenerate input changes; a
                                             # tiny-but-nonzero d_x is the signal we WANT.
+
+# ---------------------------------------------------------------------------
+# ADDED DIAGNOSTIC DIMENSIONS (external review) -- named + configurable.
+#
+# WHY. The pose-regime classifier above labels WHERE the agent is; H1-border is
+# really about the TRANSITION -- what the micro-action does to the horizon. A pose
+# labeled "border" may have a micro-action that crosses no discontinuity; an
+# "interior" pose may have a micro-rotation that sweeps a surface into the FOV.
+# We DIAGNOSE that mismatch by ADDING cross-cutting dimensions; we do NOT replace
+# the pose regime (which stays byte-for-byte as-is for comparability with the
+# prior run). This block is DIAGNOSTIC ONLY: it GENERATES hypotheses, it does not
+# CONFIRM them. Any reformulation of H1 (e.g. toward a proximity/high-gain regime)
+# would be a SEPARATE, registered pre-registration amendment tested confirmatorily
+# later -- never a silent adjustment from looking at this run.
+# ---------------------------------------------------------------------------
+
+# Dimension 2: near_surface split. The ORIGINAL three regimes stay in REGIMES;
+# these refined regimes split near_surface into near_wall / near_object WITHOUT
+# changing classify_pose_regime (a refinement layered on top -- see refine_pose_regime).
+REGIMES_REFINED = ("interior", "near_wall", "near_object", "border")
+REGIME_ORDER_REFINED = ("interior", "near_wall", "near_object", "border")
+
+# Dimension 1: transition-label bins (geometric, encoder-independent).
+SURFACE_TYPES = ("wall", "object")          # nearest-surface type enum
+HITSET_BINS = ("changed", "unchanged")      # string keys (JSON-safe) for hitset_changed
+
+# Which input denominator is the PRIMARY headline. Default input_image because it
+# is what DINOv2 actually consumes; input_dist is kept co-reported. This is a
+# DELIBERATE, DOCUMENTED default, NOT a locked freeze decision -- override freely.
+DEFAULT_PRIMARY_DENOMINATOR: str = "input_image"
+
+# Cross-tab cells (pose_regime x hitset_changed) below this count are flagged
+# sparse so they are not over-interpreted at small sample sizes. This is a
+# REPORTING sparsity heuristic, NOT an H1 threshold and NOT a freeze decision.
+DEFAULT_MIN_CELL_N: int = 30
+
+# Multi-seed default. The notebook calls with ~200-500 poses and >= 3 seeds; both
+# n_base_poses and seeds are plain arguments (see run_tail_sensitivity_multiseed).
+DEFAULT_SEEDS = (0, 1, 2)
 
 
 # ---------------------------------------------------------------------------
@@ -615,6 +656,210 @@ def classify_pose_regime(world: World, agent: Agent, sensor: Sensor = DEFAULT_SE
     return "interior"
 
 
+# ===========================================================================
+# ADDED DIMENSION 1 -- TRANSITION LABELS (geometric, encoder-independent).
+#
+# For each (base pose, axis, eps) perturbation -- i.e. each transition from a pose
+# to its perturbed pose -- these labels are computed from the per-ray ENTITY that
+# each ray's nearest hit lands on, BEFORE and AFTER, using WORLD GEOMETRY ONLY.
+#
+# ENTITY-AWARE (this is a horizon discontinuity, not a wall/object binary). Every
+# surface belongs to a stable entity: the outer boundary is ONE entity (all four
+# walls -- trivial background geometry, treated consistently), and each interior
+# object is its own entity (object-0, object-1, ...). ``hitset_changed`` fires when
+# a ray's nearest hit moves to a DIFFERENT entity -- wall->object, object->wall AND
+# object-A->object-B all count. Sliding WITHIN one entity (a ray moving between two
+# edges of the SAME square) does NOT count: same entity, continuous surface, no
+# horizon discontinuity. This is the geometric definition of a horizon
+# discontinuity (the ray jumped from one surface to a distinct one); it captures
+# object-object transitions without the noise of raw segment-identity (which would
+# flag every micro-rotation along a single object's edges).
+#
+# INVESTIGATOR-ONLY (hard boundary). The entity id is god's-eye truth from
+# ``seed_world.world.raycast_entity_ids`` -- used ONLY here for analysis-side
+# labeling. It NEVER enters the agent's percept or any policy: the agent still sees
+# distances only and has no notion of "object-1". Same investigator-vs-agent
+# boundary as INSTINCT.md and the pose-regime classifier; a leak-guard test asserts
+# it structurally (Percept carries no entity field; perception.py never consumes
+# raycast_entity_ids).
+#
+# ANTI-CIRCULARITY (load-bearing, same discipline as classify_pose_regime). The
+# label criterion is INDEPENDENT of the measured sensitivity by construction: the
+# labeller takes no encoder and cannot see any embedding. So "sensitivity
+# concentrates where the hitset changed" cannot be a tautology.
+#
+# NO MAGNITUDE THRESHOLDS. Every label is a DISCRETE geometric event ("a ray's
+# nearest entity changed") -- full stop. There is deliberately NO "changed if the
+# distance dropped more than X" knob; such a knob could be tuned to make the data
+# look clean, which is exactly the circularity this discipline forbids. The only
+# epsilon anywhere in the geometry is the pre-existing float-rounding guard inside
+# the raycast (parallel-ray tolerance / ``occlusion_eps`` for the SEPARATE occlusion
+# used by the pose-regime path) -- not a magnitude knob for the transition labels.
+# ===========================================================================
+
+def _surface_hit_profile(world: World, agent: Agent, sensor: Sensor = DEFAULT_SENSOR, *,
+                         occlusion_eps: float = DEFAULT_OCCLUSION_EPS,
+                         walls_only_world: Optional[World] = None):
+    """(distances, sees_object) for one pose -- the encoder-free occlusion geometry.
+
+    ``sees_object[i]`` is True where ray ``i``'s nearest hit is an OBJECT (it lands
+    nearer than the walls-only distance by at least ``occlusion_eps``); otherwise the
+    ray hits a wall/background. This is the occlusion test :func:`regime_features`
+    uses; it feeds the POSE-REGIME path (near_wall/near_object), NOT the transition
+    labels (which are entity-aware -- see :func:`_entity_hit_profile`).
+    """
+    d_full = np.asarray(perceive(world, agent, sensor).distances, dtype=float)
+    if world.objects:
+        wo = walls_only_world if walls_only_world is not None else _walls_only(world)
+        d_walls = np.asarray(perceive(wo, agent, sensor).distances, dtype=float)
+        sees_object = d_full < (d_walls - occlusion_eps)
+    else:
+        sees_object = np.zeros(d_full.shape, dtype=bool)
+    return d_full, sees_object
+
+
+def _nearest_type(d_full: np.ndarray, sees_object: np.ndarray) -> str:
+    """Surface type ('wall'|'object') of the NEAREST hit in the cone (argmin ray)."""
+    if d_full.size == 0:
+        return "wall"
+    i = int(np.argmin(d_full))
+    return "object" if bool(sees_object[i]) else "wall"
+
+
+def _entity_hit_profile(world: World, agent: Agent, sensor: Sensor = DEFAULT_SENSOR):
+    """(distances, entity_ids) per ray -- the entity-aware, encoder-free hit geometry.
+
+    ``entity_ids[i]`` is the entity of ray ``i``'s nearest hit:
+    ``WALL_ENTITY_ID`` (= -1) for the outer boundary/background (all four walls, one
+    entity) and ``k >= 0`` for interior object ``world.objects[k]``. Investigator-
+    side god's-eye labeling only (see :func:`seed_world.world.raycast_entity_ids`);
+    NEVER surfaced through the percept.
+    """
+    d_full = np.asarray(perceive(world, agent, sensor).distances, dtype=float)
+    entity_ids = raycast_entity_ids(world, agent, sensor)
+    return d_full, entity_ids
+
+
+def _nearest_type_from_entities(d_full: np.ndarray, entity_ids: np.ndarray) -> str:
+    """'wall'|'object' of the NEAREST hit, from entity ids (object == id >= 0)."""
+    if d_full.size == 0:
+        return "wall"
+    i = int(np.argmin(d_full))
+    return "object" if int(entity_ids[i]) >= 0 else "wall"
+
+
+def _entity_transition(d0, e0, d1, e1) -> "TransitionLabels":
+    """Build :class:`TransitionLabels` from before/after (distances, entity_ids).
+
+    ENTITY-AWARE core, shared by :func:`compute_transition_labels` and the sweep
+    loop so both label transitions identically. An entity id ``>= 0`` is an object;
+    ``< 0`` is the boundary/background. ``hitset_changed`` = any ray's nearest entity
+    changed (object-object counts); ``enters`` = some ray went background->object;
+    ``leaves`` = the reverse. Discrete events; no magnitude threshold.
+    """
+    e0 = np.asarray(e0)
+    e1 = np.asarray(e1)
+    obj0 = e0 >= 0
+    obj1 = e1 >= 0
+    changed = bool(np.any(e0 != e1))          # ANY entity change (incl. object<->object)
+    enters = bool(np.any(~obj0 & obj1))       # background -> object (any object entity)
+    leaves = bool(np.any(obj0 & ~obj1))       # object -> background
+    return TransitionLabels(
+        hitset_changed=changed,
+        surface_enters_fov=enters,
+        surface_leaves_fov=leaves,
+        min_distance_before=float(d0.min()) if d0.size else float("nan"),
+        min_distance_after=float(d1.min()) if d1.size else float("nan"),
+        nearest_surface_type_before=_nearest_type_from_entities(d0, e0),
+        nearest_surface_type_after=_nearest_type_from_entities(d1, e1),
+    )
+
+
+@dataclass
+class TransitionLabels:
+    """Geometric, encoder-INDEPENDENT labels for ONE pose -> perturbed-pose transition.
+
+    All fields are computed from the per-ray ENTITY each ray's nearest hit lands on,
+    before/after, using world geometry only (see the section note above).
+    Deterministic; no dependence on any encoder. ``hitset_changed`` is ENTITY-AWARE:
+    it fires for wall<->object AND object-A->object-B, but NOT for sliding within a
+    single entity's continuous surface.
+    """
+
+    hitset_changed: bool
+    surface_enters_fov: bool
+    surface_leaves_fov: bool
+    min_distance_before: float
+    min_distance_after: float
+    nearest_surface_type_before: str   # "wall" | "object"
+    nearest_surface_type_after: str    # "wall" | "object"
+
+
+def compute_transition_labels(world: World, agent_before: Agent, agent_after: Agent,
+                              sensor: Sensor = DEFAULT_SENSOR) -> TransitionLabels:
+    """Label a transition from ``agent_before`` to ``agent_after`` -- geometry only.
+
+    - ``hitset_changed``: any ray's nearest hit moved to a DIFFERENT ENTITY. The
+      outer boundary is one entity and each object is its own, so wall->object,
+      object->wall AND object-A->object-B all fire; sliding within one entity does
+      NOT. This is the geometric horizon-discontinuity criterion.
+    - ``surface_enters_fov``: some ray went boundary/background -> an object entity
+      (a nearer object surface appeared in that ray).
+    - ``surface_leaves_fov``: the reverse (object -> boundary/background).
+    - ``min_distance_before/after``: nearest hit distance in the cone.
+    - ``nearest_surface_type_before/after``: that nearest hit's type (wall|object).
+
+    All booleans are DISCRETE geometric events with NO magnitude threshold. Takes NO
+    encoder -- the anti-circularity guarantee is structural (asserted in the tests).
+    Entity identity is investigator-side god's-eye truth only and never reaches the
+    percept.
+    """
+    d0, e0 = _entity_hit_profile(world, agent_before, sensor)
+    d1, e1 = _entity_hit_profile(world, agent_after, sensor)
+    return _entity_transition(d0, e0, d1, e1)
+
+
+# ===========================================================================
+# ADDED DIMENSION 2 -- WALL-NEAR vs OBJECT-NEAR split of the near_surface regime.
+#
+# The near_surface pose regime CONFLATES being near a wall (a large flat boundary
+# -- trivial background geometry, the very thing the C5 walls-only gate exists to
+# discount) with being near an object (a localized surface -- the discontinuity H1
+# cares about). We SPLIT it into near_wall / near_object using the SAME geometric
+# surface-type test -- WITHOUT touching classify_pose_regime, which still returns
+# interior/near_surface/border verbatim (comparability with the prior run). This
+# tests whether a "high-gain near-surface" signal is really "high-gain near-object"
+# (which would partly reconcile with H1-border) or is driven by trivial walls.
+# ===========================================================================
+
+def nearest_surface_type(world: World, agent: Agent, sensor: Sensor = DEFAULT_SENSOR, *,
+                         occlusion_eps: float = DEFAULT_OCCLUSION_EPS,
+                         walls_only_world: Optional[World] = None) -> str:
+    """'wall' | 'object': type of the nearest visible surface. Geometry only."""
+    d_full, sees_object = _surface_hit_profile(
+        world, agent, sensor, occlusion_eps=occlusion_eps,
+        walls_only_world=walls_only_world)
+    return _nearest_type(d_full, sees_object)
+
+
+def refine_pose_regime(base_regime: str, world: World, agent: Agent,
+                       sensor: Sensor = DEFAULT_SENSOR, *,
+                       occlusion_eps: float = DEFAULT_OCCLUSION_EPS,
+                       walls_only_world: Optional[World] = None) -> str:
+    """Refine near_surface -> near_wall|near_object; other regimes pass through.
+
+    Layered ON TOP of :func:`classify_pose_regime`: it never re-decides interior or
+    border, so the original three-way classification is preserved unchanged, and the
+    four refined labels collapse back to the three original ones exactly (near_wall
+    and near_object both come from -- and only from -- near_surface).
+    """
+    if base_regime != "near_surface":
+        return base_regime
+    t = nearest_surface_type(world, agent, sensor, occlusion_eps=occlusion_eps,
+                             walls_only_world=walls_only_world)
+    return "near_object" if t == "object" else "near_wall"
+
+
 # --- sensitivity + distribution summary + flags (pure, testable) -----------
 
 def _sensitivity_ratio(dz: float, dx: float, floor: float = DEFAULT_DX_FLOOR) -> float:
@@ -681,28 +926,146 @@ def _ordering_matches_h1(interior: float, near: float, border: float):
     return bool(interior <= near <= border)
 
 
+# --- generic tree summarize / merge (reused by both single- and multi-seed) --
+
+def _summarize_tree(tree, percentiles=DEFAULT_TAIL_PERCENTILES,
+                    robust_max_k: int = DEFAULT_ROBUST_MAX_K):
+    """Recursively summarize a nested dict whose LEAVES are sample lists.
+
+    Turns ``samples[axis][denom][...]`` (any depth) into the matching nested dict of
+    :func:`_summarize_distribution` summaries. One implementation summarizes the
+    per-regime, refined-regime, transition-label, and cross-tab trees identically.
+    """
+    if isinstance(tree, (list, np.ndarray)):
+        return _summarize_distribution(tree, percentiles, robust_max_k)
+    return {k: _summarize_tree(v, percentiles, robust_max_k) for k, v in tree.items()}
+
+
+def _merge_sample_trees(trees):
+    """Concatenate the leaf sample-lists of identically-shaped nested dicts.
+
+    Used to POOL raw samples across seeds (the multi-seed aggregation). The seed is
+    recorded separately (per-seed counts + on the high-sensitivity pose records), so
+    pooling the raw values here loses no provenance.
+    """
+    first = trees[0]
+    if isinstance(first, (list, np.ndarray)):
+        out: List = []
+        for t in trees:
+            out.extend(list(t))
+        return out
+    return {k: _merge_sample_trees([t[k] for t in trees]) for k in first}
+
+
+def _build_h1_border_comparison(distributions, axes, denoms):
+    """The registered H1-border test on the ORIGINAL three regimes (unchanged).
+
+    Deliberately still keyed by interior/near_surface/border -- the refined
+    near_wall/near_object split is reported separately and does NOT enter this
+    comparison, so the H1 test stays identical to the prior run.
+    """
+    out: Dict = {}
+    for axis in axes:
+        out[axis] = {}
+        for denom in denoms:
+            d = distributions[axis][denom]
+            comp: Dict = {}
+            for stat in ("p99", "robust_max"):
+                b, ns, it = d["border"][stat], d["near_surface"][stat], d["interior"][stat]
+                comp[stat] = {
+                    "interior": it, "near_surface": ns, "border": b,
+                    "border_over_interior": (float(b / it) if math.isfinite(b)
+                                             and math.isfinite(it) and it > 0.0
+                                             else float("nan")),
+                    "ordering_matches_h1": _ordering_matches_h1(it, ns, b),
+                }
+            out[axis][denom] = comp
+    return out
+
+
+def _build_tail_dominance_flags(distributions, axes, denoms, regimes, ratio):
+    """List regime cells whose tail (p99) dwarfs their mean by more than ``ratio``."""
+    flags: List[Dict] = []
+    for axis in axes:
+        for denom in denoms:
+            for rg in regimes:
+                summ = distributions[axis][denom][rg]
+                if _tail_dominates(summ, ratio):
+                    flags.append({
+                        "axis": axis, "denominator": denom, "regime": rg,
+                        "mean": summ["mean"], "p99": summ["p99"],
+                        "p99_over_mean": float(summ["p99"] / summ["mean"]),
+                    })
+    return flags
+
+
+def _tail_dominance_warning(flag: Dict) -> str:
+    return ("TAIL DOMINATES MEAN "
+            f"[{flag['axis']}/{flag['denominator']}/{flag['regime']}]: "
+            f"p99={flag['p99']:.4g} is {flag['p99_over_mean']:.1f}x the mean "
+            f"({flag['mean']:.4g}). Reporting only the mean here would mislead -- "
+            "this is exactly the tail signal the metric exists to surface.")
+
+
+def _build_sparse_cells(crosstab_dist, min_cell_n):
+    """Flag pose_regime x hitset_changed cross-tab cells with too few samples.
+
+    Sparse cells are reported so they are NOT over-interpreted at small sample
+    sizes; this is a reporting heuristic, not an H1 threshold.
+    """
+    sparse: List[Dict] = []
+    for axis, per_denom in crosstab_dist.items():
+        for denom, per_regime in per_denom.items():
+            for regime, per_bin in per_regime.items():
+                for bin_name, summ in per_bin.items():
+                    if summ["n"] < min_cell_n:
+                        sparse.append({"axis": axis, "denominator": denom,
+                                       "pose_regime": regime, "hitset": bin_name,
+                                       "n": int(summ["n"])})
+    return sparse
+
+
 # --- result container ------------------------------------------------------
 
 @dataclass
 class TailDiagnosticResult:
-    """Local-sensitivity tail metrics, stratified by geometric regime.
+    """Local-sensitivity tail metrics, stratified TWO WAYS (pose regime + transition).
 
-    ``samples`` (the raw per-(axis, denom, regime) sensitivity values) are kept
-    in memory for the debug plot / re-analysis but are EXCLUDED from ``to_dict``
-    (and thus the JSON) to keep the serialized artifact lean.
+    The pose-regime side (``pose_regimes``/``regime_counts``/``distributions``/
+    ``h1_border_comparison``) is UNCHANGED from the prior run for comparability. The
+    added dimensions (external review) are cross-cutting:
+      * ``*_refined`` -- near_surface split into near_wall / near_object;
+      * ``distributions_by_transition`` -- sensitivity split by transition label
+        (hitset_changed, nearest_surface_type);
+      * ``cross_tab`` + ``sparse_cells`` -- pose_regime x hitset_changed;
+      * ``transition_label_counts`` -- prominent per-axis label tallies.
+
+    The ``samples*`` dicts (raw per-bin sensitivity values) are kept in memory for
+    the debug plot, multi-seed pooling, and re-analysis, but are EXCLUDED from
+    ``to_dict`` (and the JSON) to keep the serialized artifact lean.
     """
 
     encoder: Dict
     is_reference_geometry: bool
     warnings: List[str]
     config: Dict
-    regime_counts: Dict[str, int]
-    pose_regimes: List[str]                     # regime per base pose (for the map + audit)
-    distributions: Dict                         # axis -> denom -> regime -> summary
-    h1_border_comparison: Dict                  # axis -> denom -> {tail comparison}
+    regime_counts: Dict[str, int]               # ORIGINAL 3 regimes (unchanged)
+    regime_counts_refined: Dict[str, int]        # near_surface split -> 4 regimes
+    pose_regimes: List[str]                     # ORIGINAL regime per base pose (audit)
+    pose_regimes_refined: List[str]              # refined regime per base pose
+    distributions: Dict                         # axis -> denom -> regime(3) -> summary
+    distributions_refined: Dict                 # axis -> denom -> regime(4) -> summary
+    distributions_by_transition: Dict           # axis -> denom -> label_dim -> bin -> summary
+    cross_tab: Dict                             # axis -> denom -> regime(3) -> hitset_bin -> summary
+    sparse_cells: List[Dict]                    # flagged low-n cross-tab cells
+    transition_label_counts: Dict               # axis -> {n_transitions, hitset_changed, ...}
+    h1_border_comparison: Dict                  # axis -> denom -> {tail comparison} (3 regimes)
     tail_dominance_flags: List[Dict]
     high_sensitivity_poses: Dict                # denom -> [pose records, sorted desc]
-    samples: Dict = field(default_factory=dict, repr=False)  # in-memory only
+    samples: Dict = field(default_factory=dict, repr=False)              # in-memory only
+    samples_refined: Dict = field(default_factory=dict, repr=False)      # in-memory only
+    samples_by_transition: Dict = field(default_factory=dict, repr=False)  # in-memory only
+    samples_crosstab: Dict = field(default_factory=dict, repr=False)     # in-memory only
 
     def to_dict(self) -> Dict:
         return {
@@ -711,12 +1074,19 @@ class TailDiagnosticResult:
             "warnings": self.warnings,
             "config": self.config,
             "regime_counts": self.regime_counts,
+            "regime_counts_refined": self.regime_counts_refined,
             "pose_regimes": self.pose_regimes,
+            "pose_regimes_refined": self.pose_regimes_refined,
             "distributions": self.distributions,
+            "distributions_refined": self.distributions_refined,
+            "distributions_by_transition": self.distributions_by_transition,
+            "cross_tab": self.cross_tab,
+            "sparse_cells": self.sparse_cells,
+            "transition_label_counts": self.transition_label_counts,
             "h1_border_comparison": self.h1_border_comparison,
             "tail_dominance_flags": self.tail_dominance_flags,
             "high_sensitivity_poses": self.high_sensitivity_poses,
-            # NOTE: `samples` deliberately omitted (in-memory only; see class doc).
+            # NOTE: `samples*` deliberately omitted (in-memory only; see class doc).
         }
 
     def save_json(self, path: str) -> None:
@@ -745,26 +1115,50 @@ def run_tail_sensitivity_diagnostic(
     tail_dominance_ratio: float = DEFAULT_TAIL_DOMINANCE_RATIO,
     n_top_poses: int = DEFAULT_N_TOP_POSES,
     dx_floor: float = DEFAULT_DX_FLOOR,
+    primary_denominator: str = DEFAULT_PRIMARY_DENOMINATOR,
+    min_cell_n: int = DEFAULT_MIN_CELL_N,
     emit_warning: bool = True,
 ) -> TailDiagnosticResult:
-    """Local-sensitivity distribution per (axis, regime) -- the H1-border probe.
+    """Local-sensitivity distribution stratified TWO WAYS -- the H1-border probe.
 
     Builds on the smoothness sweep: same three INDEPENDENT axes (forward, lateral,
     rotation), same input-relative discipline, same honesty gate. For each base
-    pose (classified by geometry into interior/near-surface/border) and each axis,
-    it collects per-sample sensitivity ``s = d(embed L2) / d(input)`` for BOTH
-    input denominators (distance vector and rendered image, co-primary), then
-    reports the full distribution -- mean, median, std, p90/p95/p99, robust max --
-    stratified by regime, plus the border-vs-interior tail comparison H1-border
-    predicts, a high-sensitivity pose map, and tail-dominates-mean flags.
+    pose and each axis it collects per-sample sensitivity ``s = d(embed L2)/d(input)``
+    for BOTH input denominators (distance vector and rendered image, co-reported),
+    then reports the full distribution -- mean/median/std, p90/p95/p99, robust max --
+    stratified BOTH ways:
 
-    Rotation-tail and translation-tail are DISTINCT phenomena (rotation sweeps the
-    whole FOV; translation changes by parallax) and are never pooled.
+    1. by POSE REGIME (interior/near_surface/border) -- UNCHANGED from the prior run
+       for comparability -- PLUS a refined view splitting near_surface into
+       near_wall / near_object (:func:`refine_pose_regime`; the classifier itself is
+       untouched);
+    2. by TRANSITION LABEL (:func:`compute_transition_labels`) -- ``hitset_changed``
+       (changed vs unchanged) and ``nearest_surface_type`` (wall vs object) -- the
+       geometric, encoder-independent description of what the micro-action does.
+
+    It also emits a ``pose_regime x hitset_changed`` cross-tab (with sparse cells
+    flagged), the border-vs-interior tail comparison H1-border predicts (on the
+    original three regimes), prominent per-axis transition-label counts, a
+    high-sensitivity pose map, and tail-dominates-mean flags.
+
+    THE KEY DIAGNOSTIC QUESTION this surfaces: is sensitivity better predicted by
+    pose regime (WHERE the agent is) or by transition label (WHAT the micro-action
+    does)? DISCIPLINE: this run DIAGNOSES that -- it GENERATES hypotheses, it does
+    NOT confirm them. Any H1 reformulation is a SEPARATE registered amendment tested
+    confirmatorily later, never a silent adjustment from looking at this run.
+
+    ``primary_denominator`` (default input_image, what DINOv2 consumes) marks the
+    headline denominator; both are always computed. It is a DELIBERATE, DOCUMENTED
+    default, NOT a locked freeze decision. Rotation-tail and translation-tail are
+    DISTINCT phenomena and never pooled.
 
     If ``encoder.is_reference_geometry`` is False a prominent warning fires and is
     stored: against the stub (a linear projection) the tail is meaningless for H1;
     this run is a SELF-TEST OF THE TOOL only.
     """
+    if primary_denominator not in SENSITIVITY_DENOMINATORS:
+        raise ValueError(f"primary_denominator must be one of "
+                         f"{SENSITIVITY_DENOMINATORS}, got {primary_denominator!r}")
     if renderer is None:
         renderer = HorizonRenderer(render_range=math.hypot(world.width, world.height))
 
@@ -796,6 +1190,20 @@ def run_tail_sensitivity_diagnostic(
     ]
     regime_counts = {r: int(pose_regimes.count(r)) for r in REGIMES}
 
+    # ADDED DIMENSION 2: near_surface -> near_wall|near_object (classifier untouched).
+    pose_regimes_refined = [
+        refine_pose_regime(rg, world, a, sensor, occlusion_eps=occlusion_eps,
+                           walls_only_world=walls_only_world)
+        for rg, a in zip(pose_regimes, base_poses)
+    ]
+    regime_counts_refined = {r: int(pose_regimes_refined.count(r))
+                             for r in REGIMES_REFINED}
+
+    # Base (unperturbed) ENTITY hit geometry per pose -- the "before" of each
+    # transition, computed once and reused across all axes/eps. Entity-aware and
+    # encoder-free (god's-eye labeling; never reaches the percept).
+    base_profiles = [_entity_hit_profile(world, a, sensor) for a in base_poses]
+
     bases = [_render_encode(world, a, sensor, renderer, encoder) for a in base_poses]
 
     axis_eps = {
@@ -804,19 +1212,49 @@ def run_tail_sensitivity_diagnostic(
         "rotation": rotation_eps,
     }
 
-    # samples[axis][denom][regime] -> list; records[denom] -> pose records.
+    # Sample containers. samples[axis][denom][regime] is the ORIGINAL 3-regime tree
+    # (unchanged); the added trees are cross-cutting (see class doc).
     samples = {ax: {dn: {rg: [] for rg in REGIMES} for dn in SENSITIVITY_DENOMINATORS}
                for ax in axis_eps}
+    samples_refined = {ax: {dn: {rg: [] for rg in REGIMES_REFINED}
+                            for dn in SENSITIVITY_DENOMINATORS} for ax in axis_eps}
+    samples_by_transition = {ax: {dn: {
+        "hitset_changed": {b: [] for b in HITSET_BINS},
+        "nearest_surface_type": {t: [] for t in SURFACE_TYPES},
+    } for dn in SENSITIVITY_DENOMINATORS} for ax in axis_eps}
+    samples_crosstab = {ax: {dn: {rg: {b: [] for b in HITSET_BINS} for rg in REGIMES}
+                             for dn in SENSITIVITY_DENOMINATORS} for ax in axis_eps}
     records = {dn: [] for dn in SENSITIVITY_DENOMINATORS}
     n_dropped = {dn: 0 for dn in SENSITIVITY_DENOMINATORS}
+    # Prominent transition-label counts, per axis (geometric events -- denom-free).
+    transition_label_counts = {ax: {"n_transitions": 0, "hitset_changed": 0,
+                                    "surface_enters_fov": 0, "surface_leaves_fov": 0,
+                                    "nearest_wall_before": 0, "nearest_object_before": 0}
+                               for ax in axis_eps}
 
     for axis, eps_values in axis_eps.items():
         perturb = _PERTURB[axis]
         for eps in eps_values:
-            for (d0, img0, e0), agent, regime in zip(bases, base_poses, pose_regimes):
-                d1, img1, e1 = _render_encode(
-                    world, perturb(agent, float(eps), world, wall_margin),
-                    sensor, renderer, encoder)
+            for (d0, img0, e0), (dp0, ent0), agent, regime, regime_ref in zip(
+                    bases, base_profiles, base_poses, pose_regimes, pose_regimes_refined):
+                moved = perturb(agent, float(eps), world, wall_margin)
+                d1, img1, e1 = _render_encode(world, moved, sensor, renderer, encoder)
+
+                # --- transition labels: ENTITY-AWARE, GEOMETRY ONLY (encoder never
+                #     consulted; entity id is investigator-side, never in the percept) ---
+                dp1, ent1 = _entity_hit_profile(world, moved, sensor)
+                lab = _entity_transition(dp0, ent0, dp1, ent1)
+                hbin = "changed" if lab.hitset_changed else "unchanged"
+                ntype_before = lab.nearest_surface_type_before
+                tc = transition_label_counts[axis]
+                tc["n_transitions"] += 1
+                tc["hitset_changed"] += int(lab.hitset_changed)
+                tc["surface_enters_fov"] += int(lab.surface_enters_fov)
+                tc["surface_leaves_fov"] += int(lab.surface_leaves_fov)
+                tc["nearest_wall_before"] += int(ntype_before == "wall")
+                tc["nearest_object_before"] += int(ntype_before == "object")
+
+                # --- input-relative sensitivity for BOTH denominators ---
                 din = float(np.linalg.norm(d1 - d0))
                 dimg = float(np.linalg.norm(img1 - img0))
                 el2 = float(np.linalg.norm(e1 - e0))     # d_z: embedding L2 change
@@ -824,6 +1262,10 @@ def run_tail_sensitivity_diagnostic(
                     s = _sensitivity_ratio(el2, dx, dx_floor)  # d_z / d_x, input-relative
                     if math.isfinite(s):
                         samples[axis][denom][regime].append(s)
+                        samples_refined[axis][denom][regime_ref].append(s)
+                        samples_by_transition[axis][denom]["hitset_changed"][hbin].append(s)
+                        samples_by_transition[axis][denom]["nearest_surface_type"][ntype_before].append(s)
+                        samples_crosstab[axis][denom][regime][hbin].append(s)
                         records[denom].append({
                             "axis": axis, "regime": regime, "sensitivity": s,
                             "x": float(agent.x), "y": float(agent.y),
@@ -832,49 +1274,21 @@ def run_tail_sensitivity_diagnostic(
                     else:
                         n_dropped[denom] += 1
 
-    # --- summarize per (axis, denom, regime) ---
-    distributions: Dict = {}
-    for axis in axis_eps:
-        distributions[axis] = {}
-        for denom in SENSITIVITY_DENOMINATORS:
-            distributions[axis][denom] = {
-                rg: _summarize_distribution(samples[axis][denom][rg],
-                                            tail_percentiles, robust_max_k)
-                for rg in REGIMES
-            }
+    axes = list(axis_eps)
+    denoms = SENSITIVITY_DENOMINATORS
 
-    # --- the test H1-border predicts: tail heavier at border than interior ---
-    h1_border_comparison: Dict = {}
-    for axis in axis_eps:
-        h1_border_comparison[axis] = {}
-        for denom in SENSITIVITY_DENOMINATORS:
-            d = distributions[axis][denom]
-            comp: Dict = {}
-            for stat in ("p99", "robust_max"):
-                b = d["border"][stat]
-                ns = d["near_surface"][stat]
-                it = d["interior"][stat]
-                comp[stat] = {
-                    "interior": it, "near_surface": ns, "border": b,
-                    "border_over_interior": (float(b / it)
-                                             if math.isfinite(b) and math.isfinite(it)
-                                             and it > 0.0 else float("nan")),
-                    "ordering_matches_h1": _ordering_matches_h1(it, ns, b),
-                }
-            h1_border_comparison[axis][denom] = comp
+    # --- summarize every stratification tree with the same summary machinery ---
+    distributions = _summarize_tree(samples, tail_percentiles, robust_max_k)
+    distributions_refined = _summarize_tree(samples_refined, tail_percentiles, robust_max_k)
+    distributions_by_transition = _summarize_tree(samples_by_transition,
+                                                  tail_percentiles, robust_max_k)
+    cross_tab = _summarize_tree(samples_crosstab, tail_percentiles, robust_max_k)
 
-    # --- tail-dominates-mean flags (would-mislead-if-only-mean-reported) ---
-    tail_dominance_flags: List[Dict] = []
-    for axis in axis_eps:
-        for denom in SENSITIVITY_DENOMINATORS:
-            for rg in REGIMES:
-                summ = distributions[axis][denom][rg]
-                if _tail_dominates(summ, tail_dominance_ratio):
-                    tail_dominance_flags.append({
-                        "axis": axis, "denominator": denom, "regime": rg,
-                        "mean": summ["mean"], "p99": summ["p99"],
-                        "p99_over_mean": float(summ["p99"] / summ["mean"]),
-                    })
+    # H1-border test: UNCHANGED, on the original three regimes only.
+    h1_border_comparison = _build_h1_border_comparison(distributions, axes, denoms)
+    tail_dominance_flags = _build_tail_dominance_flags(
+        distributions, axes, denoms, REGIMES, tail_dominance_ratio)
+    sparse_cells = _build_sparse_cells(cross_tab, min_cell_n)
 
     # --- high-sensitivity pose map (per denominator, sorted desc) ---
     high_sensitivity_poses: Dict = {}
@@ -901,12 +1315,7 @@ def run_tail_sensitivity_diagnostic(
         if emit_warning:
             warnings.warn(msg, stacklevel=2)
     for flag in tail_dominance_flags:
-        warns.append(
-            "TAIL DOMINATES MEAN "
-            f"[{flag['axis']}/{flag['denominator']}/{flag['regime']}]: "
-            f"p99={flag['p99']:.4g} is {flag['p99_over_mean']:.1f}x the mean "
-            f"({flag['mean']:.4g}). Reporting only the mean here would mislead -- "
-            "this is exactly the tail signal the metric exists to surface.")
+        warns.append(_tail_dominance_warning(flag))
 
     config = {
         "seed": seed,
@@ -917,7 +1326,20 @@ def run_tail_sensitivity_diagnostic(
         "translation_eps": [float(e) for e in translation_eps],
         "rotation_eps": [float(e) for e in rotation_eps],
         "denominators": list(SENSITIVITY_DENOMINATORS),
+        "primary_denominator": primary_denominator,
+        "primary_denominator_note": (
+            "DELIBERATE default = input_image (what DINOv2 actually consumes); "
+            "input_dist co-reported. Configurable, NOT a locked freeze decision."),
         "embedding_change_metric": "l2",
+        "regimes": list(REGIMES),
+        "regimes_refined": list(REGIMES_REFINED),
+        "stratification_note": (
+            "Reported BOTH ways: pose regime (WHERE the agent is; the original "
+            "classifier is UNCHANGED for comparability, near_surface additionally "
+            "split into near_wall/near_object) AND transition label (WHAT the "
+            "micro-action does; hitset_changed, nearest_surface_type). DIAGNOSTIC "
+            "ONLY -- generates hypotheses, does not confirm them; no H1 "
+            "reformulation and no preregistration change is implied by this run."),
         "regime_bands": {
             "near_surface_frac": near_surface_frac,
             "near_surface_band_world_units": float(near_surface_band),
@@ -926,6 +1348,36 @@ def run_tail_sensitivity_diagnostic(
             "status": ("[SPECIFY BEFORE FREEZE] regime bands are placeholders; set "
                        "them from the reference encoder's natural transitions."),
         },
+        "transition_labels": {
+            "definition": (
+                "Per (pose, axis, eps) transition, from the per-ray ENTITY each "
+                "ray's nearest hit lands on, before/after, using world geometry ONLY "
+                "(encoder-independent). ENTITY-AWARE: the outer boundary is one "
+                "entity (all four walls) and each object is its own. hitset_changed: "
+                "any ray's nearest ENTITY changed -- wall<->object AND "
+                "object-A<->object-B fire; sliding within one entity does NOT. "
+                "surface_enters/leaves_fov: background<->object-entity flips. "
+                "nearest_surface_type_before/after and min_distance_before/after: "
+                "nearest hit's type and distance."),
+            "wall_representation": (
+                "The outer boundary is treated as a SINGLE entity (all four wall "
+                "segments), not four separate entities: a ray sweeping from one wall "
+                "to another is trivial boundary geometry (the C5 walls-only case), "
+                "not a horizon discontinuity, so it must not fire hitset_changed."),
+            "entity_id_boundary": (
+                "Entity identity is INVESTIGATOR-side god's-eye truth "
+                "(world.raycast_entity_ids); it NEVER enters the percept or any "
+                "policy -- the agent perceives distances only (INSTINCT.md boundary)."),
+            "no_magnitude_threshold": (
+                "Labels are DISCRETE geometric events -- no 'changed if distance "
+                "dropped more than X' knob (that could be tuned for clean data). No "
+                "tunable magnitude threshold; only the raycast's float-rounding "
+                "guard is involved."),
+        },
+        "cross_tab_min_cell_n": int(min_cell_n),
+        "cross_tab_note": ("pose_regime x hitset_changed; cells with n < "
+                           "cross_tab_min_cell_n are flagged sparse (see "
+                           "sparse_cells) -- do not over-interpret them."),
         "tail": {
             "percentiles": [float(q) for q in tail_percentiles],
             "robust_max_k": int(robust_max_k),
@@ -950,53 +1402,309 @@ def run_tail_sensitivity_diagnostic(
         warnings=warns,
         config=config,
         regime_counts=regime_counts,
+        regime_counts_refined=regime_counts_refined,
         pose_regimes=pose_regimes,
+        pose_regimes_refined=pose_regimes_refined,
         distributions=distributions,
+        distributions_refined=distributions_refined,
+        distributions_by_transition=distributions_by_transition,
+        cross_tab=cross_tab,
+        sparse_cells=sparse_cells,
+        transition_label_counts=transition_label_counts,
         h1_border_comparison=h1_border_comparison,
         tail_dominance_flags=tail_dominance_flags,
         high_sensitivity_poses=high_sensitivity_poses,
         samples=samples,
+        samples_refined=samples_refined,
+        samples_by_transition=samples_by_transition,
+        samples_crosstab=samples_crosstab,
+    )
+
+
+# ===========================================================================
+# MULTI-SEED AGGREGATION -- scale support for the real run.
+#
+# The pilot used n_base_poses=24 (interior=4, near_surface=8, border=12) -- too
+# small to order regimes. The notebook calls this with ~200-500 poses and >= 3
+# seeds. n_base_poses and seeds are plain arguments; per-regime and
+# per-transition-label counts are reported prominently so sample adequacy is
+# visible at a glance. Seeds are aggregated by POOLING the raw per-bin sensitivity
+# samples across seeds (the seed is recorded: per-seed counts are kept, and every
+# high-sensitivity pose record carries its seed), then re-summarizing the pool.
+# ===========================================================================
+
+@dataclass
+class MultiSeedTailResult:
+    """Tail metrics pooled across seeds (see :func:`run_tail_sensitivity_multiseed`).
+
+    Same TWO-WAY stratification as :class:`TailDiagnosticResult`, computed on the
+    across-seed POOL. ``per_seed_*`` fields expose each seed's counts so sample
+    adequacy per seed is visible; ``pooled_*`` fields are the across-seed totals.
+    The in-memory ``samples*`` (pooled) and ``per_seed_results`` are excluded from
+    ``to_dict``.
+    """
+
+    encoder: Dict
+    is_reference_geometry: bool
+    warnings: List[str]
+    config: Dict
+    seeds: List[int]
+    per_seed_regime_counts: Dict                 # str(seed) -> counts (3 regimes)
+    per_seed_regime_counts_refined: Dict         # str(seed) -> counts (4 regimes)
+    per_seed_transition_label_counts: Dict       # str(seed) -> axis -> counts
+    pooled_regime_counts: Dict
+    pooled_regime_counts_refined: Dict
+    pooled_transition_label_counts: Dict
+    distributions: Dict                          # pooled, 3 regimes
+    distributions_refined: Dict                  # pooled, 4 regimes
+    distributions_by_transition: Dict            # pooled, by transition label
+    cross_tab: Dict                              # pooled, pose_regime x hitset
+    sparse_cells: List[Dict]
+    transition_label_counts: Dict                # alias of pooled (prominent access)
+    h1_border_comparison: Dict                   # pooled, 3 regimes
+    tail_dominance_flags: List[Dict]
+    high_sensitivity_poses: Dict                 # pooled, each record carries "seed"
+    per_seed_results: List = field(default_factory=list, repr=False)     # in-memory
+    samples: Dict = field(default_factory=dict, repr=False)              # in-memory
+    samples_refined: Dict = field(default_factory=dict, repr=False)      # in-memory
+    samples_by_transition: Dict = field(default_factory=dict, repr=False)  # in-memory
+    samples_crosstab: Dict = field(default_factory=dict, repr=False)     # in-memory
+
+    def to_dict(self) -> Dict:
+        return {
+            "encoder": self.encoder,
+            "is_reference_geometry": self.is_reference_geometry,
+            "warnings": self.warnings,
+            "config": self.config,
+            "seeds": self.seeds,
+            "per_seed_regime_counts": self.per_seed_regime_counts,
+            "per_seed_regime_counts_refined": self.per_seed_regime_counts_refined,
+            "per_seed_transition_label_counts": self.per_seed_transition_label_counts,
+            "pooled_regime_counts": self.pooled_regime_counts,
+            "pooled_regime_counts_refined": self.pooled_regime_counts_refined,
+            "pooled_transition_label_counts": self.pooled_transition_label_counts,
+            "distributions": self.distributions,
+            "distributions_refined": self.distributions_refined,
+            "distributions_by_transition": self.distributions_by_transition,
+            "cross_tab": self.cross_tab,
+            "sparse_cells": self.sparse_cells,
+            "transition_label_counts": self.transition_label_counts,
+            "h1_border_comparison": self.h1_border_comparison,
+            "tail_dominance_flags": self.tail_dominance_flags,
+            "high_sensitivity_poses": self.high_sensitivity_poses,
+            # NOTE: in-memory `samples*` / `per_seed_results` deliberately omitted.
+        }
+
+    def save_json(self, path: str) -> None:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(self.to_dict(), fh, indent=2)
+
+
+def run_tail_sensitivity_multiseed(
+    world: World,
+    encoder: Encoder,
+    *,
+    seeds=DEFAULT_SEEDS,
+    emit_warning: bool = True,
+    **kwargs,
+) -> MultiSeedTailResult:
+    """Run :func:`run_tail_sensitivity_diagnostic` per seed and pool across seeds.
+
+    ``seeds`` is any non-empty sequence of ints (the notebook uses >= 3). All other
+    keyword arguments (``n_base_poses``, ``tail_percentiles``, ``primary_denominator``,
+    ...) pass straight through to the per-seed diagnostic. Raw per-bin sensitivity
+    samples are POOLED across seeds and re-summarized; per-seed counts are retained
+    so per-seed adequacy stays visible, and each high-sensitivity pose record is
+    tagged with the seed it came from.
+
+    The honesty gate fires ONCE (on the first seed) to avoid spamming identical
+    warnings; it is still stored. Same DISCIPLINE as the single-seed run: this
+    DIAGNOSES, it does not confirm -- no H1 reformulation is implied.
+    """
+    seeds = [int(s) for s in seeds]
+    if not seeds:
+        raise ValueError("seeds must be a non-empty sequence of ints.")
+    if len(set(seeds)) != len(seeds):
+        raise ValueError(f"seeds must be unique, got {seeds}.")
+
+    # Resolve the summary/reporting knobs (needed to re-summarize the pool) with the
+    # SAME defaults as the per-seed diagnostic, honoring any overrides in kwargs.
+    tail_percentiles = kwargs.get("tail_percentiles", DEFAULT_TAIL_PERCENTILES)
+    robust_max_k = kwargs.get("robust_max_k", DEFAULT_ROBUST_MAX_K)
+    tail_dominance_ratio = kwargs.get("tail_dominance_ratio", DEFAULT_TAIL_DOMINANCE_RATIO)
+    n_top_poses = kwargs.get("n_top_poses", DEFAULT_N_TOP_POSES)
+    min_cell_n = kwargs.get("min_cell_n", DEFAULT_MIN_CELL_N)
+    primary_denominator = kwargs.get("primary_denominator", DEFAULT_PRIMARY_DENOMINATOR)
+
+    per_seed: List[TailDiagnosticResult] = []
+    for i, sd in enumerate(seeds):
+        r = run_tail_sensitivity_diagnostic(
+            world, encoder, seed=sd,
+            emit_warning=(emit_warning and i == 0),  # warn once, not once-per-seed
+            **kwargs)
+        per_seed.append(r)
+
+    # --- pool raw samples across seeds, then re-summarize the pool ---
+    pooled_samples = _merge_sample_trees([r.samples for r in per_seed])
+    pooled_refined = _merge_sample_trees([r.samples_refined for r in per_seed])
+    pooled_by_trans = _merge_sample_trees([r.samples_by_transition for r in per_seed])
+    pooled_crosstab = _merge_sample_trees([r.samples_crosstab for r in per_seed])
+
+    axes = list(pooled_samples.keys())
+    denoms = SENSITIVITY_DENOMINATORS
+    distributions = _summarize_tree(pooled_samples, tail_percentiles, robust_max_k)
+    distributions_refined = _summarize_tree(pooled_refined, tail_percentiles, robust_max_k)
+    distributions_by_transition = _summarize_tree(pooled_by_trans,
+                                                  tail_percentiles, robust_max_k)
+    cross_tab = _summarize_tree(pooled_crosstab, tail_percentiles, robust_max_k)
+    h1_border_comparison = _build_h1_border_comparison(distributions, axes, denoms)
+    tail_dominance_flags = _build_tail_dominance_flags(
+        distributions, axes, denoms, REGIMES, tail_dominance_ratio)
+    sparse_cells = _build_sparse_cells(cross_tab, min_cell_n)
+
+    # --- per-seed + pooled counts (seed recorded) ---
+    per_seed_regime_counts = {str(sd): r.regime_counts
+                              for sd, r in zip(seeds, per_seed)}
+    per_seed_regime_counts_refined = {str(sd): r.regime_counts_refined
+                                      for sd, r in zip(seeds, per_seed)}
+    per_seed_transition_label_counts = {str(sd): r.transition_label_counts
+                                        for sd, r in zip(seeds, per_seed)}
+    pooled_regime_counts = {rg: sum(r.regime_counts.get(rg, 0) for r in per_seed)
+                            for rg in REGIMES}
+    pooled_regime_counts_refined = {
+        rg: sum(r.regime_counts_refined.get(rg, 0) for r in per_seed)
+        for rg in REGIMES_REFINED}
+    pooled_transition_label_counts: Dict = {}
+    for ax in axes:
+        keys = per_seed[0].transition_label_counts[ax].keys()
+        pooled_transition_label_counts[ax] = {
+            k: sum(r.transition_label_counts[ax][k] for r in per_seed) for k in keys}
+
+    # --- pooled high-sensitivity poses (seed-tagged; global top-N is exact since
+    #     each seed contributes its own top-N and n_top_poses is shared) ---
+    high_sensitivity_poses: Dict = {}
+    for denom in denoms:
+        merged: List[Dict] = []
+        for sd, r in zip(seeds, per_seed):
+            for rec in r.high_sensitivity_poses[denom]:
+                tagged = dict(rec)
+                tagged["seed"] = int(sd)
+                merged.append(tagged)
+        merged.sort(key=lambda p: (-p["sensitivity"], p["axis"], p["x"], p["y"],
+                                   p["heading"], p["eps"], p["seed"]))
+        high_sensitivity_poses[denom] = merged[:n_top_poses]
+
+    # --- config: reuse the per-seed config, swap seed -> seeds ---
+    config = dict(per_seed[0].config)
+    config.pop("seed", None)
+    config["seeds"] = seeds
+    config["n_seeds"] = len(seeds)
+    config["aggregation"] = (
+        "raw per-bin sensitivity samples POOLED across seeds, then re-summarized; "
+        "seed recorded via per_seed_* counts and on each high-sensitivity pose "
+        "record. Per-regime and per-transition-label counts reported for adequacy.")
+
+    # --- warnings: the (single) honesty warning + pooled tail-dominance warnings ---
+    is_ref = per_seed[0].is_reference_geometry
+    warns = [w for w in per_seed[0].warnings if "NON-REFERENCE ENCODER" in w]
+    for flag in tail_dominance_flags:
+        warns.append(_tail_dominance_warning(flag))
+
+    return MultiSeedTailResult(
+        encoder=per_seed[0].encoder,
+        is_reference_geometry=is_ref,
+        warnings=warns,
+        config=config,
+        seeds=seeds,
+        per_seed_regime_counts=per_seed_regime_counts,
+        per_seed_regime_counts_refined=per_seed_regime_counts_refined,
+        per_seed_transition_label_counts=per_seed_transition_label_counts,
+        pooled_regime_counts=pooled_regime_counts,
+        pooled_regime_counts_refined=pooled_regime_counts_refined,
+        pooled_transition_label_counts=pooled_transition_label_counts,
+        distributions=distributions,
+        distributions_refined=distributions_refined,
+        distributions_by_transition=distributions_by_transition,
+        cross_tab=cross_tab,
+        sparse_cells=sparse_cells,
+        transition_label_counts=pooled_transition_label_counts,
+        h1_border_comparison=h1_border_comparison,
+        tail_dominance_flags=tail_dominance_flags,
+        high_sensitivity_poses=high_sensitivity_poses,
+        per_seed_results=per_seed,
+        samples=pooled_samples,
+        samples_refined=pooled_refined,
+        samples_by_transition=pooled_by_trans,
+        samples_crosstab=pooled_crosstab,
     )
 
 
 # ---------------------------------------------------------------------------
-# DEBUG ONLY -- per-regime sensitivity distributions. Lazy matplotlib import.
+# DEBUG ONLY -- sensitivity distributions, BOTH stratifications. Lazy matplotlib.
 # ---------------------------------------------------------------------------
 
-def plot_tail_diagnostic(result: TailDiagnosticResult, path: Optional[str] = None,
-                         denominator: str = "input_image"):
-    """DEBUG: per-regime sensitivity histograms, one panel per axis.
+def plot_tail_diagnostic(result, path: Optional[str] = None,
+                         denominator: Optional[str] = None):
+    """DEBUG: sensitivity histograms stratified BOTH ways, one ROW per axis.
 
-    NOT part of any result -- for eyeballing whether the tail concentrates at
-    borders. Uses the in-memory ``result.samples``. Saves to ``path`` if given.
+    Works on a :class:`TailDiagnosticResult` OR a :class:`MultiSeedTailResult`
+    (both expose the in-memory ``samples_*`` trees). Columns show the two
+    stratifications side by side so they can be compared directly:
+      col 0 -- REFINED POSE REGIME (interior/near_wall/near_object/border);
+      col 1 -- TRANSITION LABEL hitset_changed (changed vs unchanged);
+      col 2 -- TRANSITION LABEL nearest_surface_type (wall vs object).
+
+    NOT part of any result -- for eyeballing whether the tail is better organized
+    by WHERE the agent is (pose regime) or by WHAT the micro-action does (transition
+    label). Saves to ``path`` if given.
     """
     import matplotlib.pyplot as plt
 
+    if denominator is None:
+        denominator = result.config.get("primary_denominator", DEFAULT_PRIMARY_DENOMINATOR)
+
     axes_names = list(result.samples.keys())
-    fig, grid = plt.subplots(1, len(axes_names),
-                             figsize=(4.3 * len(axes_names), 4.0), squeeze=False)
+    n = len(axes_names)
+    fig, grid = plt.subplots(n, 3, figsize=(13.0, 3.2 * n), squeeze=False)
     banner = ("REFERENCE ENCODER" if result.is_reference_geometry
               else "NON-REFERENCE (self-test of tool, NOT H1 evidence)")
-    fig.suptitle(f"DEBUG: local-sensitivity tail by regime  [{denominator}]  -- {banner}",
-                 fontsize=10)
-    colors = {"interior": "#31a354", "near_surface": "#e6a01d", "border": "#e6550d"}
+    fig.suptitle(
+        "DEBUG: local-sensitivity tail -- pose regime vs transition label  "
+        f"[{denominator}]  -- {banner}", fontsize=11)
 
-    for j, axis in enumerate(axes_names):
-        ax = grid[0, j]
-        for regime in REGIME_ORDER:
-            vals = np.asarray(result.samples[axis][denominator].get(regime, []), dtype=float)
+    regime_colors = {"interior": "#31a354", "near_wall": "#9ecae1",
+                     "near_object": "#3182bd", "border": "#e6550d"}
+    hitset_colors = {"changed": "#e6550d", "unchanged": "#31a354"}
+    surface_colors = {"object": "#3182bd", "wall": "#9ecae1"}
+
+    def _hist(ax, groups, colors, title, xlabel):
+        drew = False
+        for key, color in colors.items():
+            vals = np.asarray(groups.get(key, []), dtype=float)
             vals = vals[np.isfinite(vals)]
             if vals.size:
                 ax.hist(vals, bins=30, histtype="step", linewidth=1.4,
-                        color=colors[regime], label=f"{regime} (n={vals.size})")
-        ax.set_title(axis, fontsize=9)
-        ax.set_xlabel(f"sensitivity  d(embed L2) / d({denominator})")
+                        color=color, label=f"{key} (n={vals.size})")
+                drew = True
+        ax.set_title(title, fontsize=9)
+        ax.set_xlabel(xlabel, fontsize=8)
         ax.set_ylabel("count")
         ax.set_yscale("log")
-        ax.legend(fontsize=7)
+        if drew:
+            ax.legend(fontsize=7)
         ax.grid(True, alpha=0.3)
 
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    xlabel = f"sensitivity  d(embed L2) / d({denominator})"
+    for i, axis in enumerate(axes_names):
+        by_trans = result.samples_by_transition[axis][denominator]
+        _hist(grid[i, 0], result.samples_refined[axis][denominator], regime_colors,
+              f"{axis}: by refined pose regime", xlabel)
+        _hist(grid[i, 1], by_trans["hitset_changed"], hitset_colors,
+              f"{axis}: by hitset_changed", xlabel)
+        _hist(grid[i, 2], by_trans["nearest_surface_type"], surface_colors,
+              f"{axis}: by nearest_surface_type", xlabel)
+
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     if path is not None:
         fig.savefig(path, dpi=110)
     return fig
@@ -1051,6 +1759,12 @@ __all__ = [
     "REGIMES", "REGIME_ORDER", "SENSITIVITY_DENOMINATORS",
     "regime_features", "classify_pose_regime",
     "TailDiagnosticResult", "run_tail_sensitivity_diagnostic", "plot_tail_diagnostic",
+    # Added diagnostic dimensions (external review): transition labels + splits.
+    "REGIMES_REFINED", "REGIME_ORDER_REFINED", "SURFACE_TYPES", "HITSET_BINS",
+    "DEFAULT_PRIMARY_DENOMINATOR", "DEFAULT_MIN_CELL_N", "DEFAULT_SEEDS",
+    "TransitionLabels", "compute_transition_labels",
+    "nearest_surface_type", "refine_pose_regime",
+    "MultiSeedTailResult", "run_tail_sensitivity_multiseed",
 ]
 
 

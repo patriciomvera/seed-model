@@ -256,7 +256,12 @@ def test_determinism_under_fixed_seed():
     world = demo_world()
     a = _run(world, StubEncoder(), n_base_poses=12, seed=42)
     b = _run(world, StubEncoder(), n_base_poses=12, seed=42)
-    assert a.to_dict() == b.to_dict()
+    # NaN-aware comparison: empty stratification bins (e.g. an unpopulated refined
+    # regime or cross-tab cell) summarize to NaN, and NaN != NaN would make a plain
+    # dict-equality spuriously fail on a run that is in fact byte-for-byte
+    # deterministic. json.dumps emits a literal "NaN" token, so identical structures
+    # compare equal -- the correct determinism check.
+    assert json.dumps(a.to_dict(), sort_keys=True) == json.dumps(b.to_dict(), sort_keys=True)
 
 
 def test_high_sensitivity_pose_map():

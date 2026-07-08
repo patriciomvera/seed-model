@@ -578,6 +578,70 @@ def perceive(world: World, agent: Agent, sensor: Sensor = DEFAULT_SENSOR) -> Per
 
 
 # ---------------------------------------------------------------------------
+# INVESTIGATOR-ONLY god's-eye labeling — NOT part of the perceptual contract.
+#
+# This function exposes which ENTITY each ray's nearest hit belongs to. That is
+# god's-eye truth used ONLY by the analysis-side diagnostics (transition labeling
+# in seed_world.diagnostics). It is DELIBERATELY kept out of ``perceive`` /
+# ``Percept``: the agent perceives distances only (SCHEMA §1.1) and has no notion
+# of "object-2". The investigator/agent boundary (INSTINCT.md) is enforced here
+# STRUCTURALLY, not merely documented:
+#   * ``perceive`` above does not call this and ``Percept`` has no entity field, so
+#     entity identity cannot reach the agent through the frozen contract;
+#   * the perception pipeline (perception.py) reads only ``Percept.distances`` and
+#     never imports this symbol.
+# Entity identity MUST NOT be wired into the percept or any policy. A leak-guard
+# test asserts this boundary directly.
+# ---------------------------------------------------------------------------
+
+WALL_ENTITY_ID: int = -1   # the outer boundary is ONE entity (all four walls); a
+                           # ray with no hit within range maps here too (in a closed
+                           # world every ray hits the boundary).
+
+
+def raycast_entity_ids(world: World, agent: Agent,
+                       sensor: Sensor = DEFAULT_SENSOR) -> np.ndarray:
+    """Per-ray entity id of the nearest hit (INVESTIGATOR-ONLY; see module note).
+
+    Returns an integer array shape ``(n_rays,)`` in the SAME ray ordering as
+    :func:`perceive`'s ``distances`` (right/CW -> left/CCW):
+
+        ``WALL_ENTITY_ID`` (= -1)  the outer boundary / background — ALL FOUR walls
+                                   are treated as ONE entity, and a ray that hits
+                                   nothing within range maps here too;
+        ``k >= 0``                 interior object ``world.objects[k]``.
+
+    Geometry only; no encoder, no embedding. NOT surfaced through the percept —
+    this is analysis-side god's-eye truth for transition labeling. Uses the same
+    ray/segment solve as :func:`perceive` (:func:`_nearest_surface_hit` shares
+    ``_cast_ray``'s intersection test), so the entity of ray ``i`` is exactly the
+    surface that produced ``perceive(...).distances[i]``.
+    """
+    seg = world._segment_array()
+    # all_segments() lays out the four boundary walls first (one shared entity),
+    # then each object's edges in order — so segment rows map to entities directly.
+    seg_entity = np.full(seg.shape[0], WALL_ENTITY_ID, dtype=int)
+    pos = 4  # wall_segments() always contributes exactly four boundary segments
+    for k, obj in enumerate(world.objects):
+        m = len(obj.segments())
+        seg_entity[pos:pos + m] = k
+        pos += m
+
+    offsets = sensor.ray_offsets()
+    ray_angles = agent.heading + offsets
+    cos_a = np.cos(ray_angles)
+    sin_a = np.sin(ray_angles)
+    ox, oy = agent.x, agent.y
+
+    ids = np.empty(sensor.n_rays, dtype=int)
+    for i in range(sensor.n_rays):
+        _, idx = _nearest_surface_hit(ox, oy, float(cos_a[i]), float(sin_a[i]),
+                                      seg, sensor.max_range)
+        ids[i] = WALL_ENTITY_ID if idx < 0 else int(seg_entity[idx])
+    return ids
+
+
+# ---------------------------------------------------------------------------
 # Scene / layout: the unit at which train/eval splits are made.
 # ---------------------------------------------------------------------------
 
@@ -719,5 +783,7 @@ __all__ = [
     "Polygon", "square", "triangle", "equilateral_triangle",
     "World", "Agent", "slide_move", "Sensor", "DEFAULT_SENSOR", "Percept",
     "perceive", "Scene", "DEMO_SCENE",
+    # Investigator-only god's-eye labeling (NOT the percept contract; analysis side).
+    "raycast_entity_ids", "WALL_ENTITY_ID",
     "render_debug", "plot_horizon",
 ]
