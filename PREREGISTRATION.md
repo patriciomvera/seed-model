@@ -468,8 +468,22 @@ above and the over-attribution caveat in FRAMING.md.
   training may appear in the test set, and held-out layouts are scenes never trained on.
   Training error is never the reported metric: a static finite world is memorizable, and
   a memorized map yields zero training residual with no predictive structure. The split
-  is fixed and committed before training. `[SPECIFY BEFORE FREEZE: which axes are held
-  out — layouts, objects, concept pairs]`
+  is fixed and committed before training.
+  - **Held-out axis (v0.1) — committed: layout-level only.** The v0.1 held-out axis is
+    **scene layout**. A reserved set of whole scene layouts (object arrangements) is never
+    seen in training and is used only for evaluation, testing generalization to unseen
+    arrangements. This axis is a **decided design commitment**, no longer open — it is not
+    a `[SPECIFY BEFORE FREEZE]` choice. What remains open are only the split's **numeric
+    parameters**: the train/held-out layout proportions and the maximum train-vs-held-out
+    skill gap (the layout-generalization gate, §6.5.5) are `[SPECIFY BEFORE FREEZE]`, since
+    those need data.
+  - **Deferred axes (explicitly not held out in v0.1).** *Held-out object shapes* (e.g.
+    train on squares, evaluate on triangles) are **deferred**: v0.1 has only two simple
+    geometric shapes, so an object-level split would be too small and noisy to support a
+    claim. It is a future refinement, once the world carries a richer object set. *Held-out
+    concept pairs* are **v0.2 vocabulary**: they presuppose lexical tiers / nameable content
+    that v0.1's distance-only input does not have (§1.5), and are deferred to v0.2
+    accordingly. Neither is a live v0.1 held-out axis.
 - **"Adequate training" — defined operationally to prevent under-training masquerading as
   a geometry floor:** training continues until validation error plateaus under criterion
   `[SPECIFY BEFORE FREEZE: e.g. < X% improvement over Y steps]`.
@@ -527,4 +541,5 @@ only add.
 | Date | Change | Rationale |
 |---|---|---|
 | 2026-07-03 | Scoped v0.1 to a **distance-only geometric-continuity** hypothesis; moved the Lexical Consensus **tier-transfer** hypothesis (and H1-dissociation) to a future **v0.2** milestone with tiered visual content; renumbered the roadmap (world dynamics → v0.3, second agent → v0.4); clarified that "same frozen geometry" = same **encoder weights**, not same **input manifold**. | External review caught that v0.1's implemented input contains **no LC-tiered content** — the agent observes only distance profiles — so a lexical-tier transfer gradient is not measurable in v0.1. Pre-freeze scoping/framing correction. |
+| 2026-07-08 | **Froze the v0.1 held-out axis to layout-level.** Resolved the §7 held-out-axis marker (`[SPECIFY BEFORE FREEZE: which axes are held out — layouts, objects, concept pairs]`) into a committed decision: the v0.1 held-out axis is **scene layout only** (reserved whole layouts, unseen in training, evaluated for generalization to unseen arrangements). **Objects** (held-out object shapes, e.g. train-on-squares / evaluate-on-triangles) and **concept pairs** are explicitly recorded as **deferred, not live v0.1 axes** — objects deferred because v0.1 has only two simple geometric shapes (an object-level split would be too small/noisy to support a claim; awaits a richer object set), concept pairs deferred to **v0.2** because they presuppose lexical tiers / nameable content absent from v0.1's distance-only input (§1.5). This freezes only *which axis* is held out (a design decision); the split's **numeric parameters** (train/held-out proportions, max train-vs-held-out skill gap in the layout-generalization gate, §6.5.5) remain `[SPECIFY BEFORE FREEZE]` pending data. | Removes the last v0.2 vocabulary residue (concept pairs) and a premature object-level axis from the v0.1 split spec before freeze; aligns §7 with the layout-level language already used in §6.5.1, §6.5.5, §6.5.8, and §8. Pre-freeze scoping fix; no numeric threshold set. |
 | 2026-07-07 | Integrated the **Predictive Skill Score** (`PSS = 1 − E_model/E_copy`) as the primary *skill* metric (new **§6.5**; pointer added in §4), reconciling the earlier "Ego-motion Subtraction Index" / "Action Dependence Index" vocabulary as **readings within the PSS family**, not separate metrics. Expressed the PSS gates as readings of the existing controls C1–C6 rather than a parallel scheme, and **tightened the §6 control definitions to match** (with §5/§8 references updated for one coherent voice): **C1** restated as a **pure geometric claim** with a **mandatory neighborhood-destroying definition of "shuffled geometry"** (not coordinate renaming — a distance-preserving transform is explicitly excluded); **C5** changed from **background-representation** to a **walls-only** gate; **C4** changed from **homogeneous-pool** to a **matched-motion / matched-local-change** gate. The original background-only (C5) and homogeneous-pool (C4) readings are noted in place as **v0.2** (they require foreground/background identity and LC concept-pools, absent from v0.1's distance-only input). Added an **`E_copy` floor** (`ε_motion`) for numerical stability, an explicit **`ADI = PSS − PSS_action-shuffle`**, and **PSS stratified by the H1 gradient** (interior < near-surface < border) as the test of the specific geometric hypothesis. Scoped PSS as **compatible-with-but-not-evidence-for** active inference. All thresholds remain `[SPECIFY BEFORE FREEZE]`; no value frozen. | PSS spec was drafted before the 2026-07-03 scope correction and carried LC/tier and "two boundaries" vocabulary plus an ill-specified "shuffle" and an unstable ratio. Integrated here aligned to the corrected v0.1 (distance-only geometric-continuity), with the metric's specification errors fixed. Pre-freeze metric integration. |
