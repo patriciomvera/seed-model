@@ -174,3 +174,39 @@ on the agent's own state and its immediate perceptual neighborhood, never on glo
 state. This document holds the **reason**; `INSTINCT.md` holds the **operational rule**.
 The constraint is imposed even in v0.1 — where a single agent makes it invisible — precisely
 because it is cheap now and impossible to retrofit once global assumptions have crept in.
+
+---
+
+## 2026-07-11 — Reading the substrate diagnostic without fooling ourselves (a pre-committed rule)
+
+*(Reading discipline for an **exploratory** check — not a claim, not a result, and
+explicitly **not** a `PREREGISTRATION.md` amendment. It governs how we read the substrate
+tail diagnostic, which is a health check, never the H1 test.)*
+
+A point tail statistic once misled us: a `p99` of **49.61** in the `near_object × rotation`
+cell turned out to be an **n=3 outlier** — the near_object regime was so rarely sampled that
+its "tail" was a single lucky pose. Stratified sampling (`diagnostics.sample_base_poses_stratified`)
+now fills that regime with power, but power alone does not stop a fragile number from being
+read as a finding. So, in the same Odysseus-at-the-mast spirit as `PREREGISTRATION.md`'s
+standing commitment, the **robustness criterion is committed in advance, in code**
+(`diagnostics.decision_rule_criteria`), and evaluated **mechanically** from the data
+(`diagnostics.evaluate_decision_rule`) — before the full run's numbers are interpreted.
+
+**The rule.** `near_object × rotation` counts as a *robust candidate signal* iff **all three**
+hold (defaults, set before the run):
+1. **Effect size** — its `p99` exceeds `interior × rotation` `p99` by a factor **≥ 1.5**.
+2. **Separation** — the bootstrap `p99` **CIs of near_object and interior do not overlap**.
+3. **Consistency** — the ordering `near_object p99 > interior p99` holds in **each seed
+   separately**, not only pooled.
+
+If all three hold → robust candidate signal; the next step is to **explain** it (e.g. a
+resolution-control experiment), never to reformulate H1 from this run. If any fails → **not
+robust**; the pattern was small-sample structure and is documented as a null/weak result
+honestly. If a condition cannot be evaluated (an empty/too-few bin) → **inconclusive**.
+
+**Why here and not in `PREREGISTRATION.md`.** This rule reads an *exploratory* substrate
+health check; it sets no H1 threshold and moves nothing frozen. It lives in code (the result
+JSON carries both the criteria and the evaluated verdict) and is recorded here as *direction*
+— the discipline of deciding what a number will mean before seeing it — exactly the counter
+to the "once data is seen, the mind finds a way" failure that `PREREGISTRATION.md` §0 names.
+The `[SPECIFY BEFORE FREEZE]` H1 thresholds remain untouched and unset.

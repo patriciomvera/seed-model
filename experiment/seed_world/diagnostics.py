@@ -155,6 +155,11 @@ REGIME_ORDER_REFINED = ("interior", "near_wall", "near_object", "border")
 # Dimension 1: transition-label bins (geometric, encoder-independent).
 SURFACE_TYPES = ("wall", "object")          # nearest-surface type enum
 HITSET_BINS = ("changed", "unchanged")      # string keys (JSON-safe) for hitset_changed
+# Type-split enters/leaves event tags (NON-exclusive: a single transition may fire
+# several). object_* are H1-relevant object discontinuities; wall_* the trivial
+# wall/background mirror. See the WALL-vs-OBJECT ENTERS note on TransitionLabels.
+ENTERS_LEAVES_BY_TYPE = ("object_enters", "object_leaves",
+                         "wall_enters", "wall_leaves")
 
 # Which input denominator is the PRIMARY headline. Default input_image because it
 # is what DINOv2 actually consumes; input_dist is kept co-reported. This is a
@@ -206,6 +211,39 @@ DEFAULT_STRATIFIED_MAX_DRAWS: int = 100000  # hard cap on rejection draws so a
                                           # objects -> no near_object) can never loop
                                           # forever; unmet quotas are REPORTED, not
                                           # silently hidden.
+
+
+# ---------------------------------------------------------------------------
+# BOOTSTRAP CONFIDENCE INTERVALS + PRE-COMMITTED DECISION RULE.
+#
+# WHY. A point tail statistic burned us: p99 = 49.61 turned out to be an n=3
+# outlier. A CI turns "p99 = 9.3" into "p99 = 9.3, CI [x, y]" (is it real or could
+# it be noise?), and the near_object-vs-interior RATIO with a CI is what the verdict
+# actually needs. The decision rule is Odysseus-at-the-mast: the robustness
+# criterion is committed HERE, in code, BEFORE the full run is interpreted, and
+# evaluated MECHANICALLY afterwards. It governs reading this EXPLORATORY substrate
+# check only -- it is NOT a preregistration amendment and touches nothing frozen.
+DEFAULT_BOOTSTRAP: bool = True            # compute CIs by default (cheap, vectorized)
+DEFAULT_N_RESAMPLES: int = 1000           # bootstrap resamples per CI
+DEFAULT_CI_LEVEL: float = 0.95            # two-sided percentile CI level
+DEFAULT_BOOTSTRAP_SEED: int = 0           # fixed => CIs are fully deterministic
+DEFAULT_MIN_BOOTSTRAP_N: int = 10         # below this a bin's CI is NaN (too few to
+                                          # resample meaningfully -- reported, not faked)
+
+# The regime ratios the verdict turns on (near_object is the H1-border-relevant tail).
+REGIME_RATIO_COMPARISONS = (
+    ("near_object", "interior"),          # the primary verdict ratio
+    ("near_object", "near_wall"),         # object vs trivial-wall control
+)
+
+# Pre-committed decision rule (defaults CONFIRMED before the full run). Every value is
+# a named DECISION-RULE PARAMETER, set in advance -- NOT an H1 / [SPECIFY BEFORE FREEZE]
+# threshold and NOT a preregistration decision.
+DECISION_RULE_AXIS: str = "rotation"          # the axis the pilot signal lives on
+DECISION_RULE_HIGH_REGIME: str = "near_object"  # the candidate high-tail regime
+DECISION_RULE_REF_REGIME: str = "interior"      # the reference (smooth) regime
+DECISION_RULE_STAT: str = "p99"                 # tail statistic the rule reads
+DEFAULT_DR_MIN_RATIO_FACTOR: float = 1.5        # (a) high p99 >= factor x ref p99
 
 
 # ---------------------------------------------------------------------------
@@ -801,10 +839,25 @@ def _entity_transition(d0, e0, d1, e1) -> "TransitionLabels":
     changed = bool(np.any(e0 != e1))          # ANY entity change (incl. object<->object)
     enters = bool(np.any(~obj0 & obj1))       # background -> object (any object entity)
     leaves = bool(np.any(obj0 & ~obj1))       # object -> background
+    # TYPE-SPLIT of enters/leaves (added -- see the WALL-vs-OBJECT ENTERS note below).
+    # Per-ray directed events: object appears (wall->object), object disappears
+    # (object->wall). The wall/background is a SINGLE entity, so "wall becomes nearest
+    # on a ray" is exactly the same per-ray event as "an object left that ray": hence
+    # wall_enters == object_leaves and wall_leaves == object_enters BY CONSTRUCTION in
+    # this world. Both names are kept so the DIRECTION is explicit and the pair will
+    # diverge if the walls ever become distinct entities; today they mirror.
+    object_enters = enters                    # wall/background -> object (H1-relevant)
+    object_leaves = leaves                    # object -> wall/background (H1-relevant)
+    wall_enters = leaves                      # wall/background becomes nearest (trivial)
+    wall_leaves = enters                      # wall/background stops being nearest
     return TransitionLabels(
         hitset_changed=changed,
         surface_enters_fov=enters,
         surface_leaves_fov=leaves,
+        object_enters_fov=object_enters,
+        object_leaves_fov=object_leaves,
+        wall_enters_fov=wall_enters,
+        wall_leaves_fov=wall_leaves,
         min_distance_before=float(d0.min()) if d0.size else float("nan"),
         min_distance_after=float(d1.min()) if d1.size else float("nan"),
         nearest_surface_type_before=_nearest_type_from_entities(d0, e0),
@@ -824,12 +877,22 @@ class TransitionLabels:
     """
 
     hitset_changed: bool
-    surface_enters_fov: bool
-    surface_leaves_fov: bool
+    surface_enters_fov: bool            # COARSE (kept): any ray background -> object
+    surface_leaves_fov: bool            # COARSE (kept): any ray object -> background
     min_distance_before: float
     min_distance_after: float
     nearest_surface_type_before: str   # "wall" | "object"
     nearest_surface_type_after: str    # "wall" | "object"
+    # TYPE-SPLIT of the coarse enters/leaves (added). object_* are the H1-relevant
+    # object discontinuities; wall_* are the trivial wall/background mirror. In this
+    # single-wall-entity world wall_enters_fov == object_leaves_fov and
+    # wall_leaves_fov == object_enters_fov BY CONSTRUCTION (see _entity_transition);
+    # both names are kept so the direction is explicit and they diverge if the walls
+    # ever become distinct entities.
+    object_enters_fov: bool = False
+    object_leaves_fov: bool = False
+    wall_enters_fov: bool = False
+    wall_leaves_fov: bool = False
 
 
 def compute_transition_labels(world: World, agent_before: Agent, agent_after: Agent,
@@ -843,6 +906,11 @@ def compute_transition_labels(world: World, agent_before: Agent, agent_after: Ag
     - ``surface_enters_fov``: some ray went boundary/background -> an object entity
       (a nearer object surface appeared in that ray).
     - ``surface_leaves_fov``: the reverse (object -> boundary/background).
+    - ``object_enters_fov`` / ``object_leaves_fov`` / ``wall_enters_fov`` /
+      ``wall_leaves_fov``: the type-split of enters/leaves. ``object_*`` are the
+      H1-relevant object discontinuities; ``wall_*`` the trivial wall/background
+      mirror (identical to ``object_leaves``/``object_enters`` in this single-wall-
+      entity world -- kept distinct for direction and future multi-wall entities).
     - ``min_distance_before/after``: nearest hit distance in the cone.
     - ``nearest_surface_type_before/after``: that nearest hit's type (wall|object).
 
@@ -1180,6 +1248,332 @@ def _ordering_matches_h1(interior: float, near: float, border: float):
     return bool(interior <= near <= border)
 
 
+# ===========================================================================
+# BOOTSTRAP CONFIDENCE INTERVALS -- turn point tail statistics into CIs.
+#
+# The failure mode this exists for: a point p99 of 49.61 that was really an n=3
+# outlier. Resampling the per-observation sensitivity values (with replacement) and
+# recomputing the statistic gives a CI whose WIDTH exposes exactly that fragility.
+# Vectorized (one (n_resamples, n) index draw per bin); deterministic from a fixed
+# rng. NOTE: the resampling unit is the stored per-(pose, eps) sensitivity value --
+# the observation the tail is computed over -- not the pose (bins are not keyed by
+# pose). This is the standard bin-level bootstrap; it is honest about what it
+# resamples and is stated as such in the config.
+# ===========================================================================
+
+def _tail_stat(values: np.ndarray, kind: str, q: Optional[float],
+               robust_max_k: int) -> np.ndarray:
+    """Vectorized tail statistic over the LAST axis of ``values``.
+
+    ``kind`` is ``"percentile"`` (needs ``q``) or ``"robust_max"`` (mean of the top
+    ``robust_max_k``). Accepts 1-D (returns a scalar array) or 2-D (row-wise, for the
+    bootstrap resample matrix). Encapsulates the SAME definitions as
+    :func:`_summarize_distribution` so CI point estimates match the reported summary.
+    """
+    a = np.asarray(values, dtype=float)
+    if kind == "percentile":
+        return np.percentile(a, q, axis=-1)
+    if kind == "robust_max":
+        k = max(1, min(int(robust_max_k), a.shape[-1]))
+        return np.sort(a, axis=-1)[..., -k:].mean(axis=-1)
+    raise ValueError(f"unknown tail-stat kind {kind!r}")
+
+
+def _bootstrap_ci(values, kind: str, *, q: Optional[float] = None,
+                  robust_max_k: int = DEFAULT_ROBUST_MAX_K,
+                  n_resamples: int = DEFAULT_N_RESAMPLES,
+                  ci_level: float = DEFAULT_CI_LEVEL,
+                  rng: Optional[np.random.Generator] = None,
+                  min_n: int = DEFAULT_MIN_BOOTSTRAP_N) -> Dict[str, float]:
+    """Point estimate + percentile bootstrap CI for one tail statistic of ``values``.
+
+    Returns ``{"point", "lo", "hi", "n", "ci_level"}``. If fewer than ``min_n`` finite
+    values, the CI is NaN (too few to resample -- reported, never faked). Deterministic
+    given ``rng``.
+    """
+    a = np.asarray(values, dtype=float)
+    a = a[np.isfinite(a)]
+    n = int(a.size)
+    lo_q = 100.0 * (1.0 - ci_level) / 2.0
+    hi_q = 100.0 * (1.0 - (1.0 - ci_level) / 2.0)
+    out = {"point": float("nan"), "lo": float("nan"), "hi": float("nan"),
+           "n": n, "ci_level": float(ci_level)}
+    if n == 0:
+        return out
+    out["point"] = float(_tail_stat(a, kind, q, robust_max_k))
+    if n < min_n:
+        return out                              # point kept; CI undefined (too few)
+    if rng is None:
+        rng = np.random.default_rng(DEFAULT_BOOTSTRAP_SEED)
+    idx = rng.integers(0, n, size=(int(n_resamples), n))
+    boot = _tail_stat(a[idx], kind, q, robust_max_k)      # (n_resamples,)
+    out["lo"] = float(np.percentile(boot, lo_q))
+    out["hi"] = float(np.percentile(boot, hi_q))
+    return out
+
+
+def _bootstrap_ratio_ci(values_high, values_ref, kind: str, *, q: Optional[float] = None,
+                        robust_max_k: int = DEFAULT_ROBUST_MAX_K,
+                        n_resamples: int = DEFAULT_N_RESAMPLES,
+                        ci_level: float = DEFAULT_CI_LEVEL,
+                        rng: Optional[np.random.Generator] = None,
+                        min_n: int = DEFAULT_MIN_BOOTSTRAP_N) -> Dict[str, float]:
+    """Point ratio ``stat(high)/stat(ref)`` + bootstrap CI (both bins resampled).
+
+    Each resample draws BOTH bins independently and takes the ratio of their tail
+    statistics; the CI is the percentile interval of those ratios. Returns
+    ``{"ratio", "lo", "hi", "n_high", "n_ref", "ci_level"}``; NaN CI if either bin is
+    below ``min_n``. Deterministic given ``rng``.
+    """
+    ah = np.asarray(values_high, dtype=float); ah = ah[np.isfinite(ah)]
+    ar = np.asarray(values_ref, dtype=float); ar = ar[np.isfinite(ar)]
+    nh, nr = int(ah.size), int(ar.size)
+    lo_q = 100.0 * (1.0 - ci_level) / 2.0
+    hi_q = 100.0 * (1.0 - (1.0 - ci_level) / 2.0)
+    out = {"ratio": float("nan"), "lo": float("nan"), "hi": float("nan"),
+           "n_high": nh, "n_ref": nr, "ci_level": float(ci_level)}
+    if nh == 0 or nr == 0:
+        return out
+    ph = float(_tail_stat(ah, kind, q, robust_max_k))
+    pr = float(_tail_stat(ar, kind, q, robust_max_k))
+    out["ratio"] = (ph / pr) if pr > 0.0 else float("nan")
+    if nh < min_n or nr < min_n:
+        return out
+    if rng is None:
+        rng = np.random.default_rng(DEFAULT_BOOTSTRAP_SEED)
+    bh = _tail_stat(ah[rng.integers(0, nh, size=(int(n_resamples), nh))], kind, q, robust_max_k)
+    br = _tail_stat(ar[rng.integers(0, nr, size=(int(n_resamples), nr))], kind, q, robust_max_k)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ratios = np.where(br > 0.0, bh / br, np.nan)
+    ratios = ratios[np.isfinite(ratios)]
+    if ratios.size:
+        out["lo"] = float(np.percentile(ratios, lo_q))
+        out["hi"] = float(np.percentile(ratios, hi_q))
+    return out
+
+
+def _intervals_overlap(lo1: float, hi1: float, lo2: float, hi2: float):
+    """Do closed intervals [lo1,hi1] and [lo2,hi2] overlap? None if any bound is NaN."""
+    if not all(math.isfinite(v) for v in (lo1, hi1, lo2, hi2)):
+        return None
+    return bool(lo1 <= hi2 and lo2 <= hi1)
+
+
+def _bootstrap_tail_cis_for_bin(values, *, percentiles, robust_max_k, n_resamples,
+                                ci_level, rng, min_n) -> Dict:
+    """CIs for p95/p99/robust_max of one bin (keys ``p95``, ``p99``, ``robust_max``)."""
+    out: Dict = {}
+    for q in percentiles:
+        out[f"p{_pname(q)}"] = _bootstrap_ci(
+            values, "percentile", q=q, robust_max_k=robust_max_k,
+            n_resamples=n_resamples, ci_level=ci_level, rng=rng, min_n=min_n)
+    out["robust_max"] = _bootstrap_ci(
+        values, "robust_max", robust_max_k=robust_max_k, n_resamples=n_resamples,
+        ci_level=ci_level, rng=rng, min_n=min_n)
+    return out
+
+
+def build_tail_cis(samples_refined_tree, *, ci_percentiles=(95.0, 99.0),
+                   robust_max_k=DEFAULT_ROBUST_MAX_K, n_resamples=DEFAULT_N_RESAMPLES,
+                   ci_level=DEFAULT_CI_LEVEL, bootstrap_seed=DEFAULT_BOOTSTRAP_SEED,
+                   min_n=DEFAULT_MIN_BOOTSTRAP_N) -> Dict:
+    """Bootstrap tail CIs over ``samples_refined[axis][denom][regime]`` -> value list.
+
+    One deterministic rng streamed over bins in SORTED order (so the result is fixed
+    given ``bootstrap_seed`` regardless of dict iteration order). Returns
+    ``axis -> denom -> regime -> {p95, p99, robust_max} -> {point, lo, hi, n}``.
+    """
+    rng = np.random.default_rng(bootstrap_seed)
+    out: Dict = {}
+    for axis in sorted(samples_refined_tree):
+        out[axis] = {}
+        for denom in sorted(samples_refined_tree[axis]):
+            out[axis][denom] = {}
+            for regime in sorted(samples_refined_tree[axis][denom]):
+                out[axis][denom][regime] = _bootstrap_tail_cis_for_bin(
+                    samples_refined_tree[axis][denom][regime],
+                    percentiles=ci_percentiles, robust_max_k=robust_max_k,
+                    n_resamples=n_resamples, ci_level=ci_level, rng=rng, min_n=min_n)
+    return out
+
+
+def build_regime_ratio_cis(samples_refined_tree, *,
+                           comparisons=REGIME_RATIO_COMPARISONS,
+                           ratio_stat=DECISION_RULE_STAT,
+                           robust_max_k=DEFAULT_ROBUST_MAX_K,
+                           n_resamples=DEFAULT_N_RESAMPLES, ci_level=DEFAULT_CI_LEVEL,
+                           bootstrap_seed=DEFAULT_BOOTSTRAP_SEED,
+                           min_n=DEFAULT_MIN_BOOTSTRAP_N) -> Dict:
+    """Bootstrap CIs for the between-regime ratios the verdict turns on.
+
+    ``ratio_stat`` is ``p95`` | ``p99`` | ``robust_max``. Returns
+    ``axis -> denom -> "high_over_ref" -> {ratio, lo, hi, n_high, n_ref}`` for each
+    ``(high, ref)`` in ``comparisons`` (e.g. ``near_object_over_interior``). rng is
+    streamed deterministically over sorted (axis, denom, comparison).
+    """
+    kind = "robust_max" if ratio_stat == "robust_max" else "percentile"
+    q = None if kind == "robust_max" else float(ratio_stat.lstrip("p").replace("_", "."))
+    rng = np.random.default_rng(bootstrap_seed)
+    out: Dict = {}
+    for axis in sorted(samples_refined_tree):
+        out[axis] = {}
+        for denom in sorted(samples_refined_tree[axis]):
+            out[axis][denom] = {}
+            per_regime = samples_refined_tree[axis][denom]
+            for high, ref in comparisons:
+                key = f"{high}_over_{ref}"
+                out[axis][denom][key] = _bootstrap_ratio_ci(
+                    per_regime.get(high, []), per_regime.get(ref, []), kind, q=q,
+                    robust_max_k=robust_max_k, n_resamples=n_resamples,
+                    ci_level=ci_level, rng=rng, min_n=min_n)
+    return out
+
+
+# ===========================================================================
+# PRE-COMMITTED DECISION RULE (Odysseus at the mast for the substrate check).
+#
+# The robustness criterion is fixed in code BEFORE the full run is interpreted and
+# evaluated MECHANICALLY from the data. It governs reading this EXPLORATORY check;
+# it is NOT a preregistration amendment and touches nothing frozen.
+# ===========================================================================
+
+def _dr_stat_kind_q(stat: str):
+    kind = "robust_max" if stat == "robust_max" else "percentile"
+    q = None if kind == "robust_max" else float(stat.lstrip("p").replace("_", "."))
+    return kind, q
+
+
+def decision_rule_criteria(*, axis=DECISION_RULE_AXIS, denom=DEFAULT_PRIMARY_DENOMINATOR,
+                           high_regime=DECISION_RULE_HIGH_REGIME,
+                           ref_regime=DECISION_RULE_REF_REGIME,
+                           stat=DECISION_RULE_STAT,
+                           min_ratio_factor=DEFAULT_DR_MIN_RATIO_FACTOR,
+                           ci_level=DEFAULT_CI_LEVEL,
+                           n_resamples=DEFAULT_N_RESAMPLES) -> Dict:
+    """The PRE-COMMITTED criteria block (stamped into the result before interpretation)."""
+    return {
+        "axis": axis, "denominator": denom,
+        "high_regime": high_regime, "ref_regime": ref_regime, "statistic": stat,
+        "min_ratio_factor": float(min_ratio_factor),
+        "ci_level": float(ci_level), "n_resamples": int(n_resamples),
+        "conditions": {
+            "a_ratio_factor": (f"{high_regime} x {axis} {stat} >= "
+                               f"{min_ratio_factor} x {ref_regime} x {axis} {stat} "
+                               "(point estimate)"),
+            "b_ci_nonoverlap": (f"the bootstrap {stat} CIs of {high_regime} and "
+                                f"{ref_regime} ({axis}) do NOT overlap"),
+            "c_per_seed_ordering": (f"{high_regime} {stat} > {ref_regime} {stat} "
+                                    f"({axis}) in EACH seed separately"),
+        },
+        "verdict_logic": ("robust_signal = true iff a AND b AND c all pass; "
+                          "false iff all evaluable and >=1 fails; inconclusive iff "
+                          "any condition cannot be evaluated (empty/too-few bin)."),
+        "commitment_note": (
+            "PRE-COMMITTED before interpreting the full run (Odysseus at the mast). "
+            "Governs reading this EXPLORATORY substrate check ONLY -- it is NOT a "
+            "preregistration amendment and does not touch PREREGISTRATION.md, the "
+            "percept contract, or the regime classifier."),
+    }
+
+
+def evaluate_decision_rule(per_seed_samples_refined, pooled_tail_cis, *,
+                           axis=DECISION_RULE_AXIS, denom=DEFAULT_PRIMARY_DENOMINATOR,
+                           high_regime=DECISION_RULE_HIGH_REGIME,
+                           ref_regime=DECISION_RULE_REF_REGIME,
+                           stat=DECISION_RULE_STAT,
+                           min_ratio_factor=DEFAULT_DR_MIN_RATIO_FACTOR,
+                           robust_max_k=DEFAULT_ROBUST_MAX_K,
+                           ci_level=DEFAULT_CI_LEVEL, n_resamples=DEFAULT_N_RESAMPLES) -> Dict:
+    """Evaluate the three conditions mechanically and emit the criteria + verdict block.
+
+    ``per_seed_samples_refined`` is a list (one per seed) of
+    ``samples_refined[axis][denom][regime] -> value list``. ``pooled_tail_cis`` is the
+    output of :func:`build_tail_cis` on the POOLED samples (for the CI-overlap test).
+    ``robust_signal`` is ``"true"`` / ``"false"`` / ``"inconclusive"``.
+    """
+    kind, q = _dr_stat_kind_q(stat)
+    stat_key = stat
+
+    # (a) point ratio factor on the POOLED samples.
+    pooled_high, pooled_ref = [], []
+    for s in per_seed_samples_refined:
+        pooled_high += list(s[axis][denom].get(high_regime, []))
+        pooled_ref += list(s[axis][denom].get(ref_regime, []))
+    ah = np.asarray(pooled_high, float); ah = ah[np.isfinite(ah)]
+    ar = np.asarray(pooled_ref, float); ar = ar[np.isfinite(ar)]
+    high_p = float(_tail_stat(ah, kind, q, robust_max_k)) if ah.size else float("nan")
+    ref_p = float(_tail_stat(ar, kind, q, robust_max_k)) if ar.size else float("nan")
+    if math.isfinite(high_p) and math.isfinite(ref_p) and ref_p > 0.0:
+        ratio = high_p / ref_p
+        a_pass = bool(ratio >= min_ratio_factor)
+    else:
+        ratio, a_pass = float("nan"), None
+    cond_a = {"pass": a_pass, "ratio_point": ratio, "threshold": float(min_ratio_factor),
+              "high_stat": high_p, "ref_stat": ref_p}
+
+    # (b) CI non-overlap on the pooled tail CIs.
+    hci = pooled_tail_cis.get(axis, {}).get(denom, {}).get(high_regime, {}).get(stat_key, {})
+    rci = pooled_tail_cis.get(axis, {}).get(denom, {}).get(ref_regime, {}).get(stat_key, {})
+    overlap = _intervals_overlap(hci.get("lo", float("nan")), hci.get("hi", float("nan")),
+                                 rci.get("lo", float("nan")), rci.get("hi", float("nan")))
+    b_pass = (None if overlap is None else (not overlap))
+    cond_b = {"pass": b_pass, "overlap": overlap,
+              "high_ci": [hci.get("lo", float("nan")), hci.get("hi", float("nan"))],
+              "ref_ci": [rci.get("lo", float("nan")), rci.get("hi", float("nan"))]}
+
+    # (c) per-seed ordering high stat > ref stat, EACH seed separately.
+    per_seed = {}
+    holds_flags = []
+    for i, s in enumerate(per_seed_samples_refined):
+        hv = np.asarray(s[axis][denom].get(high_regime, []), float); hv = hv[np.isfinite(hv)]
+        rv = np.asarray(s[axis][denom].get(ref_regime, []), float); rv = rv[np.isfinite(rv)]
+        h = float(_tail_stat(hv, kind, q, robust_max_k)) if hv.size else float("nan")
+        r = float(_tail_stat(rv, kind, q, robust_max_k)) if rv.size else float("nan")
+        holds = (None if not (math.isfinite(h) and math.isfinite(r)) else bool(h > r))
+        holds_flags.append(holds)
+        per_seed[str(i)] = {"high_stat": h, "ref_stat": r, "holds": holds}
+    if any(f is None for f in holds_flags) or not holds_flags:
+        c_pass = None
+    else:
+        c_pass = bool(all(holds_flags))
+    cond_c = {"pass": c_pass, "n_seeds": len(per_seed_samples_refined), "per_seed": per_seed}
+
+    passes = [cond_a["pass"], cond_b["pass"], cond_c["pass"]]
+    if any(p is None for p in passes):
+        robust_signal = "inconclusive"
+    elif all(passes):
+        robust_signal = "true"
+    else:
+        robust_signal = "false"
+
+    verdict_note = {
+        "true": (f"ROBUST candidate signal: {high_regime} x {axis} tail exceeds "
+                 f"{ref_regime} by >= {min_ratio_factor}x, CIs disjoint, and the "
+                 "ordering holds in every seed. Proceed to EXPLAIN it (e.g. a "
+                 "resolution-control experiment) in a later run -- not to reformulate H1."),
+        "false": (f"NOT robust: at least one pre-committed condition failed. The "
+                  f"{high_regime} x {axis} pattern is best read as small-sample "
+                  "structure; document as a null/weak result honestly."),
+        "inconclusive": ("INCONCLUSIVE: a condition could not be evaluated (an empty or "
+                         "too-few-sample bin). Increase sampling/stratification before "
+                         "reading the tail."),
+    }[robust_signal]
+
+    return {
+        "criteria": decision_rule_criteria(
+            axis=axis, denom=denom, high_regime=high_regime, ref_regime=ref_regime,
+            stat=stat, min_ratio_factor=min_ratio_factor, ci_level=ci_level,
+            n_resamples=n_resamples),
+        "evaluation": {
+            "a_ratio_factor": cond_a,
+            "b_ci_nonoverlap": cond_b,
+            "c_per_seed_ordering": cond_c,
+            "robust_signal": robust_signal,
+            "verdict_note": verdict_note,
+        },
+    }
+
+
 # --- generic tree summarize / merge (reused by both single- and multi-seed) --
 
 def _summarize_tree(tree, percentiles=DEFAULT_TAIL_PERCENTILES,
@@ -1319,6 +1713,8 @@ class TailDiagnosticResult:
     sampling: str = "uniform"                   # "uniform" | "stratified"
     natural_proportions: Dict = field(default_factory=dict)   # {} in uniform mode
     stratified_sampling: Dict = field(default_factory=dict)   # {} in uniform mode
+    tail_cis: Dict = field(default_factory=dict)              # bootstrap CIs (refined)
+    regime_ratio_cis: Dict = field(default_factory=dict)      # near_object-vs-* ratio CIs
     samples: Dict = field(default_factory=dict, repr=False)              # in-memory only
     samples_refined: Dict = field(default_factory=dict, repr=False)      # in-memory only
     samples_by_transition: Dict = field(default_factory=dict, repr=False)  # in-memory only
@@ -1346,6 +1742,8 @@ class TailDiagnosticResult:
             "sampling": self.sampling,
             "natural_proportions": self.natural_proportions,
             "stratified_sampling": self.stratified_sampling,
+            "tail_cis": self.tail_cis,
+            "regime_ratio_cis": self.regime_ratio_cis,
             # NOTE: `samples*` deliberately omitted (in-memory only; see class doc).
         }
 
@@ -1381,6 +1779,12 @@ def run_tail_sensitivity_diagnostic(
     min_per_regime: int = DEFAULT_MIN_PER_REGIME,
     natural_sample_size: int = DEFAULT_NATURAL_SAMPLE_SIZE,
     stratified_max_draws: int = DEFAULT_STRATIFIED_MAX_DRAWS,
+    bootstrap: bool = DEFAULT_BOOTSTRAP,
+    n_resamples: int = DEFAULT_N_RESAMPLES,
+    ci_level: float = DEFAULT_CI_LEVEL,
+    bootstrap_seed: int = DEFAULT_BOOTSTRAP_SEED,
+    ci_percentiles=(95.0, 99.0),
+    min_bootstrap_n: int = DEFAULT_MIN_BOOTSTRAP_N,
     emit_warning: bool = True,
 ) -> TailDiagnosticResult:
     """Local-sensitivity distribution stratified TWO WAYS -- the H1-border probe.
@@ -1541,6 +1945,10 @@ def run_tail_sensitivity_diagnostic(
     samples_by_transition = {ax: {dn: {
         "hitset_changed": {b: [] for b in HITSET_BINS},
         "nearest_surface_type": {t: [] for t in SURFACE_TYPES},
+        # Type-split enters/leaves: NON-exclusive event tags -- a transition is
+        # appended to EACH bin whose event fired (so bins may overlap and need not
+        # partition the sample). object_* = H1-relevant object discontinuities.
+        "enters_leaves_by_type": {t: [] for t in ENTERS_LEAVES_BY_TYPE},
     } for dn in SENSITIVITY_DENOMINATORS} for ax in axis_eps}
     samples_crosstab = {ax: {dn: {rg: {b: [] for b in HITSET_BINS} for rg in REGIMES}
                              for dn in SENSITIVITY_DENOMINATORS} for ax in axis_eps}
@@ -1549,6 +1957,8 @@ def run_tail_sensitivity_diagnostic(
     # Prominent transition-label counts, per axis (geometric events -- denom-free).
     transition_label_counts = {ax: {"n_transitions": 0, "hitset_changed": 0,
                                     "surface_enters_fov": 0, "surface_leaves_fov": 0,
+                                    "object_enters_fov": 0, "object_leaves_fov": 0,
+                                    "wall_enters_fov": 0, "wall_leaves_fov": 0,
                                     "nearest_wall_before": 0, "nearest_object_before": 0}
                                for ax in axis_eps}
 
@@ -1571,8 +1981,18 @@ def run_tail_sensitivity_diagnostic(
                 tc["hitset_changed"] += int(lab.hitset_changed)
                 tc["surface_enters_fov"] += int(lab.surface_enters_fov)
                 tc["surface_leaves_fov"] += int(lab.surface_leaves_fov)
+                tc["object_enters_fov"] += int(lab.object_enters_fov)
+                tc["object_leaves_fov"] += int(lab.object_leaves_fov)
+                tc["wall_enters_fov"] += int(lab.wall_enters_fov)
+                tc["wall_leaves_fov"] += int(lab.wall_leaves_fov)
                 tc["nearest_wall_before"] += int(ntype_before == "wall")
                 tc["nearest_object_before"] += int(ntype_before == "object")
+                # Type-split event tags for this transition (NON-exclusive).
+                _el_tags = [t for t, fired in (
+                    ("object_enters", lab.object_enters_fov),
+                    ("object_leaves", lab.object_leaves_fov),
+                    ("wall_enters", lab.wall_enters_fov),
+                    ("wall_leaves", lab.wall_leaves_fov)) if fired]
 
                 # --- input-relative sensitivity for BOTH denominators ---
                 din = float(np.linalg.norm(d1 - d0))
@@ -1585,6 +2005,8 @@ def run_tail_sensitivity_diagnostic(
                         samples_refined[axis][denom][regime_ref].append(s)
                         samples_by_transition[axis][denom]["hitset_changed"][hbin].append(s)
                         samples_by_transition[axis][denom]["nearest_surface_type"][ntype_before].append(s)
+                        for _tag in _el_tags:
+                            samples_by_transition[axis][denom]["enters_leaves_by_type"][_tag].append(s)
                         samples_crosstab[axis][denom][regime][hbin].append(s)
                         records[denom].append({
                             "axis": axis, "regime": regime, "sensitivity": s,
@@ -1609,6 +2031,21 @@ def run_tail_sensitivity_diagnostic(
     tail_dominance_flags = _build_tail_dominance_flags(
         distributions, axes, denoms, REGIMES, tail_dominance_ratio)
     sparse_cells = _build_sparse_cells(cross_tab, min_cell_n)
+
+    # --- bootstrap CIs on the REFINED-regime tails + the verdict ratios ---------
+    # Point tail statistics burned us (an n=3 p99 outlier); CIs expose that fragility.
+    tail_cis: Dict = {}
+    regime_ratio_cis: Dict = {}
+    if bootstrap:
+        tail_cis = build_tail_cis(
+            samples_refined, ci_percentiles=ci_percentiles, robust_max_k=robust_max_k,
+            n_resamples=n_resamples, ci_level=ci_level, bootstrap_seed=bootstrap_seed,
+            min_n=min_bootstrap_n)
+        regime_ratio_cis = build_regime_ratio_cis(
+            samples_refined, comparisons=REGIME_RATIO_COMPARISONS,
+            ratio_stat=DECISION_RULE_STAT, robust_max_k=robust_max_k,
+            n_resamples=n_resamples, ci_level=ci_level, bootstrap_seed=bootstrap_seed,
+            min_n=min_bootstrap_n)
 
     # --- high-sensitivity pose map (per denominator, sorted desc) ---
     high_sensitivity_poses: Dict = {}
@@ -1739,6 +2176,21 @@ def run_tail_sensitivity_diagnostic(
                 "unchanged. Natural proportions are recorded SEPARATELY so an "
                 "over-sampled regime is never read as one that dominates experience."),
         },
+        "bootstrap": {
+            "enabled": bool(bootstrap),
+            "n_resamples": int(n_resamples),
+            "ci_level": float(ci_level),
+            "ci_percentiles": [float(q) for q in ci_percentiles],
+            "bootstrap_seed": int(bootstrap_seed),
+            "min_bootstrap_n": int(min_bootstrap_n),
+            "resample_unit": ("per-(pose, eps) sensitivity observation within each "
+                              "refined-regime bin (the unit the tail is computed over; "
+                              "bins are not keyed by pose)."),
+            "note": ("Percentile bootstrap CIs on p95/p99/robust_max per refined regime, "
+                     "and on the near_object-vs-interior / near_object-vs-near_wall tail "
+                     "RATIOS. A point p99 misled us once (n=3 outlier); the CI width is "
+                     "the guard. Deterministic from bootstrap_seed."),
+        },
         "sensor": {"fov_deg": sensor.fov_deg, "n_rays": sensor.n_rays,
                    "max_range": sensor.max_range},
         "renderer": {"height": renderer.height, "width": renderer.width,
@@ -1770,6 +2222,8 @@ def run_tail_sensitivity_diagnostic(
         sampling=sampling,
         natural_proportions=natural_proportions,
         stratified_sampling=stratified_sampling,
+        tail_cis=tail_cis,
+        regime_ratio_cis=regime_ratio_cis,
         samples=samples,
         samples_refined=samples_refined,
         samples_by_transition=samples_by_transition,
@@ -1825,6 +2279,9 @@ class MultiSeedTailResult:
     per_seed_natural_proportions: Dict = field(default_factory=dict)  # str(seed) -> dict
     stratified_sampling: Dict = field(default_factory=dict)          # pooled counts/quota
     per_seed_stratified_sampling: Dict = field(default_factory=dict)  # str(seed) -> dict
+    tail_cis: Dict = field(default_factory=dict)              # pooled bootstrap CIs (refined)
+    regime_ratio_cis: Dict = field(default_factory=dict)      # pooled near_object-vs-* ratio CIs
+    decision_rule: Dict = field(default_factory=dict)         # criteria + evaluated verdict
     per_seed_results: List = field(default_factory=list, repr=False)     # in-memory
     samples: Dict = field(default_factory=dict, repr=False)              # in-memory
     samples_refined: Dict = field(default_factory=dict, repr=False)      # in-memory
@@ -1858,6 +2315,9 @@ class MultiSeedTailResult:
             "per_seed_natural_proportions": self.per_seed_natural_proportions,
             "stratified_sampling": self.stratified_sampling,
             "per_seed_stratified_sampling": self.per_seed_stratified_sampling,
+            "tail_cis": self.tail_cis,
+            "regime_ratio_cis": self.regime_ratio_cis,
+            "decision_rule": self.decision_rule,
             # NOTE: in-memory `samples*` / `per_seed_results` deliberately omitted.
         }
 
@@ -1901,6 +2361,12 @@ def run_tail_sensitivity_multiseed(
     n_top_poses = kwargs.get("n_top_poses", DEFAULT_N_TOP_POSES)
     min_cell_n = kwargs.get("min_cell_n", DEFAULT_MIN_CELL_N)
     primary_denominator = kwargs.get("primary_denominator", DEFAULT_PRIMARY_DENOMINATOR)
+    bootstrap = kwargs.get("bootstrap", DEFAULT_BOOTSTRAP)
+    n_resamples = kwargs.get("n_resamples", DEFAULT_N_RESAMPLES)
+    ci_level = kwargs.get("ci_level", DEFAULT_CI_LEVEL)
+    bootstrap_seed = kwargs.get("bootstrap_seed", DEFAULT_BOOTSTRAP_SEED)
+    ci_percentiles = kwargs.get("ci_percentiles", (95.0, 99.0))
+    min_bootstrap_n = kwargs.get("min_bootstrap_n", DEFAULT_MIN_BOOTSTRAP_N)
 
     per_seed: List[TailDiagnosticResult] = []
     for i, sd in enumerate(seeds):
@@ -1927,6 +2393,29 @@ def run_tail_sensitivity_multiseed(
     tail_dominance_flags = _build_tail_dominance_flags(
         distributions, axes, denoms, REGIMES, tail_dominance_ratio)
     sparse_cells = _build_sparse_cells(cross_tab, min_cell_n)
+
+    # --- POOLED bootstrap CIs + the PRE-COMMITTED decision rule ------------------
+    # The decision rule lives here (not single-seed) because condition (c) is
+    # inherently per-seed: it needs each seed's near_object/interior tail separately.
+    tail_cis: Dict = {}
+    regime_ratio_cis: Dict = {}
+    decision_rule: Dict = {}
+    if bootstrap:
+        tail_cis = build_tail_cis(
+            pooled_refined, ci_percentiles=ci_percentiles, robust_max_k=robust_max_k,
+            n_resamples=n_resamples, ci_level=ci_level, bootstrap_seed=bootstrap_seed,
+            min_n=min_bootstrap_n)
+        regime_ratio_cis = build_regime_ratio_cis(
+            pooled_refined, comparisons=REGIME_RATIO_COMPARISONS,
+            ratio_stat=DECISION_RULE_STAT, robust_max_k=robust_max_k,
+            n_resamples=n_resamples, ci_level=ci_level, bootstrap_seed=bootstrap_seed,
+            min_n=min_bootstrap_n)
+        decision_rule = evaluate_decision_rule(
+            [r.samples_refined for r in per_seed], tail_cis,
+            axis=DECISION_RULE_AXIS, denom=primary_denominator,
+            high_regime=DECISION_RULE_HIGH_REGIME, ref_regime=DECISION_RULE_REF_REGIME,
+            stat=DECISION_RULE_STAT, min_ratio_factor=DEFAULT_DR_MIN_RATIO_FACTOR,
+            robust_max_k=robust_max_k, ci_level=ci_level, n_resamples=n_resamples)
 
     # --- per-seed + pooled counts (seed recorded) ---
     per_seed_regime_counts = {str(sd): r.regime_counts
@@ -2072,6 +2561,9 @@ def run_tail_sensitivity_multiseed(
         per_seed_natural_proportions=per_seed_natural_proportions,
         stratified_sampling=stratified_sampling,
         per_seed_stratified_sampling=per_seed_stratified_sampling,
+        tail_cis=tail_cis,
+        regime_ratio_cis=regime_ratio_cis,
+        decision_rule=decision_rule,
         per_seed_results=per_seed,
         samples=pooled_samples,
         samples_refined=pooled_refined,
@@ -2211,6 +2703,15 @@ __all__ = [
     "DEFAULT_NATURAL_SAMPLE_SIZE", "DEFAULT_STRATIFIED_MAX_DRAWS",
     "StratifiedSampleResult", "sample_base_poses_stratified",
     "natural_regime_proportions",
+    # Bootstrap CIs + pre-committed decision rule (robustness to small-sample tails).
+    "DEFAULT_BOOTSTRAP", "DEFAULT_N_RESAMPLES", "DEFAULT_CI_LEVEL",
+    "DEFAULT_BOOTSTRAP_SEED", "DEFAULT_MIN_BOOTSTRAP_N", "REGIME_RATIO_COMPARISONS",
+    "DECISION_RULE_AXIS", "DECISION_RULE_HIGH_REGIME", "DECISION_RULE_REF_REGIME",
+    "DECISION_RULE_STAT", "DEFAULT_DR_MIN_RATIO_FACTOR",
+    "build_tail_cis", "build_regime_ratio_cis",
+    "decision_rule_criteria", "evaluate_decision_rule",
+    # Type-split enters/leaves transition labels.
+    "ENTERS_LEAVES_BY_TYPE",
 ]
 
 
