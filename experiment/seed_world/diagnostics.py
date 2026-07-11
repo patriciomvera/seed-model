@@ -172,6 +172,43 @@ DEFAULT_SEEDS = (0, 1, 2)
 
 
 # ---------------------------------------------------------------------------
+# STRATIFIED POSE SAMPLING (a SEARCH knob, NOT a classification change).
+#
+# WHY. Uniform pose sampling gives very few near_object poses (objects occupy
+# little of the world's area), so the near_object tail -- the H1-border-relevant
+# regime -- is read on a handful of poses, indistinguishable from an outlier (the
+# pilot had n=3). Stratified sampling fills each geometric regime to a minimum
+# count so the rare regimes can be measured with power.
+#
+# LOAD-BEARING (anti-contamination). This changes ONLY the SEARCH -- WHICH poses
+# get drawn. Every drawn pose's regime is decided by the SAME geometric classifier
+# (classify_pose_regime + refine_pose_regime); stratification NEVER relabels a
+# pose. So "we measured near_object with power" cannot smuggle in a changed
+# definition of near_object. Uniform sampling stays the default; stratified is
+# opt-in (sampling="stratified").
+SAMPLING_MODES = ("uniform", "stratified")
+
+# Stratify by the REFINED regimes (interior/near_wall/near_object/border) so the
+# near_object bucket is guaranteed a floor. Stratifying only the 3 base regimes
+# could fill near_surface entirely with near_wall and still starve near_object --
+# exactly the pilot failure. Configurable; default = the four refined regimes.
+STRATIFY_REGIMES = REGIMES_REFINED
+
+DEFAULT_MIN_PER_REGIME: int = 50          # stratified floor per refined regime. A
+                                          # SAMPLING knob (search power) -- NOT an H1
+                                          # threshold and NOT a freeze decision.
+DEFAULT_NATURAL_SAMPLE_SIZE: int = 2000   # size of the SEPARATE uniform draw that
+                                          # records the natural regime proportions
+                                          # (context: what fraction of space each
+                                          # regime occupies under normal motion).
+DEFAULT_STRATIFIED_MAX_DRAWS: int = 100000  # hard cap on rejection draws so a
+                                          # (near-)unreachable regime (e.g. no
+                                          # objects -> no near_object) can never loop
+                                          # forever; unmet quotas are REPORTED, not
+                                          # silently hidden.
+
+
+# ---------------------------------------------------------------------------
 # Small, dependency-free statistics (honest and simple).
 # ---------------------------------------------------------------------------
 
@@ -860,6 +897,223 @@ def refine_pose_regime(base_regime: str, world: World, agent: Agent,
     return "near_object" if t == "object" else "near_wall"
 
 
+# ===========================================================================
+# STRATIFIED POSE SAMPLING + NATURAL-PROPORTION RECORDING.
+#
+# The stratified sampler and the natural-proportion draw BOTH label poses with the
+# IDENTICAL geometric criterion the diagnostic itself uses (:func:`classify_pose_regime`
+# + :func:`refine_pose_regime`, via :func:`_classify_base_and_refined`). Stratification
+# is a SEARCH over which poses to keep; it adds no rule and changes no label -- the
+# anti-contamination guarantee. See the STRATIFY_REGIMES / SAMPLING_MODES block above.
+# ===========================================================================
+
+def _classify_base_and_refined(world: World, agent: Agent, sensor: Sensor, *,
+                               near_surface_band: float,
+                               border_depth_ratio: float,
+                               occlusion_eps: float,
+                               walls_only_world: Optional[World]):
+    """(base 3-regime, refined 4-regime) label for one pose -- the EXISTING classifier.
+
+    A thin shared wrapper over :func:`classify_pose_regime` + :func:`refine_pose_regime`
+    so the stratified sampler and the natural-proportion draw label poses with exactly
+    the geometric criterion the diagnostic uses. It introduces NO new rule: search only.
+    """
+    base = classify_pose_regime(world, agent, sensor,
+                                near_surface_band=near_surface_band,
+                                border_depth_ratio=border_depth_ratio,
+                                occlusion_eps=occlusion_eps,
+                                walls_only_world=walls_only_world)
+    refined = refine_pose_regime(base, world, agent, sensor,
+                                 occlusion_eps=occlusion_eps,
+                                 walls_only_world=walls_only_world)
+    return base, refined
+
+
+def natural_regime_proportions(world: World, n: int, margin: float, *, seed: int,
+                               sensor: Sensor = DEFAULT_SENSOR,
+                               near_surface_band: float,
+                               border_depth_ratio: float = DEFAULT_BORDER_DEPTH_RATIO,
+                               occlusion_eps: float = DEFAULT_OCCLUSION_EPS,
+                               walls_only_world: Optional[World] = None) -> Dict:
+    """Natural regime frequencies from a SEPARATE uniform draw (context, not measured on).
+
+    Draws ``n`` poses uniformly (the SAME sampler and ``margin`` the uniform mode uses)
+    and classifies each with the EXISTING geometric classifier, returning per-regime
+    counts and proportions for BOTH the 3 base regimes and the 4 refined regimes.
+
+    This is the HONEST denominator for a stratified run: it records what fraction of
+    space each regime actually occupies under normal (uniform) motion, so a regime the
+    stratified sample deliberately over-samples (near_object) is never confused with one
+    that dominates the agent's actual experience. Fully reproducible from ``seed``, and
+    independent of the stratified sample's own RNG stream.
+    """
+    if walls_only_world is None:
+        walls_only_world = _walls_only(world)
+    poses = sample_base_poses(world, n, margin, seed=seed)
+    base_counts = {r: 0 for r in REGIMES}
+    refined_counts = {r: 0 for r in REGIMES_REFINED}
+    for a in poses:
+        base, refined = _classify_base_and_refined(
+            world, a, sensor, near_surface_band=near_surface_band,
+            border_depth_ratio=border_depth_ratio, occlusion_eps=occlusion_eps,
+            walls_only_world=walls_only_world)
+        base_counts[base] += 1
+        refined_counts[refined] += 1
+    total = len(poses)
+    return {
+        "n": int(total),
+        "seed": int(seed),
+        "counts": base_counts,
+        "counts_refined": refined_counts,
+        "proportions": {r: (base_counts[r] / total if total else float("nan"))
+                        for r in REGIMES},
+        "proportions_refined": {r: (refined_counts[r] / total if total else float("nan"))
+                                for r in REGIMES_REFINED},
+        "note": ("Natural regime frequencies under UNIFORM sampling -- the fraction of "
+                 "space each regime occupies under normal motion. This is CONTEXT for "
+                 "the stratified sample, which deliberately over-samples rare regimes; "
+                 "the two must never be conflated."),
+    }
+
+
+@dataclass
+class StratifiedSampleResult:
+    """Poses drawn so each refined regime meets a minimum count (SEARCH, not labels).
+
+    ``poses`` is a UNIFORM base (``n_uniform_base`` draws, kept in full so the common
+    regimes carry their natural counts -- the ~400-500 "effective" sample) PLUS top-up
+    poses drawn by rejection until every regime in ``stratify_regimes`` reaches
+    ``min_per_regime`` (or ``max_draws`` uniform draws are made). Each pose's
+    ``base_regimes`` / ``refined_regimes`` label is from the EXISTING classifier;
+    stratification chose WHICH poses to keep, never how they are labeled -- so
+    re-classifying ``poses`` reproduces these labels byte-for-byte (anti-contamination).
+    """
+
+    poses: List[Agent]
+    base_regimes: List[str]                  # 3-regime label per returned pose
+    refined_regimes: List[str]               # 4-regime label per returned pose
+    stratified_counts: Dict[str, int]        # refined-regime counts in `poses`
+    stratified_counts_base: Dict[str, int]   # base 3-regime counts in `poses`
+    min_per_regime: int
+    stratify_regimes: List[str]
+    n_uniform_base: int                      # poses from the uniform base phase
+    n_extra: int                             # top-up poses added beyond the base
+    n_draws_total: int                       # uniform draws made (kept + rejected)
+    quota_met: Dict[str, bool]               # per target regime: reached the floor?
+
+
+def sample_base_poses_stratified(world: World, n_uniform_base: int, min_per_regime: int,
+                                 margin: float, *, seed: int,
+                                 sensor: Sensor = DEFAULT_SENSOR,
+                                 near_surface_band: float,
+                                 border_depth_ratio: float = DEFAULT_BORDER_DEPTH_RATIO,
+                                 occlusion_eps: float = DEFAULT_OCCLUSION_EPS,
+                                 walls_only_world: Optional[World] = None,
+                                 stratify_regimes=STRATIFY_REGIMES,
+                                 max_draws: int = DEFAULT_STRATIFIED_MAX_DRAWS
+                                 ) -> StratifiedSampleResult:
+    """Draw poses so each refined regime has >= ``min_per_regime`` -- SEARCH ONLY.
+
+    Two phases over ONE reproducible RNG stream (deterministic from ``seed``):
+
+      1. UNIFORM BASE -- ``n_uniform_base`` poses drawn uniformly, ALL kept. This gives
+         the common regimes their natural counts (the ~400-500 effective sample).
+      2. TOP-UP -- keep drawing uniform candidates and keep ONLY those whose refined
+         regime is still below ``min_per_regime``, until every regime in
+         ``stratify_regimes`` meets the floor, or ``max_draws`` total uniform draws are
+         made (the anti-infinite-loop cap).
+
+    The regime of every candidate comes from the EXISTING geometric classifier
+    (:func:`_classify_base_and_refined`); this function only decides which poses to
+    KEEP, so it cannot change any classification. A regime that is geometrically
+    unreachable in ``world`` (e.g. no objects -> no near_object) simply never fills;
+    its ``quota_met`` entry is False and the caller emits a prominent warning -- the
+    rare-regime tail is honestly flagged as still under-powered rather than silently
+    padded.
+
+    ``margin`` matches the uniform sampler's convention (large enough that a full-eps
+    perturbation stays in bounds). Uniform sampling remains available separately via
+    :func:`sample_base_poses`; this is the opt-in stratified search.
+    """
+    if margin <= 0 or margin >= min(world.width, world.height) / 2:
+        raise ValueError("margin must be positive and smaller than half the "
+                         "smaller world dimension.")
+    if n_uniform_base < 0:
+        raise ValueError("n_uniform_base must be >= 0.")
+    if min_per_regime < 0:
+        raise ValueError("min_per_regime must be >= 0.")
+    if walls_only_world is None:
+        walls_only_world = _walls_only(world)
+
+    rng = np.random.default_rng(seed)
+    targets = [str(r) for r in stratify_regimes]
+
+    def _draw_one() -> Agent:
+        # One candidate at a time (interleaving draw + classify + accept). This has its
+        # OWN reproducible stream; it need not match sample_base_poses's vectorized
+        # sequence -- determinism only requires same seed -> same output, which holds.
+        x = float(rng.uniform(margin, world.width - margin))
+        y = float(rng.uniform(margin, world.height - margin))
+        h = float(rng.uniform(0.0, 2.0 * math.pi))
+        return Agent(x=x, y=y, heading=h)
+
+    def _classify(a: Agent):
+        return _classify_base_and_refined(
+            world, a, sensor, near_surface_band=near_surface_band,
+            border_depth_ratio=border_depth_ratio, occlusion_eps=occlusion_eps,
+            walls_only_world=walls_only_world)
+
+    kept_poses: List[Agent] = []
+    kept_base: List[str] = []
+    kept_refined: List[str] = []
+    strat_counts = {r: 0 for r in REGIMES_REFINED}
+    strat_counts_base = {r: 0 for r in REGIMES}
+    n_draws = 0
+
+    def _keep(a: Agent, base: str, refined: str) -> None:
+        kept_poses.append(a)
+        kept_base.append(base)
+        kept_refined.append(refined)
+        strat_counts[refined] += 1
+        strat_counts_base[base] += 1
+
+    # Phase 1: uniform base -- every pose kept (natural counts for common regimes).
+    for _ in range(n_uniform_base):
+        a = _draw_one()
+        n_draws += 1
+        base, refined = _classify(a)
+        _keep(a, base, refined)
+    n_after_base = len(kept_poses)
+
+    # Phase 2: rejection top-up -- keep only under-quota target regimes.
+    def _all_met() -> bool:
+        return all(strat_counts[r] >= min_per_regime for r in targets)
+
+    while not _all_met() and n_draws < max_draws:
+        a = _draw_one()
+        n_draws += 1
+        base, refined = _classify(a)
+        if refined in targets and strat_counts[refined] < min_per_regime:
+            _keep(a, base, refined)
+        # otherwise: drawn (counts toward n_draws + the natural denominator) but not
+        # needed for any quota -> discarded. It does NOT enter the measured sample.
+
+    quota_met = {r: strat_counts[r] >= min_per_regime for r in targets}
+    return StratifiedSampleResult(
+        poses=kept_poses,
+        base_regimes=kept_base,
+        refined_regimes=kept_refined,
+        stratified_counts={k: int(v) for k, v in strat_counts.items()},
+        stratified_counts_base={k: int(v) for k, v in strat_counts_base.items()},
+        min_per_regime=int(min_per_regime),
+        stratify_regimes=targets,
+        n_uniform_base=int(n_after_base),
+        n_extra=int(len(kept_poses) - n_after_base),
+        n_draws_total=int(n_draws),
+        quota_met=quota_met,
+    )
+
+
 # --- sensitivity + distribution summary + flags (pure, testable) -----------
 
 def _sensitivity_ratio(dz: float, dx: float, floor: float = DEFAULT_DX_FLOOR) -> float:
@@ -1062,6 +1316,9 @@ class TailDiagnosticResult:
     h1_border_comparison: Dict                  # axis -> denom -> {tail comparison} (3 regimes)
     tail_dominance_flags: List[Dict]
     high_sensitivity_poses: Dict                # denom -> [pose records, sorted desc]
+    sampling: str = "uniform"                   # "uniform" | "stratified"
+    natural_proportions: Dict = field(default_factory=dict)   # {} in uniform mode
+    stratified_sampling: Dict = field(default_factory=dict)   # {} in uniform mode
     samples: Dict = field(default_factory=dict, repr=False)              # in-memory only
     samples_refined: Dict = field(default_factory=dict, repr=False)      # in-memory only
     samples_by_transition: Dict = field(default_factory=dict, repr=False)  # in-memory only
@@ -1086,6 +1343,9 @@ class TailDiagnosticResult:
             "h1_border_comparison": self.h1_border_comparison,
             "tail_dominance_flags": self.tail_dominance_flags,
             "high_sensitivity_poses": self.high_sensitivity_poses,
+            "sampling": self.sampling,
+            "natural_proportions": self.natural_proportions,
+            "stratified_sampling": self.stratified_sampling,
             # NOTE: `samples*` deliberately omitted (in-memory only; see class doc).
         }
 
@@ -1117,6 +1377,10 @@ def run_tail_sensitivity_diagnostic(
     dx_floor: float = DEFAULT_DX_FLOOR,
     primary_denominator: str = DEFAULT_PRIMARY_DENOMINATOR,
     min_cell_n: int = DEFAULT_MIN_CELL_N,
+    sampling: str = "uniform",
+    min_per_regime: int = DEFAULT_MIN_PER_REGIME,
+    natural_sample_size: int = DEFAULT_NATURAL_SAMPLE_SIZE,
+    stratified_max_draws: int = DEFAULT_STRATIFIED_MAX_DRAWS,
     emit_warning: bool = True,
 ) -> TailDiagnosticResult:
     """Local-sensitivity distribution stratified TWO WAYS -- the H1-border probe.
@@ -1152,6 +1416,19 @@ def run_tail_sensitivity_diagnostic(
     default, NOT a locked freeze decision. Rotation-tail and translation-tail are
     DISTINCT phenomena and never pooled.
 
+    SAMPLING (``sampling``, default ``"uniform"``). Uniform draws give very few
+    near_object poses, so that H1-border-relevant tail is read on a handful of poses.
+    With ``sampling="stratified"`` the base poses are drawn so each REFINED regime
+    (interior/near_wall/near_object/border) reaches ``min_per_regime``
+    (:func:`sample_base_poses_stratified`) -- a SEARCH change only; the geometric
+    classifier is untouched, so the regime labels are byte-identical to the uniform
+    path. Because that over-samples rare regimes, a SEPARATE uniform draw of
+    ``natural_sample_size`` poses records the NATURAL regime proportions
+    (:func:`natural_regime_proportions`) as honest context; both are reported and must
+    never be conflated. Uniform mode leaves ``natural_proportions`` empty (the sample
+    IS the natural distribution there). This DIAGNOSES rare regimes with power; it
+    changes no H1 definition.
+
     If ``encoder.is_reference_geometry`` is False a prominent warning fires and is
     stored: against the stub (a linear projection) the tail is meaningless for H1;
     this run is a SELF-TEST OF THE TOOL only.
@@ -1159,6 +1436,8 @@ def run_tail_sensitivity_diagnostic(
     if primary_denominator not in SENSITIVITY_DENOMINATORS:
         raise ValueError(f"primary_denominator must be one of "
                          f"{SENSITIVITY_DENOMINATORS}, got {primary_denominator!r}")
+    if sampling not in SAMPLING_MODES:
+        raise ValueError(f"sampling must be one of {SAMPLING_MODES}, got {sampling!r}")
     if renderer is None:
         renderer = HorizonRenderer(render_range=math.hypot(world.width, world.height))
 
@@ -1175,12 +1454,53 @@ def run_tail_sensitivity_diagnostic(
 
     max_trans = float(np.max(translation_eps)) if translation_eps.size else 0.0
     sampling_margin = wall_margin + max_trans
-    base_poses = sample_base_poses(world, n_base_poses, sampling_margin, seed=seed)
 
     # --- geometric, encoder-independent regime classification (once per pose) ---
     scale = math.hypot(world.width, world.height)
     near_surface_band = near_surface_frac * scale
     walls_only_world = _walls_only(world)
+
+    # --- draw base poses: uniform (default) or stratified (opt-in) ---------------
+    # Stratified sampling changes ONLY which poses are drawn; every pose below is then
+    # classified by the SAME classifier used in uniform mode (the lines that follow are
+    # identical for both modes -- the anti-contamination guarantee).
+    natural_proportions: Dict = {}
+    stratified_sampling: Dict = {}
+    if sampling == "uniform":
+        base_poses = sample_base_poses(world, n_base_poses, sampling_margin, seed=seed)
+    else:  # "stratified" -- validated above
+        # Two independent, fully-reproducible RNG streams from the single `seed`: one
+        # for the stratified search, one for the separate natural-proportion draw.
+        _ss = np.random.SeedSequence(seed)
+        _strat_seed, _nat_seed = (int(c.generate_state(1)[0]) for c in _ss.spawn(2))
+        _strat = sample_base_poses_stratified(
+            world, n_base_poses, min_per_regime, sampling_margin, seed=_strat_seed,
+            sensor=sensor, near_surface_band=near_surface_band,
+            border_depth_ratio=border_depth_ratio, occlusion_eps=occlusion_eps,
+            walls_only_world=walls_only_world, stratify_regimes=STRATIFY_REGIMES,
+            max_draws=stratified_max_draws)
+        base_poses = _strat.poses
+        natural_proportions = natural_regime_proportions(
+            world, natural_sample_size, sampling_margin, seed=_nat_seed, sensor=sensor,
+            near_surface_band=near_surface_band, border_depth_ratio=border_depth_ratio,
+            occlusion_eps=occlusion_eps, walls_only_world=walls_only_world)
+        stratified_sampling = {
+            "min_per_regime": int(min_per_regime),
+            "stratify_regimes": list(STRATIFY_REGIMES),
+            "stratified_counts_refined": _strat.stratified_counts,
+            "stratified_counts_base": _strat.stratified_counts_base,
+            "quota_met": _strat.quota_met,
+            "n_uniform_base": int(_strat.n_uniform_base),
+            "n_extra": int(_strat.n_extra),
+            "n_poses_total": int(len(base_poses)),
+            "n_draws_total": int(_strat.n_draws_total),
+            "natural_sample_size": int(natural_sample_size),
+            "note": ("Stratified counts (over-sampled, adequate N per regime) vs the "
+                     "SEPARATE natural_proportions (uniform-sampling frequencies). "
+                     "Read the near_object tail off the stratified counts and its "
+                     "share of space off natural_proportions -- never conflate them."),
+        }
+
     pose_regimes = [
         classify_pose_regime(world, a, sensor, near_surface_band=near_surface_band,
                              border_depth_ratio=border_depth_ratio,
@@ -1314,6 +1634,19 @@ def run_tail_sensitivity_diagnostic(
         warns.append(msg)
         if emit_warning:
             warnings.warn(msg, stacklevel=2)
+    if sampling == "stratified":
+        _unmet = [r for r, ok in stratified_sampling["quota_met"].items() if not ok]
+        if _unmet:
+            msg = (
+                "STRATIFIED QUOTA UNMET for regime(s) " + ", ".join(_unmet) + ": drew "
+                f"{stratified_sampling['n_draws_total']} poses (cap max_draws="
+                f"{stratified_max_draws}) and still did not reach min_per_regime="
+                f"{min_per_regime}. Either the regime is (near-)unreachable in this "
+                "world or max_draws is too low. That rare-regime tail is STILL "
+                "under-powered -- do not read it as if the quota were met.")
+            warns.append(msg)
+            if emit_warning:
+                warnings.warn(msg, stacklevel=2)
     for flag in tail_dominance_flags:
         warns.append(_tail_dominance_warning(flag))
 
@@ -1386,6 +1719,26 @@ def run_tail_sensitivity_diagnostic(
             "dx_floor": float(dx_floor),
             "n_dropped_degenerate": {k: int(v) for k, v in n_dropped.items()},
         },
+        "sampling": {
+            "mode": sampling,
+            "n_poses_effective": int(len(base_poses)),
+            "min_per_regime": int(min_per_regime) if sampling == "stratified" else None,
+            "natural_sample_size": (int(natural_sample_size)
+                                    if sampling == "stratified" else None),
+            "stratify_regimes": (list(STRATIFY_REGIMES)
+                                 if sampling == "stratified" else None),
+            "max_draws": (int(stratified_max_draws)
+                          if sampling == "stratified" else None),
+            "min_per_regime_status": ("SAMPLING knob (search power) -- NOT an H1 "
+                                      "threshold and NOT a freeze decision."),
+            "note": (
+                "uniform: poses drawn uniformly, so the sample IS the natural regime "
+                "distribution (natural_proportions left empty). stratified: rare "
+                "refined regimes topped up to min_per_regime so near_object et al. are "
+                "measured with power -- SEARCH only, the geometric classifier is "
+                "unchanged. Natural proportions are recorded SEPARATELY so an "
+                "over-sampled regime is never read as one that dominates experience."),
+        },
         "sensor": {"fov_deg": sensor.fov_deg, "n_rays": sensor.n_rays,
                    "max_range": sensor.max_range},
         "renderer": {"height": renderer.height, "width": renderer.width,
@@ -1414,6 +1767,9 @@ def run_tail_sensitivity_diagnostic(
         h1_border_comparison=h1_border_comparison,
         tail_dominance_flags=tail_dominance_flags,
         high_sensitivity_poses=high_sensitivity_poses,
+        sampling=sampling,
+        natural_proportions=natural_proportions,
+        stratified_sampling=stratified_sampling,
         samples=samples,
         samples_refined=samples_refined,
         samples_by_transition=samples_by_transition,
@@ -1464,6 +1820,11 @@ class MultiSeedTailResult:
     h1_border_comparison: Dict                   # pooled, 3 regimes
     tail_dominance_flags: List[Dict]
     high_sensitivity_poses: Dict                 # pooled, each record carries "seed"
+    sampling: str = "uniform"                    # "uniform" | "stratified"
+    natural_proportions: Dict = field(default_factory=dict)          # pooled (counts summed)
+    per_seed_natural_proportions: Dict = field(default_factory=dict)  # str(seed) -> dict
+    stratified_sampling: Dict = field(default_factory=dict)          # pooled counts/quota
+    per_seed_stratified_sampling: Dict = field(default_factory=dict)  # str(seed) -> dict
     per_seed_results: List = field(default_factory=list, repr=False)     # in-memory
     samples: Dict = field(default_factory=dict, repr=False)              # in-memory
     samples_refined: Dict = field(default_factory=dict, repr=False)      # in-memory
@@ -1492,6 +1853,11 @@ class MultiSeedTailResult:
             "h1_border_comparison": self.h1_border_comparison,
             "tail_dominance_flags": self.tail_dominance_flags,
             "high_sensitivity_poses": self.high_sensitivity_poses,
+            "sampling": self.sampling,
+            "natural_proportions": self.natural_proportions,
+            "per_seed_natural_proportions": self.per_seed_natural_proportions,
+            "stratified_sampling": self.stratified_sampling,
+            "per_seed_stratified_sampling": self.per_seed_stratified_sampling,
             # NOTE: in-memory `samples*` / `per_seed_results` deliberately omitted.
         }
 
@@ -1594,6 +1960,67 @@ def run_tail_sensitivity_multiseed(
                                    p["heading"], p["eps"], p["seed"]))
         high_sensitivity_poses[denom] = merged[:n_top_poses]
 
+    # --- sampling: mode, per-seed + pooled natural proportions / stratified counts ---
+    sampling = per_seed[0].sampling
+    per_seed_natural_proportions = {str(sd): r.natural_proportions
+                                    for sd, r in zip(seeds, per_seed)}
+    per_seed_stratified_sampling = {str(sd): r.stratified_sampling
+                                    for sd, r in zip(seeds, per_seed)}
+    natural_proportions: Dict = {}
+    stratified_sampling: Dict = {}
+    if sampling == "stratified":
+        # Pool the natural-proportion draws by SUMMING counts across seeds, then
+        # recomputing proportions from the pooled counts (a bigger, more precise
+        # uniform sample). Each seed's draw is independent, so the sum is unbiased.
+        nat_total = sum(r.natural_proportions.get("n", 0) for r in per_seed)
+        base_counts = {rg: sum(r.natural_proportions.get("counts", {}).get(rg, 0)
+                               for r in per_seed) for rg in REGIMES}
+        refined_counts = {rg: sum(r.natural_proportions.get("counts_refined", {}).get(rg, 0)
+                                  for r in per_seed) for rg in REGIMES_REFINED}
+        natural_proportions = {
+            "n": int(nat_total),
+            "seeds": seeds,
+            "counts": base_counts,
+            "counts_refined": refined_counts,
+            "proportions": {rg: (base_counts[rg] / nat_total if nat_total else float("nan"))
+                            for rg in REGIMES},
+            "proportions_refined": {rg: (refined_counts[rg] / nat_total if nat_total
+                                         else float("nan")) for rg in REGIMES_REFINED},
+            "note": ("Pooled natural regime frequencies under UNIFORM sampling (counts "
+                     "summed across seeds). CONTEXT for the stratified sample -- the "
+                     "fraction of space each regime occupies under normal motion; never "
+                     "conflate with the deliberately over-sampled stratified counts."),
+        }
+        # Pool the stratified sample counts across seeds; quota is met pooled iff met in
+        # EVERY seed (each seed fills to min_per_regime independently).
+        strat_min = per_seed[0].stratified_sampling.get("min_per_regime")
+        pooled_strat_refined = {
+            rg: sum(r.stratified_sampling.get("stratified_counts_refined", {}).get(rg, 0)
+                    for r in per_seed) for rg in REGIMES_REFINED}
+        pooled_strat_base = {
+            rg: sum(r.stratified_sampling.get("stratified_counts_base", {}).get(rg, 0)
+                    for r in per_seed) for rg in REGIMES}
+        quota_met_all = {
+            rg: all(r.stratified_sampling.get("quota_met", {}).get(rg, False)
+                    for r in per_seed)
+            for rg in per_seed[0].stratified_sampling.get("quota_met", {})}
+        stratified_sampling = {
+            "min_per_regime": strat_min,
+            "stratify_regimes": list(STRATIFY_REGIMES),
+            "stratified_counts_refined": pooled_strat_refined,
+            "stratified_counts_base": pooled_strat_base,
+            "quota_met_all_seeds": quota_met_all,
+            "n_poses_total": int(sum(len(r.pose_regimes) for r in per_seed)),
+            "n_extra_total": int(sum(r.stratified_sampling.get("n_extra", 0)
+                                     for r in per_seed)),
+            "n_draws_total": int(sum(r.stratified_sampling.get("n_draws_total", 0)
+                                     for r in per_seed)),
+            "note": ("Stratified counts POOLED across seeds (adequate N per regime) vs "
+                     "the SEPARATE pooled natural_proportions (uniform frequencies). "
+                     "Report near_object's tail off these counts and its share of space "
+                     "off natural_proportions -- the two answer different questions."),
+        }
+
     # --- config: reuse the per-seed config, swap seed -> seeds ---
     config = dict(per_seed[0].config)
     config.pop("seed", None)
@@ -1607,6 +2034,15 @@ def run_tail_sensitivity_multiseed(
     # --- warnings: the (single) honesty warning + pooled tail-dominance warnings ---
     is_ref = per_seed[0].is_reference_geometry
     warns = [w for w in per_seed[0].warnings if "NON-REFERENCE ENCODER" in w]
+    if sampling == "stratified":
+        _unmet = [rg for rg, ok in
+                  stratified_sampling.get("quota_met_all_seeds", {}).items() if not ok]
+        if _unmet:
+            warns.append(
+                "STRATIFIED QUOTA UNMET in >=1 seed for regime(s) " + ", ".join(_unmet) +
+                f": min_per_regime={stratified_sampling.get('min_per_regime')} not "
+                "reached everywhere (regime (near-)unreachable or max_draws too low). "
+                "That rare-regime tail is STILL under-powered -- do not over-read it.")
     for flag in tail_dominance_flags:
         warns.append(_tail_dominance_warning(flag))
 
@@ -1631,6 +2067,11 @@ def run_tail_sensitivity_multiseed(
         h1_border_comparison=h1_border_comparison,
         tail_dominance_flags=tail_dominance_flags,
         high_sensitivity_poses=high_sensitivity_poses,
+        sampling=sampling,
+        natural_proportions=natural_proportions,
+        per_seed_natural_proportions=per_seed_natural_proportions,
+        stratified_sampling=stratified_sampling,
+        per_seed_stratified_sampling=per_seed_stratified_sampling,
         per_seed_results=per_seed,
         samples=pooled_samples,
         samples_refined=pooled_refined,
@@ -1765,6 +2206,11 @@ __all__ = [
     "TransitionLabels", "compute_transition_labels",
     "nearest_surface_type", "refine_pose_regime",
     "MultiSeedTailResult", "run_tail_sensitivity_multiseed",
+    # Stratified sampling (search only; classifier untouched) + natural proportions.
+    "SAMPLING_MODES", "STRATIFY_REGIMES", "DEFAULT_MIN_PER_REGIME",
+    "DEFAULT_NATURAL_SAMPLE_SIZE", "DEFAULT_STRATIFIED_MAX_DRAWS",
+    "StratifiedSampleResult", "sample_base_poses_stratified",
+    "natural_regime_proportions",
 ]
 
 
