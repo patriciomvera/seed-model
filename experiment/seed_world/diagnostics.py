@@ -245,6 +245,21 @@ DECISION_RULE_REF_REGIME: str = "interior"      # the reference (smooth) regime
 DECISION_RULE_STAT: str = "p99"                 # tail statistic the rule reads
 DEFAULT_DR_MIN_RATIO_FACTOR: float = 1.5        # (a) high p99 >= factor x ref p99
 
+# Resolution-control experiment: is the robust near_object x rotation signal REAL
+# encoder geometry, or an artifact of 64 rays sampling a localized object coarsely?
+# Confirmatory blinding of the ESTABLISHED signal -- pre-committed, mechanically
+# evaluated, NOT a preregistration amendment (see PROTOCOL.md). Three sensor conditions
+# over the SAME EXACT base poses (identical coords+headings -- the load-bearing control):
+#   100deg_64rays  -- current config (~1.56 deg/ray)
+#   180deg_64rays  -- wider FOV, coarser (~2.81 deg/ray): changes BOTH fov and resolution
+#   180deg_115rays -- wider FOV, resolution MATCHED to 100/64 (~1.56 deg/ray): isolates FOV
+RC_CONDITION_REFERENCE: str = "100deg_64rays"     # the current config
+RC_CONDITION_WIDE_COARSE: str = "180deg_64rays"   # wider FOV, coarser
+RC_CONDITION_WIDE_MATCHED: str = "180deg_115rays"  # wider FOV, resolution matched
+RC_DECISIVE_CONDITION: str = RC_CONDITION_WIDE_MATCHED  # the resolution-matched test
+DEFAULT_RC_MIN_RATIO: float = 2.0     # (survives) near_object/interior p99 >= this AND
+RC_NULL_RATIO: float = 1.0            # its bootstrap CI EXCLUDES this. [decision param]
+
 
 # ---------------------------------------------------------------------------
 # Small, dependency-free statistics (honest and simple).
@@ -1574,6 +1589,188 @@ def evaluate_decision_rule(per_seed_samples_refined, pooled_tail_cis, *,
     }
 
 
+# ===========================================================================
+# RESOLUTION-CONTROL EXPERIMENT -- blind the near_object x rotation signal against a
+# coarse-angular-sampling artifact.
+#
+# Build the near_object base pose set ONCE (stratified, reference sensor), then measure
+# sensitivity over those SAME EXACT poses under several sensor configs. The pose SET and
+# its regime LABELS are fixed from the reference sensor -- downstream conditions do NOT
+# re-sample and do NOT re-classify -- so the ONLY variable across conditions is the
+# sensor. (near_object is rare, ~8% of space, so non-identical pose sets would give
+# non-comparable near_object samples; identity is load-bearing.)
+# ===========================================================================
+
+def build_stratified_pose_set(world: World, *, seeds=DEFAULT_SEEDS,
+                              n_base_poses: int = DEFAULT_N_BASE_POSES,
+                              min_per_regime: int = DEFAULT_MIN_PER_REGIME,
+                              sensor: Sensor = DEFAULT_SENSOR,
+                              wall_margin: float = DEFAULT_WALL_MARGIN,
+                              translation_eps: Optional[np.ndarray] = None,
+                              near_surface_frac: float = DEFAULT_NEAR_SURFACE_FRAC,
+                              border_depth_ratio: float = DEFAULT_BORDER_DEPTH_RATIO,
+                              occlusion_eps: float = DEFAULT_OCCLUSION_EPS,
+                              stratify_regimes=STRATIFY_REGIMES,
+                              stratified_max_draws: int = DEFAULT_STRATIFIED_MAX_DRAWS) -> Dict:
+    """Build a POOLED stratified pose set ONCE, with its REFERENCE regime labels.
+
+    Draws stratified poses per seed (classified with ``sensor`` -- the reference config)
+    and pools them across seeds. Returns the poses plus their base/refined regime labels
+    and provenance. The intended use is the resolution-control experiment: fix the pose
+    set HERE, then feed the SAME poses+labels to :func:`run_tail_sensitivity_diagnostic`
+    (via ``base_poses`` / ``base_pose_regimes``) under several sensor configs, so the
+    only thing that varies across conditions is the sensor.
+
+    ``margin`` is computed exactly as :func:`run_tail_sensitivity_diagnostic` computes
+    its sampling margin (from the world-derived translation eps), so a full-eps
+    perturbation stays in bounds under all conditions. Fully reproducible from ``seeds``.
+    """
+    if translation_eps is None:
+        t_max = DEFAULT_TRANSLATION_FRAC * min(world.width, world.height)
+        translation_eps = np.linspace(t_max / DEFAULT_N_EPS, t_max, DEFAULT_N_EPS)
+    else:
+        translation_eps = np.asarray(translation_eps, dtype=float)
+    margin = wall_margin + (float(np.max(translation_eps)) if translation_eps.size else 0.0)
+    band = near_surface_frac * math.hypot(world.width, world.height)
+    walls_only = _walls_only(world)
+
+    poses: List[Agent] = []
+    base_regimes: List[str] = []
+    refined_regimes: List[str] = []
+    per_seed_counts: Dict = {}
+    for sd in seeds:
+        r = sample_base_poses_stratified(
+            world, n_base_poses, min_per_regime, margin, seed=int(sd), sensor=sensor,
+            near_surface_band=band, border_depth_ratio=border_depth_ratio,
+            occlusion_eps=occlusion_eps, walls_only_world=walls_only,
+            stratify_regimes=stratify_regimes, max_draws=stratified_max_draws)
+        poses += r.poses
+        base_regimes += r.base_regimes
+        refined_regimes += r.refined_regimes
+        per_seed_counts[str(int(sd))] = r.stratified_counts
+    return {
+        "poses": poses,
+        "base_regimes": base_regimes,
+        "refined_regimes": refined_regimes,
+        "poses_xyh": [[float(a.x), float(a.y), float(a.heading)] for a in poses],
+        "margin": float(margin),
+        "reference_sensor": {"fov_deg": sensor.fov_deg, "n_rays": sensor.n_rays,
+                             "max_range": sensor.max_range},
+        "near_surface_band": float(band),
+        "seeds": [int(s) for s in seeds],
+        "n_poses": len(poses),
+        "per_seed_stratified_counts": per_seed_counts,
+        "regime_counts_refined": {rg: refined_regimes.count(rg) for rg in REGIMES_REFINED},
+        "note": ("Reference pose set for the resolution-control experiment: labels are "
+                 "from the REFERENCE sensor and are NOT recomputed per condition; the "
+                 "SAME poses are measured under every sensor config, so the only variable "
+                 "is the sensor."),
+    }
+
+
+def resolution_control_criteria(*, decisive_condition: str = RC_DECISIVE_CONDITION,
+                                high_regime: str = DECISION_RULE_HIGH_REGIME,
+                                ref_regime: str = DECISION_RULE_REF_REGIME,
+                                axis: str = DECISION_RULE_AXIS,
+                                denom: str = DEFAULT_PRIMARY_DENOMINATOR,
+                                stat: str = DECISION_RULE_STAT,
+                                min_ratio: float = DEFAULT_RC_MIN_RATIO,
+                                null_ratio: float = RC_NULL_RATIO,
+                                ci_level: float = DEFAULT_CI_LEVEL,
+                                n_resamples: int = DEFAULT_N_RESAMPLES) -> Dict:
+    """The PRE-COMMITTED resolution-control criterion (stamped before interpretation)."""
+    return {
+        "decisive_condition": decisive_condition,
+        "high_regime": high_regime, "ref_regime": ref_regime, "axis": axis,
+        "denominator": denom, "statistic": stat,
+        "min_ratio": float(min_ratio), "null_ratio": float(null_ratio),
+        "ci_level": float(ci_level), "n_resamples": int(n_resamples),
+        "survives_if": (f"in the resolution-matched {decisive_condition} condition, the "
+                        f"{high_regime}/{ref_regime} {axis} {stat} ratio ({denom}) is "
+                        f">= {min_ratio} AND its bootstrap CI EXCLUDES {null_ratio}"),
+        "collapses_if": (f"that ratio < {min_ratio} OR its CI overlaps {null_ratio} "
+                         "(the effect was an angular-sampling artifact)"),
+        "predicted_signature": (
+            f"real geometry: the ratio in {decisive_condition} stays comparable to "
+            f"{RC_CONDITION_REFERENCE} (resolution matched, effect persists). Artifact: "
+            f"the ratio drops sharply specifically in {decisive_condition}. The "
+            f"{RC_CONDITION_WIDE_COARSE}-vs-{decisive_condition} contrast isolates "
+            "resolution from FOV."),
+        "commitment_note": (
+            "PRE-COMMITTED before interpreting the run (Odysseus at the mast). "
+            "CONFIRMATORY of the established near_object x rotation signal; governs "
+            "reading this EXPLORATORY substrate check ONLY -- NOT a preregistration "
+            "amendment, and it touches nothing frozen."),
+    }
+
+
+def evaluate_resolution_control(per_condition_ratio_ci: Dict, *,
+                                decisive_condition: str = RC_DECISIVE_CONDITION,
+                                min_ratio: float = DEFAULT_RC_MIN_RATIO,
+                                null_ratio: float = RC_NULL_RATIO,
+                                high_regime: str = DECISION_RULE_HIGH_REGIME,
+                                ref_regime: str = DECISION_RULE_REF_REGIME,
+                                axis: str = DECISION_RULE_AXIS,
+                                denom: str = DEFAULT_PRIMARY_DENOMINATOR,
+                                stat: str = DECISION_RULE_STAT,
+                                ci_level: float = DEFAULT_CI_LEVEL,
+                                n_resamples: int = DEFAULT_N_RESAMPLES) -> Dict:
+    """Evaluate the resolution-control rule MECHANICALLY from the per-condition ratio CIs.
+
+    ``per_condition_ratio_ci`` maps each condition name -> the ``{ratio, lo, hi}`` dict
+    for the ``high/ref`` tail ratio (as produced by :func:`build_regime_ratio_cis`, key
+    ``f"{high}_over_{ref}"``). The verdict reads ONLY the ``decisive_condition``
+    (resolution-matched); the other conditions are reported for the full picture.
+
+    ``effect_survives`` is ``"true"`` (ratio >= ``min_ratio`` AND CI excludes
+    ``null_ratio``), ``"false"`` (ratio < ``min_ratio`` OR CI overlaps ``null_ratio``),
+    or ``"inconclusive"`` (the decisive ratio/CI could not be evaluated -- empty bin).
+    """
+    dec = per_condition_ratio_ci.get(decisive_condition, {}) or {}
+    ratio = dec.get("ratio", float("nan"))
+    lo = dec.get("lo", float("nan"))
+    hi = dec.get("hi", float("nan"))
+    ci_excludes_null = _intervals_overlap(lo, hi, null_ratio, null_ratio)
+    if ci_excludes_null is not None:
+        ci_excludes_null = not ci_excludes_null   # overlap(interval, point) => contains
+    if not (math.isfinite(ratio) and ci_excludes_null is not None):
+        effect_survives = "inconclusive"
+    elif ratio >= min_ratio and ci_excludes_null:
+        effect_survives = "true"
+    else:
+        effect_survives = "false"
+
+    verdict_note = {
+        "true": (f"REAL GEOMETRY: the {high_regime}/{ref_regime} {axis} {stat} ratio "
+                 f"survives resolution matching ({decisive_condition}) at >= {min_ratio} "
+                 f"with a CI excluding {null_ratio}. The signal is not an artifact of "
+                 "coarse angular sampling; proceed to build the predictor."),
+        "false": (f"ARTIFACT: the ratio collapses in the resolution-matched "
+                  f"{decisive_condition} condition (< {min_ratio} or CI overlaps "
+                  f"{null_ratio}). The near_object x rotation tail is best read as coarse "
+                  "angular sampling of a localized object, not encoder geometry."),
+        "inconclusive": (f"INCONCLUSIVE: the {decisive_condition} ratio/CI could not be "
+                         "evaluated (empty/too-few near_object or interior bin). Increase "
+                         "stratification before reading the verdict."),
+    }[effect_survives]
+
+    return {
+        "criteria": resolution_control_criteria(
+            decisive_condition=decisive_condition, high_regime=high_regime,
+            ref_regime=ref_regime, axis=axis, denom=denom, stat=stat,
+            min_ratio=min_ratio, null_ratio=null_ratio, ci_level=ci_level,
+            n_resamples=n_resamples),
+        "evaluation": {
+            "decisive_condition": decisive_condition,
+            "decisive_ratio": ratio, "decisive_ci": [lo, hi],
+            "ci_excludes_null": ci_excludes_null,
+            "per_condition_ratio_ci": per_condition_ratio_ci,
+            "effect_survives": effect_survives,
+            "verdict_note": verdict_note,
+        },
+    }
+
+
 # --- generic tree summarize / merge (reused by both single- and multi-seed) --
 
 def _summarize_tree(tree, percentiles=DEFAULT_TAIL_PERCENTILES,
@@ -1710,11 +1907,12 @@ class TailDiagnosticResult:
     h1_border_comparison: Dict                  # axis -> denom -> {tail comparison} (3 regimes)
     tail_dominance_flags: List[Dict]
     high_sensitivity_poses: Dict                # denom -> [pose records, sorted desc]
-    sampling: str = "uniform"                   # "uniform" | "stratified"
-    natural_proportions: Dict = field(default_factory=dict)   # {} in uniform mode
-    stratified_sampling: Dict = field(default_factory=dict)   # {} in uniform mode
+    sampling: str = "uniform"                   # "uniform" | "stratified" | "provided"
+    natural_proportions: Dict = field(default_factory=dict)   # {} unless stratified
+    stratified_sampling: Dict = field(default_factory=dict)   # {} unless stratified
     tail_cis: Dict = field(default_factory=dict)              # bootstrap CIs (refined)
     regime_ratio_cis: Dict = field(default_factory=dict)      # near_object-vs-* ratio CIs
+    base_poses_xyh: List = field(default_factory=list)        # [[x,y,heading], ...] used
     samples: Dict = field(default_factory=dict, repr=False)              # in-memory only
     samples_refined: Dict = field(default_factory=dict, repr=False)      # in-memory only
     samples_by_transition: Dict = field(default_factory=dict, repr=False)  # in-memory only
@@ -1744,6 +1942,7 @@ class TailDiagnosticResult:
             "stratified_sampling": self.stratified_sampling,
             "tail_cis": self.tail_cis,
             "regime_ratio_cis": self.regime_ratio_cis,
+            "base_poses_xyh": self.base_poses_xyh,
             # NOTE: `samples*` deliberately omitted (in-memory only; see class doc).
         }
 
@@ -1785,6 +1984,9 @@ def run_tail_sensitivity_diagnostic(
     bootstrap_seed: int = DEFAULT_BOOTSTRAP_SEED,
     ci_percentiles=(95.0, 99.0),
     min_bootstrap_n: int = DEFAULT_MIN_BOOTSTRAP_N,
+    base_poses: Optional[List[Agent]] = None,
+    base_pose_regimes: Optional[List[str]] = None,
+    base_pose_regimes_refined: Optional[List[str]] = None,
     emit_warning: bool = True,
 ) -> TailDiagnosticResult:
     """Local-sensitivity distribution stratified TWO WAYS -- the H1-border probe.
@@ -1833,6 +2035,13 @@ def run_tail_sensitivity_diagnostic(
     IS the natural distribution there). This DIAGNOSES rare regimes with power; it
     changes no H1 definition.
 
+    PROVIDED POSES (``base_poses``, optional). When given, sampling is skipped and these
+    exact poses are used (``sampling`` becomes ``"provided"``); supplying
+    ``base_pose_regimes`` / ``base_pose_regimes_refined`` also skips classification so the
+    FIXED reference labels are kept. This lets the SAME exact poses be measured under
+    several sensor configs (the resolution-control experiment): the only variable across
+    conditions is the sensor. The poses actually used are recorded in ``base_poses_xyh``.
+
     If ``encoder.is_reference_geometry`` is False a prominent warning fires and is
     stored: against the stub (a linear projection) the tail is meaningless for H1;
     this run is a SELF-TEST OF THE TOOL only.
@@ -1842,6 +2051,10 @@ def run_tail_sensitivity_diagnostic(
                          f"{SENSITIVITY_DENOMINATORS}, got {primary_denominator!r}")
     if sampling not in SAMPLING_MODES:
         raise ValueError(f"sampling must be one of {SAMPLING_MODES}, got {sampling!r}")
+    if base_poses is None and (base_pose_regimes is not None
+                               or base_pose_regimes_refined is not None):
+        raise ValueError("base_pose_regimes / base_pose_regimes_refined require "
+                         "base_poses to be provided too.")
     if renderer is None:
         renderer = HorizonRenderer(render_range=math.hypot(world.width, world.height))
 
@@ -1864,15 +2077,25 @@ def run_tail_sensitivity_diagnostic(
     near_surface_band = near_surface_frac * scale
     walls_only_world = _walls_only(world)
 
-    # --- draw base poses: uniform (default) or stratified (opt-in) ---------------
+    # --- draw base poses: provided (injected) | uniform (default) | stratified -----
     # Stratified sampling changes ONLY which poses are drawn; every pose below is then
     # classified by the SAME classifier used in uniform mode (the lines that follow are
-    # identical for both modes -- the anti-contamination guarantee).
+    # identical for both modes -- the anti-contamination guarantee). PROVIDED poses skip
+    # sampling entirely: the caller supplies the exact poses (and optionally their fixed
+    # reference regime labels) so the SAME poses can be measured under several sensor
+    # configs -- the load-bearing control of the resolution-control experiment.
     natural_proportions: Dict = {}
     stratified_sampling: Dict = {}
-    if sampling == "uniform":
+    if base_poses is not None:
+        base_poses = list(base_poses)
+        if not base_poses:
+            raise ValueError("base_poses, if given, must be non-empty.")
+        sampling_mode = "provided"
+    elif sampling == "uniform":
         base_poses = sample_base_poses(world, n_base_poses, sampling_margin, seed=seed)
+        sampling_mode = "uniform"
     else:  # "stratified" -- validated above
+        sampling_mode = "stratified"
         # Two independent, fully-reproducible RNG streams from the single `seed`: one
         # for the stratified search, one for the separate natural-proportion draw.
         _ss = np.random.SeedSequence(seed)
@@ -1905,21 +2128,34 @@ def run_tail_sensitivity_diagnostic(
                      "share of space off natural_proportions -- never conflate them."),
         }
 
-    pose_regimes = [
-        classify_pose_regime(world, a, sensor, near_surface_band=near_surface_band,
-                             border_depth_ratio=border_depth_ratio,
-                             occlusion_eps=occlusion_eps,
-                             walls_only_world=walls_only_world)
-        for a in base_poses
-    ]
+    # Regime labels: classify from geometry, OR use the caller's FIXED reference labels
+    # (resolution-control: the labels come from the reference sensor and are NOT
+    # recomputed per condition, so near_object membership is identical across conditions).
+    if base_pose_regimes is not None:
+        if len(base_pose_regimes) != len(base_poses):
+            raise ValueError("base_pose_regimes must match base_poses in length.")
+        pose_regimes = list(base_pose_regimes)
+    else:
+        pose_regimes = [
+            classify_pose_regime(world, a, sensor, near_surface_band=near_surface_band,
+                                 border_depth_ratio=border_depth_ratio,
+                                 occlusion_eps=occlusion_eps,
+                                 walls_only_world=walls_only_world)
+            for a in base_poses
+        ]
     regime_counts = {r: int(pose_regimes.count(r)) for r in REGIMES}
 
     # ADDED DIMENSION 2: near_surface -> near_wall|near_object (classifier untouched).
-    pose_regimes_refined = [
-        refine_pose_regime(rg, world, a, sensor, occlusion_eps=occlusion_eps,
-                           walls_only_world=walls_only_world)
-        for rg, a in zip(pose_regimes, base_poses)
-    ]
+    if base_pose_regimes_refined is not None:
+        if len(base_pose_regimes_refined) != len(base_poses):
+            raise ValueError("base_pose_regimes_refined must match base_poses in length.")
+        pose_regimes_refined = list(base_pose_regimes_refined)
+    else:
+        pose_regimes_refined = [
+            refine_pose_regime(rg, world, a, sensor, occlusion_eps=occlusion_eps,
+                               walls_only_world=walls_only_world)
+            for rg, a in zip(pose_regimes, base_poses)
+        ]
     regime_counts_refined = {r: int(pose_regimes_refined.count(r))
                              for r in REGIMES_REFINED}
 
@@ -2071,7 +2307,7 @@ def run_tail_sensitivity_diagnostic(
         warns.append(msg)
         if emit_warning:
             warnings.warn(msg, stacklevel=2)
-    if sampling == "stratified":
+    if sampling_mode == "stratified":
         _unmet = [r for r, ok in stratified_sampling["quota_met"].items() if not ok]
         if _unmet:
             msg = (
@@ -2157,15 +2393,21 @@ def run_tail_sensitivity_diagnostic(
             "n_dropped_degenerate": {k: int(v) for k, v in n_dropped.items()},
         },
         "sampling": {
-            "mode": sampling,
+            "mode": sampling_mode,
             "n_poses_effective": int(len(base_poses)),
-            "min_per_regime": int(min_per_regime) if sampling == "stratified" else None,
+            "min_per_regime": int(min_per_regime) if sampling_mode == "stratified" else None,
             "natural_sample_size": (int(natural_sample_size)
-                                    if sampling == "stratified" else None),
+                                    if sampling_mode == "stratified" else None),
             "stratify_regimes": (list(STRATIFY_REGIMES)
-                                 if sampling == "stratified" else None),
+                                 if sampling_mode == "stratified" else None),
             "max_draws": (int(stratified_max_draws)
-                          if sampling == "stratified" else None),
+                          if sampling_mode == "stratified" else None),
+            "provided_poses_note": (
+                "mode='provided': base poses (and optionally fixed reference regime "
+                "labels) were injected by the caller and NOT re-sampled/re-classified -- "
+                "so the SAME exact poses can be measured under several sensor configs "
+                "(the resolution-control experiment's load-bearing control)."
+                if sampling_mode == "provided" else None),
             "min_per_regime_status": ("SAMPLING knob (search power) -- NOT an H1 "
                                       "threshold and NOT a freeze decision."),
             "note": (
@@ -2219,11 +2461,12 @@ def run_tail_sensitivity_diagnostic(
         h1_border_comparison=h1_border_comparison,
         tail_dominance_flags=tail_dominance_flags,
         high_sensitivity_poses=high_sensitivity_poses,
-        sampling=sampling,
+        sampling=sampling_mode,
         natural_proportions=natural_proportions,
         stratified_sampling=stratified_sampling,
         tail_cis=tail_cis,
         regime_ratio_cis=regime_ratio_cis,
+        base_poses_xyh=[[float(a.x), float(a.y), float(a.heading)] for a in base_poses],
         samples=samples,
         samples_refined=samples_refined,
         samples_by_transition=samples_by_transition,
@@ -2712,6 +2955,11 @@ __all__ = [
     "decision_rule_criteria", "evaluate_decision_rule",
     # Type-split enters/leaves transition labels.
     "ENTERS_LEAVES_BY_TYPE",
+    # Resolution-control experiment (confirmatory blinding of near_object x rotation).
+    "RC_CONDITION_REFERENCE", "RC_CONDITION_WIDE_COARSE", "RC_CONDITION_WIDE_MATCHED",
+    "RC_DECISIVE_CONDITION", "DEFAULT_RC_MIN_RATIO", "RC_NULL_RATIO",
+    "build_stratified_pose_set", "resolution_control_criteria",
+    "evaluate_resolution_control",
 ]
 
 

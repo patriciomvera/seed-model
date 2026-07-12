@@ -210,3 +210,43 @@ JSON carries both the criteria and the evaluated verdict) and is recorded here a
 — the discipline of deciding what a number will mean before seeing it — exactly the counter
 to the "once data is seen, the mind finds a way" failure that `PREREGISTRATION.md` §0 names.
 The `[SPECIFY BEFORE FREEZE]` H1 thresholds remain untouched and unset.
+
+---
+
+## 2026-07-11 — Blinding the near_object×rotation signal against a sampling artifact (resolution control)
+
+*(Confirmatory follow-up to the entry above, same discipline: a pre-committed rule for an
+**exploratory** substrate check, **not** a `PREREGISTRATION.md` amendment.)*
+
+The full stratified run established — pre-committed and robust — that `near_object × rotation`
+tail sensitivity exceeds interior by **3.17×** (input_image, CI [2.52, 4.13]) and specifically
+**not** near_wall, so it is object-specific rather than generic proximity. Before building the
+predictor on top of it, we blind it against one reviewer objection: **is the effect real
+encoder geometry, or an artifact of 64 rays sampling a localized object coarsely?**
+
+**Design (the load-bearing control).** Build the near_object base pose set **once** (stratified,
+`min_per_regime=50`, seeds 0–2), then measure DINOv2 sensitivity over **those same exact poses**
+— identical coordinates and headings — under three sensor configs. near_object is rare (~8% of
+space), so non-identical pose sets would give non-comparable near_object samples; the pose set
+and its regime **labels are fixed from the reference sensor and never recomputed per condition**
+(`diagnostics.build_stratified_pose_set` + the `base_poses` injection into
+`run_tail_sensitivity_diagnostic`). The three conditions:
+
+- **100°/64 rays** — current config (~1.56°/ray).
+- **180°/64 rays** — wider FOV, coarser (~2.81°/ray): changes *both* FOV and resolution.
+- **180°/115 rays** — wider FOV, angular resolution **matched** to 100°/64 (~1.56°/ray):
+  isolates FOV while holding resolution. The 180°/64-vs-180°/115 contrast isolates resolution
+  from FOV.
+
+**The rule** (`diagnostics.resolution_control_criteria`, evaluated by
+`evaluate_resolution_control`; threshold set before the run):
+- **Survives** (real geometry) iff, in the resolution-matched **180°/115** condition, the
+  `near_object/interior` p99 ratio (rotation, input_image) is **≥ 2.0** *and* its bootstrap CI
+  **excludes 1.0**. Predicted signature: the ratio stays comparable to 100°/64.
+- **Collapses** (angular-sampling artifact) iff that ratio falls below 2.0 or its CI overlaps
+  1.0 — the signature would be a sharp drop *specifically* in the resolution-matched condition.
+- **Inconclusive** iff the decisive ratio/CI cannot be evaluated (empty bin).
+
+Same posture as always: this **confirms or refutes** an established exploratory signal before
+we invest in the predictor; it is not a preregistration claim, touches nothing frozen, and does
+not reformulate H1.
