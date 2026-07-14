@@ -167,7 +167,9 @@ seed-world-model/
     │   ├── perception.py     # horizon renderer + frozen-encoder interface (DINOv2 on Colab)
     │   ├── instinct.py       # preinstalled random-walk policy (the v0.1 null policy)
     │   ├── diagnostics.py    # substrate diagnostics (smoothness, regime tails, FOV×resolution) — COMPLETE
+    │   ├── confirmatory.py   # deterministic layout bank, action bins, eval-transition generator
     │   └── replay_log.py     # JSONL replay logging of experience
+    ├── manifests/            # committed layout_manifest.json + evaluation_transition_manifest.json
     ├── tests/                # unit + documentation-consistency tests
     └── colab/                # DINOv2 substrate-gate notebook (substrate phase; complete)
 ```
@@ -176,10 +178,19 @@ seed-world-model/
 verified on load to receive no gradients. Tweaking it would break the bridge to the
 predecessor work.
 
-> **Not yet in the tree (future work).** The action-conditioned **predictor / forward model**,
-> a **deterministic layout bank** (the ≥5 held-out test layouts required by PREREGISTRATION
-> §9.2), and the confirmatory **evaluation harness** (PSS / ADI / action-balancing) are the
-> next phase and are **not** implemented yet.
+**Confirmatory infrastructure (committed, pre-freeze).** A deterministic bank of **40** scene
+layouts (`layout_000` … `layout_039`), split **28 train / 6 validation / 6 test** (the integer
+realization of 70/15/15), with `DEMO_SCENE` **excluded** from every split. The continuous
+action is discretized into six fixed semantic bins — `left_slow`, `left_fast`, `straight_slow`,
+`straight_fast`, `right_slow`, `right_fast` — and a separate deterministic evaluation-transition
+generator produces 50 valid transitions per (regime × action-bin) cell (900 per validation/test
+layout). Random-walk **training** experience is kept separate from this stratified confirmatory
+**evaluation**. All of it is committed as `layout_manifest.json` and
+`evaluation_transition_manifest.json` (each with a content SHA-256).
+
+> **Not yet in the tree (future work).** The action-conditioned **predictor / forward model**
+> and the confirmatory **evaluation harness** (PSS / ADI / action-balancing computation) are the
+> next phase and are **not** implemented yet. No predictor is trained and no result is inspected.
 
 ---
 

@@ -303,3 +303,33 @@ yet be evaluated**, because the behavior that would justify "Seed Model" has not
 (no predictor yet, no agent-facing-a-world yet). Recorded here as a **committed direction to
 revisit at operational maturity**, with the reasoning preserved so the future decision arrives
 with its thinking already done.
+
+---
+
+## 2026-07-14 — Pre-freeze confirmatory infrastructure committed (not a freeze)
+
+*(Record of a concrete pre-freeze step, not a claim and not a result. It resolves the last
+infrastructure blocker that stood between the aligned preregistration and a later,
+human-approved freeze; it changes nothing frozen and interprets no predictor output.)*
+
+The confirmatory predictor needs held-apart worlds and a coverage-guaranteed evaluation
+before it can be trained and read honestly. That infrastructure now exists, deterministically
+and committed, with **no predictor built and no result inspected**:
+
+- a **40-layout** confirmatory scene bank (`layout_000`…`layout_039`), generated from fixed
+  seeds, split **28 train / 6 validation / 6 test** — the integer realization of the
+  registered 70/15/15 layout design (6 ≥ 5 test layouts). `DEMO_SCENE` is **excluded** from
+  every confirmatory split and stays debug/demo/substrate-diagnostic only. Persisted as
+  `layout_manifest.json` with a content SHA-256;
+- a pre-committed **six-bin** semantic discretization of the continuous `(turn, forward)`
+  action (fixed boundaries from the implemented ±20° / [0.2,0.6] support, never empirical
+  quantiles);
+- a separate **action-balanced evaluation-transition** generator that guarantees 50 valid
+  transitions per (geometric regime × action bin) cell for every validation/test layout
+  (900 per layout), persisted as `evaluation_transition_manifest.json` with a content SHA-256.
+
+Random-walk **training** experience stays separate from this stratified confirmatory
+**evaluation**; only the action-balanced estimate determines the registered H1 verdict. This
+is a *pre-freeze* step: `PREREGISTRATION.md` remains **NOT YET FROZEN**, and the freeze
+remains a later, minimal, human-approved commit (the discipline of `PREREGISTRATION.md` §0/§12,
+unchanged here).

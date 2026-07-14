@@ -309,13 +309,18 @@ Serialize the manifest and its **SHA-256** hash.
 
 Rationale: *generalization-quality design.*
 
-> **Blocker (current inventory).** The repository currently contains **one** committed scene
-> layout (`DEMO_SCENE`); there is no layout bank, manifest, or val/test layout assignment. A
-> 70/15/15 split with **≥ 5 test layouts** therefore **cannot** be satisfied yet
-> (`insufficient_layout_inventory`). This commitment is retained as written; the preregistration
-> is **not ready to freeze** until a separate task creates and commits a deterministic layout
-> bank with immutable IDs and generation seeds. That layout bank is **not** created in this
-> task.
+**Realized confirmatory layout bank (committed).** A deterministic bank of **40** confirmatory
+scene layouts (`layout_000` … `layout_039`) is generated from fixed committed seeds
+(`seed_world.confirmatory`) and split **28 train / 6 validation / 6 test** — the exact integer
+realization of 70/15/15, with 6 ≥ 5 test layouts. The split is a fixed-seed permutation over
+pre-predictor layout indices (no embedding / substrate / predictor input). `DEMO_SCENE` is
+**excluded** from every confirmatory split (it stays debug/demo/substrate-diagnostic only).
+Each layout is a 20×20 closed world with 3 central non-overlapping square/triangle objects, a
+valid spawn, and all three regimes reachable. The bank is persisted as
+**`layout_manifest.json`** (each layout: immutable ID, generation seed, canonical geometry,
+per-layout `geometry_sha256`, split, object inventory, validity + regime-reachability
+assertions) with a content **`layout_manifest_sha256`** (provenance excluded so regeneration
+reproduces the hash). This resolves the former `insufficient_layout_inventory` blocker.
 
 ### 9.3 Sensor and encoder
 
@@ -438,6 +443,28 @@ committed with the evaluation generator (alongside the layout manifest, §9.2) *
 opening**, and the evaluation generator must guarantee coverage of every action × regime
 cell. A missing action × regime cell makes the confirmatory aggregate **inadmissible** unless
 the preregistered evaluation generator guarantees coverage before test opening.
+
+**Committed six-bin action discretization.** The continuous action is discretized into exactly
+**six** fixed **semantic** action bins (`seed_world.confirmatory.classify_action_bin`; NOT
+empirical quantiles). Turn is split at ±5° into `left` (turn < −5°) / `straight` (−5° ≤ turn ≤
++5°) / `right` (turn > +5°), with the outer limits the implemented ±20° support; forward is
+split at 0.4 into `slow` (0.2 ≤ forward < 0.4) / `fast` (0.4 ≤ forward ≤ 0.6). The Cartesian
+product gives the six bins: **`left_slow`, `left_fast`, `straight_slow`, `straight_fast`,
+`right_slow`, `right_fast`**. Every valid action maps to exactly one bin; the boundaries are
+fixed from the implemented support (`instinct.py`), not from action frequencies.
+
+**Training vs confirmatory evaluation (kept separate).** Training experience remains generated
+by the existing **random-walk** process (`instinct.random_walk_action`) and is **not** replaced
+by stratified action sampling. A **separate deterministic confirmatory
+evaluation-transition generator** (`seed_world.confirmatory`) — with no predictor / DINOv2 /
+substrate-sensitivity dependency — produces, for every validation and test layout, **50** valid
+transitions per (regime × action-bin) cell = 3 × 6 × 50 = **900** transitions per layout
+(validation total 6 × 900 = 5,400; test total 6 × 900 = 5,400). Each transition records a
+source pose (frozen-classifier regime), an in-bin action, and the resulting pose under the
+existing world+collision semantics, with an immutable `transition_id`. These are persisted as
+**`evaluation_transition_manifest.json`** with a content **`evaluation_transition_manifest_sha256`**.
+The test manifest is committed but **must not** be evaluated by any predictor before the freeze
+commit authorizes final held-out evaluation.
 
 ### 9.11 Primary H1 contrasts
 
