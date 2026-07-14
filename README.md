@@ -168,10 +168,15 @@ seed-world-model/
     │   ├── instinct.py       # preinstalled random-walk policy (the v0.1 null policy)
     │   ├── diagnostics.py    # substrate diagnostics (smoothness, regime tails, FOV×resolution) — COMPLETE
     │   ├── confirmatory.py   # deterministic layout bank, action bins, eval-transition generator
+    │   ├── predictor.py      # ResidualActionForwardModel + metrics + mechanical H1 verdict
+    │   ├── predictor_config.py  # frozen config (mirrors PREREGISTRATION §6–§11)
+    │   ├── predictor_data.py    # random-walk train replay + eval-transition encoding
+    │   ├── train_predictor.py   # five-seed train + validation + artifacts (no test split)
+    │   ├── evaluate_predictor.py  # LOCKED final test-split evaluation (guards + verdict)
     │   └── replay_log.py     # JSONL replay logging of experience
     ├── manifests/            # committed layout_manifest.json + evaluation_transition_manifest.json
     ├── tests/                # unit + documentation-consistency tests
-    └── colab/                # DINOv2 substrate-gate notebook (substrate phase; complete)
+    └── colab/                # substrate-gate notebook + swm_v01_predictor.ipynb (train/val)
 ```
 
 **Layer 1 (the encoder) is a dependency, not a fork.** The frozen encoder is pinned and
@@ -188,9 +193,15 @@ layout). Random-walk **training** experience is kept separate from this stratifi
 **evaluation**. All of it is committed as `layout_manifest.json` and
 `evaluation_transition_manifest.json` (each with a content SHA-256).
 
-> **Not yet in the tree (future work).** The action-conditioned **predictor / forward model**
-> and the confirmatory **evaluation harness** (PSS / ADI / action-balancing computation) are the
-> next phase and are **not** implemented yet. No predictor is trained and no result is inspected.
+**Final predictor (implemented; freeze in place).** The one fixed action-conditioned
+`ResidualActionForwardModel` (current latent + continuous action → next latent, residual) and
+its full train / validation / control / locked-test pipeline are implemented (`predictor*.py`).
+The preregistration is **FROZEN**. Five-seed **training and validation** run on Colab against
+the frozen DINOv2-small encoder (`experiment/colab/swm_v01_predictor.ipynb`); the train-only
+`E_copy_floor` and all validation artifacts are produced there. The **test split stays locked**
+behind `python -m seed_world.evaluate_predictor … --split test
+--confirm-frozen-preregistration`, runnable only after human review — no predictor result is
+inspected here.
 
 ---
 

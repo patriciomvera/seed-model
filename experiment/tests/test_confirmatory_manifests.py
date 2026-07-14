@@ -347,12 +347,17 @@ def test_33_random_walk_training_distinct_from_confirmatory_evaluation():
     assert "50" in PREREG and "900" in PREREG
 
 
-def test_35_no_predictor_code_added():
-    # no predictor / forward-model / training module exists in the package.
+def test_35_predictor_present_and_test_split_locked():
+    # Superseded by the predictor-freeze phase: the final predictor IS now implemented, and
+    # the test-split evaluation is LOCKED behind an explicit confirmation flag.
     pkg = ROOT / "experiment" / "seed_world"
     names = {p.name for p in pkg.glob("*.py")}
-    for forbidden in ("predictor.py", "forward_model.py", "train.py", "model.py"):
-        assert forbidden not in names
+    for expected in ("predictor.py", "predictor_config.py", "predictor_data.py",
+                     "train_predictor.py", "evaluate_predictor.py"):
+        assert expected in names, f"missing predictor module {expected}"
+    evalsrc = (pkg / "evaluate_predictor.py").read_text(encoding="utf-8")
+    assert "--confirm-frozen-preregistration" in evalsrc
+    assert "TestLockError" in evalsrc
 
 
 def test_36_h1_thresholds_unchanged():

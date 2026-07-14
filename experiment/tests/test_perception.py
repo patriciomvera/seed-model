@@ -121,10 +121,23 @@ def test_no_hit_renders_faint():
 
 
 def test_render_layer_imports_no_torch():
-    """The render/stub path must not pull in torch (heavy ML dep stays out)."""
-    HorizonRenderer(render_range=R).render(make_percept(np.full(8, 5.0)))
-    StubEncoder().encode(np.zeros((16, 16), dtype=np.float32))
-    assert "torch" not in sys.modules
+    """The render/stub path must not pull in torch (heavy ML dep stays out).
+
+    Checked in a FRESH subprocess: the in-process ``sys.modules`` is polluted by other test
+    modules that legitimately use torch (the predictor), so isolation is required to assert
+    the property that actually matters — importing/using the render layer imports no torch.
+    """
+    import subprocess
+    code = (
+        "import sys, numpy as np\n"
+        "from seed_world.perception import HorizonRenderer, StubEncoder\n"
+        "from seed_world.world import Agent, World, perceive, Sensor\n"
+        "p = perceive(World(20, 20), Agent(5, 5, 0.0), Sensor())\n"
+        "HorizonRenderer(render_range=28.0).render(p)\n"
+        "StubEncoder().encode(np.zeros((16, 16), dtype=np.float32))\n"
+        "assert 'torch' not in sys.modules, 'render/stub path pulled in torch'\n"
+    )
+    subprocess.check_call([sys.executable, "-c", code])
 
 
 # --------------------------------------------------------------------------
