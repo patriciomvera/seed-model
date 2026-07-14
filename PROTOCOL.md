@@ -250,3 +250,56 @@ and its regime **labels are fixed from the reference sensor and never recomputed
 Same posture as always: this **confirms or refutes** an established exploratory signal before
 we invest in the predictor; it is not a preregistration claim, touches nothing frozen, and does
 not reformulate H1.
+
+---
+
+## 2026-07-11 — Center of gravity: interpretive capacity, not world-modeling as an end (and a deferred rename)
+
+*(Directional framing for the whole program — **not** an empirical claim, not a result, and it
+supersedes nothing already frozen. Additive north-star only. It cross-references `FRAMING.md`'s
+ethological / Umwelt material and world-model-frontier positioning rather than restating them.)*
+
+**The program's center of gravity is the agent's interpretive and adaptive capacities, not
+world-modeling as an end in itself.** The effort is to endow the seed with the machinery it
+needs to interpret a world it does **not** control — one that may be chaotic, arbitrary,
+indifferent, or hostile. This must be stated precisely, because the opposite reading is easy to
+fall into and wrong: **it does not minimize, simplify, or make tractable the world the agent
+operates in.** The world stays full and demanding, and its being possibly chaotic *is* the
+point. What shifts is only *where the design effort goes* — **not into engineering a friendly
+world that makes interpretation easy, but into giving the agent the capacities by which any
+world, however arbitrary, becomes interpretable to it.** The world is the challenge the seed is
+tested against, never something reduced to meet the seed halfway.
+
+**World-modeling is subordinate to adaptation — subordinate, not discarded.** The agent still
+builds a model of its world: individuating self from world, drawing the Umwelt boundary (von
+Uexküll; `FRAMING.md`), is itself a form of world-modeling. But that modeling is a **means to
+adaptive interpretation, not the end** — the world model exists **only insofar as the agent
+needs it to interpret and adapt**, no more of it than adaptation requires. This is the real
+difference from the reconstructive / planning world-model tradition (LeCun's line; DINO-WM —
+`FRAMING.md`), where **fidelity** of the world model sits closer to the goal. Two misreadings,
+both explicitly rejected:
+
+1. **That the world is minimized.** It is not — it may be chaotic, and its being chaotic is the
+   test, not a defect to be sanded down.
+2. **That world-modeling is dispensable.** It is not — the agent must individuate self from
+   world to interpret anything at all; without that boundary there is nothing to adapt *to*.
+
+This adjoins, and does not replace, `FRAMING.md`'s standing guidance to *anchor the contribution
+in the grounding question, not the encoder choice*: the same instinct one level up — the
+contribution is the seed's capacity to interpret and adapt, and the world model is machinery in
+service of that.
+
+**A possible future rename, deferred by discipline.** The current name **"Seed World Model"**
+puts its weight on *"World Model,"* which — by the emphasis above — undersells the actual focus:
+the **seed's** interpretive and adaptive capacity. (The *"Seed"* half is exactly right and stays;
+it is the phylogeny/ontogeny thesis of `FRAMING.md`, "the thesis in two words.") A rename to
+**"Seed Model"** is therefore under consideration — and **deliberately deferred** until the
+system is operational and the agent's behavior against arbitrary worlds can actually be
+**observed**. The name must follow the evidence, not precede it: only once an operational agent
+shows *how* it interprets and adapts to chaotic worlds will the honest name be clear. Renaming
+now would pay real cost — broken links, arXiv priority-date continuity, the Lexical Consensus
+paper chain, `simbionte.org/swm`, the preregistration's identity — for a benefit that **cannot
+yet be evaluated**, because the behavior that would justify "Seed Model" has not been observed
+(no predictor yet, no agent-facing-a-world yet). Recorded here as a **committed direction to
+revisit at operational maturity**, with the reasoning preserved so the future decision arrives
+with its thinking already done.

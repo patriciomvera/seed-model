@@ -1771,6 +1771,432 @@ def evaluate_resolution_control(per_condition_ratio_ci: Dict, *,
     }
 
 
+# ===========================================================================
+# BOUNDED FACTORIAL FOV x ANGULAR-RESOLUTION RE-DIAGNOSTIC -- characterize the
+# specific substrate effect the resolution control surfaced.
+#
+# The resolution control found the near_object x rotation p99 ratio survives at
+# 100deg/64rays (~1.56 deg/ray, ratio ~2.98) but NOT in the resolution-matched
+# 180deg/115rays condition (~1.56 deg/ray, ratio ~0.97): matching angular
+# resolution alone did NOT preserve the effect, so FOV / render morphology
+# interacts with it. This pre-committed follow-up walks a bounded factorial grid
+# (FOV x target deg/ray) over ONE frozen base-pose set to decide, mechanically,
+# whether the near_object x rotation signal is robust across FOV, FOV-specific, an
+# angular-sampling artifact, absent, or inconclusive.
+#
+# LOAD-BEARING CONTROLS (same discipline as the resolution control):
+#   * ONE stratified base-pose set (near_object + interior), built once from the
+#     reference sensor; the EXACT same pose IDs / coords / headings / seeds / eps
+#     are evaluated under every (fov, target_dpr) cell.
+#   * Regime labels are computed ONCE from world geometry and FROZEN across all
+#     cells -- never recomputed from FOV-dependent sensor outputs (that would move
+#     observation and regime membership together and confound the readout).
+#   * The primary readout is ROTATION only; the CI is a PAIRED bootstrap over base
+#     pose IDs (the same pose-id resample is reused across every cell), exploiting
+#     the paired design instead of treating cells as independent samples.
+#
+# This is a SUBSTRATE DIAGNOSTIC ONLY. It does NOT gate the downstream predictor
+# and does NOT alter H1. The verdict is emitted MECHANICALLY from pre-committed
+# criteria; no output is interpreted by hand in this module.
+# ===========================================================================
+
+# The bounded factorial grid (CONFIRMED before the run -- do NOT expand).
+FF_FOV_DEGREES = (100.0, 140.0, 180.0)
+FF_TARGET_DEGREES_PER_RAY = (2.8, 1.56, 0.7)   # coarse -> fine
+
+# The primary readout lives on the SAME axis/regimes/stat as the resolution control.
+FF_AXIS: str = DECISION_RULE_AXIS               # "rotation"
+FF_HIGH_REGIME: str = DECISION_RULE_HIGH_REGIME  # "near_object"
+FF_REF_REGIME: str = DECISION_RULE_REF_REGIME    # "interior"
+FF_STAT: str = DECISION_RULE_STAT                # "p99"
+
+# Pre-committed interpretation thresholds (decision params -- NOT H1 / freeze).
+FF_STAT_PRESENT_NULL: float = RC_NULL_RATIO      # 1.0: CI lower must EXCEED this to be
+                                                 # statistically_present at finest resolution
+FF_LARGE_EFFECT_RATIO: float = DEFAULT_RC_MIN_RATIO  # 2.0: ratio >= this AND CI-lower > null
+                                                 # => LARGE actionable effect (existence is
+                                                 # the CI test; 2.0 only marks "large").
+FF_CURVE_FLAT_REL_TOL: float = 0.10              # a coarse->fine step below this fraction of
+                                                 # the curve scale is "flat" (p99 has noise --
+                                                 # descriptive, NOT perfect monotonicity)
+
+FF_VERDICTS = ("robust_across_fov", "fov_specific", "angular_sampling_artifact",
+               "no_effect", "inconclusive")
+
+
+def factorial_n_rays(fov_deg: float, target_deg_per_ray: float):
+    """(n_rays, actual_deg_per_ray) for one factorial cell.
+
+    ``n_rays = round(fov / target_dpr)`` (floored at 1 so the Sensor stays valid);
+    ``actual_dpr = fov / n_rays``. The TARGET is the design knob; the ACTUAL is what
+    the sensor really delivers after integer rounding -- both are recorded so the
+    (small) rounding gap is never hidden.
+    """
+    if fov_deg <= 0 or target_deg_per_ray <= 0:
+        raise ValueError("fov_deg and target_deg_per_ray must be positive.")
+    n_rays = max(1, int(round(fov_deg / target_deg_per_ray)))
+    return n_rays, float(fov_deg) / n_rays
+
+
+def classify_curve_shape(values, *, flat_rel_tol: float = FF_CURVE_FLAT_REL_TOL) -> str:
+    """Mechanical coarse->fine curve shape: decreasing|flat|increasing|non_monotonic.
+
+    ``values`` are the per-cell ratios ordered COARSE -> FINE (largest actual deg/ray
+    first). A consecutive step counts as up/down only if it exceeds a noise tolerance
+    ``flat_rel_tol * scale`` (``scale = max(|mean|, 1.0)`` -- ratios sit near 1, so the
+    floor keeps the tolerance sane); otherwise it is flat. DESCRIPTIVE input to the
+    verdict (not perfect-monotonicity-within-CI, since p99 is noisy):
+      * only up steps (>= 1)      -> ``increasing``  (effect grows as the sensor refines)
+      * only down steps (>= 1)    -> ``decreasing``  (effect dies as the sensor refines --
+                                                      the aliasing signature)
+      * both up and down steps    -> ``non_monotonic``
+      * neither (all within tol)  -> ``flat``
+    """
+    a = [float(v) for v in values if math.isfinite(v)]
+    if len(a) < 2:
+        return "flat"
+    scale = max(abs(sum(a) / len(a)), 1.0)
+    tol = flat_rel_tol * scale
+    diffs = [a[i + 1] - a[i] for i in range(len(a) - 1)]
+    up = any(d > tol for d in diffs)
+    down = any(d < -tol for d in diffs)
+    if up and down:
+        return "non_monotonic"
+    if up:
+        return "increasing"
+    if down:
+        return "decreasing"
+    return "flat"
+
+
+def factorial_finest_evidence(ratio: float, ci_lo: float, *,
+                              null_ratio: float = FF_STAT_PRESENT_NULL,
+                              large_ratio: float = FF_LARGE_EFFECT_RATIO) -> Dict:
+    """Finest-resolution evidence flags for one FOV (mechanical, from ratio + CI lower).
+
+    ``statistically_present`` = the paired-bootstrap CI lower bound EXCEEDS ``null_ratio``
+    (there is an effect). ``large_actionable_effect`` = present AND ``ratio >= large_ratio``
+    (the 2.0 threshold marks a LARGE effect, NOT its existence; a present-but-small ratio
+    is recorded as present-not-large, never as an artifact).
+    """
+    present = bool(math.isfinite(ci_lo) and ci_lo > null_ratio)
+    large = bool(present and math.isfinite(ratio) and ratio >= large_ratio)
+    return {"statistically_present": present, "large_actionable_effect": large,
+            "ratio": float(ratio) if math.isfinite(ratio) else float("nan"),
+            "ci_lo": float(ci_lo) if math.isfinite(ci_lo) else float("nan")}
+
+
+def _nanpercentile_flat(a: np.ndarray, q: float) -> float:
+    """Percentile over the finite entries of a flattened array (NaN if none)."""
+    a = np.asarray(a, dtype=float).reshape(-1)
+    a = a[np.isfinite(a)]
+    if a.size == 0:
+        return float("nan")
+    return float(np.percentile(a, q))
+
+
+def collect_rotation_pose_sensitivity(
+    world: World, encoder: Encoder, sensor: Sensor,
+    base_poses: List[Agent], base_pose_regimes_refined: List[str], *,
+    renderer: Optional[HorizonRenderer] = None,
+    rotation_eps: Optional[np.ndarray] = None,
+    wall_margin: float = DEFAULT_WALL_MARGIN,
+    dx_floor: float = DEFAULT_DX_FLOOR,
+    regimes=(FF_HIGH_REGIME, FF_REF_REGIME),
+):
+    """Per-pose ROTATION sensitivity arrays for the paired-pose bootstrap.
+
+    For every base pose whose FROZEN refined regime is in ``regimes``, rotate it by
+    each ``rotation_eps`` and record ``s = d(embed L2) / d(input)`` for BOTH input
+    denominators. Returns ``(per_denom, rotation_eps_list)`` where ``per_denom`` maps
+    each denominator to ``{regime: array (n_poses_regime, n_eps)}`` (NaN where the input
+    change was degenerate and the sensitivity is undefined).
+
+    The rows of each regime array follow ``base_poses`` order, so row ``i`` is the SAME
+    physical pose in every sensor cell -- that alignment is what the paired-pose
+    bootstrap resamples over. Regime labels are the caller's FROZEN labels; this
+    function never re-classifies (the anti-confound guarantee). No RNG -- deterministic.
+    """
+    if renderer is None:
+        renderer = HorizonRenderer(render_range=math.hypot(world.width, world.height))
+    if rotation_eps is None:
+        r_max = math.radians(DEFAULT_ROTATION_MAX_DEG)
+        rotation_eps = np.linspace(r_max / DEFAULT_N_EPS, r_max, DEFAULT_N_EPS)
+    else:
+        rotation_eps = np.asarray(rotation_eps, dtype=float)
+    if len(base_poses) != len(base_pose_regimes_refined):
+        raise ValueError("base_poses and base_pose_regimes_refined must align in length.")
+    regimes = tuple(regimes)
+    n_eps = int(rotation_eps.size)
+    perturb = _PERTURB["rotation"]
+
+    rows = {dn: {rg: [] for rg in regimes} for dn in SENSITIVITY_DENOMINATORS}
+    for agent, rg in zip(base_poses, base_pose_regimes_refined):
+        if rg not in regimes:
+            continue
+        d0, img0, e0 = _render_encode(world, agent, sensor, renderer, encoder)
+        per_denom_row = {dn: [] for dn in SENSITIVITY_DENOMINATORS}
+        for eps in rotation_eps:
+            moved = perturb(agent, float(eps), world, wall_margin)
+            d1, img1, e1 = _render_encode(world, moved, sensor, renderer, encoder)
+            el2 = float(np.linalg.norm(e1 - e0))
+            din = float(np.linalg.norm(d1 - d0))
+            dimg = float(np.linalg.norm(img1 - img0))
+            for dn, dx in (("input_dist", din), ("input_image", dimg)):
+                s = _sensitivity_ratio(el2, dx, dx_floor)
+                per_denom_row[dn].append(s if math.isfinite(s) else float("nan"))
+        for dn in SENSITIVITY_DENOMINATORS:
+            rows[dn][rg].append(per_denom_row[dn])
+
+    per_denom = {}
+    for dn in SENSITIVITY_DENOMINATORS:
+        per_denom[dn] = {}
+        for rg in regimes:
+            arr = (np.asarray(rows[dn][rg], dtype=float).reshape(-1, n_eps)
+                   if rows[dn][rg] else np.empty((0, n_eps), dtype=float))
+            per_denom[dn][rg] = arr
+    return per_denom, [float(e) for e in rotation_eps]
+
+
+def paired_pose_bootstrap_over_cells(cells_high_ref, *, q: float = 99.0,
+                                     n_resamples: int = DEFAULT_N_RESAMPLES,
+                                     ci_level: float = DEFAULT_CI_LEVEL,
+                                     bootstrap_seed: int = DEFAULT_BOOTSTRAP_SEED,
+                                     min_n: int = DEFAULT_MIN_BOOTSTRAP_N) -> Dict:
+    """Paired-pose bootstrap CI for stat(high)/stat(ref), sharing ONE resample across cells.
+
+    ``cells_high_ref`` is an ordered list of ``(cell_key, high_arr, ref_arr)`` where each
+    array is ``(n_poses_regime, n_eps)`` (NaN-padded). Because every cell measures the SAME
+    poses under a different sensor, the per-regime pose counts MUST match across cells
+    (asserted). ONE pose-index resample per regime is drawn from ``bootstrap_seed`` and
+    REUSED for every cell -- so the CIs exploit the paired design instead of treating cells
+    as independent draws. The resampling unit is the POSE (a whole pose's eps-values move
+    together), NOT the per-(pose, eps) observation.
+
+    STATISTICAL UNIT (be precise). This is a CLUSTER bootstrap with the POSE as the cluster:
+    each resample redraws whole pose ROWS with replacement, so a pose's eps-values are never
+    split and the CI carries NO pseudo-replication from treating (pose, eps) pairs as
+    independent -- the base pose is the independent unit for the interval. The POINT statistic
+    ``stat(high)/stat(ref)`` is a p_q taken over the POOLED (pose, eps) sensitivities within a
+    regime (``_nanpercentile_flat``), NOT a p_q of one-value-per-pose aggregates; the eps
+    dimension is a within-pose repeated measure that the pooled tail reads directly and the
+    cluster resample accounts for. (A one-value-per-pose pre-aggregation is a DIFFERENT,
+    equally-defensible statistic; the pooled-tail + pose-cluster-resample choice is fixed here
+    and recorded in the artifact so the pre-registration record is unambiguous about it.)
+
+    Returns an (insertion-ordered) dict ``cell_key -> {ratio, lo, hi, n_high_poses,
+    n_ref_poses, ci_level}``. Fully deterministic from ``bootstrap_seed``.
+    """
+    cells = list(cells_high_ref)
+    out: Dict = {}
+    if not cells:
+        return out
+    nh = cells[0][1].shape[0]
+    nr = cells[0][2].shape[0]
+    for key, h, r in cells:
+        if h.shape[0] != nh or r.shape[0] != nr:
+            raise ValueError("paired bootstrap requires identical per-regime pose counts "
+                             "across cells (the same poses under every sensor).")
+    lo_q = 100.0 * (1.0 - ci_level) / 2.0
+    hi_q = 100.0 * (1.0 - (1.0 - ci_level) / 2.0)
+
+    rng = np.random.default_rng(bootstrap_seed)
+    # One shared resample per regime (drawn before iterating cells -> reused for all).
+    idx_h = (rng.integers(0, nh, size=(int(n_resamples), nh)) if nh >= min_n else None)
+    idx_r = (rng.integers(0, nr, size=(int(n_resamples), nr)) if nr >= min_n else None)
+
+    for key, h, r in cells:
+        ph = _nanpercentile_flat(h, q)
+        pr = _nanpercentile_flat(r, q)
+        ratio = (ph / pr) if (math.isfinite(ph) and math.isfinite(pr) and pr > 0.0) \
+            else float("nan")
+        lo = hi = float("nan")
+        if idx_h is not None and idx_r is not None and math.isfinite(ratio):
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")  # all-NaN slices are legitimately NaN
+                bh = np.nanpercentile(h[idx_h].reshape(int(n_resamples), -1), q, axis=1)
+                br = np.nanpercentile(r[idx_r].reshape(int(n_resamples), -1), q, axis=1)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                ratios = np.where(br > 0.0, bh / br, np.nan)
+            ratios = ratios[np.isfinite(ratios)]
+            if ratios.size:
+                lo = float(np.percentile(ratios, lo_q))
+                hi = float(np.percentile(ratios, hi_q))
+        out[key] = {"ratio": ratio, "lo": lo, "hi": hi,
+                    "n_high_poses": int(nh), "n_ref_poses": int(nr),
+                    "ci_level": float(ci_level)}
+    return out
+
+
+def factorial_criteria(*, fov_degrees=FF_FOV_DEGREES,
+                       target_degrees_per_ray=FF_TARGET_DEGREES_PER_RAY,
+                       high_regime: str = FF_HIGH_REGIME, ref_regime: str = FF_REF_REGIME,
+                       axis: str = FF_AXIS, stat: str = FF_STAT,
+                       null_ratio: float = FF_STAT_PRESENT_NULL,
+                       large_ratio: float = FF_LARGE_EFFECT_RATIO,
+                       flat_rel_tol: float = FF_CURVE_FLAT_REL_TOL,
+                       ci_level: float = DEFAULT_CI_LEVEL,
+                       n_resamples: int = DEFAULT_N_RESAMPLES) -> Dict:
+    """The PRE-COMMITTED factorial criteria block (serialized BEFORE any interpretation)."""
+    return {
+        "fov_degrees": [float(f) for f in fov_degrees],
+        "target_degrees_per_ray": [float(t) for t in target_degrees_per_ray],
+        "high_regime": high_regime, "ref_regime": ref_regime, "axis": axis,
+        "statistic": stat,
+        "null_ratio": float(null_ratio), "large_effect_ratio": float(large_ratio),
+        "curve_flat_rel_tol": float(flat_rel_tol),
+        "ci_level": float(ci_level), "n_resamples": int(n_resamples),
+        "cell_rule": ("per (fov, target_dpr): n_rays = round(fov / target_dpr), "
+                      "actual_dpr = fov / n_rays; both target and actual dpr recorded."),
+        "finest_resolution_evidence": {
+            "statistically_present": (f"paired-bootstrap CI lower of the "
+                                      f"{high_regime}/{ref_regime} {axis} {stat} ratio "
+                                      f"EXCEEDS {null_ratio} at the finest angular resolution"),
+            "large_actionable_effect": (f"ratio >= {large_ratio} AND CI lower > {null_ratio} "
+                                        "at the finest angular resolution (the 2.0 threshold "
+                                        "marks a LARGE effect, NOT its existence)"),
+        },
+        "curve_shape": ("mechanical coarse->fine label decreasing|flat|increasing|"
+                        "non_monotonic (descriptive; p99 is noisy, so this is NOT "
+                        "perfect-monotonicity-within-CI)"),
+        "verdict_logic": {
+            "robust_across_fov": ("large_actionable_effect at finest resolution for ALL FOV"),
+            "fov_specific": ("large_actionable_effect at finest resolution for >=1 but not "
+                             "all FOV"),
+            "angular_sampling_artifact": ("no FOV statistically_present at finest resolution "
+                                          "AND >=1 FOV has a decreasing coarse->fine curve"),
+            "no_effect": ("no FOV statistically_present at finest resolution and no "
+                          "decreasing signature (flat near ~1 throughout)"),
+            "inconclusive": ("non-monotonic behavior or uncertainty prevents the above -- "
+                             "e.g. a curve that dips then rebounds at finest resolution is "
+                             "NOT counted as signal (a stable geometric property should not "
+                             "oscillate with resolution), and a present-but-not-large ratio "
+                             "everywhere is real-but-modest, not a clean category"),
+        },
+        "commitment_note": (
+            "PRE-COMMITTED before interpreting the run (Odysseus at the mast). This is a "
+            "SUBSTRATE DIAGNOSTIC ONLY: it characterizes the near_object x rotation effect's "
+            "response to sensor refinement across FOV. It does NOT gate the downstream "
+            "predictor and does NOT alter H1; it is not a preregistration amendment and "
+            "touches nothing frozen."),
+        "scope_note": (
+            "Primary readout is ROTATION only. The CI is a PAIRED bootstrap over base pose "
+            "IDs (the same pose-id resample reused across every cell), exploiting the paired "
+            "design -- cells are NOT treated as independent samples. The base poses and their "
+            "regime labels are FROZEN across all cells (labels never recomputed from "
+            "FOV-dependent sensor outputs)."),
+    }
+
+
+def evaluate_factorial(per_fov, *, null_ratio: float = FF_STAT_PRESENT_NULL,
+                       large_ratio: float = FF_LARGE_EFFECT_RATIO,
+                       flat_rel_tol: float = FF_CURVE_FLAT_REL_TOL,
+                       high_regime: str = FF_HIGH_REGIME, ref_regime: str = FF_REF_REGIME,
+                       axis: str = FF_AXIS, stat: str = FF_STAT,
+                       ci_level: float = DEFAULT_CI_LEVEL,
+                       n_resamples: int = DEFAULT_N_RESAMPLES,
+                       fov_degrees=FF_FOV_DEGREES,
+                       target_degrees_per_ray=FF_TARGET_DEGREES_PER_RAY) -> Dict:
+    """Evaluate the factorial verdict MECHANICALLY from the per-FOV ratio curves + CIs.
+
+    ``per_fov`` maps ``fov_deg -> list of cell dicts``, each cell carrying at least
+    ``actual_dpr``, ``ratio`` and ``ci_lo`` (``target_dpr``, ``n_rays``, ``ci_hi``,
+    ``near_object_p99`` / ``interior_p99`` are passed through if present). Per FOV the
+    cells are ordered COARSE -> FINE by ``actual_dpr``; the curve shape is classified from
+    the ordered ratios and the finest cell drives the finest-resolution evidence flags.
+
+    Overall verdict (one of :data:`FF_VERDICTS`), by pre-committed precedence:
+      * ``robust_across_fov`` -- large_actionable_effect at finest for ALL FOV;
+      * ``fov_specific`` -- large at finest for >=1 but not all FOV;
+      * else if any FOV is statistically_present at finest (but none large) -> ``inconclusive``
+        (present-but-not-large is real-but-modest, NOT an artifact);
+      * else if any FOV curve is non_monotonic -> ``inconclusive`` (a dip-then-rebound is
+        not counted as signal);
+      * else if any FOV curve is decreasing -> ``angular_sampling_artifact``;
+      * else -> ``no_effect`` (flat near ~1 throughout, nothing present).
+    """
+    per_fov_eval: Dict = {}
+    for fov, cells in per_fov.items():
+        ordered = sorted(cells, key=lambda c: -float(c["actual_dpr"]))  # coarse -> fine
+        ratios = [float(c["ratio"]) for c in ordered]
+        shape = classify_curve_shape(ratios, flat_rel_tol=flat_rel_tol)
+        finest = ordered[-1] if ordered else {"ratio": float("nan"), "ci_lo": float("nan")}
+        evidence = factorial_finest_evidence(
+            finest.get("ratio", float("nan")), finest.get("ci_lo", float("nan")),
+            null_ratio=null_ratio, large_ratio=large_ratio)
+        per_fov_eval[str(fov)] = {
+            "fov_deg": float(fov),
+            "cells_coarse_to_fine": ordered,
+            "ratios_coarse_to_fine": ratios,
+            "curve_shape": shape,
+            "finest_cell": finest,
+            "finest_evidence": evidence,
+        }
+
+    large = [e["finest_evidence"]["large_actionable_effect"] for e in per_fov_eval.values()]
+    present = [e["finest_evidence"]["statistically_present"] for e in per_fov_eval.values()]
+    shapes = [e["curve_shape"] for e in per_fov_eval.values()]
+    n = len(per_fov_eval)
+
+    if n == 0:
+        verdict = "inconclusive"
+    elif all(large):
+        verdict = "robust_across_fov"
+    elif any(large):
+        verdict = "fov_specific"
+    elif any(present):
+        verdict = "inconclusive"
+    elif any(s == "non_monotonic" for s in shapes):
+        verdict = "inconclusive"
+    elif any(s == "decreasing" for s in shapes):
+        verdict = "angular_sampling_artifact"
+    else:
+        verdict = "no_effect"
+
+    verdict_note = {
+        "robust_across_fov": (
+            f"ROBUST ACROSS FOV: the {high_regime}/{ref_regime} {axis} {stat} effect is "
+            f"large (ratio >= {large_ratio}, CI excludes {null_ratio}) at the finest "
+            "angular resolution for EVERY FOV -- sensor refinement does not erase it and "
+            "it is not FOV-specific."),
+        "fov_specific": (
+            f"FOV-SPECIFIC: a large {high_regime}/{ref_regime} {axis} effect persists at "
+            "the finest angular resolution for some but not all FOV -- the effect interacts "
+            "with FOV / render morphology rather than being universal or a pure artifact."),
+        "angular_sampling_artifact": (
+            f"ANGULAR-SAMPLING ARTIFACT: no FOV shows a statistically present "
+            f"{high_regime}/{ref_regime} {axis} effect at the finest angular resolution, and "
+            "at least one FOV's ratio decreases coarse->fine -- the effect dies as the sensor "
+            "refines, the aliasing signature."),
+        "no_effect": (
+            f"NO EFFECT: no FOV shows a statistically present {high_regime}/{ref_regime} "
+            f"{axis} effect at the finest angular resolution and there is no decreasing "
+            "signature -- the ratio sits near ~1 throughout."),
+        "inconclusive": (
+            "INCONCLUSIVE: non-monotonic behavior or a present-but-not-large effect prevents "
+            "a clean verdict. A curve that dips then rebounds at the finest resolution is NOT "
+            "counted as signal (a stable geometric property should not oscillate with "
+            "resolution); a present-but-modest ratio is recorded as such, not as an artifact."),
+    }[verdict]
+
+    return {
+        "criteria": factorial_criteria(
+            fov_degrees=fov_degrees, target_degrees_per_ray=target_degrees_per_ray,
+            high_regime=high_regime, ref_regime=ref_regime, axis=axis, stat=stat,
+            null_ratio=null_ratio, large_ratio=large_ratio, flat_rel_tol=flat_rel_tol,
+            ci_level=ci_level, n_resamples=n_resamples),
+        "evaluation": {
+            "per_fov": per_fov_eval,
+            "curve_shapes": {f: e["curve_shape"] for f, e in per_fov_eval.items()},
+            "n_fov": n,
+            "n_statistically_present_finest": int(sum(bool(p) for p in present)),
+            "n_large_actionable_finest": int(sum(bool(l) for l in large)),
+            "verdict": verdict,
+            "verdict_note": verdict_note,
+        },
+    }
+
+
 # --- generic tree summarize / merge (reused by both single- and multi-seed) --
 
 def _summarize_tree(tree, percentiles=DEFAULT_TAIL_PERCENTILES,
@@ -2960,6 +3386,13 @@ __all__ = [
     "RC_DECISIVE_CONDITION", "DEFAULT_RC_MIN_RATIO", "RC_NULL_RATIO",
     "build_stratified_pose_set", "resolution_control_criteria",
     "evaluate_resolution_control",
+    # Bounded factorial FOV x angular-resolution re-diagnostic (substrate only).
+    "FF_FOV_DEGREES", "FF_TARGET_DEGREES_PER_RAY", "FF_AXIS", "FF_HIGH_REGIME",
+    "FF_REF_REGIME", "FF_STAT", "FF_STAT_PRESENT_NULL", "FF_LARGE_EFFECT_RATIO",
+    "FF_CURVE_FLAT_REL_TOL", "FF_VERDICTS",
+    "factorial_n_rays", "classify_curve_shape", "factorial_finest_evidence",
+    "collect_rotation_pose_sensitivity", "paired_pose_bootstrap_over_cells",
+    "factorial_criteria", "evaluate_factorial",
 ]
 
 
