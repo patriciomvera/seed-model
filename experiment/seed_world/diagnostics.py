@@ -1973,6 +1973,17 @@ def paired_pose_bootstrap_over_cells(cells_high_ref, *, q: float = 99.0,
     as independent draws. The resampling unit is the POSE (a whole pose's eps-values move
     together), NOT the per-(pose, eps) observation.
 
+    STATISTICAL UNIT (be precise). This is a CLUSTER bootstrap with the POSE as the cluster:
+    each resample redraws whole pose ROWS with replacement, so a pose's eps-values are never
+    split and the CI carries NO pseudo-replication from treating (pose, eps) pairs as
+    independent -- the base pose is the independent unit for the interval. The POINT statistic
+    ``stat(high)/stat(ref)`` is a p_q taken over the POOLED (pose, eps) sensitivities within a
+    regime (``_nanpercentile_flat``), NOT a p_q of one-value-per-pose aggregates; the eps
+    dimension is a within-pose repeated measure that the pooled tail reads directly and the
+    cluster resample accounts for. (A one-value-per-pose pre-aggregation is a DIFFERENT,
+    equally-defensible statistic; the pooled-tail + pose-cluster-resample choice is fixed here
+    and recorded in the artifact so the pre-registration record is unambiguous about it.)
+
     Returns an (insertion-ordered) dict ``cell_key -> {ratio, lo, hi, n_high_poses,
     n_ref_poses, ci_level}``. Fully deterministic from ``bootstrap_seed``.
     """
