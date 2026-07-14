@@ -360,4 +360,5 @@ def test_36_h1_thresholds_unchanged():
     assert re.search(r"PSS_test\s*>=\s*0\.10", PREREG)
     assert re.search(r"ADI\s*>=\s*0\.05", PREREG)
     assert ">= 0.05" in PREREG        # adjacent PSS minimum effects
-    assert "NOT YET FROZEN" in PREREG
+    # thresholds unchanged by the freeze; the document is now FROZEN.
+    assert "FROZEN" in PREREG

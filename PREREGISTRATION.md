@@ -1,11 +1,13 @@
 # Seed Model v0.1 — Pre-Registration
 
 **Version:** 0.1-draft
-**Status:** **NOT YET FROZEN.** This document becomes binding only at a later, separate,
-human-approved **freeze commit** (see §12). No predictor training and no inspection of any
-held-out predictor result may precede that commit. This alignment revision fills in every
-confirmatory commitment but **does not** freeze the document and **does not** authorize
-training.
+**Status:** **FROZEN** (2026-07-14). This document is binding as of the freeze commit
+(§12). Predictor **training and validation** are authorized; **final test-split evaluation**
+remains gated behind the explicit locked command and human review of the five-seed
+validation (§12). Nothing above the amendments section (§14) is edited after this point;
+only append-only amendments may be added. The freeze changed **only** the status and the §12
+freeze record — H1, H0, thresholds, sensor, encoder, split, action bins, regimes, gates, and
+decision criteria are unchanged.
 **Predecessor:** Lexical Consensus. v0.1 inherits the **frozen DINOv2-small encoder
 weights** (the perceptual geometry), with no gradients ever flowing into it. v0.1 does
 **not** inherit or retest the Lexical Consensus lexical/concept tiers: those require tiered
@@ -545,21 +547,37 @@ inconclusive run neither supports nor falsifies H1.
 
 ---
 
-## 12. Freeze (a separate, later, human-approved commit — NOT this task)
+## 12. Freeze record (this commit)
 
-This document is **NOT YET FROZEN** and is not made ready to freeze by this task (the layout
-blocker, §9.2, remains). The later freeze commit is a separate minimal human-approved commit
-that:
+This document is **FROZEN** as of this commit. The freeze record:
 
-- changes status to `FROZEN`;
-- records the reviewed design-commit SHA;
-- records the layout-manifest SHA-256;
-- records the regime-definition provenance (source commit, §7);
-- records the derived train-only `E_copy_floor` (§9.5);
-- locks the final test-layout IDs;
-- authorizes predictor training and final held-out evaluation.
+- **Status:** `NOT YET FROZEN` → `FROZEN`.
+- **Reviewed infrastructure commit:** `532136c` (deterministic layout + evaluation manifests).
+- **Layout-manifest SHA-256** (`experiment/manifests/layout_manifest.json`, content):
+  `a9774754e856961bc839c949403eda8f669690a62becb3febb73fd0355a7822a`.
+- **Evaluation-transition-manifest SHA-256**
+  (`experiment/manifests/evaluation_transition_manifest.json`, content):
+  `e2b735379c1d8a59002f271b426d01f23d054aa63011a61373827c3de840afb5`.
+- **Six immutable test-layout IDs (locked):** `layout_016`, `layout_021`, `layout_024`,
+  `layout_028`, `layout_033`, `layout_039`.
+- **Action-bin definition provenance:** `seed_world.confirmatory.action_bin_definitions` /
+  `classify_action_bin` — six fixed semantic bins (`left/straight/right` at ±5° within the
+  ±20° support × `slow/fast` at 0.4), boundaries from the implemented `instinct.py` support,
+  not empirical quantiles (§9.10).
+- **Geometric-regime definition provenance:** `seed_world.diagnostics.classify_pose_regime`
+  with the frozen constants `near_surface_frac = 0.15`, `border_depth_ratio = 0.5`,
+  `occlusion_eps = 1e-6`; regime assigned to the source pose; adopted unchanged (§7).
+- **`E_copy_floor`:** the numeric value will be derived **mechanically from train data only**,
+  using the already-frozen formula `max(1e-4, 0.10 × median_train_copy_error)` (§9.5), and
+  serialized in `predictor_experiment_manifest.json` **before** any test evaluation. The
+  freeze fixes the formula, not the number.
 
-The editing (alignment) commit and the freeze commit are kept separate.
+**Authorization.** Predictor **training and validation** (five seeds; validation layouts only
+for model selection) are authorized. **Final test-split evaluation** is authorized **only**
+via the explicit locked command (`python -m seed_world.evaluate_predictor … --split test
+--confirm-frozen-preregistration`) and **only after human review** of the five-seed validation
+outputs. The freeze changed only the status and this record; no H1/threshold/sensor/encoder/
+split/action-bin/regime/gate/decision change was made.
 
 ---
 

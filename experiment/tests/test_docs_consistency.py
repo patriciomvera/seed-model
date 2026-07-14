@@ -136,11 +136,16 @@ def test_substrate_diagnostic_phase_complete_is_preserved():
 
 
 # 14 ----------------------------------------------------------------------
-def test_status_is_not_frozen_in_this_task():
+def test_status_is_frozen_with_freeze_record():
+    # The preregistration is now FROZEN (predictor-freeze commit) and carries the freeze
+    # record (infra commit + manifest hashes + locked test-layout IDs).
     status_line = next(l for l in PREREG.splitlines() if l.startswith("**Status:**"))
-    assert "NOT YET FROZEN" in status_line
-    # The document must not declare itself FROZEN (the freeze is a separate later commit).
-    assert not re.search(r"\bStatus:\*\*\s*\*\*FROZEN", PREREG)
+    assert "FROZEN" in status_line and "NOT YET FROZEN" not in status_line
+    assert "532136c" in PREREG
+    assert "Freeze record" in PREREG
+    for lid in ("layout_016", "layout_021", "layout_024", "layout_028", "layout_033",
+                "layout_039"):
+        assert lid in PREREG
 
 
 # extra: the notebook markers were resolved too (repo-wide cleanliness).
