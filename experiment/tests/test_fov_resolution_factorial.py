@@ -482,3 +482,55 @@ def test_full_pipeline_is_deterministic_under_same_seed():
         a = _run_factorial(world, ps, StubEncoder(), bootstrap_seed=0)
         b = _run_factorial(world, ps, StubEncoder(), bootstrap_seed=0)
     assert json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+# ==========================================================================
+# 9. Notebook artifact records the static provenance/closure metadata with the
+#    EXACT expected values and types (and keeps repo_commit DYNAMIC).
+# ==========================================================================
+
+import ast
+import pathlib
+
+_NOTEBOOK = (pathlib.Path(__file__).resolve().parents[1]
+             / "colab" / "swm_dinov2_substrate_gate.ipynb")
+
+
+def _artifact_cell_const_dict_items():
+    """Constant key->value pairs from the notebook cell that builds the factorial artifact.
+
+    Parses the notebook statically (no execution) and, from the cell that defines the
+    closure flag, collects every dict entry whose key AND value are literals -- so the
+    assertions below check the SERIALIZED values and their Python types exactly, while a
+    dynamic value like ``repo_commit: REPO_COMMIT`` (a Name, not a literal) is absent.
+    """
+    nb = json.loads(_NOTEBOOK.read_text(encoding="utf-8"))
+    srcs = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+    src = next(s for s in srcs if "substrate_diagnostic_phase_complete" in s)
+    found = {}
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, ast.Dict):
+            for k, v in zip(node.keys, node.values):
+                if isinstance(k, ast.Constant) and isinstance(v, ast.Constant):
+                    found[k.value] = v.value
+    return found
+
+
+def test_notebook_records_substrate_closure_provenance_values_and_types():
+    items = _artifact_cell_const_dict_items()
+
+    assert items["factorial_implementation_commit"] == "3a32597"
+    assert type(items["factorial_implementation_commit"]) is str
+
+    assert items["statistical_unit_documentation_commit"] == "7f993fc"
+    assert type(items["statistical_unit_documentation_commit"]) is str
+
+    # Exactly the boolean True (not 1, not "true").
+    assert items["substrate_diagnostic_phase_complete"] is True
+    assert type(items["substrate_diagnostic_phase_complete"]) is bool
+
+
+def test_notebook_repo_commit_stays_dynamic():
+    # repo_commit must remain the runtime HEAD (a Name expression), never a hardcoded
+    # literal -- so it does NOT appear among the constant dict items.
+    assert "repo_commit" not in _artifact_cell_const_dict_items()
