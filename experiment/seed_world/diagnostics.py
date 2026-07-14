@@ -94,18 +94,19 @@ ROTATION_AXES = ("rotation",)
 # Tail / local-sensitivity metrics (the H1-border probe). Named + configurable.
 # ---------------------------------------------------------------------------
 #
-# Regime-band thresholds. [SPECIFY BEFORE FREEZE]: these define the geometric
-# interior / near-surface / border strata and MUST be set from real data (the
-# natural transitions the reference encoder actually exhibits), NOT locked now.
-# The defaults below are placeholders chosen only so the tool runs and self-tests.
-DEFAULT_NEAR_SURFACE_FRAC: float = 0.15   # [SPECIFY BEFORE FREEZE] near-surface band
-                                          # = frac * world diagonal. The nearest
-                                          # VISIBLE surface (object OR wall) within
-                                          # this distance => near-surface.
-DEFAULT_BORDER_DEPTH_RATIO: float = 0.5   # [SPECIFY BEFORE FREEZE] a relative depth
-                                          # step (far-near)/near between adjacent rays,
-                                          # where an object is involved, >= this =>
-                                          # occlusion border (silhouette discontinuity).
+# Regime-band thresholds. These define the geometric interior / near-surface / border
+# strata. The constants below were used throughout the substrate diagnostics and are now
+# ADOPTED UNCHANGED for the confirmatory predictor (PREREGISTRATION.md §7/§9.4): they
+# predate predictor development and were NOT selected from any predictor result. Do not
+# tune them from predictor output or the near_object x rotation substrate finding.
+DEFAULT_NEAR_SURFACE_FRAC: float = 0.15   # near-surface band = frac * world diagonal.
+                                          # The nearest VISIBLE surface (object OR wall)
+                                          # within this distance => near-surface. Adopted
+                                          # unchanged (see the note above).
+DEFAULT_BORDER_DEPTH_RATIO: float = 0.5   # a relative depth step (far-near)/near between
+                                          # adjacent rays, where an object is involved,
+                                          # >= this => occlusion border (silhouette
+                                          # discontinuity). Adopted unchanged (see above).
 DEFAULT_OCCLUSION_EPS: float = 1.0e-6     # a ray "sees an object" when it lands nearer
                                           # than the wall-only distance by at least this.
 
@@ -237,8 +238,8 @@ REGIME_RATIO_COMPARISONS = (
 )
 
 # Pre-committed decision rule (defaults CONFIRMED before the full run). Every value is
-# a named DECISION-RULE PARAMETER, set in advance -- NOT an H1 / [SPECIFY BEFORE FREEZE]
-# threshold and NOT a preregistration decision.
+# a named DECISION-RULE PARAMETER, set in advance -- NOT an H1 freeze threshold and NOT a
+# preregistration decision.
 DECISION_RULE_AXIS: str = "rotation"          # the axis the pilot signal lives on
 DECISION_RULE_HIGH_REGIME: str = "near_object"  # the candidate high-tail regime
 DECISION_RULE_REF_REGIME: str = "interior"      # the reference (smooth) regime
@@ -2777,8 +2778,10 @@ def run_tail_sensitivity_diagnostic(
             "near_surface_band_world_units": float(near_surface_band),
             "border_depth_ratio": border_depth_ratio,
             "occlusion_eps": occlusion_eps,
-            "status": ("[SPECIFY BEFORE FREEZE] regime bands are placeholders; set "
-                       "them from the reference encoder's natural transitions."),
+            "status": ("repo-default geometric regime bands, used throughout the "
+                       "substrate diagnostics and ADOPTED UNCHANGED for the confirmatory "
+                       "predictor (PREREGISTRATION.md sec 7/9.4); not selected from any "
+                       "predictor result."),
         },
         "transition_labels": {
             "definition": (

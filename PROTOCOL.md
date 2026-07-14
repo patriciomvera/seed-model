@@ -209,7 +209,7 @@ health check; it sets no H1 threshold and moves nothing frozen. It lives in code
 JSON carries both the criteria and the evaluated verdict) and is recorded here as *direction*
 — the discipline of deciding what a number will mean before seeing it — exactly the counter
 to the "once data is seen, the mind finds a way" failure that `PREREGISTRATION.md` §0 names.
-The `[SPECIFY BEFORE FREEZE]` H1 thresholds remain untouched and unset.
+The H1 thresholds remain untouched and unset by this exploratory check.
 
 ---
 

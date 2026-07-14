@@ -119,8 +119,8 @@ a finding.
 
 ## 2026-07-07 — Probe report template
 
-Every probe run is recorded with this template. Blank or `[SPECIFY BEFORE FREEZE]` fields
-are filled before any interpretation.
+Every probe run is recorded with this template. Blank or as-yet-unset fields are filled
+before any interpretation.
 
 ```
 PROBE ID / name:            e.g. P04 geometry-region
@@ -203,8 +203,10 @@ geometry.
 
 *Optional refinement (not canonical):* `near_surface` may be split into **near-wall** vs
 **near-object** — the god's-eye geometry distinguishes them — as a finer-grained variant.
-Bands and the wall/object split threshold are `[SPECIFY BEFORE FREEZE]`; the canonical P04
-target stays the 3-way set to match the external metric one-to-one.
+Bands and the wall/object split threshold are the repo-default regime constants adopted
+unchanged in PREREGISTRATION.md §7/§9.4 (`near_surface_frac = 0.15`,
+`border_depth_ratio = 0.5`, `occlusion_eps = 1e-6`); the canonical P04 target stays the
+3-way set to match the external metric one-to-one.
 
 **Anti-circularity (inherited from the tail metrics).** The regime label is computed from
 **world geometry only**, never from the state being probed. Defining "border" by where the

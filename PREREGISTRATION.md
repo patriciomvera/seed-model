@@ -1,545 +1,577 @@
-# Seed World Model v0.1 — Pre-Registration
+# Seed Model v0.1 — Pre-Registration
 
 **Version:** 0.1-draft
-**Status:** NOT YET FROZEN. This document becomes binding at the git commit that
-removes every `[SPECIFY BEFORE FREEZE]` marker below. No experimental run, and no
-inspection of any stratified result, may precede that commit.
-**Predecessor:** Lexical Consensus. v0.1 inherits the **frozen encoder weights**
-(the perceptual geometry), with no gradients ever flowing into it. It does **not**
-inherit the Lexical Consensus concept tiers: those require tiered visual content that
-is **not present** in v0.1's distance-only input. The concept tiers enter only in
-**v0.2** (see §1.5).
+**Status:** **NOT YET FROZEN.** This document becomes binding only at a later, separate,
+human-approved **freeze commit** (see §12). No predictor training and no inspection of any
+held-out predictor result may precede that commit. This alignment revision fills in every
+confirmatory commitment but **does not** freeze the document and **does not** authorize
+training.
+**Predecessor:** Lexical Consensus. v0.1 inherits the **frozen DINOv2-small encoder
+weights** (the perceptual geometry), with no gradients ever flowing into it. v0.1 does
+**not** inherit or retest the Lexical Consensus lexical/concept tiers: those require tiered
+visual content that is **not present** in v0.1's distance-only input. Lexical-tier transfer
+is **future v0.2-or-later** work (§1.1), not part of v0.1.
 
 ---
 
 ## 0. Standing commitment (read first)
 
-This document exists to protect against one specific, well-documented failure: that
-once data is seen, the mind — any mind — finds a way to read almost any result as
-compatible with what it hoped for. The defense is to commit, in advance, to what each
-outcome will mean.
+This document exists to protect against one specific, well-documented failure: that once
+data is seen, the mind — any mind — finds a way to read almost any result as compatible with
+what it hoped for. The defense is to commit, in advance, to what each outcome will mean.
 
-**What is falsifiable here is the *hypothesis*, not the *line of research*.**
-A falsified hypothesis is a positive result that reorients the program. It is never a
-reason the work "failed," and it is never grounds to abandon the inquiry. The decision
-table in §9 contains no row that reads "abandon." Every row continues the program;
-only the *status of a hypothesis* changes.
-
----
-
-## 1. Background
-
-Lexical Consensus established that, under a frozen perceptual geometry, label
-acquisition follows a perceptual-coherence gradient — native categories easiest,
-coherent overextensions still highly learnable, arbitrary far-disjunctive concepts
-degrading toward chance — and that this gradient is governed by the geometry of the
-perceptual substrate, not by semantic relatedness, and not by the metric used to
-define the tiers. It also showed that frozen geometry both enables acquisition and
-imposes a boundary on what can be acquired without representational adaptation.
-
-Seed World Model asks the adjacent question on the time axis: **is what can be
-*predicted* bounded by the same geometry that bounds what can be *named*?**
+**What is falsifiable here is the *hypothesis*, not the *line of research*.** A falsified
+hypothesis is a positive result that reorients the program. It is never a reason the work
+"failed," and it is never grounds to abandon the inquiry. The decision table in §11 contains
+no row that reads "abandon." A failed admissibility gate yields `inconclusive`, never support
+for H0.
 
 ---
 
-## 1.5 Program structure: two milestones, one frozen geometry
+## 1. Background and lineage
 
-An external review caught a scoping imprecision in an earlier draft: it framed the
-Lexical Consensus concept tiers (native / coherent-overextension / far-disjunctive) as
-the independent variable for v0.1. But the v0.1 world the code implements gives the
-agent **only first-person distance profiles** from raycasting in a closed 2D world — no
-visual identity, no image content, no CIFAR-like material. The LC tiers are therefore
-**not present in the v0.1 input**, and no lexical-tier transfer can be measured there.
-The program is split accordingly.
+Lexical Consensus established that, under a frozen perceptual geometry, what an agent can
+acquire is bounded by the geometry of the perceptual substrate. **Seed Model v0.1 takes the
+next minimal step on the time axis:** it studies whether a small agent can learn
+**action-conditioned perceptual change** under a fixed, partial, morphology-specific sensor.
+It does **not** retest lexical concept tiers.
 
-**"Same frozen geometry" means same encoder *weights*, not same input *manifold*.**
-Both milestones read the world through the *identical* frozen encoder inherited from
-Lexical Consensus (no gradients ever flow into it). What differs is *what is fed to it*:
-v0.1 feeds distance-derived first-person views of an identity-free world; v0.2 feeds
-tiered visual content. Holding the weights fixed while changing the input is precisely
-what separates a property of the *geometry* from a property of the *stimulus set*.
+> Lexical Consensus showed that frozen perceptual geometry constrains what an agent can
+> acquire. Seed Model v0.1 takes the next minimal step: it studies whether a small agent can
+> learn action-conditioned perceptual change under a fixed, partial sensor. It does not
+> retest lexical concept tiers in v0.1.
 
-**v0.1 — distance-only geometric substrate (current; complete in itself).** The agent
-observes only first-person distance profiles; object/wall identity is never given (walls
-and objects are indistinguishable except by the geometry of the distance profile — see
-SCHEMA.md §4). **No Lexical Consensus tier claim is made in this milestone.** The
-construct measured is **local latent continuity under ego-motion**: the sensitivity of
-the frozen encoder to smooth interiors, nearby surfaces, and object/background or
-occlusion borders. The candidate geometric hypothesis stratifies predictive difficulty
-as **interior / smooth < near-surface < border / occlusion discontinuity**. This
-milestone stands on its own and can be published independently. Its framing question:
-*Can prediction begin before objects have names?*
+### 1.1 Program structure (lexical tiers are future work)
 
-**v0.2 — LC-tiered visual-content transfer (future; committed direction, NOT required
-to close v0.1).** The Lexical Consensus tier-transfer hypothesis is tested only in a
-future condition where scene content contains visual material organized by the same
-registered LC tiers (native / coherent-overextension / far-disjunctive). **Only there**
-are the LC tiers treated as the inherited independent variable. This requires building
-tiered visual content into the world (textures/images and their frozen-latent encodings)
-— real work deferred to v0.2. Nothing in v0.1 depends on it. (In the renumbered roadmap,
-world dynamics becomes v0.3 and the second agent v0.4.)
+Lexical Consensus is retained as **research lineage, not as the v0.1 experimental design.**
+The lexical-acquisition tiers (`native` / `coherent-overextension` / `far-disjunctive`),
+tier transfer, "one geometry, two boundaries," the perceptual-versus-semantic dissociation,
+and concept-pair evaluation are **explicitly deferred to v0.2 or later**, because they
+presuppose tiered visual content that v0.1's distance-only input does not carry. They are
+**not** active v0.1 independent variables and appear in this document only as labeled future
+work. (In the renumbered roadmap: lexical-tier transfer is v0.2, world dynamics v0.3, a
+second agent v0.4.)
+
+**"Same frozen geometry" means same encoder *weights*, not same input *manifold*.** Both
+milestones read the world through the identical frozen encoder inherited from Lexical
+Consensus (no gradients ever flow into it). What differs is what is fed to it: v0.1 feeds
+distance-derived first-person views of an identity-free world.
 
 ---
 
-## 2. Scope
+## 2. Scope (v0.1)
 
-**In scope (v0.1).** A single agent with the inherited frozen perceptual geometry, in
-a static 2D world, whose action is to move its viewpoint, learning to predict the next
-latent percept conditioned on its action (one-step), with ego-motion subtracted
-(corollary discharge). The dependent variable is the structure of its prediction error.
-The agent's observation is a first-person **distance profile** (raycasting); object and
-wall identity are not provided, so the Lexical Consensus concept tiers are **not
-present** in the v0.1 input (§1.5).
+v0.1 is:
 
-**Explicitly out of scope — not claimed, not tested in v0.1:**
-- A *full* world model. In a static world, LeCun's first criterion (predict the
-  evolution of the system) is trivial, and his second (predict under control of action
-  and its effect on the environment) is only partial — the action moves the viewpoint,
-  not the world. v0.1 is an action-conditioned forward model of observation over a
-  static scene: the base case, stated honestly.
-- Anything social. No second agent, no peer recognition, no communication.
-- Conceptualization or "understanding." We test whether the agent **detects** geometric
-  structure in its error, not whether it forms concepts.
-- Planning or action-on-environment.
-- Any lexical-tier claim. The native / coherent-overextension / far-disjunctive tiers
-  are absent from v0.1's distance-only input; testing their transfer is v0.2 (§1.5).
+- one agent;
+- a static 2D world; only the agent moves;
+- all ordinary perceptual change is self-caused;
+- distance-only first-person strips (raycast horizon);
+- frontal FOV of **100°**; **64** rays;
+- frozen **DINOv2-small** encoder; **CLS** embedding; **384**-dimensional latent;
+- one-step prediction: current latent **plus action** predicts next latent;
+- random-walk experience generation;
+- held-out split by **complete scene layout**;
+- no memory; no learned policy; no reward or motivation; no planning;
+- no moving objects; no second agent;
+- no lexical tiers;
+- no full self/world individuation claim.
+
+> **v0.1 studies the self side of the equation:** whether an agent can learn the perceptual
+> consequences of its own movement. Full self/world individuation begins only when later
+> versions introduce changes **not** caused by the agent.
+
+**Explicitly out of scope — not claimed, not tested in v0.1:** a *full* world model
+(in a static world only the viewpoint moves, not the world); anything social; conceptualization
+or "understanding"; planning or action-on-environment; memory, motivation, reward, or
+self-preservation; and any lexical-tier claim (v0.2+, §1.1).
 
 ---
 
 ## 3. Hypotheses
 
-**H1 (primary, v0.1) — geometric-continuity gradient.** One-step predictive accuracy in
-the frozen latent space is bounded by the **local continuity of the perceptual manifold
-under ego-motion**. *Registered prediction:* monotonic ordinal prediction error,
-**interior / smooth < near-surface < border / occlusion discontinuity**. This is the
-v0.1 form of "geometry bounds prediction"; it makes no reference to lexical tiers, which
-are absent from the input.
+**H1 — Geometric continuity.** On held-out scene layouts, action-conditioned one-step
+predictive difficulty is stratified by geometric regime. Interior transitions are easiest,
+near-surface transitions are harder, and border/occlusion transitions are hardest.
 
-**H1-border (registered sub-prediction, v0.1).** At object/background transitions and
-occlusion edges — where an object edge sweeps into or out of the field of view,
-producing a real step in the distance profile — prediction error is elevated relative to
-smooth interiors. This is the hardest stratum of the continuity gradient and its most
-diagnostic test.
+Registered error ordering:
 
-**H1-dissociation (v0.2, deferred).** Where perceptual distance and semantic relatedness
-disagree, prediction error tracks **perceptual** distance, not semantic relatedness.
-This requires tiered visual content carrying semantic identity and is therefore a
-**v0.2** hypothesis (§1.5); it is not testable on v0.1's identity-free distance input.
+```
+E_interior < E_near_surface < E_border_occlusion
+```
 
-**H0 (v0.1).** One-step prediction error is independent of the geometric-continuity
-stratum (flat across interior / near-surface / border), or tracks a non-geometric
-variable (e.g. frequency) that survives the geometry controls in §6.
+Equivalent PSS ordering (PSS defined in §8):
+
+```
+PSS_interior > PSS_near_surface > PSS_border_occlusion
+```
+
+**H0.** After adequate training and passage of all admissibility gates, held-out
+action-conditioned predictive difficulty does **not** exhibit the registered geometric
+ordering. The regime-conditioned differences are flat, practically negligible, or reversed.
+
+A failed admissibility gate produces `inconclusive`, **not** support for H0 (§8, §11).
 
 ---
 
 ## 4. Variables
 
-- **Independent variable (v0.1):** geometric-continuity stratum — **interior / smooth**,
-  **near-surface**, **border / occlusion discontinuity** — derived from the geometry of
-  the first-person distance profile, not from lexical tiers. (The LC tiers native /
-  coherent-overextension / far-disjunctive are the **v0.2** independent variable,
-  inherited verbatim there; §1.5.)
+- **Independent variable:** geometric-continuity regime — **interior**, **near_surface**,
+  **border_occlusion** — derived from the geometry of the first-person distance profile
+  (§7), never from any embedding or predictor output.
 - **Dependent variable:** one-step prediction error in the frozen latent space.
-  - Primary metric: latent cosine distance between predicted and actual next latent.
-  - Secondary metric: latent MSE. `[SPECIFY BEFORE FREEZE: confirm primary/secondary]`
-- **Primary *skill* metric:** the **Predictive Skill Score** (`PSS = 1 − E_model/E_copy`),
-  built on the distance above against the copy-last baseline (C2). The latent distance
-  here is what feeds `E_model` and `E_copy`; PSS is the normalized skill read from it.
-  Full definition, gates, and freeze checklist in **§6.5**. (This subsumes the earlier
-  "Ego-motion Subtraction Index" / "Action Dependence Index" vocabulary — those are
-  *readings within the PSS family*, not separate metrics; §6.5.3, §6.5.5.)
-- **Stratification:** by continuity stratum / region (interior vs near-surface vs
-  border-occlusion).
+  - **Primary confirmatory metric:** latent **cosine distance** between predicted and actual
+    next latent (§8.1).
+  - **Secondary metric:** latent **MSE** (§8.1). Secondary metrics cannot rescue a failed
+    primary result.
+- **Primary skill metric:** the **Predictive Skill Score** `PSS = 1 − E_model / E_copy`
+  (§8.3), against the copy-last baseline (§8.2).
+- **Action-conditioning metric:** the **Action Dependence Index** (ADI, §8.4).
+- **Stratification:** by geometric regime (interior / near_surface / border_occlusion),
+  action-balanced (§9.10).
 
 ---
 
-## 5. The five fields
+## 5. The self side of the equation
 
-| Field | H1 (v0.1 — geometric continuity) | H1-dissociation (v0.2) | H1-border (v0.1) |
-|---|---|---|---|
-| **Construct** | Predictability of a percept as a function of its local continuity in the frozen geometry. | Whether the predictability boundary is *perceptual* or *semantic*. | Whether the predicting-boundary coincides with or diverges from the naming-boundary. |
-| **Proxy** | One-step latent prediction error, stratified by continuity stratum (interior / near-surface / border). | Prediction error on tiered stimuli where perceptual and semantic distance are deliberately decorrelated. | Prediction error at object-interior vs object-border regions. |
-| **Expected direction** | Error rises monotonically interior → near-surface → border. | Error follows perceptual distance; semantic distance adds no predictive power once perceptual distance is controlled. | Border error > interior error where surfaces cross discontinuously under motion. |
-| **Falsification criterion** | Error flat across strata after adequate training, surviving the shuffled-geometry control. | Error tracks semantic relatedness rather than perceptual distance. | No interior/border gap, or the gap is uncorrelated with manifold continuity. |
-| **Proxy limitation** | Latent error conflates encoder fidelity with dynamics learnability — disentangled by C1. | Requires v0.2 tiered content; not measurable on v0.1's identity-free input. | Border jumps may reflect the trivial outer-boundary geometry rather than interior-object discontinuity — gated by the C5 walls-only baseline. |
-
----
-
-## 6. Controls and baselines (mandatory; committed with the code, not added post hoc)
-
-- **C1 — Shuffled geometry.** Re-run with the frozen perceptual geometry shuffled. The
-  stratum effect (continuity gradient) **must vanish**. If it survives, the effect is an
-  artifact of the setup, not of the geometry, and H1's geometric interpretation is
-  invalidated *regardless* of how clean the raw gradient looks. **"Shuffled" is
-  neighborhood-destroying, not a coordinate renaming:** the control must break the
-  observation↔embedding correspondence (assign each state's embedding to the *wrong* state
-  / destroy the local neighborhood) while preserving the *marginal* embedding statistics.
-  A distance-preserving transform — permuting embedding dimensions, a fixed rotation, any
-  orthogonal map — leaves cosine/L2 distances unchanged and makes the control **vacuous**;
-  it is explicitly excluded. (Operationalized in §6.5.5.)
-- **C2 — Dumb baseline.** A copy-last-latent predictor. The model must beat it by a
-  pre-set margin `[SPECIFY BEFORE FREEZE]`; otherwise we are measuring a static scene
-  holding still, not prediction.
-- **C3 — Sought null.** The regime where geometry caps predictability no matter how long
-  we train — the mirror of Lexical Consensus's boundary on what is acquirable without
-  representational adaptation. Locating this floor is a registered objective, not a
-  disappointment.
-- **C4 — Matched-motion evaluation (v0.1).** Compare skill across **matched action
-  magnitudes** and **matched starting-distance bands**, so "predictable" cannot stand in
-  for *easier / smaller movement* rather than geometry. *(In v0.2, where tiered visual
-  content exists, this becomes the original **homogeneous-pool** evaluation — pools matched
-  for frequency and related confounds; §1.5. That pool framing is LC-derived and not
-  measurable on v0.1's distance-only input.)*
-- **C5 — Walls-only gate (v0.1).** Before crediting any interior-object skill, measure skill
-  in the *same closed world with no interior objects*: how much comes from the trivial
-  geometry of the outer boundaries alone. Interior-object skill is the margin over this
-  walls-only baseline. *(In v0.2, where foreground/background identity exists, this becomes
-  the original **background-representation** gate — verifying that "background / empty"
-  occupies a stable, coherent region of the latent space so border jumps are not encoder
-  artifacts; §1.5. Foreground/background has no clear meaning in v0.1's distance-only
-  percept.)*
-- **C6 — Action-shuffle.** Randomly permute the action labels while keeping the latent
-  transition sequence intact, and re-evaluate. If performance does **not** degrade, the
-  model is not using action-conditioning — it has learned an unconditioned sequence
-  predictor, and v0.1 has failed as a *forward-model* test (the whole claim is
-  `current latent + action → next latent`). Cheap, decisive, and directly tied to what
-  v0.1 asserts.
+v0.1 measures **local latent continuity under ego-motion**: whether the frozen encoder's
+one-step predictability is stratified by the local geometry the agent's own movement sweeps
+through. Because the world is static and only the agent moves, every transition's difficulty
+is a property of the **agent–sensor–geometry interaction**, not of the world evolving on its
+own. This is the honest base case: the self side, before any non-self change exists to
+individuate against.
 
 ---
 
-## 6.5 Predictive Skill Score (PSS) — the primary skill metric
-
-This section formalizes the measurement already implied by the controls in §6. It adds
-**no new claim and moves no threshold**; every numerical value is `[SPECIFY BEFORE
-FREEZE]`. PSS is the primary *skill* metric (§4); the gates in §6.5.5 are readings of the
-§6 controls, reported and passed **separately** — PSS says *how much* skill there is, the
-gates say *what kind*. They are deliberately **not collapsed into one scalar**.
-
-### 6.5.1 What PSS measures
-
-Let `o_t` be the observation at step `t` (a rendered view of the static world), `φ` the
-frozen DINOv2 encoder (`φ(o_t)` the perceptual embedding), `a_t` the action (viewpoint
-change only, in v0.1), and `f_θ` the learned action-conditioned forward model. The model
-produces a one-step prediction in the frozen embedding space:
+## 6. Fixed sensor and encoder (frozen for v0.1)
 
 ```
-φ̂(o_{t+1}) = f_θ( φ(o_t), a_t )
+FOV                = 100 degrees
+n_rays             = 64
+encoder            = DINOv2-small
+embedding          = CLS
+embedding_dim      = 384
+encoder_gradients  = disabled
 ```
 
-The per-step error is the latent distance between the predicted and the true next
-embedding:
-
-```
-e_t = d( f_θ(φ(o_t), a_t),  φ(o_{t+1}) )
-```
-
-`E_model` = mean of `e_t` over the **held-out layouts** (layout-level split per §7 — *not*
-held-out steps within seen layouts). `d` is the latent distance already registered in §4.
-
-The error is measured **against the agent's own sampled embeddings, never against "the
-world as it is."** This is the *Umwelt* scoping (von Uexküll; FRAMING.md): the frozen
-DINOv2 geometry is the only world the agent has access to. See §6.5.7.
-
-### 6.5.2 Distance choice `d` (single source of truth: §4)
-
-`d` is the latent distance registered in §4 — primary **latent cosine distance**, secondary
-**latent MSE**, left as `[SPECIFY BEFORE FREEZE: confirm primary/secondary]`. PSS inherits
-that same `d`. The training loss and the evaluation `d` need not coincide, but `d` must be
-**fixed before any held-out result is seen**. Cosine is recommended (scale-invariant,
-robust to embedding-norm drift, and matches how DINOv2 geometry is conventionally read);
-L2/MSE is the natural training loss and may be reported alongside.
-
-```
-d := [SPECIFY BEFORE FREEZE: cosine | L2]     # = §4's primary metric; do not re-specify here
-```
-
-### 6.5.3 Primary metric — the Predictive Skill Score
-
-Against the **persistence / copy-last baseline** (this is control **C2**),
-`f_copy = φ(o_t)` — "predict no change":
-
-```
-E_copy = mean_t  d( φ(o_t),  φ(o_{t+1}) )
-
-PSS = 1 − E_model / E_copy          # range (−∞, 1]
-```
-
-| PSS | meaning |
-|---|---|
-| `= 1` | perfect one-step prediction |
-| `> 0` | model beats persistence — it predicts change better than "nothing changes" |
-| `= 0` | no better than copy-last — the degenerate trap |
-| `< 0` | worse than doing nothing |
-
-PSS **normalizes for how much the world actually changes per step** (how much viewpoint
-motion there is), exactly as a meteorological skill-score normalizes for the
-autocorrelation of the weather. This makes it comparable across layouts that differ in
-step-to-step change.
-
-A positive PSS is **necessary but not sufficient** to claim learned structure: beating
-persistence can still ride on memorization, on non-geometric cues, or on trivial geometry.
-That is what the control-readings in §6.5.5 rule out.
-
-**Vocabulary reconciliation (correction to earlier framing).** PSS is *the* primary metric.
-The "**Ego-motion Subtraction Index**" and "**Action Dependence Index**" named in earlier
-framing are **not separate metrics** — both are readings within the PSS family. The Action
-Dependence Index is **ADI** (§6.5.5). The Ego-motion Subtraction Index is **PSS itself**
-read in the ego-motion-subtracted forward model — the margin by which prediction beats
-copy-last once ego-motion is accounted for — not an independent quantity.
-
-### 6.5.4 The `E_copy` floor (numerical stability — mandatory)
-
-`PSS = 1 − E_model/E_copy` is unstable as `E_copy → 0`. In a static world sampled with
-**small viewpoint motions**, copy-last is near-perfect, so `E_copy → 0` and PSS
-explodes / becomes absurd (a division by a vanishing denominator, not a signal). A
-pre-registered floor guards this:
-
-> **PSS is reported only for evaluation regimes where `E_copy > ε_motion`**
-> `[SPECIFY BEFORE FREEZE]`.
-
-Regimes below the floor carry no interpretable skill signal — the world barely changed, so
-there is nothing for prediction to beat. They are **recorded as excluded, never silently
-dropped** (per the §8 discipline).
-
-### 6.5.5 Control-readings (the gates)
-
-Each control in §6 becomes a quantitative PSS reading. Thresholds `[SPECIFY BEFORE
-FREEZE]`; signs and directions are fixed here. Reported and passed **separately** (§8),
-never summed into PSS.
-
-**Skill (C2).** `PSS > [SPECIFY]` on held-out layouts. The model predicts change better
-than persistence.
-
-**Geometry-dependence (C1) — the core falsification.** Under shuffled geometry, skill must
-collapse:
-
-```
-PSS_shuffled-geom ≤ [SPECIFY, ≈ 0]     and     drop = PSS − PSS_shuffled-geom > [SPECIFY]
-```
-
-*The v0.1 claim (pure geometric).* The **frozen perceptual geometry is the binding
-constraint that makes prediction possible**. If shuffling it does **not** hurt prediction,
-then the geometry was not what carried prediction, and H1's geometric interpretation fails
-— *regardless of how clean the raw gradient looks*. Stated positively: when skill collapses
-under the shuffle, **DINOv2's structure — not some other signal — is what carries
-prediction**. This reading makes **no reference to lexical tiers or "two boundaries"**; the
-cross-faculty (naming-vs-predicting) synthesis is a v0.2 question (§1.5).
-
-*Definition of "shuffled geometry" — mandatory (this is the full operational form of C1).*
-The control **must destroy neighborhood structure, not merely rename coordinates.** A
-coordinate renaming — permuting embedding *dimensions*, applying a fixed rotation, or any
-distance-preserving orthogonal transform — leaves cosine (and L2) distances unchanged, so
-PSS would **not** collapse and the gate would be **vacuous**. The control must instead
-**break the observation↔embedding correspondence while preserving the marginal embedding
-statistics**: e.g. assign each state's embedding to the *wrong* state, or otherwise destroy
-the *local neighborhood* structure while keeping the *global* embedding distribution
-intact. Restated for the record: **the control must destroy neighborhood structure, not
-merely rename coordinates.** (Without this, the gate is mathematically ill-specified.)
-
-**Action-dependence (C6) → ADI.** With action labels permuted while the latent transition
-sequence is held intact (exactly control C6):
-
-```
-PSS_action-shuffle = 1 − E_action-shuffle / E_copy
-
-ADI = PSS − PSS_action-shuffle          # the action-dependence reading, as a clean scalar
-```
-
-*Interpretation.* `PSS > 0` with **low ADI** = the model predicts *continuity* (it rides
-the persistence structure, not its own action). `PSS > 0` with **high ADI** = the model
-**genuinely uses its own action**. Gate: `ADI > [SPECIFY]` (equivalently
-`PSS_action-shuffle ≤ [SPECIFY]`). This is the PSS-terms reformulation of the earlier
-"Action Dependence Index" (§6.5.3) and the quantitative form of the §8 action-conditioning
-gate.
-
-**Trivial-geometry / walls-only (C5 — v0.1 reframe).** In a **distance-only** percept,
-"foreground/background" has no clear meaning, so the background-representation reading is
-replaced by a **walls-only** condition: the *same closed world with no interior objects*.
-
-```
-PSS_walls-only = [SPECIFY ceiling]          # skill from the trivial outer-boundary geometry alone
-interior-object skill = PSS − PSS_walls-only
-```
-
-This measures how much skill comes from the trivial geometry of the outer boundaries
-alone, so it cannot masquerade as skill about interior objects. *(The original
-background-only reading — removing a foreground/agent-relevant signal — requires
-foreground/background identity and is a **v0.2** reading; §1.5. It is not measurable on
-v0.1's distance-only percept.)*
-
-**Matched-motion / matched-local-change (C4 — v0.1 reframe).** The "homogeneous-pool"
-reading comes from LC concept-pools/tiers and does not apply to v0.1. It is replaced by a
-**matched-motion** gate: compare PSS across **matched action magnitudes** and **matched
-starting-distance bands**, so skill cannot be explained merely by *easier / smaller
-movement* rather than geometry.
-
-```
-PSS stable across matched-motion strata within [SPECIFY]
-```
-
-*(The original homogeneous-pool reading comes from LC concept pools and is a **v0.2**
-reading; §1.5.)*
-
-**Layout-generalization (§7 split / §8 gate).** Skill on held-out layouts must not be an
-artifact of memorizing seen layouts: `PSS_heldout-layouts > [SPECIFY]` and the gap to
-training-layout skill stays below `[SPECIFY]`. The layout-level split (§7) exists to catch
-memorization masquerading as learning; PSS makes the gate quantitative.
-
-**Sought null regime `N` (C3) — a committed prediction, not a fallback.** There is a regime
-where the design predicts **no skill** (the geometry floor of C3). Finding
-`PSS > [SPECIFY]` there is a **falsification, not a bonus**. State the regime and threshold
-before freeze. (*Odysseus at the mast*: the null is a committed prediction, not something
-reached for after the fact.)
-
-### 6.5.6 PSS stratified by the H1 geometric regime (wires PSS to H1)
-
-Beyond the global scalar and the matched-motion gate, PSS is reported **stratified by the
-H1 continuity gradient** — interior / smooth, near-surface, border / occlusion
-discontinuity (§3, §4). The strong question is not "*is PSS > 0?*" but "*does the pattern of
-PSS across regimes follow the interior < near-surface < border gradient H1 predicts?*"
-
-Because H1 registers error rising interior → near-surface → border, **stratum-PSS should
-fall** in the same order: skill highest in smooth interiors, lowest at borders. A model
-with positive *mean* PSS could still predict well in smooth interiors and poorly at
-borders:
-
-- a **monotone decline** in stratum-PSS (high interior → low border) **confirms H1-border**
-  — borders are where prediction breaks, as predicted;
-- **flat** stratum-PSS (uniform skill, no geometric gradient) **refutes** it.
-
-This stratified pattern — **not** the scalar — is what makes PSS a test of the *specific*
-geometric hypothesis in §3, rather than just a skill number. It is analyzed by the §7
-ordinal-trend machinery (Jonckheere–Terpstra for the ordered alternative; mixed-effects
-with stratum as fixed effect, seed as random effect), now applied to stratum-PSS as well as
-to raw stratified error, and it must survive the C1 shuffle (§6.5.5) to carry a geometric
-interpretation.
-
-### 6.5.7 What PSS does *not* measure
-
-PSS quantifies how well `f_θ` fits the **projected / sampled space** — the frozen DINOv2
-geometry through which the agent observes the world. It does **not** measure correspondence
-to the world-as-it-is. Only the **margin over the controls** (C1 geometry, C6 action, C5
-walls-only) licenses language like "learned spatial structure" or "perception"; raw PSS
-alone licenses only "fits its own sampled stream." Keep the claim scoped to the projected
-space, as with the DINOv2 data-scale caveat (FRAMING.md).
-
-**Scope vs active inference (do not overreach).** PSS is a **modest operational metric**:
-*does the model beat copy-last, and does that beating depend on its own action?* It is
-**compatible with, but is not evidence for**, the strong normative claims of active
-inference / the free-energy principle (that behavior minimizes variational free energy).
-PSS measures predictive skill and its action-dependence; it does **not** measure
-free-energy minimization, and **no PSS result should be read as confirming active
-inference**. Predictive-processing / active-inference framing appears as *inspiration only*
-in PROTOCOL.md; this is the same discipline as the "what PSS does not measure" scoping
-above and the over-attribution caveat in FRAMING.md.
-
-### 6.5.8 Thresholds to freeze (checklist)
-
-- [ ] `d` (cosine | L2) — confirm §4 primary/secondary
-- [ ] `E_copy` floor `ε_motion` (§6.5.4)
-- [ ] Skill (C2): PSS minimum
-- [ ] Geometry (C1): `PSS_shuffled-geom` ceiling **and** minimum drop; **and** the committed
-      neighborhood-destroying shuffle construction (§6.5.5)
-- [ ] Action (C6): ADI minimum / `PSS_action-shuffle` ceiling
-- [ ] Walls-only (C5): `PSS_walls-only` ceiling / interior-object margin
-- [ ] Matched-motion (C4): cross-stratum stability band
-- [ ] Layout-generalization (§7): held-out minimum and max train/heldout gap
-- [ ] Sought null (C3): null-regime ceiling + regime definition
-- [ ] Stratified H1 gradient (§6.5.6): registered ordinal direction + minimum effect size
+Rationale category: **fixed agent morphology and frozen perceptual substrate.** These are
+the morphology and substrate under which all substrate diagnostics were run and are carried
+into the confirmatory predictor unchanged. `DEMO_SCENE`, sensor morphology, and the encoder
+are not modified by this document.
 
 ---
 
-## 7. Analysis plan
+## 7. Geometric regime definitions (deterministic; adopted from the implementation)
 
-- **Replication / variance.** `[SPECIFY BEFORE FREEZE: N ≥ ___ seeds]`. Report
-  distributions, not point estimates.
-- **Primary test (H1).** Ordinal trend across the three tiers (e.g. Jonckheere–Terpstra
-  for the ordered alternative), plus a mixed-effects model with tier as a fixed effect
-  and seed as a random effect. Significance level and minimum effect size fixed here:
-  `[SPECIFY BEFORE FREEZE]`.
-- **Dissociation (H1-dissociation).** On the decorrelated set, test whether semantic
-  distance retains predictive power over error after perceptual distance is partialled
-  out. Registered direction: it does not.
-- **Border (H1-border).** Paired interior-vs-border comparison on matched categories,
-  conditional on the C5 gate passing.
-- **Generalization, not memorization.** All reported prediction error is on **held-out
-  configurations**. The train/test split is made at the **scene-layout level**, not only
-  at the transition level: no exact state–action–next-state transition observed during
-  training may appear in the test set, and held-out layouts are scenes never trained on.
-  Training error is never the reported metric: a static finite world is memorizable, and
-  a memorized map yields zero training residual with no predictive structure. The split
-  is fixed and committed before training.
-  - **Held-out axis (v0.1) — committed: layout-level only.** The v0.1 held-out axis is
-    **scene layout**. A reserved set of whole scene layouts (object arrangements) is never
-    seen in training and is used only for evaluation, testing generalization to unseen
-    arrangements. This axis is a **decided design commitment**, no longer open — it is not
-    a `[SPECIFY BEFORE FREEZE]` choice. What remains open are only the split's **numeric
-    parameters**: the train/held-out layout proportions and the maximum train-vs-held-out
-    skill gap (the layout-generalization gate, §6.5.5) are `[SPECIFY BEFORE FREEZE]`, since
-    those need data.
-  - **Deferred axes (explicitly not held out in v0.1).** *Held-out object shapes* (e.g.
-    train on squares, evaluate on triangles) are **deferred**: v0.1 has only two simple
-    geometric shapes, so an object-level split would be too small and noisy to support a
-    claim. It is a future refinement, once the world carries a richer object set. *Held-out
-    concept pairs* are **v0.2 vocabulary**: they presuppose lexical tiers / nameable content
-    that v0.1's distance-only input does not have (§1.5), and are deferred to v0.2
-    accordingly. Neither is a live v0.1 held-out axis.
-- **"Adequate training" — defined operationally to prevent under-training masquerading as
-  a geometry floor:** training continues until validation error plateaus under criterion
-  `[SPECIFY BEFORE FREEZE: e.g. < X% improvement over Y steps]`.
+The regime of a **pose** is computed from **world geometry only** (the god's-eye raycast
+distance profile), never from any embedding or predictor output — the anti-circularity
+guarantee inherited from the substrate diagnostics (`diagnostics.classify_pose_regime`).
 
----
+**Assignment unit.** The regime is assigned to a **pose** (source state). A transition
+inherits the regime of its **source pose**.
 
-## 8. Outcome-neutral quality gates
+**Constants (exact current implemented values — `experiment/seed_world/diagnostics.py`):**
 
-A run is admissible — *before its stratum results are examined* — only if all hold:
-1. The frozen geometry received no gradients (verified, logged).
-2. The model beats the C2 dumb baseline by the pre-set margin.
-3. The model degrades under the C6 action-shuffle (i.e. it is genuinely
-   action-conditioned).
-4. The C5 walls-only check passes (interior-object skill exceeds the walls-only baseline).
-5. Training reached the defined plateau, and all reported error is on the committed
-   held-out split.
+```
+near_surface_frac  = 0.15
+near_surface_band  = near_surface_frac * hypot(world.width, world.height)   # world units
+border_depth_ratio = 0.5
+occlusion_eps      = 1.0e-6
+```
 
-A run failing any gate is fixed and re-run; its tier results are not interpreted.
+**Definitions and precedence** (evaluated in this order):
+
+1. **border_occlusion** — a visible object silhouette occluding a farther surface: at least
+   one ray lands on an interior object (`n_object_rays > 0`, occlusion tested with
+   `occlusion_eps`) **and** the largest object-involved relative depth step between adjacent
+   rays `(far − near) / near` is `>= border_depth_ratio`.
+2. **near_surface** — otherwise, the nearest visible surface is within `near_surface_band`.
+3. **interior** — otherwise (open view; nearest surface far).
+
+(The substrate diagnostics additionally split `near_surface` into `near_wall` / `near_object`
+for analysis; the confirmatory regime is the 3-way set above, with `border` ≡
+`border_occlusion`.)
+
+**Provenance and adoption (per the pre-freeze discipline).** These numeric constants:
+
+- **predate predictor development;**
+- **were used throughout the substrate diagnostics** (stratified sampling, tail metrics,
+  resolution control, FOV×resolution factorial);
+- **are now adopted unchanged for the confirmatory predictor;**
+- **were not selected from any predictor result** and must not be tuned using the
+  `near_object × rotation` substrate finding (§10.C7) or any future predictor output.
+
+Source commit for the regime definition and constants: to be recorded in the freeze commit
+(§12). The current definition is frozen exactly as implemented before predictor training.
 
 ---
 
-## 9. Decision table — every outcome is planned
+## 8. Metrics (aligned to the implemented / planned formulas)
 
-| Observed outcome | Interpretation | Action (none is "abandon the line") |
-|---|---|---|
-| Monotonic gradient across strata; vanishes under C1 shuffle | H1 supported — predictive difficulty tracks manifold continuity | Report as primary v0.1 result |
-| Gradient holds, and (in v0.2) error tracks perceptual not semantic distance | Strong H1 — one geometric substrate, two faculties | Headline finding (spans v0.1 → v0.2) |
-| Partial gradient **with** interior/border dissociations | Two *related but distinct* boundaries (separability vs continuity) | Reframe paper around the dissociation — the most-expected outcome |
-| Flat across strata, after adequate training, surviving C1 | **H1 falsified** — continuity does **not** bound prediction here | Positive finding; report it; next version asks *why* |
-| Error floors at *all* strata (v0.1's distance-only substrate too impoverished to express the continuity gradient) | v0.1 underpowered to express the gradient | Methodological contribution stands; carry the test to richer input in v0.2 (tiered visual content) |
-| Stratum effect **survives** C1 shuffle | Artifact, not geometry | Geometric claim withheld; debug pipeline before any interpretation |
+**Implementation status (audit):** PSS, ADI, the copy-last baseline, and the action-shuffle
+control **do not yet exist in code** — they are documented here and will be implemented with
+the predictor (not in this task). No implemented formula conflicts with the definitions
+below.
 
-Note that the third and fourth rows — the ones an unguarded mind would most want to
-soften into "the effect is just subtle" or "it'll show up later" — are exactly the ones
-this table fixes in advance, so they cannot be softened after the fact.
+### 8.1 Primary error
+
+Let `φ` be the frozen encoder, `z_t = φ(o_t)` the latent, `a_t` the action, and `f_θ` the
+learned action-conditioned forward model producing `ẑ_{t+1} = f_θ(z_t, a_t)`.
+
+```
+E_model = mean cosine distance between predicted and actual next latent
+        = mean_t  d_cos( f_θ(z_t, a_t),  z_{t+1} )
+```
+
+Primary confirmatory metric: **latent cosine distance**. Secondary metric: **latent MSE**.
+A secondary metric cannot rescue a failed primary result.
+
+### 8.2 Copy-last baseline
+
+```
+E_copy = mean cosine distance between current latent and actual next latent
+       = mean_t  d_cos( z_t,  z_{t+1} )
+```
+
+The baseline predicts `ẑ_{t+1} = z_t` ("predict no change").
+
+### 8.3 Predictive Skill Score
+
+```
+PSS = 1 − E_model / E_copy            # range (−∞, 1]
+```
+
+- `PSS = 0` — equal to copy-last;
+- `PSS > 0` — better than copy-last;
+- `PSS < 0` — worse than copy-last;
+- `PSS = 1` — zero model error.
+
+PSS normalizes for how much the world actually changes per step; a positive PSS is necessary
+but not sufficient to claim learned structure (the controls in §10 rule out the alternatives).
+
+### 8.4 Action Dependence Index
+
+ADI is not yet implemented. Planned formula (documented, not implemented here):
+
+```
+ADI = 1 − E_true_action / E_action_shuffle
+```
+
+where `E_true_action` is model error with correct actions and `E_action_shuffle` is error
+after action labels are permuted within the evaluation set. Positive ADI means correct action
+conditioning improves prediction.
+
+**Required semantic direction (binding regardless of the exact normalization):** correct
+action labels must outperform shuffled action labels. If an implemented ADI later uses a
+different normalization, its formula is preserved but this semantic requirement and the gate
+in §9.7 still apply.
 
 ---
 
-## 10. What is NOT pre-registered
+## 9. Confirmatory commitments
 
-Any analysis not specified above is **exploratory** and will be labeled as such in the
-paper. Explicitly flagged as exploratory if they arise: anything concerning a second
-agent, environment dynamics, lexical-tier transfer (v0.2), or concept formation.
-Exploratory findings may motivate the next pre-registration; they do not count as
-confirmation of H1.
+Every numerical threshold carries its **rationale category**. No threshold below is estimated
+from any predictor result; all are selected a priori.
+
+### 9.1 Replication and inference
+
+```
+training_seeds        = 5
+alpha                 = 0.05
+bootstrap_replicates  = 10_000
+```
+
+Report all five seeds individually **and** in aggregate. Use a **hierarchical bootstrap**
+that respects (i) training seed and (ii) held-out scene layout. Transitions from one layout
+are **not** independent experimental replicates.
+
+Rationale: five seeds — *replication requirement*; alpha 0.05 — *statistical decision
+threshold*; 10,000 replicates — *stable interval estimation*.
+
+### 9.2 Layout split
+
+Deterministic **layout-level** split:
+
+```
+70% train
+15% validation
+15% test
+minimum 5 test layouts
+```
+
+Requirements: exact immutable layout IDs; exact generation seeds when procedural; a layout
+**manifest committed before training**; no layout overlap; no scene-geometry overlap
+masquerading under different episode IDs; no exact transition overlap; final test layouts
+unavailable to training and model selection. Validation layouts may be used for architecture
+selection, hyperparameters, checkpoint selection, and early stopping. Test layouts may be
+opened only after the freeze commit and the predictor-development protocol are complete.
+Serialize the manifest and its **SHA-256** hash.
+
+Rationale: *generalization-quality design.*
+
+> **Blocker (current inventory).** The repository currently contains **one** committed scene
+> layout (`DEMO_SCENE`); there is no layout bank, manifest, or val/test layout assignment. A
+> 70/15/15 split with **≥ 5 test layouts** therefore **cannot** be satisfied yet
+> (`insufficient_layout_inventory`). This commitment is retained as written; the preregistration
+> is **not ready to freeze** until a separate task creates and commits a deterministic layout
+> bank with immutable IDs and generation seeds. That layout bank is **not** created in this
+> task.
+
+### 9.3 Sensor and encoder
+
+Frozen as in §6:
+
+```
+FOV = 100 degrees ; n_rays = 64 ; encoder = DINOv2-small ; embedding = CLS
+embedding_dim = 384 ; encoder_gradients = disabled
+```
+
+Rationale: *fixed agent morphology and frozen perceptual substrate.*
+
+### 9.4 Geometric regime bands
+
+The exact current implemented constants (§7): `near_surface_frac = 0.15`,
+`border_depth_ratio = 0.5`, `occlusion_eps = 1.0e-6`; band =
+`near_surface_frac * hypot(width, height)`; category precedence border_occlusion >
+near_surface > interior; assignment unit = pose (source state); source commit recorded at
+freeze (§12). Adopted unchanged from substrate-diagnostic values; **not** selected from
+predictor results.
+
+Rationale: *pre-predictor geometric stratification fixed before confirmatory training.*
+
+### 9.5 Copy-baseline dynamic-range gate
+
+Defined from **train data only**:
+
+```
+E_copy_floor = max( 1e-4 , 0.10 * median_train_copy_error )
+```
+
+Before opening the test split: compute the numeric floor from train data, serialize it in the
+frozen experimental manifest, and commit the value with the manifest hash. A confirmatory
+test run is admissible only when:
+
+```
+E_copy_test >= E_copy_floor
+```
+
+Rationale: *implementation-safety threshold* (prevents unstable PSS from a near-zero
+denominator).
+
+### 9.6 Global predictor-skill gate
+
+```
+PSS_test >= 0.10
+bootstrap_95_CI_lower(PSS_test) > 0
+```
+
+Rationale: *minimum practically useful effect.* Interpretation: the predictor must reduce
+global held-out copy-last error by at least 10%. Selected a priori; not estimated from
+predictor results.
+
+### 9.7 Action-conditioning gate
+
+Both must hold:
+
+```
+E_action_shuffle >= 1.05 * E_true_action
+ADI >= 0.05
+bootstrap_95_CI_lower(ADI) > 0
+```
+
+If an implemented ADI normalization differs, preserve its formula but enforce the same
+semantic requirement: correct actions provide a material advantage and shuffling actions
+degrades prediction.
+
+Rationale: *minimum practically relevant action-conditioning contribution.*
+
+### 9.8 Generalization gate
+
+```
+PSS_test >= PSS_validation − 0.10
+```
+
+together with the global held-out PSS gate (§9.6). Training performance alone is never
+evidence.
+
+Rationale: *generalization-quality gate.*
+
+### 9.9 Adequate-training criterion (validation data only)
+
+```
+max_optimizer_steps                    = 100_000
+validation_interval_steps              = 1_000
+minimum_validation_evaluations         = 20
+plateau_window                         = 10 consecutive validation evaluations
+plateau_relative_improvement_threshold = 1%
+```
+
+Training is adequate when the relative validation cosine-error improvement is below 1% for
+ten consecutive validation evaluations, after at least twenty validation evaluations. Select
+the checkpoint with the best validation cosine error. If the 100,000-step budget is reached
+without satisfying the plateau criterion:
+
+```
+run_status = inconclusive
+reason     = inadequate_training
+```
+
+Do not interpret H1 in that case.
+
+Rationale: *adequate-training and underfitting-protection gate.*
+
+### 9.10 Action-balanced primary estimate
+
+The v0.1 action implemented in the repository is the **continuous 2-DOF random-walk action**
+`(turn_rad, forward)` (`instinct.random_walk_action`; `turn_rad` uniform in ±20°, `forward`
+uniform in `[0.2, 0.6]` world units). Because the confirmatory regime estimate must not be
+dominated by random-walk action frequency, the primary estimate is **action-balanced**:
+
+1. compute model and baseline error separately for each action (bin), per regime;
+2. compute PSS for each action × regime cell;
+3. macro-average across actions with equal action weight.
+
+Serialize: action names; action encodings; the action-bin scheme; per-cell counts;
+empty-cell checks; the macro-averaging method. Because the action is continuous, a
+**preregistered discretization of `(turn_rad, forward)` into balanced bins** must be
+committed with the evaluation generator (alongside the layout manifest, §9.2) **before test
+opening**, and the evaluation generator must guarantee coverage of every action × regime
+cell. A missing action × regime cell makes the confirmatory aggregate **inadmissible** unless
+the preregistered evaluation generator guarantees coverage before test opening.
+
+### 9.11 Primary H1 contrasts
+
+For each seed and held-out layout, compute action-balanced (§9.10):
+
+```
+PSS_interior , PSS_near_surface , PSS_border_occlusion
+```
+
+Registered ordering:
+
+```
+PSS_interior > PSS_near_surface > PSS_border_occlusion
+```
+
+Minimum adjacent effects:
+
+```
+PSS_interior       − PSS_near_surface       >= 0.05
+PSS_near_surface   − PSS_border_occlusion   >= 0.05
+```
+
+Each contrast must also satisfy `hierarchical_bootstrap_95_CI_lower > 0` (registered
+direction). The complete ordering must hold in at least **4 of 5** training seeds.
+
+Rationale for the `0.05 PSS` adjacent minimum: *pre-committed minimum effect of practical
+interest.* The value `0.05` was selected for practical relevance and is **not** estimated
+from predictor or substrate results.
 
 ---
 
-## 11. Amendments (append-only)
+## 10. Controls (confirmatory)
 
-Any change after the freeze commit — and any substantive pre-freeze revision — is
-recorded here with date and rationale. The frozen text above is never edited; amendments
-only add.
+- **C1 — Frozen encoder.** Verify and log `encoder_requires_grad = false` and
+  `encoder_parameter_change = zero`. Failure makes the run inadmissible.
+- **C2 — Copy-last baseline.** The model must pass the global PSS gate (§9.6) and the E_copy
+  dynamic-range gate (§9.5).
+- **C3 — Action shuffle.** Permute action labels while preserving the transition sequence and
+  the evaluation examples. The model must pass the action-conditioning gate (§9.7).
+- **C4 — Held-out layouts.** All confirmatory results come from complete layouts unseen
+  during training (§9.2).
+- **C5 — Regime-label permutation.** Permute geometric regime labels within held-out
+  evaluation data while preserving regime counts. The registered ordinal contrast should
+  **not** remain systematically recoverable under permuted labels. This is a control on the
+  geometric interpretation, not a replacement for the primary test.
+- **C6 — Action-balanced reporting.** Report both natural-frequency estimates and
+  action-balanced primary estimates. Only the **action-balanced** estimate determines the
+  registered H1 verdict.
+- **C7 — Exploratory morphology interaction.** `near_object × rotation` (the substrate
+  finding, §appendix) may be reported only **after** the registered analysis and must be
+  labeled **exploratory**. It cannot alter the confirmatory verdict, determine predictor
+  architecture or training, or replace the registered interior / near_surface /
+  border_occlusion analysis.
+
+---
+
+## 11. Mechanical decision table
+
+Exactly these categories (serialized with the predictor's evaluation output):
+
+**`h1_supported`** — all admissibility gates pass, and: both adjacent PSS contrasts are at
+least 0.05; both hierarchical bootstrap CIs exclude zero in the registered direction; the
+complete ordering holds in at least 4 of 5 seeds.
+
+**`h1_partially_supported`** — all admissibility gates pass, and exactly one adjacent
+registered contrast meets the minimum-effect, CI, and directional requirements; the other
+does not.
+
+**`h1_not_supported`** — all admissibility gates pass, but neither adjacent contrast satisfies
+the registered criteria, or the ordering is flat, or one/both contrasts reverse. Not softened
+after inspecting results.
+
+**`inconclusive`** — any admissibility gate fails, including: frozen encoder (C1); layout
+integrity (§9.2); regime-definition integrity (§7); action × regime coverage (§9.10); E-copy
+dynamic range (§9.5); global predictor skill (§9.6); action dependence (§9.7); adequate
+training (§9.9); validation–test generalization (§9.8); or required provenance. An
+inconclusive run neither supports nor falsifies H1.
+
+---
+
+## 12. Freeze (a separate, later, human-approved commit — NOT this task)
+
+This document is **NOT YET FROZEN** and is not made ready to freeze by this task (the layout
+blocker, §9.2, remains). The later freeze commit is a separate minimal human-approved commit
+that:
+
+- changes status to `FROZEN`;
+- records the reviewed design-commit SHA;
+- records the layout-manifest SHA-256;
+- records the regime-definition provenance (source commit, §7);
+- records the derived train-only `E_copy_floor` (§9.5);
+- locks the final test-layout IDs;
+- authorizes predictor training and final held-out evaluation.
+
+The editing (alignment) commit and the freeze commit are kept separate.
+
+---
+
+## 13. What is NOT pre-registered / exploratory boundary
+
+Any analysis not specified above is **exploratory** and labeled as such. Explicitly
+exploratory: anything concerning a second agent, environment dynamics, lexical-tier transfer
+(v0.2+), concept formation, and the `near_object × rotation` morphology interaction (§10.C7).
+Exploratory findings may motivate the next pre-registration; they do not count as confirmation
+of H1.
+
+---
+
+## Appendix — Completed substrate diagnostic (context only)
+
+The substrate diagnostic phase is complete (`substrate_diagnostic_phase_complete = true`) and
+is **not reopened**. Its finding, recorded accurately:
+
+> The substrate diagnostic found a FOV-specific `near_object × rotation` sensitivity effect
+> under the selected 100° sensor morphology. The effect survived angular refinement at 100°
+> but did not generalize to wider FOVs. It is therefore treated as a **morphology-specific
+> property of the sensor–render–encoder pipeline, not a universal DINOv2 discontinuity**.
+
+**Confirmatory-separation warning.** This finding is **exploratory context only**. It is not
+part of H1, will not determine predictor architecture or training, and will not replace the
+registered interior / near_surface / border_occlusion analysis. Any predictor analysis of
+`near_object × rotation` will be labeled exploratory (§10.C7). No further substrate analyses
+are added.
+
+---
+
+## 14. Amendments (append-only)
+
+Any change after the freeze commit — and any substantive pre-freeze revision — is recorded
+here with date and rationale. Frozen text is never edited; amendments only add.
 
 | Date | Change | Rationale |
 |---|---|---|
-| 2026-07-03 | Scoped v0.1 to a **distance-only geometric-continuity** hypothesis; moved the Lexical Consensus **tier-transfer** hypothesis (and H1-dissociation) to a future **v0.2** milestone with tiered visual content; renumbered the roadmap (world dynamics → v0.3, second agent → v0.4); clarified that "same frozen geometry" = same **encoder weights**, not same **input manifold**. | External review caught that v0.1's implemented input contains **no LC-tiered content** — the agent observes only distance profiles — so a lexical-tier transfer gradient is not measurable in v0.1. Pre-freeze scoping/framing correction. |
-| 2026-07-08 | **Froze the v0.1 held-out axis to layout-level.** Resolved the §7 held-out-axis marker (`[SPECIFY BEFORE FREEZE: which axes are held out — layouts, objects, concept pairs]`) into a committed decision: the v0.1 held-out axis is **scene layout only** (reserved whole layouts, unseen in training, evaluated for generalization to unseen arrangements). **Objects** (held-out object shapes, e.g. train-on-squares / evaluate-on-triangles) and **concept pairs** are explicitly recorded as **deferred, not live v0.1 axes** — objects deferred because v0.1 has only two simple geometric shapes (an object-level split would be too small/noisy to support a claim; awaits a richer object set), concept pairs deferred to **v0.2** because they presuppose lexical tiers / nameable content absent from v0.1's distance-only input (§1.5). This freezes only *which axis* is held out (a design decision); the split's **numeric parameters** (train/held-out proportions, max train-vs-held-out skill gap in the layout-generalization gate, §6.5.5) remain `[SPECIFY BEFORE FREEZE]` pending data. | Removes the last v0.2 vocabulary residue (concept pairs) and a premature object-level axis from the v0.1 split spec before freeze; aligns §7 with the layout-level language already used in §6.5.1, §6.5.5, §6.5.8, and §8. Pre-freeze scoping fix; no numeric threshold set. |
-| 2026-07-07 | Integrated the **Predictive Skill Score** (`PSS = 1 − E_model/E_copy`) as the primary *skill* metric (new **§6.5**; pointer added in §4), reconciling the earlier "Ego-motion Subtraction Index" / "Action Dependence Index" vocabulary as **readings within the PSS family**, not separate metrics. Expressed the PSS gates as readings of the existing controls C1–C6 rather than a parallel scheme, and **tightened the §6 control definitions to match** (with §5/§8 references updated for one coherent voice): **C1** restated as a **pure geometric claim** with a **mandatory neighborhood-destroying definition of "shuffled geometry"** (not coordinate renaming — a distance-preserving transform is explicitly excluded); **C5** changed from **background-representation** to a **walls-only** gate; **C4** changed from **homogeneous-pool** to a **matched-motion / matched-local-change** gate. The original background-only (C5) and homogeneous-pool (C4) readings are noted in place as **v0.2** (they require foreground/background identity and LC concept-pools, absent from v0.1's distance-only input). Added an **`E_copy` floor** (`ε_motion`) for numerical stability, an explicit **`ADI = PSS − PSS_action-shuffle`**, and **PSS stratified by the H1 gradient** (interior < near-surface < border) as the test of the specific geometric hypothesis. Scoped PSS as **compatible-with-but-not-evidence-for** active inference. All thresholds remain `[SPECIFY BEFORE FREEZE]`; no value frozen. | PSS spec was drafted before the 2026-07-03 scope correction and carried LC/tier and "two boundaries" vocabulary plus an ill-specified "shuffle" and an unstable ratio. Integrated here aligned to the corrected v0.1 (distance-only geometric-continuity), with the metric's specification errors fixed. Pre-freeze metric integration. |
+| 2026-07-03 | Scoped v0.1 to a **distance-only** hypothesis; moved the Lexical Consensus **tier-transfer** hypothesis to a future **v0.2** milestone; renumbered the roadmap (world dynamics → v0.3, second agent → v0.4); clarified that "same frozen geometry" = same **encoder weights**, not same **input manifold**. | External review caught that v0.1's implemented input contains **no LC-tiered content** — the agent observes only distance profiles — so a lexical-tier transfer gradient is not measurable in v0.1. Pre-freeze scoping/framing correction. |
+| 2026-07-08 | **Committed the v0.1 held-out axis to layout-level** (reserved whole scene layouts, unseen in training). Recorded held-out object shapes and concept pairs as deferred (objects: too few shapes in v0.1; concept pairs: v0.2 lexical vocabulary). | Removes the last v0.2 vocabulary residue from the v0.1 split spec; pre-freeze scoping fix. |
+| 2026-07-07 | Integrated the **Predictive Skill Score** (`PSS = 1 − E_model/E_copy`) as the primary skill metric, with the copy-last baseline and an action-dependence reading. | Pre-freeze metric integration. |
+| 2026-07-14 | **Alignment to geometric continuity (this revision; NOT a freeze).** Replaced the stale lexical-tier v0.1 formulation with the geometric-continuity H1/H0 (interior < near_surface < border_occlusion); resolved every pre-freeze threshold placeholder into explicit confirmatory commitments (5 seeds / α 0.05 / 10,000 hierarchical-bootstrap replicates; 70/15/15 layout split with ≥5 test layouts and a committed manifest+SHA-256; frozen 100°/64-ray DINOv2-small CLS 384-D sensor/encoder; the exact implemented regime constants adopted unchanged; E_copy dynamic-range floor; global PSS ≥ 0.10; action-conditioning ADI gate; validation–test generalization gate; adequate-training plateau rule; action-balanced primary estimate; adjacent-PSS minimum effects of 0.05 with 4/5-seed consistency; the four-category mechanical decision table); documented the completed FOV-specific `near_object × rotation` substrate finding as **exploratory context only** with a confirmatory-separation warning; preserved `substrate_diagnostic_phase_complete = true`. Status kept **NOT YET FROZEN**; the layout inventory is insufficient (one layout only), so the document is **not ready to freeze** pending a deterministic layout bank. Lexical tiers remain future v0.2+ work only. | Pre-freeze documentation-alignment revision preparing (but not performing) the confirmatory predictor freeze. No threshold estimated from any predictor or substrate result; no predictor implemented; no result inspected. |
