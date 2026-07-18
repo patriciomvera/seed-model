@@ -5,6 +5,7 @@ monotonicity, ray ordering not mirrored) and the encoder seam (declared
 embedding_dim respected, encoders swap without changing the pipeline signature).
 """
 
+import os
 import sys
 
 import numpy as np
@@ -222,9 +223,44 @@ def test_default_renderer_uses_world_diagonal_for_contrast():
     assert horizontal_contrast(auto.image) > 3.0 * horizontal_contrast(washed.image)
 
 
-def test_dinov2_encoder_is_a_documented_placeholder():
-    with pytest.raises(NotImplementedError):
-        DINOv2Encoder()
+def test_dinov2_encoder_declares_the_reference_contract():
+    # The real frozen encoder (ported verbatim from the training notebook) exposes the
+    # DINOv2-small CLS contract at the class level -- checkable without loading weights.
+    assert issubclass(DINOv2Encoder, Encoder)
+    assert DINOv2Encoder.embedding_dim == 384
+    assert DINOv2Encoder.is_reference_geometry is True
+    assert DINOv2Encoder.model_id == "facebook/dinov2-small"
+    assert DINOv2Encoder.embedding_type == "CLS"
+    assert DINOv2Encoder.frozen is True
+
+
+def test_dinov2_to_pil_normalizes_grayscale_and_float_images():
+    # _to_pil is pure preprocessing (no model load): a 2-D grayscale float image in [0, 1]
+    # becomes a 3-channel uint8 RGB image scaled to [0, 255] -- the exact notebook transform.
+    from PIL import Image
+    gray = np.zeros((64, 224), dtype=np.float32)
+    gray[:, 100] = 1.0                                  # a bright column in [0, 1] float
+    pil = DINOv2Encoder._to_pil(gray)
+    assert isinstance(pil, Image.Image) and pil.mode == "RGB"
+    arr = np.asarray(pil)
+    assert arr.shape == (64, 224, 3) and arr.dtype == np.uint8
+    assert arr[:, 100, :].max() == 255                  # 1.0 float scaled to 255
+    assert int(arr[:, 0, :].max()) == 0
+
+
+# Real-weight integration check (downloads facebook/dinov2-small). Opt-in so the suite stays
+# hermetic/fast; the equivalence + param_sha256 identity were verified out-of-band.
+@pytest.mark.skipif(os.environ.get("SWM_RUN_DINOV2") != "1",
+                    reason="downloads real DINOv2 weights; set SWM_RUN_DINOV2=1 to run")
+def test_dinov2_encoder_encodes_384d_and_matches_recorded_param_sha256():
+    import hashlib
+    enc = DINOv2Encoder(device="cpu")
+    emb = enc.encode(np.zeros((64, 224), dtype=np.float32))
+    assert emb.shape == (384,) and emb.dtype == np.float32 and np.isfinite(emb).all()
+    h = hashlib.sha256()
+    for p in enc.parameters():
+        h.update(p.detach().cpu().numpy().tobytes())
+    assert h.hexdigest() == "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4"
 
 
 def test_renderer_rejects_bad_mapping():

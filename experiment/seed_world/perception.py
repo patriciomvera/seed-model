@@ -289,43 +289,128 @@ class StubEncoder(Encoder):
 
 
 class DINOv2Encoder(Encoder):
-    """PLACEHOLDER -- the real frozen perceptual encoder. NOT implemented in v0.1.
+    """Frozen DINOv2-small CLS encoder (facebook/dinov2-small, 384-D).
 
-    This is where the inherited Lexical Consensus DINOv2 encoder slots in. It will
-    implement this exact :class:`Encoder` interface -- ``encode(image) -> 1-D``
-    and an ``embedding_dim`` property -- so it drops in wherever ``StubEncoder``
-    is used today, with zero downstream changes.
+    EXACT port of the encoder defined inline in the Colab training notebook
+    (``experiment/colab/swm_v01_predictor.ipynb``) that produced the five frozen
+    checkpoints and the validation artifacts. The transform is reproduced verbatim:
 
-    Deliberately NOT built here (and torch is deliberately NOT imported):
-      * It requires torch + the pinned frozen weights, and runs on Colab.
-      * The DINOv2 variant (ViT-S/B/L) and the embedding type (CLS token vs
-        patch-token mean, and which layer) are a DELIBERATE later decision, made
-        for CONTINUITY WITH LEXICAL CONSENSUS -- not to be guessed here. Whatever
-        is chosen, it must match the inherited artifact exactly (no gradients into
-        the encoder; see the falsification controls).
-      * Its ``embedding_dim`` will be whatever the chosen variant emits (e.g. 384
-        / 768 / 1024) -- read from the property, never assumed.
+      * weights: ``facebook/dinov2-small`` via ``transformers.AutoModel`` (Transformers),
+        ``.eval()`` + ``requires_grad_(False)`` -- no gradients ever;
+      * preprocessing: ``AutoImageProcessor.from_pretrained("facebook/dinov2-small")``;
+      * image conversion (``_to_pil``): CHW->HWC when needed, grayscale->RGB, float
+        images in [0, 1] scaled to [0, 255], clipped, cast to uint8, ``mode="RGB"``;
+      * embedding: CLS token = ``outputs.last_hidden_state[:, 0, :]``, 384-D float32;
+      * inference under ``torch.inference_mode()``.
+
+    Layer-1 purity: torch / transformers / PIL are imported LAZILY inside the methods
+    (never at module import) so the pure-NumPy render layer stays torch-free, exactly
+    as the module contract requires.
+
+    Reproducibility note (provenance gap, documented -- not silently fixed): the
+    notebook did NOT pin a Hugging Face ``revision`` and did not record its
+    Transformers version, and it ran on CUDA (torch 2.11.0+cu128). The recorded
+    encoder weight checksum is ``param_sha256 =
+    00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4`` (device- and
+    version-independent -- verify it via ``predictor.assert_encoder_frozen``). Full
+    embedding-level numerical identity to the training run additionally requires the
+    same numerical environment (device / torch / Transformers / snapshot); a matching
+    ``param_sha256`` proves only the WEIGHTS are identical. ``revision`` below lets a
+    caller pin the snapshot for a reproducible run; it defaults to ``None`` (the exact
+    notebook behavior).
     """
 
-    def __init__(self, *args, **kwargs):
-        raise NotImplementedError(
-            "DINOv2Encoder is a v0.1 placeholder. Implement on Colab against the "
-            "pinned Lexical Consensus weights; variant/embedding type are a "
-            "deliberate later decision. Use StubEncoder to close the loop now."
-        )
+    embedding_dim = 384
+    is_reference_geometry = True
 
-    @property
-    def is_reference_geometry(self) -> bool:
-        # True: THIS is the frozen geometry H1 is about. Only diagnostics run
-        # against this encoder produce results with evidential weight for H1.
-        return True
+    model_id = "facebook/dinov2-small"
+    model_name = "facebook/dinov2-small"
+    variant = "dinov2-small"
+    embedding_type = "CLS"
+    frozen = True
 
-    @property
-    def embedding_dim(self) -> int:  # pragma: no cover - placeholder
-        raise NotImplementedError
+    def __init__(self, device=None, revision: Optional[str] = None):
+        import torch  # lazy: keep the render layer torch-free
+        from transformers import AutoImageProcessor, AutoModel
 
-    def encode(self, image: np.ndarray) -> np.ndarray:  # pragma: no cover
-        raise NotImplementedError
+        self.revision = revision
+        self.device = torch.device(
+            device if device is not None
+            else ("cuda" if torch.cuda.is_available() else "cpu"))
+
+        self.processor = AutoImageProcessor.from_pretrained(
+            self.model_id, revision=revision)
+        self.model = AutoModel.from_pretrained(
+            self.model_id, revision=revision).to(self.device)
+        self.model.eval()
+        self.model.requires_grad_(False)
+
+        hidden_size = int(self.model.config.hidden_size)
+        if hidden_size != self.embedding_dim:
+            raise RuntimeError(
+                f"Expected {self.embedding_dim}-D embeddings, but model reports {hidden_size}.")
+
+    def parameters(self):
+        return self.model.parameters()
+
+    def named_parameters(self):
+        return self.model.named_parameters()
+
+    def provenance(self) -> dict:
+        """Serializable record pinning the exact numerical environment (reproducibility)."""
+        import torch
+        import transformers
+        return {"class": type(self).__name__, "model_id": self.model_id,
+                "variant": self.variant, "embedding_type": self.embedding_type,
+                "embedding_dim": int(self.embedding_dim), "revision": self.revision,
+                "device": str(self.device), "torch_version": torch.__version__,
+                "transformers_version": transformers.__version__}
+
+    @staticmethod
+    def _to_pil(image):
+        from PIL import Image
+        import torch
+        if isinstance(image, Image.Image):
+            return image.convert("RGB")
+        if isinstance(image, torch.Tensor):
+            image = image.detach().cpu().numpy()
+        array = np.asarray(image)
+        # Convert CHW to HWC when necessary.
+        if (array.ndim == 3 and array.shape[0] in (1, 3, 4)
+                and array.shape[-1] not in (1, 3, 4)):
+            array = np.transpose(array, (1, 2, 0))
+        if array.ndim == 2:
+            array = np.repeat(array[..., None], 3, axis=-1)
+        if array.ndim != 3:
+            raise ValueError(f"Expected a 2-D or 3-D image, got shape {array.shape}.")
+        if array.shape[-1] == 1:
+            array = np.repeat(array, 3, axis=-1)
+        elif array.shape[-1] == 4:
+            array = array[..., :3]
+        elif array.shape[-1] != 3:
+            raise ValueError(f"Expected 1, 3, or 4 channels, got shape {array.shape}.")
+        if np.issubdtype(array.dtype, np.floating):
+            array = np.nan_to_num(array)
+            if array.size and array.max() <= 1.0:
+                array = array * 255.0
+        array = np.clip(array, 0, 255).astype(np.uint8)
+        return Image.fromarray(array, mode="RGB")
+
+    def encode(self, image: np.ndarray) -> np.ndarray:
+        import torch  # lazy
+        pil_image = self._to_pil(image)
+        inputs = self.processor(images=pil_image, return_tensors="pt")
+        inputs = {name: tensor.to(self.device) for name, tensor in inputs.items()}
+        with torch.inference_mode():
+            outputs = self.model(**inputs)
+            # First token is CLS: one representation for the entire image.
+            embedding = outputs.last_hidden_state[:, 0, :]
+        embedding = embedding[0].detach().float().cpu().numpy().astype(np.float32, copy=False)
+        if embedding.shape != (self.embedding_dim,):
+            raise RuntimeError(f"Unexpected embedding shape: {embedding.shape}")
+        if not np.isfinite(embedding).all():
+            raise RuntimeError("DINOv2 produced a non-finite embedding.")
+        return embedding
 
 
 # ===========================================================================
