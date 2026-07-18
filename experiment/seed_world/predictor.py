@@ -205,17 +205,21 @@ def is_plateaued(val_errors: Sequence[float]) -> bool:
     """True once the plateau criterion holds (PREREG §9.9).
 
     After at least ``MIN_VALIDATION_EVALS`` validation evaluations, plateau = the relative
-    improvement over each of the last ``PLATEAU_WINDOW`` consecutive evaluations is below
-    ``PLATEAU_REL_IMPROVEMENT`` (1%). "Improvement" = fractional drop vs the previous eval;
-    a rise counts as no improvement (0).
+    improvement of each of the last ``PLATEAU_WINDOW`` consecutive evaluations is below
+    ``PLATEAU_REL_IMPROVEMENT`` (1%). "Improvement" is measured against the **best validation
+    error observed before that evaluation** (standard early-stopping semantics), not against
+    the immediately previous evaluation; a value that fails to beat the prior best counts as
+    no improvement (0). The best-so-far baseline is what §9.9 intends: the previous-eval
+    baseline is pathologically sensitive to ordinary validation noise (a single noise-driven
+    down-swing >= 1% between neighbors can keep a genuine plateau from ever being recognized).
     """
     v = list(val_errors)
     if len(v) < cfg.MIN_VALIDATION_EVALS or len(v) < cfg.PLATEAU_WINDOW + 1:
         return False
-    window = v[-cfg.PLATEAU_WINDOW:]
-    prev = v[-cfg.PLATEAU_WINDOW - 1:-1]
-    for cur, pr in zip(window, prev):
-        rel = (pr - cur) / pr if pr > 0 else 0.0
+    start = len(v) - cfg.PLATEAU_WINDOW
+    for i in range(start, len(v)):
+        best_prior = min(v[:i])                 # best validation error seen before eval i
+        rel = (best_prior - v[i]) / best_prior if best_prior > 0 else 0.0
         rel = max(rel, 0.0)
         if rel >= cfg.PLATEAU_REL_IMPROVEMENT:
             return False

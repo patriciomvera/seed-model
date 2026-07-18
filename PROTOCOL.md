@@ -333,3 +333,47 @@ Random-walk **training** experience stays separate from this stratified confirma
 is a *pre-freeze* step: `PREREGISTRATION.md` remains **NOT YET FROZEN**, and the freeze
 remains a later, minimal, human-approved commit (the discipline of `PREREGISTRATION.md` §0/§12,
 unchanged here).
+
+---
+
+## 2026-07-18 — What determines the H1 verdict (reading discipline; not a preregistration change)
+
+*(Reading discipline agreed **after** seeing validation output — a rule about how the already-
+frozen endpoint is read, **not** a modification of any frozen text. It sets no threshold, moves
+nothing in `PREREGISTRATION.md`, and does not reinterpret any observed number.)*
+
+The **preregistered, action-balanced regime PSS contrasts** (`PREREGISTRATION.md` §9.10–§9.11,
+decision table §11) are the **sole** determinant of the primary H1 verdict:
+
+```
+PSS_interior > PSS_near_surface > PSS_border_occlusion
+```
+
+with the frozen adjacent-effect (≥ 0.05), CI (`hierarchical_bootstrap_95_CI_lower > 0`), and
+4/5-seed consistency requirements. Nothing else can raise, lower, substitute for, or soften that
+verdict.
+
+In particular, two readings that are tempting once the numbers are in front of us are **explicitly
+exploratory context only** and **cannot alter or replace** the primary verdict:
+
+1. **Absolute regime error** (`E_model` / cosine error per regime, in raw units). Whether one
+   regime's absolute error looks large or small is descriptive. The registered endpoint is the
+   **PSS ordering and its adjacent contrasts**, not absolute error levels.
+2. **The difficulty / action-utility dissociation** — any observation that predictive *difficulty*
+   ordering and action-conditioning *utility* come apart across regimes. Interesting, worth a
+   future pre-registration, but it is **not** the registered contrast and does not enter the §11
+   decision table.
+
+This discipline is symmetric and pre-committed in the §0 spirit: it binds **regardless of which way
+the observed PSS contrasts fall**. If the registered contrasts reverse or go flat, the verdict is
+`h1_not_supported` / `h1_partially_supported` per §11 exactly as written — an exploratory absolute-
+error or dissociation reading may **not** be used to rescue, reinterpret, or downgrade that outcome.
+Exploratory findings may motivate the next pre-registration (`PREREGISTRATION.md` §13); they never
+count as confirmation, refutation, or substitution of H1.
+
+**Scope note (paired with the training-admissibility fix of the same date).** A separate correction
+this day fixed the adequate-training plateau rule (`is_plateaued`) to use the frozen best-so-far
+early-stopping baseline (`PREREGISTRATION.md` §9.9). That fix concerns **training admissibility only**
+— whether a run reaches `run_status = ok` versus `inconclusive / inadequate_training`. It does **not**
+touch the H1 endpoint, and it does not reinterpret the observed regime PSS. The primary H1 verdict
+remains determined **exclusively** by the frozen PSS contrasts above.

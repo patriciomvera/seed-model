@@ -217,6 +217,41 @@ def test_16_plateau_logic():
     assert P.is_plateaued(flat) is True
 
 
+# 16b ---------------------------------------------------------------------
+def test_16b_noisy_plateau_stops_against_best_baseline():
+    """A genuinely-plateaued but noisy curve MUST be detected (PREREG §9.9).
+
+    The best validation error (0.300) is established at index 16; every later evaluation
+    oscillates in [0.300, 0.312] and never beats that best by >= 1%. Against the best-so-far
+    baseline the last 10 evals all show < 1% improvement -> plateaued. This is deterministic
+    (hand-built curve, no RNG).
+    """
+    descend = [0.60, 0.55, 0.50, 0.46, 0.42, 0.39, 0.37, 0.35,
+               0.34, 0.33, 0.32, 0.315, 0.310, 0.305, 0.302, 0.301, 0.300]
+    noisy_plateau = [0.305, 0.311, 0.301, 0.309, 0.300, 0.308, 0.302,
+                     0.311, 0.300, 0.307, 0.303, 0.310, 0.301, 0.309, 0.300]
+    curve = descend + noisy_plateau
+    assert len(curve) >= cfg.MIN_VALIDATION_EVALS           # ~32 evals; >= 20 guard satisfied
+
+    # The frozen (best-baseline) rule recognizes the plateau...
+    assert P.is_plateaued(curve) is True
+
+    # ...whereas the old vs-previous-eval baseline would NOT have (regression guard): at least
+    # one neighbor-to-neighbor drop in the window is >= 1%, purely from noise.
+    window = curve[-cfg.PLATEAU_WINDOW:]
+    prev = curve[-cfg.PLATEAU_WINDOW - 1:-1]
+    max_consecutive_drop = max((pr - cur) / pr for cur, pr in zip(window, prev))
+    assert max_consecutive_drop >= cfg.PLATEAU_REL_IMPROVEMENT
+
+
+# 16c ---------------------------------------------------------------------
+def test_16c_still_improving_curve_does_not_stop():
+    """A curve still improving by > 1% per eval MUST NOT be called plateaued (PREREG §9.9)."""
+    improving = [0.5 * (0.985 ** i)                          # ~1.5% drop per eval, monotone
+                 for i in range(cfg.MIN_VALIDATION_EVALS + cfg.PLATEAU_WINDOW + 2)]
+    assert P.is_plateaued(improving) is False
+
+
 # 17 ----------------------------------------------------------------------
 def _synthetic_encoded(n, d, seed=0, with_bins=True):
     rng = np.random.default_rng(seed)
