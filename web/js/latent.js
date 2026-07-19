@@ -298,3 +298,16 @@ const Latent = (() => {
 
   return { init, resize, setPlayhead };
 })();
+
+// Expose the panel to replay.js and initialize it once the DOM is ready.
+window.Latent = Latent;
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    () => Latent.init(),
+    { once: true }
+  );
+} else {
+  Latent.init();
+}
