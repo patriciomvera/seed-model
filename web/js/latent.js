@@ -18,7 +18,7 @@
 const Latent = (() => {
   "use strict";
 
-  const DATA_PATH = "public/replays/prediction_error_sequence.json";
+  const DATA_PATH = "/public/replays/prediction_error_sequence.json";
 
   // Regime palette — the site's three accent hues, ordered as a difficulty ramp
   // (cool interior → sand near-surface → warm border). Absolute error follows
