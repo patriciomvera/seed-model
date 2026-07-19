@@ -16,11 +16,37 @@ the agent's own movement sweeps through.
 > structure the loop must learn is an empirical question — deliberately not part of the
 > definition.
 
-**Status:** v0.1 — pre-registration and scaffolding. Substrate diagnostics complete; predictor
-not yet built. **No predictor results yet.** The pre-registration is **NOT YET FROZEN**.
+**Status:** **v0.1 substrate + predictor phase — CLOSED (2026-07-19).** Pre-registration frozen;
+substrate diagnostics complete; predictor trained, validated, and evaluated once on the locked
+test split. See **[v0.1 — closed](#v01--closed-2026-07-19)** below and the full learnings in
+**[V0_1_CLOSING.md](V0_1_CLOSING.md)**. **v0.2 (the moving world) is next.**
 **Compute:** local-first. Colab only when sweeps/seeds demand it.
 **Predecessor:** [Lexical Consensus](#relationship-to-lexical-consensus) (the frozen
 perceptual encoder is inherited, not retrained).
+
+---
+
+## v0.1 — closed (2026-07-19)
+
+The v0.1 substrate + predictor phase is **closed**. The test split was opened once, blind, and is
+not reopened. In brief (full account in **[V0_1_CLOSING.md](V0_1_CLOSING.md)**):
+
+- **The seed's self-prediction works and generalizes.** On the locked test split the predictor
+  reaches **PSS 0.61** (validation 0.63; generalization gap 0.02) with materially load-bearing
+  action-conditioning (**ADI 0.63**, action-shuffle 2.71×), all seven admissibility gates passed,
+  and an encoder bit-identical to the training encoder. The **self** half of individuation holds.
+- **H1 is partially supported** (mechanical verdict `h1_partially_supported`): `near_surface` >
+  `border` qualifies (+0.30), while `interior` > `near_surface` reverses (−0.25) in all five
+  seeds; the full ordering holds in 0/5 seeds.
+- **Key learning — the difficulty / action-utility dissociation.** Absolute prediction error
+  follows the geometric gradient H1 predicted (interior < near-surface < border), but **PSS does
+  not**, because PSS measures where the agent's *own action* helps most, not where the world is
+  *hardest*. PSS was not wrong; H1 was operationalized with it while pointing conceptually at
+  difficulty, and the two dissociate. This is v0.1's central finding and the axis v0.2 is built to
+  separate.
+- **Next: v0.2 — the moving world.** Perceptual change is no longer all self-caused, so a residual
+  the agent's action cannot explain appears for the first time — the functional birth of the
+  self/world boundary.
 
 ---
 
