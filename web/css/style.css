@@ -115,31 +115,72 @@ html, body {
 .panel--godview .canvas { aspect-ratio: 1 / 1; }
 .canvas--strip { height: 132px; image-rendering: auto; }
 
-/* Reserved latent placeholder — deliberately empty. */
-.panel--latent { }
-.placeholder {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
-}
-.placeholder__box {
+/* Latent panel — real one-step prediction error (model vs copy-last). */
+.canvas--latent {
+  flex: 1 1 auto;
   width: 100%;
-  height: 100%;
   min-height: 180px;
-  border: 1px dashed var(--panel-border);
-  border-radius: 4px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: var(--muted);
-  gap: 6px;
+  image-rendering: auto;
 }
-.placeholder__title { font-size: 13px; color: #9aa2b1; }
-.placeholder__note { font-size: 12px; color: var(--muted); font-style: italic; }
+
+.latent-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.latent-legend .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+.latent-legend .lg-dot {
+  width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+}
+.latent-legend .lg-dash {
+  width: 14px; height: 0; display: inline-block;
+  border-top: 1.5px dashed rgba(201, 206, 214, 0.7);
+}
+
+.latent-stats { margin-top: 10px; }
+.lt-headline {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lt-pss { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lt-pss strong { color: var(--accent); font-weight: 600; }
+.lt-pss .lt-dim { color: var(--muted); font-size: 11px; }
+.lt-verdict {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--label);
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+.lt-readout {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.lt-readout strong { color: #9aa2b1; font-weight: 600; }
+.lt-prov {
+  margin-top: 5px;
+  font-size: 10.5px;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.latent-note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.latent-note strong { color: #9aa2b1; font-weight: 600; }
 
 /* Controls */
 .controls {

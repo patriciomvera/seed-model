@@ -74,6 +74,7 @@
     if (!state.header) return;
     state.godCtx = sizeCanvas(el.godview, state.godDims);
     state.horizonCtx = sizeCanvas(el.horizon, state.horizonDims);
+    if (window.Latent) Latent.resize();
     draw();
   }
 
@@ -120,6 +121,12 @@
     const idx = Math.min(state.nSteps - 1, Math.round(state.t));
     el.readout.textContent = `step ${idx + 1} / ${state.nSteps}`;
     if (!state.scrubbing) el.scrub.value = String(state.t);
+
+    // Drive the latent panel's playhead from the same clock (normalized position;
+    // the error trace is its own held-out replay, synced by progress not by pose).
+    if (window.Latent) {
+      Latent.setPlayhead(state.nSteps > 1 ? state.t / (state.nSteps - 1) : 0);
+    }
   }
 
   // ---- animation loop ------------------------------------------------------
@@ -162,10 +169,12 @@
   function setCaption(header) {
     const src = header.trajectory_source || "unknown";
     el.caption.innerHTML =
-      `This is a <strong>perceptual-loop demo</strong>, not learned behavior — v0.1 has no ` +
-      `predictor and no policy. Trajectory source (from the replay header): ` +
-      `<strong>${src}</strong>. The horizon is monochromatic because the agent perceives ` +
-      `distance only and cannot tell an object from a wall.`;
+      `The god view and horizon are a <strong>random-walk perceptual-loop demo</strong> — v0.1 ` +
+      `has no learned policy (trajectory source from the replay header: <strong>${src}</strong>). ` +
+      `The horizon is monochromatic because the agent perceives distance only and cannot tell an ` +
+      `object from a wall. The <strong>latent panel</strong> shows the trained predictor's real ` +
+      `one-step error in DINOv2 space on a held-out layout — H1 <strong>partially supported</strong>, ` +
+      `not confirmed.`;
   }
 
   // ---- validation ----------------------------------------------------------
@@ -210,6 +219,7 @@
     el.scrub.step = "0.001";
     setCaption(state.header);
     wireControls();
+    if (window.Latent) Latent.init();   // load + draw the real prediction-error panel
     resize();          // sizes canvases + first draw
     setPlaying(true);
     state.lastFrame = performance.now();

@@ -23,15 +23,20 @@
         <canvas id="godview" class="canvas"></canvas>
       </div>
 
-      <!-- Reserved latent panel: deliberately empty. -->
+      <!-- Latent panel: real one-step prediction error in DINOv2 space. -->
       <div class="panel panel--latent">
-        <div class="panel__label">Latent space</div>
-        <div id="latent-placeholder" class="placeholder">
-          <div class="placeholder__box">
-            <div class="placeholder__title">latent space + prediction error</div>
-            <div class="placeholder__note">reserved for when the predictor exists</div>
-          </div>
+        <div class="panel__label">Latent space
+          <span class="panel__sub">· real DINOv2-space one-step prediction error — held-out layout</span>
         </div>
+        <canvas id="latent" class="canvas canvas--latent"></canvas>
+        <div class="latent-legend" id="latent-legend"></div>
+        <div class="latent-stats" id="latent-stats"></div>
+        <p class="latent-note">
+          The seed predicts the perceptual consequences of its <strong>own action</strong>;
+          error is lowest in the open <strong>interior</strong> and highest at
+          <strong>borders</strong>. Real prediction error on a layout the model never trained on —
+          not a stub, and not a claim that prediction is perfect.
+        </p>
       </div>
 
       <!-- Horizon strip: what the agent perceives. -->
@@ -52,8 +57,10 @@
     <p id="caption" class="caption"></p>
   </main>
 
-  <!-- Classic scripts (no build step, no modules). Render defines globals used by replay. -->
+  <!-- Classic scripts (no build step, no modules). Render + Latent define globals
+       used by replay (Latent must load before replay so boot() can drive it). -->
   <script src="js/render.js"></script>
+  <script src="js/latent.js"></script>
   <script src="js/replay.js"></script>
 </body>
 </html>
