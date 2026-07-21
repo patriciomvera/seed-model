@@ -9,14 +9,20 @@ design contracts. This document is written **before** any v0.2 code so the bound
 controls are settled in advance; the numbers and the confirmatory hypothesis are settled
 **by evidence**, later.
 
+**Date:** 2026-07-20
+
+**Last amended:** 2026-07-21
+
 **Where this sits.** `PREREGISTRATION.md` (v0.1) is frozen and unchanged by this document.
 `V0_1_CLOSING.md` records what v0.1 taught. **This document holds the v0.2 boundary and
-plan**; a separate, later `PREREGISTRATION.md` for v0.2 will hold the frozen confirmatory
-claim — and only once Phase 3-D has shown, on discovery-only data, which axis carries signal
-(the central v0.1 lesson: do not operationalize a hypothesis on a guessed axis).
+plan**. A separate `V0_2_PREREGISTRATION.md` will freeze screening and gate rules before
+their relevant data are observed; its confirmatory claim is frozen only after Phase 3-D has
+shown, on discovery-only data, which axis carries signal (the central v0.1 lesson: do not
+operationalize a hypothesis on a guessed axis).
 `PROTOCOL.md`/`FRAMING.md` hold
 north-star and positioning; `INSTINCT.md`/`PROBES.md` hold the standing method law that
-v0.2 inherits without amendment.
+v0.2 inherits without amendment. `V0_2_BINOCULAR_CONTRACT.md` (2026-07-21) fixes the
+inherited sensory morphology that Phase 1 characterizes.
 
 **Discipline (the one this document exists to enforce).** *Evidence guides; speculation is
 fuel, not finding.* What is decided here without data is **scope** and **anti-confound
@@ -110,16 +116,21 @@ identical poses and actions across conditions, shared frozen encoder per eye:
 
 | Condition | What it isolates |
 |---|---|
-| One eye | v0.1 reference |
-| Two eyes, separation 0 | Doubling of dimensions / capacity, absent any parallax |
-| Two eyes, separated | Information attributable to binocular morphology |
+| Primary body (b = 0.5D, 30° divergent, 120°/eye) | The a-priori constitutive morphology |
+| One eye | Near-resolution-matched monocular reference (120° vs v0.1's 100° aperture; see contract §9) |
+| Duplicated channel | One central monocular cast copied into both branches; isolates doubled dimensions and downstream capacity |
+| Co-located divergent eyes | Two casts from one anterior origin with axes ±30°; removes lateral separation while preserving panorama and orientation |
+| Alternative separations / convergent-eye variant | Post-primary controls, not a selection sweep |
 | Left/right ablation | Genuine dependence on both eyes |
 | Misaligned eye pairs | Dependence on valid binocular correspondence |
 
-The characterization sweeps **interocular separation × FOV × resolution**. The morphology is
-**frozen before Phase 3-D** — the configuration is fixed on Phase-1 evidence, never
-retrospectively selected to flatter a dynamic-world result. Phase 1 is where the *binocular
-contract* (below) is settled by measurement.
+Phase 1 **characterizes** the a-priori primary morphology fixed by
+`V0_2_BINOCULAR_CONTRACT.md` (a disc body with two anterior eyes at interocular separation
+b = 0.5D, 30° divergent, 120° per eye); it does **not select** the separation by sweeping and
+choosing the value that flatters a dynamic-world result. Alternative separations, FOVs,
+resolutions, and a convergent-eye variant are **preregistered post-primary controls or
+sensitivity analyses** — they cannot replace the constitutive morphology retrospectively. The
+morphology is **validated and frozen before Phase 3-D0**.
 
 **Phase 2 — Self re-establishment (morphology frozen, world still static).** A **gate**, not
 a hypothesis, and not a re-run of H1. It asks only: does the new body preserve the self-half
@@ -128,28 +139,39 @@ second eye has not destroyed the v0.1 capacity; matched-eye and parameter-capaci
 rule out that any change is merely from doubled dimensions. Pass/fail admissibility, checked
 before the moving world is introduced.
 
-**Phase 3-D — Dynamic-world discovery (morphology and self both established).** Only now do
-autonomous objects appear. Using calibration and validation layouts only, matched dynamic
-vs. static transitions under the same pose, action, and initial geometry are examined with
-the **causal 2×2 factorial** below. Phase 3-D determines which axis and stratification, if
-any, are fit to become a confirmatory claim. It cannot confirm that claim.
+**Phase 3-D0 — Dynamic-world screening (morphology and self both established).** Only now do
+autonomous objects appear. Before the first dynamic observation, the screening rule and the
+`WORLD_DYNAMICS_MANIFEST` are frozen. Frozen `f_self` is evaluated on discovery-only,
+matched dynamic-vs.-static pairs using an unstratified `Δ_world`. If the registered screen
+finds no detectable residual, v0.2 closes as `discovery_null_no_confirmation`; no
+confirmatory claim is manufactured from a signal-free discovery set.
 
-**Freeze — Discovery/confirmation firewall.** After Phase 3-D, the confirmatory axis,
+**Phase 3-D — Full dynamic-world discovery (conditional on a non-null screen).** Using
+calibration and validation layouts only, matched dynamic-vs.-static transitions under the
+same pose, action, and initial geometry are examined with the **causal 2×2 factorial** below.
+Phase 3-D determines which axis and stratification, if any, are fit to become a confirmatory
+claim. It cannot confirm that claim.
+
+**Freeze — Discovery/confirmation firewall.** If Phase 3-D0 admits continuation, then after
+Phase 3-D the confirmatory axis,
 direction (if directional), effect-size threshold, admissibility gates, regime definition,
-and mechanical decision table are frozen in the v0.2 pre-registration. No transition,
+and mechanical decision table are frozen in `V0_2_PREREGISTRATION.md`. No transition,
 layout, trajectory, seed, or paired counterfactual used to select any of them may enter the
 confirmatory evaluation.
 
-**Phase 3-C — Dynamic-world confirmation.** The locked test split is opened exactly once
-after the freeze. Only the frozen analysis is evaluated; all three factorial quantities are
-still reported, but the verdict is emitted solely by the frozen decision table. Exploratory
-follow-ups after test opening are labelled as such and cannot alter the verdict.
+**Phase 3-C — Dynamic-world confirmation (conditional).** The locked test split is opened
+exactly once after the freeze. Only the frozen analysis is evaluated; all three factorial
+quantities are still reported, but the verdict is emitted solely by the frozen decision
+table. Exploratory follow-ups after test opening are labelled as such and cannot alter the
+verdict. This phase is not run on the `discovery_null_no_confirmation` branch.
 
 ```
 v0.1: monocular + static
-  └─> v0.2-M: binocular + static  ──(freeze morphology)──> Phase 3-D: discovery
-                                                              └─> freeze preregistration
-                                                                    └─> Phase 3-C: one test pass
+  └─> v0.2-M: binocular + static ──> Phase 2 self-gate ──> Phase 3-D0 screen
+                                                           ├─> null: close without confirmation
+                                                           └─> signal: Phase 3-D discovery
+                                                                       └─> freeze V0_2_PREREGISTRATION.md
+                                                                             └─> Phase 3-C: one test pass
 ```
 
 ---
@@ -178,8 +200,8 @@ collapsed into one ratio:
 These are **measurements with no pre-registered direction in this document.** A large **I**
 is not, by itself, a refutation of the self/world boundary; it may be evidence that the
 sensory body makes the two causes' local perceptual effects inseparable — which is a finding
-about the Umwelt, not a failure. The registered confirmatory reading (if any) is fixed in the
-v0.2 pre-registration **after Phase 3-D discovery data reveal which axis carries signal**,
+about the Umwelt, not a failure. The registered confirmatory reading (if any) is fixed in
+`V0_2_PREREGISTRATION.md` **after Phase 3-D discovery data reveal which axis carries signal**,
 and evaluated once on disjoint held-out data in Phase 3-C.
 
 **One anti-confound control, method not prediction.** The v0.1 pose regimes are retained as
@@ -203,10 +225,13 @@ method, not an empirical claim:
   substrate phase dies the moment an interval is required).
 - **Identical-pose / matched-condition anti-confounds** across every comparison, so like is
   compared with like.
-- **Angular-resolution matching across conditions** — the specific control that collapsed the
+- **Precommitted near-matching of angular resolution across conditions** — the specific
+  antidote motivated by the control that collapsed the
   `near_object × rotation` effect from ~3× to ~1×. Binocularity re-enters the near-field
-  regime with **two** angular-sampling morphologies plus their interaction, so Phase 1 must
-  carry this antidote or an aliasing artifact will wear the face of "depth information."
+  regime with **two** angular-sampling morphologies plus their interaction. Each v0.2 eye
+  uses 77 rays over exactly 120° (1.55844°/ray), within approximately 0.26% of v0.1's
+  1.5625°/ray, and the exact values are reported in every comparison so an aliasing artifact
+  cannot wear the face of "depth information."
 - **Fusion after the frozen encoder** — DINOv2 applied per eye (two 384-d CLS); fusion lives
   in the learned model. **No hand-computed disparity channel** may be injected — that would
   hard-code the very structure we want to observe (`INSTINCT.md` Gate 1). The claim is
@@ -215,8 +240,9 @@ method, not an empirical claim:
   synchronous sampling, left/right ordering, the shared encoder, and the fusion architecture
   are all inherited or hard-coded.
 - **Locality (Gate 2, `INSTINCT.md`).** Two eyes remain first-person: each eye reads only its
-  own strip; fusion uses the two local strips plus the interocular separation, which is a
-  constant the agent is born with (the only scaling Gate 2 permits). Passes.
+  own strip. Fusion receives the ordered eye latents, not a numerical interocular-distance
+  input. Separation is fixed in the morphology and recorded in the manifest, so it remains
+  implicit in the observations generated by that body. Passes.
 - **Held-out at the layout/trajectory unit**; no near-duplicate transitions straddling the
   split (`PREREGISTRATION.md` §7 discipline).
 - **Report conditioned on the policy** (`PROTOCOL.md`): any result is a property of the
@@ -225,7 +251,7 @@ method, not an empirical claim:
 ### Predictor contract: detection before accommodation
 
 Phase 2 produces **`f_self`**, trained only in the binocular static world. Its weights are
-frozen before Phase 3-D and never updated on autonomous motion. Evaluating `f_self` on
+frozen before Phase 3-D0 and never updated on autonomous motion. Evaluating `f_self` on
 matched static/dynamic pairs asks whether change outside the learned reafferent model is
 detectable. This frozen-model reading is the primary source of the Phase-3 factorial errors.
 
@@ -246,24 +272,26 @@ failure. v0.2 does not claim trajectory prediction from unobservable state. Addi
 history, recurrence, or memory is a separate registered design change and may not be
 introduced after inspecting confirmatory results.
 
-**Decomposing the world residual (connects `f_dynamic` and the observability limit).** The
-two contracts above jointly partition the exogenous residual, and must be read together so
-neither is over-claimed:
+**Interpreting the world residual (connects `f_dynamic` and the observability limit).** The
+two models provide empirical contrasts, not a pure causal partition of prediction error:
 
 - **`f_self` error on matched dynamic pairs** = *detection* of non-self change (the primary
   reading).
-- **`f_self` − `f_dynamic`** = the exogenous regularity that *is* learnable from dynamics
-  training but was absent from the reafferent model.
-- **`f_dynamic` residual floor** = what remains unpredictable even after training on the
-  dynamics — the component irreducible from a single observation (the observability limit
-  above), plus noise.
+- **`f_self` − `f_dynamic`** = the observed reduction associated with training on dynamic
+  data under the matched protocol. It is evidence of accommodated regularity, not a pure
+  estimate of one causal component.
+- **`f_dynamic` residual floor** = an empirical **upper bound** on irreducible uncertainty
+  from the available observation. It also contains encoder loss, finite model capacity,
+  approximation and optimization error, finite-data effects, and measurement or simulation
+  noise.
 
 The load-bearing consequence: if `f_dynamic` does **not** improve over `f_self`, that is
-consistent with **two distinct situations** — no learnable exogenous regularity, or a
-regularity that is simply not recoverable from one observation. v0.2 cannot tell them apart
-without the separately-registered memory/recurrence change, so a non-improving `f_dynamic`
-may **not** be read as "the world's motion is unlearnable." It is reported as
-"not learnable *from a single observation under this body*," and no further.
+consistent with several situations — no exploitable exogenous regularity, a regularity not
+recoverable from one observation, insufficient model capacity, optimization failure, or
+insufficient data. v0.2 cannot identify which explanation is responsible. A non-improving
+`f_dynamic` may therefore **not** be read as "the world's motion is unlearnable." It is
+reported only as "no improvement under this observation, model, data, and training
+protocol."
 
 ### Binocular provenance table (this is *not* the behavioral Emergence Ledger)
 
@@ -279,20 +307,25 @@ that the *existence* of the binocular body is never mistaken for something the a
 | **Inherited perceptual prior** | Shared, frozen DINOv2 encoder |
 | **Hard-coded architecture** | Left/right ordering and fusion mechanism |
 | **Learned** | Weights that exploit relations between the two eye latents |
-| **Supported binocular dependence** | An effect surviving one-eye, separation-0, ablation, misalignment, and capacity controls |
+| **Supported binocular dependence** | An effect surviving one-eye, duplicated-channel, co-located-eye, ablation, misalignment, and capacity controls |
 
 Only the last two rows may support a claim about learned use of binocular information; none
 supports a claim that the existence of the binocular body itself emerged.
 
 ### World-dynamics manifest
 
-Before Phase 3-D, a machine-readable **`WORLD_DYNAMICS_MANIFEST`** records the autonomous
-motion law, velocity distributions, update order, RNG stream and seed policy, collision and
-boundary response, object–object and object–agent interaction rules, and the generator for
-matched static/dynamic counterfactuals. Its SHA-256 hash is written into every replay header.
+Before **any first dynamic-world observation in Phase 3-D0**, a machine-readable
+**`WORLD_DYNAMICS_MANIFEST`** is frozen. It records the autonomous motion law, velocity
+distributions, update order, RNG stream and seed policy, collision and boundary response,
+object–object and object–agent interaction rules, and the generator for matched
+static/dynamic counterfactuals. Its SHA-256 hash is written into every replay header.
 Automated checks verify that the world-motion RNG is independent of the agent-policy RNG and
 that autonomous trajectories do not consume or condition on agent actions. Independence in
 world coordinates is required; perceptual action-invariance is not.
+
+The full exogenous-transition classifier and its precedence rules may be constructed only
+after a non-null Phase 3-D0 screen, but they must be frozen before Phase 3-C. This staged
+construction does not permit the world dynamics themselves to change after the first look.
 
 *Method note on trivial transitions.* v0.1 hit the `E_copy` floor (~0) on many steps. The
 moving world lifts this partly for free: copy-last is systematically wrong about a moving
@@ -310,25 +343,27 @@ effort*: three weeks went into an apparatus around a signal that a cheaper check
 flagged as fragile. v0.2 orders its build effort so the cheapest decisive look comes first.
 
 This is a **build-ordering** rule for the discovery phase only. It **does not** relax any
-control that gates confirmation: the full exogenous-transition classifier, the hashed
-`WORLD_DYNAMICS_MANIFEST`, and the frozen decision table are all still required before the
-Phase 3-C freeze. The rule only says: do not construct the full apparatus *before* a cheap
-first look has shown there is something to dissect. Everything on this path is pre-firewall
-discovery, so building the rest afterward costs no rigor.
+control that gates confirmation. The hashed `WORLD_DYNAMICS_MANIFEST` and the Phase 3-D0
+screening rule are frozen before the first dynamic observation. If the screen admits
+continuation, the full exogenous-transition classifier and the confirmatory decision table
+are frozen before Phase 3-C. The rule only says: do not construct the full apparatus
+*before* a cheap first look has shown there is something to dissect. Everything on this
+path is pre-firewall discovery, so building the rest afterward costs no rigor.
 
 **The minimal path to the first decisive bit:**
 
-1. **Phase 1** — establish and freeze a binocular morphology (or record null binocular
-   benefit).
+1. **Phase 1** — validate and characterize the fixed binocular morphology (or record null
+   binocular benefit).
 2. **Phase 2** — the `f_self` self-gate passes.
-3. **First look** — evaluate frozen `f_self` on matched moving-vs-static pairs (a plain
-   `Δ_world`, un-stratified) on discovery data. Does *any* elevated residual appear at all?
+3. **Phase 3-D0 first look** — evaluate frozen `f_self` on matched moving-vs-static pairs
+   (a plain `Δ_world`, unstratified) on discovery data under the pre-frozen screening rule.
 
 If the first look shows **no** detectable residual, that is known cheaply, and the elaborate
 machinery (six-way transition classifier with precedence, `f_dynamic`, momentum policy,
-full stratification) is not built to dissect a signal that is not there — it is reported as a
-discovery-phase null and feeds v0.3. If the first look **does** show a residual, *then* the
-enrichments are justified, built, and only afterward frozen into the Phase 3-C analysis.
+full stratification) is not built to dissect a signal that is not there. v0.2 closes as
+`discovery_null_no_confirmation`, and the result feeds v0.3. If the first look **does** show
+a residual, *then* the enrichments are justified, built, and only afterward frozen into the
+Phase 3-C analysis.
 
 The order is the point: **let the cheap measurement decide whether the expensive one is worth
 building** — the discipline whose absence cost v0.1 three weeks.
@@ -351,14 +386,17 @@ Concretely, v0.2 exits when:
    binocular advantage, any Phase-3 individuation result is *monocular-equivalent with two
    eyes attached* and must be read as such — a result about a body that happens to carry a
    second eye, not a binocular finding.
-3. Evaluate **Phase 2**. If its gate fails, close as `self_gate_failed`; neither Phase 3-D
-   nor Phase 3-C is run.
-4. If Phase 2 passes, run **Phase 3-D** on discovery-only data, then freeze the v0.2
-   pre-registration.
-5. Run **Phase 3-C** once on the locked test split; report Δ_self / Δ_world / I and all frozen
+3. Evaluate **Phase 2**. If its gate fails, close as `self_gate_failed`; neither Phase 3-D0,
+   Phase 3-D, nor Phase 3-C is run.
+4. If Phase 2 passes, run **Phase 3-D0** on discovery-only data under the pre-frozen screening
+   rule. If the screen finds no detectable residual, close as
+   `discovery_null_no_confirmation`; Phase 3-C is not run.
+5. If Phase 3-D0 admits continuation, complete **Phase 3-D**, then freeze the confirmatory
+   section of `V0_2_PREREGISTRATION.md`.
+6. Run **Phase 3-C** once on the locked test split; report Δ_self / Δ_world / I and all frozen
    stratifications and admissibility controls, regardless of which quantity drives the
    verdict.
-6. Write **`V0_2_CLOSING.md`**, including the reached branch and all deviations, mirroring
+7. Write **`V0_2_CLOSING.md`**, including the reached branch and all deviations, mirroring
    `V0_1_CLOSING.md`.
 
 A **null or entangled result is a finding**, not a failure: no exogenous residual separable
@@ -369,9 +407,11 @@ yields `inconclusive`, never support for a null. There is no "abandon" outcome.
 
 **Thresholds are `[SPECIFY BEFORE FREEZE]`.** Every numeric criterion (minimum effect sizes,
 gate cutoffs, the E_copy floor formula's parameters for the moving world) is left unset in
-this document and fixed in the v0.2 pre-registration from data-independent reasoning or
-Phase 1/Phase 3-D calibration data that are permanently excluded from confirmation. All are
-fixed before any test evaluation — the frozen-ambition discipline of v0.1.
+this document. The Phase 3-D0 screening rule is fixed in `V0_2_PREREGISTRATION.md` before
+any dynamic observation. Confirmatory thresholds are fixed after discovery using
+data-independent reasoning or Phase 1/Phase 3-D calibration data that are permanently
+excluded from confirmation. All are fixed before their relevant evaluation — the
+frozen-ambition discipline of v0.1.
 
 ---
 
@@ -392,10 +432,13 @@ document** and is not pre-judged here.
 Recorded as open on purpose. Settling any of these by argument now would be the error this
 document exists to prevent.
 
-- **The binocular contract** — interocular separation (**swept in Phase 1, frozen before
-  Phase 3-D**, not chosen by argument); per-strip representation; fusion mechanism
-  (concatenation is the minimum; the separation-0 control is what rules out "the gain is just
-  doubled dimensions"; no hand-computed disparity channel). Settled by Phase-1 evidence.
+- **The binocular contract** — **RESOLVED** by `V0_2_BINOCULAR_CONTRACT.md` (2026-07-21):
+  primary morphology fixed *a priori* at b = 0.5D, 30° divergent, 120°/eye, disc body, fusion
+  after the frozen encoder, no hand-computed disparity channel; alternative separations
+  (including a convergent-eye variant) are preregistered post-primary controls, **not** a
+  selection sweep. The ray count is fixed at 77 per eye over exactly 120°. What remains open
+  there is finishing detail only — strip rasterization and the learned fusion module —
+  settled at implementation, not by argument.
 - **The confirmatory axis for Phase 3-C** — which of Δ_self / Δ_world / I (and at which
   frozen regime stratification) carries the individuation signal worth registering. Settled
   by Phase 3-D discovery data, then confirmed on disjoint held-out data. Not guessed now.
@@ -406,6 +449,6 @@ document exists to prevent.
 ---
 
 *This document fixes scope and method in advance and leaves every empirical question to
-measurement. Success is defined only in the eventual v0.2 `PREREGISTRATION.md`; nothing here
+measurement. Success is defined only in the eventual `V0_2_PREREGISTRATION.md`; nothing here
 confirms anything. The moving world, faced through two eyes, is next — and we test it to see
 what happens.*
