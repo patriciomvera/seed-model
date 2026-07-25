@@ -128,16 +128,14 @@ class MorphologyConfig:
         Shared sentinel written for a ray that hits nothing within ``max_range``. Defaults
         to ``max_range`` (finite). Both eyes share it.
     eye_placement:
-        ``"anterior_arc"`` (primary/alternative separations — eyes on the disc arc, radial
-        axes) or ``"colocated"`` (post-primary control — both origins merged at the primary
-        mean-anterior point, axes retained at ``±colocated_axis_offset_deg``; §9). The
-        co-located control geometry is provided so ALL morphology derivation stays in this
-        one module; it is a control affordance, not part of the primary Stage-A path.
-    colocated_reference_ratio, colocated_axis_offset_deg:
-        Used ONLY when ``eye_placement="colocated"`` to reproduce the §9 control: origins at
-        the primary mean-anterior offset (from ``colocated_reference_ratio``, default the
-        primary 0.5) and fixed ``±colocated_axis_offset_deg`` axes (default 30°). Ignored
-        for ``anterior_arc``.
+        ``"anterior_arc"`` (primary / alternative separations — eyes on the disc arc, radial
+        axes) or ``"colocated"`` (the tagged zero-separation control). Both use the SAME
+        radial derivation; ``"colocated"`` merely permits ``interocular_ratio == 0``, which
+        the radial path resolves to ``s = 0``, ``f = r``, ``α = 0`` — both eyes at the same
+        anterior point on the same axis. That is the **duplicated-channel / co-located
+        capacity control**: identical duplicated strips, same dimensionality, zero parallax
+        (SCOPE §Phase-1 controls; CONTRACT §9). No axis special-casing — the single
+        authoritative derivation covers both arms.
     """
 
     diameter: float = DEFAULT_DIAMETER
@@ -147,8 +145,6 @@ class MorphologyConfig:
     max_range: float = DEFAULT_MAX_RANGE
     no_hit_value: Optional[float] = None
     eye_placement: str = "anterior_arc"
-    colocated_reference_ratio: float = PRIMARY_INTEROCULAR_RATIO
-    colocated_axis_offset_deg: float = PRIMARY_AXIS_OFFSET_DEG
 
     # -- validation (contract §12, Configuration) --------------------------------------
 
@@ -205,14 +201,10 @@ class MorphologyConfig:
     def forward_offset(self) -> float:
         """Per-eye forward offset ``f = sqrt(r^2 - s^2)`` — eyes lie on the arc (§5).
 
-        For the co-located control the eyes sit at the *primary* mean-anterior offset,
-        computed from ``colocated_reference_ratio`` so the merged origin matches the mean
-        of the primary eyes (contract §9).
+        At ``interocular_ratio == 0`` (the co-located control) ``s = 0`` so ``f = r``: both
+        eyes sit at the anterior point ``p + r·h``.
         """
         r = self.radius
-        if self.eye_placement == "colocated":
-            s_ref = self.colocated_reference_ratio * self.diameter / 2.0
-            return math.sqrt(max(r * r - s_ref * s_ref, 0.0))
         s = self.lateral_offset
         return math.sqrt(max(r * r - s * s, 0.0))
 
@@ -233,11 +225,9 @@ class MorphologyConfig:
     def eye_axis_offset_rad(self) -> float:
         """Magnitude of each eye's visual-axis offset from heading (CCW +) (§6).
 
-        Anterior-arc (radial): equals the anchor angle ``arcsin(interocular_ratio)`` — 30°
-        for the primary. Co-located control: the fixed ``colocated_axis_offset_deg``.
+        Radial for both placements: equals the anchor angle ``arcsin(interocular_ratio)`` —
+        30° for the primary, and 0° at the co-located control (``ratio == 0``).
         """
-        if self.eye_placement == "colocated":
-            return math.radians(self.colocated_axis_offset_deg)
         return self.anchor_angle_rad
 
     @property
@@ -246,8 +236,8 @@ class MorphologyConfig:
 
     @property
     def eye_axis_mode(self) -> str:
-        """Derivation mode of the visual axes: 'radial' (anterior arc) or 'fixed'."""
-        return "radial" if self.eye_placement == "anterior_arc" else "fixed"
+        """Derivation mode of the visual axes — always 'radial' (single derivation path)."""
+        return "radial"
 
     # -- eye body-frame specs (contract §5, §6) ----------------------------------------
 
@@ -255,15 +245,13 @@ class MorphologyConfig:
         """The two eyes in canonical (left, right) order, in the BODY frame.
 
         Left eye: +lateral (anatomical left, +l) and +axis offset (θ + alpha). Right eye:
-        -lateral and -axis offset (θ - alpha). For the co-located control both share the
-        mean-anterior origin (lateral = 0) while keeping the ±axis offsets.
+        -lateral and -axis offset (θ - alpha). At the co-located control (``ratio == 0``)
+        both ``s`` and the axis offset are 0, so the two eyes coincide exactly — identical
+        origin and axis, hence identical strips and latents (the duplicated-channel control).
         """
         f = self.forward_offset
         off = self.eye_axis_offset_rad
-        if self.eye_placement == "colocated":
-            s = 0.0
-        else:
-            s = self.lateral_offset
+        s = self.lateral_offset
         left = EyeSpec(name="left", forward=f, lateral=+s, axis_offset_rad=+off)
         right = EyeSpec(name="right", forward=f, lateral=-s, axis_offset_rad=-off)
         return (left, right)

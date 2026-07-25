@@ -1,0 +1,29 @@
+{
+  "description": "v0.1-config perception golden fixture (64-ray/100 deg synthetic input).",
+  "input_seed": 20260725,
+  "n_rays": 64,
+  "fov_deg": 100.0,
+  "render": {
+    "height": 64,
+    "width": 224,
+    "mapping": "log",
+    "knee_frac": 0.1,
+    "render_range": 28.284271247461902
+  },
+  "strip_shape": [
+    64,
+    224
+  ],
+  "strip_dtype": "float32",
+  "latent_shape": [
+    384
+  ],
+  "latent_dtype": "float32",
+  "env": {
+    "torch_version": "2.12.0+cpu",
+    "transformers_version": "5.9.0",
+    "device": "cpu",
+    "numpy_version": "2.3.3"
+  },
+  "note": "Strip is pure-NumPy and portable; latent is stack/device-specific and is bit-checked only when the current env matches 'env' above."
+}
