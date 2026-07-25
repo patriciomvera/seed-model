@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seed-world-v0-2"
+version = "0.2.0"
+description = "Seed World Model v0.2 — binocular body and perceptual contract (Stage A: geometric validation)"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+# Researcher-only debug rendering (never an agent input).
+viz = ["matplotlib>=3.5"]
+# The frozen DINOv2-small encoder-integrity guard (weights load + hash check only).
+encoder = ["torch>=2.0", "transformers>=4.30", "pillow>=9.0"]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["seed_world*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: exercises the real frozen DINOv2 weights (network / torch required)",
+]
