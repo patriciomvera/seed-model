@@ -1,0 +1,89 @@
+{
+ "schema_version": "swm-v0.2-transitions-1.0",
+ "static_world": true,
+ "config": {
+  "n_discovery": 8,
+  "n_heldout": 4,
+  "trajectories_per_layout": 4,
+  "steps_per_trajectory": 100,
+  "policy_seed_base": 770001,
+  "latent_dtype": "float32"
+ },
+ "arms": [
+  {
+   "name": "primary",
+   "interocular_ratio": 0.5,
+   "eye_placement": "anterior_arc",
+   "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+   "payload": "primary_payload.npz",
+   "provenance": "primary_provenance.json",
+   "n_transitions": 3200
+  },
+  {
+   "name": "colocated",
+   "interocular_ratio": 0.0,
+   "eye_placement": "colocated",
+   "morphology_manifest_sha256": "33dae11d3a40de5f2ce07ec61c6f3a12705dd37de5997ecad219f4345b4ccd47",
+   "payload": "colocated_payload.npz",
+   "provenance": "colocated_provenance.json",
+   "n_transitions": 3200
+  }
+ ],
+ "payload_fields": [
+  "transition_id",
+  "z_L_t",
+  "z_R_t",
+  "action",
+  "z_L_t1",
+  "z_R_t1"
+ ],
+ "provenance_only_fields": [
+  "pose_t",
+  "pose_t1",
+  "layout_id",
+  "trajectory_id",
+  "step_index",
+  "seeds",
+  "morphology_manifest_sha256",
+  "encoder_manifest_sha256",
+  "encoder_param_sha256",
+  "layout_manifest_sha256",
+  "perception_pipeline_manifest_sha256"
+ ],
+ "manifests": {
+  "layout_manifest_sha256": "51cddac6d6a3f733776856d5b301350530b7782f5307560cd73aa8d699f17067",
+  "encoder_manifest_sha256": "04817c73c6a36ddf97c831259c9b22237dfb173141def7b909975ebcd32a1bb1",
+  "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+  "perception_pipeline_manifest_sha256": "afb923084213bc21ac9c9f0ce2d38d93004f7c9f546bb2cd018bcf5c1e907308",
+  "policy_manifest_hash": "93bd051730d5c67b180e163c18a2f53617ab05fc7ae294c8e808eaf4087db7ff"
+ },
+ "discovery_layout_ids": [
+  "layout_001",
+  "layout_003",
+  "layout_004",
+  "layout_005",
+  "layout_006",
+  "layout_008",
+  "layout_010",
+  "layout_011"
+ ],
+ "held_out_layout_ids": [
+  "layout_000",
+  "layout_002",
+  "layout_007",
+  "layout_009"
+ ],
+ "environment": {
+  "numpy_version": "2.3.3",
+  "class": "DINOv2Encoder",
+  "model_id": "facebook/dinov2-small",
+  "revision": null,
+  "device": "cpu",
+  "torch_version": "2.12.0+cpu",
+  "transformers_version": "5.9.0"
+ },
+ "provenance": {
+  "source_commit": "274c69be4b9e986c934bab38db3a5af36bfb333e",
+  "creation_timestamp": "2026-07-25T21:24:36.803419+00:00"
+ }
+}

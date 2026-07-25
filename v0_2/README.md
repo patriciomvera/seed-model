@@ -47,14 +47,48 @@ None of these contradict the fixed morphology; they resolve the open §14 items:
 
 Strip rasterization and the learned fusion module (§14.1/§14.2) remain **out of Stage A**.
 
+## Perception → latent pipeline (Stage A → B bridge)
+
+Turns world state into encoded binocular transitions. Every stage is inherited from v0.1
+exactly (the encoder `param_sha256` certifies only the weights, so the rasterization and
+preprocessing are pinned and golden-tested too):
+
+| Module | Role |
+|---|---|
+| `render.py` | Bit-exact v0.1 `HorizonRenderer` (distances → strip), pure NumPy |
+| `encoder.py` | v0.1 DINOv2-small per eye, shared weights; hash guard at load, no inference before it |
+| `pipeline.py` | `BinocularLatent(z_L, z_R)` — no fusion/disparity/depth; perception-pipeline manifest + live processor-drift check |
+| `policy.py` | v0.1 `random_walk_action`, imports no world/perception |
+| `layouts.py` | Layout gen + discovery/held-out split at generation time; hashed manifest; disc-valid spawns |
+| `dataset.py` | Paired-arm rollout; payload (`.npz`) structurally separate from provenance (`.json`) |
+
+**Golden fixture** (`tools/gen_golden_fixture.py`): a v0.1-config strip is reproduced
+bit-identically everywhere; the latent bit-identically only within the recorded env.
+
+## Discovery dataset
+
+Two strictly-paired morphology arms from one authoritative config — **primary** (`b=0.5D`)
+and the **co-located capacity control** (`b=0`, `s=0`, `f=r`, `α=0` → identical duplicated
+strips, `z_L==z_R`). The trajectory is built once per (layout, trajectory), morphology-free,
+then encoded through both arms, so pairing holds by construction. Model-facing payload is
+`(transition_id, z_L_t, z_R_t, action, z_L_t1, z_R_t1)`; god's-eye provenance (poses, ids,
+seeds, five manifest hashes) is a separate sidecar. Held-out layouts are reserved and never
+touched.
+
+`datasets/discovery_small_v1/` — the first-look set (Small config): 8 discovery / 4 held-out
+layouts, 4 trajectories × 100 steps, **3200 transitions/arm**, latents float32. Generated on
+this CPU stack (torch 2.12.0+cpu, transformers 5.9.0); determinism is within-stack only.
+
 ## Running
 
 ```bash
 cd v0_2
-pytest                # the Stage A gate (§12); '-m "not slow"' skips the real-weights check
+pytest                          # gate + pipeline/dataset tests; '-m "not slow"' skips real-weights
 python -m seed_world.manifest   # regenerate manifests/morphology_manifest.json
+python tools/gen_golden_fixture.py     # regenerate the v0.1-config golden fixture
+python tools/generate_discovery.py     # regenerate the Small discovery dataset (~30 min CPU)
 ```
 
-The `slow` test verifies the real frozen DINOv2-small weights against the committed
-`param_sha256`; it is skipped automatically when torch/transformers or the weights are
-unavailable.
+The `slow` tests verify the real frozen DINOv2-small weights against the committed
+`param_sha256` and reproduce the golden latent; they skip automatically when torch/
+transformers or the weights are unavailable.
