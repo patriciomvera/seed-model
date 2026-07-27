@@ -10,8 +10,9 @@ policy RNG and the shared body radius (identical across arms), so no morphology-
 code consumes RNG state. Both arms then encode that one shared trajectory. Pairing therefore
 holds by construction; the asserts here make a divergence a loud failure:
 
-  * co-located arm, every step: ``left_strip == right_strip`` and ``z_L == z_R`` bit-for-bit
-    (one line exercising morphology derivation, rasterization, and encoder determinism);
+  * duplicated-channel arm (legacy identifier ``colocated``), every step:
+    ``left_strip == right_strip`` and ``z_L == z_R`` bit-for-bit (one line exercising
+    morphology derivation, rasterization, and encoder determinism);
   * across arms, every step: identical actions and identical body poses (shared trajectory).
 
 Held-out layouts are never rolled out, encoded, or emitted here (task §6).
@@ -76,7 +77,21 @@ class Arm:
 
 
 def default_arms() -> Tuple[Arm, Arm]:
-    """The two paired arms: primary (b=0.5D) and the co-located capacity control (b=0)."""
+    """The two paired arms: primary binocular (b=0.5D) and the duplicated-channel capacity
+    control (b=0, s=0, f=r, α=0, 120° union panorama, bit-identical channels).
+
+    The arm name and ``eye_placement`` value ``"colocated"`` are **preserved legacy
+    identifiers** for the duplicated-channel capacity control — both are hashed (morphology
+    manifest; canonical core of every ``transition_id``), so neither is renamed. Neither
+    denotes the *co-located divergent control*, which is reserved and was never generated
+    (CONTRACT §9, §17).
+
+    This pair is capacity-matched — channel count, left/right ordering, per-channel
+    dimensionality, and total model-facing input dimensionality are identical — but it bundles
+    five differences (separation/parallax, eye-axis orientation, 180° vs 120° panorama,
+    inter-channel diversity, and eye-origin longitudinal position). It therefore does not
+    isolate interocular separation (CONTRACT §17.3-§17.4).
+    """
     return (
         Arm("primary", MorphologyConfig(interocular_ratio=0.5)),
         Arm("colocated", MorphologyConfig(interocular_ratio=0.0, eye_placement="colocated")),
@@ -133,9 +148,11 @@ def encode_trajectory(world: World, poses: List[BodyPose], morphology: Morpholog
                       renderer, encoder) -> List:
     """Encode each pose into a ``BinocularLatent`` for one arm.
 
-    For the co-located arm, asserts the two eyes' strips AND latents are bit-identical at
-    every pose — the single line that verifies morphology derivation, rasterization, and
-    encoder determinism together.
+    For the duplicated-channel capacity control (legacy identifier ``colocated``), asserts the
+    two eyes' strips AND latents are bit-identical at every pose — the single line that
+    verifies morphology derivation, rasterization, and encoder determinism together. The two
+    casts are performed independently and coincidentally by ``sample_binocular``; neither
+    channel is copied from the other (CONTRACT §17.1).
     """
     is_colocated = morphology.eye_placement == "colocated"
     latents = []

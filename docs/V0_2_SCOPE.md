@@ -11,7 +11,8 @@ controls are settled in advance; the numbers and the confirmatory hypothesis are
 
 **Date:** 2026-07-20
 
-**Last amended:** 2026-07-21
+**Last amended:** 2026-07-25 (control naming and inferential scope — see the 2026-07-25
+amendment below)
 
 **Where this sits.** `PREREGISTRATION.md` (v0.1) is frozen and unchanged by this document.
 `V0_1_CLOSING.md` records what v0.1 taught. **This document holds the v0.2 boundary and
@@ -114,12 +115,16 @@ Characterize the binocular body *before* anything moves. This is **characterizat
 hypothesis**: measure how the body behaves; predict no outcome. Pre-committed conditions,
 identical poses and actions across conditions, shared frozen encoder per eye:
 
+Condition names and the inferential boundary of the duplicated arm were amended on
+**2026-07-25** (see the amendment below and `V0_2_BINOCULAR_CONTRACT.md` §17); this table is
+the current normative version.
+
 | Condition | What it isolates |
 |---|---|
-| Primary body (b = 0.5D, 30° divergent, 120°/eye) | The a-priori constitutive morphology |
+| Primary binocular (b = 0.5D, 30° divergent, 120°/eye) | The a-priori constitutive morphology |
 | One eye | Near-resolution-matched monocular reference (120° vs v0.1's 100° aperture; see contract §9) |
-| Duplicated channel | One central monocular cast copied into both branches; isolates doubled dimensions and downstream capacity |
-| Co-located divergent eyes | Two casts from one anterior origin with axes ±30°; removes lateral separation while preserving panorama and orientation |
+| Duplicated-channel capacity control (`b = 0`, α = 0°, f = r, 120° union) | Two *coincident* casts from `p + r·h` yielding bit-identical channels; isolates model-facing dimensionality and downstream capacity, **not** interocular separation. Emitted in `discovery_small_v1` |
+| Co-located divergent control (both origins at `p + f_primary·h`, axes ±30°, 180° union) | Removes lateral separation alone while holding axes, forward anchor, panorama, and channel structure fixed. **Reserved; not generated** |
 | Alternative separations / convergent-eye variant | Post-primary controls, not a selection sweep |
 | Left/right ablation | Genuine dependence on both eyes |
 | Misaligned eye pairs | Dependence on valid binocular correspondence |
@@ -307,7 +312,7 @@ that the *existence* of the binocular body is never mistaken for something the a
 | **Inherited perceptual prior** | Shared, frozen DINOv2 encoder |
 | **Hard-coded architecture** | Left/right ordering and fusion mechanism |
 | **Learned** | Weights that exploit relations between the two eye latents |
-| **Supported binocular dependence** | An effect surviving one-eye, duplicated-channel, co-located-eye, ablation, misalignment, and capacity controls |
+| **Supported binocular dependence** | An effect surviving one-eye, duplicated-channel capacity, co-located divergent, ablation, misalignment, and capacity controls |
 
 Only the last two rows may support a claim about learned use of binocular information; none
 supports a claim that the existence of the binocular body itself emerged.
@@ -445,6 +450,80 @@ document exists to prevent.
 - **Whether a momentum-correlated policy is needed** — settled by whether the `E_copy` floor
   actually binds in the moving world (Phase 2/3), not assumed.
 - **All numeric thresholds** — `[SPECIFY BEFORE FREEZE]`.
+
+---
+
+## 2026-07-25 — Amendment: control naming and inferential scope
+
+**Scope of this amendment.** It changes *terminology* and the *claims licensed* by an
+already-emitted comparison. It changes no geometry, no parameter, and no artifact.
+`discovery_small_v1` is unchanged; the primary morphology is unchanged; its manifest hash
+remains `2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366`. The full
+geometric record lives in `V0_2_BINOCULAR_CONTRACT.md` §17; this entry records the
+program-level consequence. The Phase 1 condition table above has been updated to the amended
+names and is the current normative version; the pre-amendment row labels *Duplicated channel*
+and *Co-located divergent eyes* are superseded by it.
+
+**The emitted zero-separation arm is the duplicated-channel capacity control.** The arm tagged
+`interocular_ratio = 0`, α = 0° emitted in `discovery_small_v1` is the **duplicated-channel
+capacity control**. It is *not* the co-located divergent control and must not be described as
+one. Its identical channels arise from **two coincident casts** — the pipeline always casts
+once per eye, and at zero separation the two derived eye specs coincide in origin and axis, so
+the two independent casts are deterministically bit-identical. No cast is copied.
+
+**The comparison bundles five differences.** Because the radial derivation ties lateral offset,
+eye axis, and forward anchor together, primary-versus-duplicated differs in: (1) interocular
+separation and the resulting parallax; (2) eye-axis orientation (±30° vs 0°); (3) effective
+union panorama (180° vs 120°); (4) inter-channel diversity (distinct vs identical
+observations); and (5) eye-origin longitudinal position — the duplicated origins sit at
+`f = r = 0.5D` rather than `f_primary = (√3/4)D ≈ 0.4330127D`, i.e. approximately `0.0669873D`
+farther forward.
+
+**Channel capacity is not a sixth difference — it is held constant.** The number of channels,
+the left/right ordering, the per-channel dimensionality (384-d), and the total model-facing
+input dimensionality are identical across the two arms. If Stage B applies the same downstream
+architecture and training protocol to both, downstream parameter count is constant too. The
+duplicated arm is therefore a **valid capacity-matched control**: it can reject the explanation
+that an advantage appears merely because the model receives two channels or a larger
+model-facing input. It does **not** isolate interocular separation.
+
+**Inferential scope (recorded explicitly).**
+
+> Any primary-over-duplicated advantage is evidence for a benefit of the tested full binocular
+> morphology package relative to the duplicated-channel capacity control. It is not evidence
+> for a causal effect of interocular separation alone.
+
+The result cannot initially be attributed specifically to parallax, eye-axis divergence, wider
+panorama, inter-channel diversity, or forward sensor placement. This constrains what Phase 1
+may conclude and what `V0_2_PREREGISTRATION.md` may later freeze as a morphological claim. The
+Phase-1 exit criterion above is read accordingly: "no binocular advantage" and "no advantage
+over the duplicated-channel capacity control" are the same measurement, and neither licenses a
+statement about separation *per se*.
+
+**Reserved control.** The **co-located divergent control** — both origins at
+`p + f_primary·h`, axes fixed at ±30°, 120° per eye, 180° union panorama, matched channel
+structure, distinct left/right observations — remains **reserved and was not emitted**. It
+cannot be obtained by setting `interocular_ratio = 0`, which also forces α = 0° and `f = r`;
+it requires a separately tagged control intervention. Only *primary vs co-located divergent*
+isolates lateral sensor-origin separation and its parallax under otherwise matched geometry.
+*Co-located divergent vs duplicated* is a compound contrast (axes, panorama, inter-channel
+diversity, forward anchor) and must not be labelled a pure panorama effect.
+
+**Vocabulary.** Active documentation uses exactly `primary binocular`,
+`duplicated-channel capacity control`, and `co-located divergent control`. `co-located control`
+without *divergent* is not used, because both non-primary conditions are spatially co-located
+in different ways.
+
+**Preserved legacy identifiers.** The string `colocated` is embedded in executable identifiers,
+schema fields, and hashed artifacts (it is part of the hashed morphology manifest and of the
+canonical core hashed into every `transition_id`). It is not renamed. Wherever it appears its
+canonical interpretation is now exactly one thing: the duplicated-channel capacity control. See
+contract §17.8.
+
+**Dataset status of record.** `discovery_small_v1` contains only the primary and duplicated
+arms (3,200 transitions each); the co-located divergent arm was not generated; the primary
+morphology did not change; its manifest hash remains
+`2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366`.
 
 ---
 

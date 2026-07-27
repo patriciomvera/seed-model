@@ -67,13 +67,34 @@ bit-identically everywhere; the latent bit-identically only within the recorded 
 
 ## Discovery dataset
 
-Two strictly-paired morphology arms from one authoritative config — **primary** (`b=0.5D`)
-and the **co-located capacity control** (`b=0`, `s=0`, `f=r`, `α=0` → identical duplicated
-strips, `z_L==z_R`). The trajectory is built once per (layout, trajectory), morphology-free,
-then encoded through both arms, so pairing holds by construction. Model-facing payload is
+Two strictly-paired morphology arms from one authoritative config — **primary binocular**
+(`b=0.5D`, α=±30°, 180° union panorama) and the **duplicated-channel capacity control**
+(`b=0`, `s=0`, `f=r=0.5D`, `α=0`, 120° union panorama → bit-identical channels, `z_L==z_R`).
+The identical channels come from **two coincident casts**, not a copied one: the pipeline
+always casts once per eye, and at zero separation the two derived eye specs coincide in origin
+and axis. The trajectory is built once per (layout, trajectory), morphology-free, then encoded
+through both arms, so pairing holds by construction. Model-facing payload is
 `(transition_id, z_L_t, z_R_t, action, z_L_t1, z_R_t1)`; god's-eye provenance (poses, ids,
 seeds, five manifest hashes) is a separate sidecar. Held-out layouts are reserved and never
 touched.
+
+**What this pair does and does not license** (contract §17, SCOPE 2026-07-25 amendment). The
+comparison bundles **five** differences — interocular separation/parallax, eye-axis
+orientation, union panorama (180° vs 120°), inter-channel diversity (distinct vs identical),
+and eye-origin longitudinal position (the duplicated origins sit ≈`0.0669873D` farther forward,
+at `f=r=0.5D` rather than `f_primary=(√3/4)D≈0.4330127D`). Channel **capacity is not** among
+them: channel count, left/right ordering, per-channel dimensionality (384-d), and total
+model-facing input dimensionality are held constant. So this is a valid *capacity-matched*
+control — any primary-over-duplicated advantage is evidence for the full binocular morphology
+package versus capacity-matched duplicated input, **not** evidence for a causal effect of
+interocular separation alone. The **co-located divergent control** (both origins at
+`p + f_primary·h`, axes ±30°, 180° union, distinct channels), which *would* isolate lateral
+separation, is **reserved and was not generated**; it cannot be produced by
+`interocular_ratio=0`, which also forces `α=0` and `f=r`.
+
+*Preserved legacy identifier:* the arm name, `eye_placement` value, and file names use
+`colocated`. That string is hashed into the morphology manifest and into every
+`transition_id`, so it is not renamed; it denotes the duplicated-channel capacity control.
 
 `datasets/discovery_small_v1/` — the first-look set (Small config): 8 discovery / 4 held-out
 layouts, 4 trajectories × 100 steps, **3200 transitions/arm**, latents float32. Generated on

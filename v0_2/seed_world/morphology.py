@@ -132,10 +132,17 @@ class MorphologyConfig:
         axes) or ``"colocated"`` (the tagged zero-separation control). Both use the SAME
         radial derivation; ``"colocated"`` merely permits ``interocular_ratio == 0``, which
         the radial path resolves to ``s = 0``, ``f = r``, ``α = 0`` — both eyes at the same
-        anterior point on the same axis. That is the **duplicated-channel / co-located
-        capacity control**: identical duplicated strips, same dimensionality, zero parallax
-        (SCOPE §Phase-1 controls; CONTRACT §9). No axis special-casing — the single
-        authoritative derivation covers both arms.
+        anterior point on the same axis. That is the **duplicated-channel capacity control**:
+        bit-identical channels, same dimensionality, zero parallax, 120° union panorama
+        (SCOPE Phase-1 controls; CONTRACT §9, §17).
+
+        ``colocated`` is a **preserved legacy identifier** for that arm — it is hashed into
+        the morphology manifest and into every ``transition_id``, so it is not renamed. It
+        does **not** denote the *co-located divergent control* (both origins at
+        ``p + f_primary·h``, axes ±30°, 180° union, distinct channels), which the radial path
+        cannot express and which has not been generated (CONTRACT §9, §17.5).
+
+        No axis special-casing — the single authoritative derivation covers both arms.
     """
 
     diameter: float = DEFAULT_DIAMETER
@@ -201,8 +208,10 @@ class MorphologyConfig:
     def forward_offset(self) -> float:
         """Per-eye forward offset ``f = sqrt(r^2 - s^2)`` — eyes lie on the arc (§5).
 
-        At ``interocular_ratio == 0`` (the co-located control) ``s = 0`` so ``f = r``: both
-        eyes sit at the anterior point ``p + r·h``.
+        At ``interocular_ratio == 0`` (the duplicated-channel capacity control) ``s = 0`` so
+        ``f = r``: both eyes sit at the anterior point ``p + r·h`` — approximately
+        ``0.0669873D`` farther forward than the primary mean anterior position
+        ``f_primary = (sqrt(3)/4)D ≈ 0.4330127D`` (CONTRACT §17.2).
         """
         r = self.radius
         s = self.lateral_offset
@@ -226,7 +235,10 @@ class MorphologyConfig:
         """Magnitude of each eye's visual-axis offset from heading (CCW +) (§6).
 
         Radial for both placements: equals the anchor angle ``arcsin(interocular_ratio)`` —
-        30° for the primary, and 0° at the co-located control (``ratio == 0``).
+        30° for the primary, and 0° at the duplicated-channel capacity control
+        (``ratio == 0``). The axis is therefore NOT independent of the separation here: this
+        is why ``ratio = 0`` cannot express the co-located divergent control, which requires
+        ±30° axes at zero baseline (CONTRACT §9, §17.5).
         """
         return self.anchor_angle_rad
 
@@ -245,9 +257,12 @@ class MorphologyConfig:
         """The two eyes in canonical (left, right) order, in the BODY frame.
 
         Left eye: +lateral (anatomical left, +l) and +axis offset (θ + alpha). Right eye:
-        -lateral and -axis offset (θ - alpha). At the co-located control (``ratio == 0``)
-        both ``s`` and the axis offset are 0, so the two eyes coincide exactly — identical
-        origin and axis, hence identical strips and latents (the duplicated-channel control).
+        -lateral and -axis offset (θ - alpha). At the duplicated-channel capacity control
+        (``ratio == 0``) both ``s`` and the axis offset are 0, so the two eyes coincide
+        exactly — identical origin and axis. The two casts are still performed independently
+        (``binocular.sample_binocular`` always casts once per eye); nothing is copied, and the
+        strips and latents come out bit-identical because the two casts are coincident
+        (CONTRACT §17.1).
         """
         f = self.forward_offset
         off = self.eye_axis_offset_rad

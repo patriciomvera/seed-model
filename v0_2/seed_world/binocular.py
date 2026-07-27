@@ -10,6 +10,12 @@ The eye identity and order are structural and never inferred (contract §7):
 
     BinocularPercept = (left, right).
 
+Both casts are always performed — there is no copy path and no zero-separation special case.
+In the duplicated-channel capacity control (``interocular_ratio == 0``, legacy identifier
+``eye_placement="colocated"``) the two derived eye specs coincide exactly in origin and axis,
+so the two independent, *coincident* casts come out bit-identical by determinism rather than
+by duplication (CONTRACT §17.1).
+
 No disparity, depth, or fused representation is computed here or anywhere in the
 environment (contract §7, §8; SCOPE method note): this module emits the two raw distance
 horizons, ordered, and nothing more. Fusion, if any, lives only in a later learned model —

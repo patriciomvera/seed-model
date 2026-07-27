@@ -7,7 +7,7 @@ will improve prediction.
 
 **Date:** 2026-07-21
 
-**Last amended:** 2026-07-21
+**Last amended:** 2026-07-25 (§17 — control naming and inferential scope; amends §9 and §12)
 
 **Relationship to the program documents.** `V0_2_SCOPE.md` defines the scientific boundary
 and phased workflow of v0.2. This document resolves the previously open binocular-body
@@ -326,14 +326,37 @@ The morphology is not selected by a pre-result sweep. The following remain legit
 **preregistered post-primary controls or sensitivity analyses**:
 
 - Alternative separations such as `0.25D` and `0.75D`.
-- A **duplicated-channel control**: one central monocular cast from
-  \(\mathbf p+f\mathbf h\), aligned with body heading, is copied into both encoder and
-  fusion branches. This isolates dimensionality and downstream parameter capacity without
-  introducing a second view.
-- A **co-located divergent-eye control**: both eye origins are placed at the primary mean
-  anterior position \(\mathbf p+f\mathbf h\), while their axes remain at \(\pm30^\circ\)
-  and their FOVs remain \(120^\circ\). This removes lateral separation while preserving
-  the primary panorama, orientations, synchronization, and two-cast pipeline.
+- A **duplicated-channel capacity control** — *emitted* in `discovery_small_v1`. The tagged
+  zero-separation intervention `interocular_ratio = 0` with `eye_placement = "colocated"`.
+  Under the radial derivation of §5/§6 this forces \(b=0\), \(s=0\), \(\alpha=0^\circ\), and
+  \(f=r=0.5D\), so both eye origins coincide at \(\mathbf p+r\mathbf h\) on the body axis.
+  The pipeline still performs **two coincident casts** — one per eye, from the same origin
+  along the same axis — which deterministically yield bit-identical strips and latents. No
+  cast is copied. Union panorama is \(120^\circ\), not \(180^\circ\). Channel count, left/right
+  ordering, and per-channel dimensionality are unchanged, so this arm isolates model-facing
+  input dimensionality and downstream parameter capacity without supplying a second view.
+  **Superseded wording (2026-07-21), retained for provenance:** this bullet previously read
+  *"one central monocular cast from \(\mathbf p+f\mathbf h\), aligned with body heading, is
+  copied into both encoder and fusion branches."* That description is wrong in two respects —
+  the origin is \(\mathbf p+r\mathbf h\), **not** \(\mathbf p+f_{\text{primary}}\mathbf h\),
+  and the identical channels arise from two coincident casts rather than from a copy. It is
+  superseded by the paragraph above and by §17.
+- A **co-located divergent control** — **reserved; not emitted** in `discovery_small_v1`.
+  Both eye origins are placed at the primary mean anterior position
+  \(\mathbf p+f_{\text{primary}}\mathbf h\), with
+  \(f_{\text{primary}}=\tfrac{\sqrt3}{4}D\approx0.4330127D\), while their axes remain at
+  \(\pm30^\circ\) and their FOVs remain \(120^\circ\) — so the primary \(180^\circ\) union
+  panorama, orientations, synchronization, two-cast pipeline, and channel structure are all
+  preserved, and the left and right observations remain distinct in non-degenerate scenes.
+  It removes only the lateral displacement of the eye origins. It **must not** be obtained by
+  setting `interocular_ratio = 0` in the radial derivation, because that derivation also
+  forces \(\alpha=0^\circ\) and \(f=r\); it requires an explicitly tagged control intervention
+  that holds eye-axis orientation, forward anchor, panorama, and channel structure fixed. Both
+  origins then lie *inside* the body disc, since \(f_{\text{primary}}<r\). That is a deliberate
+  experimental exception to the §5 anterior-arc placement rule, permissible because this is a
+  control sensor geometry rather than a claim about the primary physical eye placement; the
+  agent disc is excluded from `World` (§12, Physical validity), so the internal origins create
+  no self-hits. See §17.
 - A **convergent-eye variant** â€” eyes angled inward for a larger frontal binocular overlap
   (the predator-type body). This is the deliberate contrast to the primary divergent
   morphology and is retained in the reserve set specifically because the **near field** was
@@ -433,7 +456,11 @@ the following.
 
 - `diameter > 0`.
 - `0 <= interocular_ratio <= 1`; `0` is permitted only for an explicitly tagged
-  co-located-eye control, not as the primary morphology.
+  zero-separation control (`eye_placement = "colocated"`), not as the primary morphology.
+  Under the single radial derivation, that tagged intervention **is the duplicated-channel
+  capacity control** (§9, §17) — it is **not** the co-located divergent control, which the
+  radial path cannot express. `colocated` is a preserved legacy identifier for the
+  duplicated-channel arm and is not renamed (§17).
 - The primary value is exactly `interocular_ratio == 0.5`.
 - Both eyes share FOV, resolution, range, sentinel, and sampling convention.
 - The primary and matched two-eye controls use exactly `77` rays per eye.
@@ -548,3 +575,151 @@ The body now has a precise minimal meaning:
 > perceptors on its anterior arc, separated by \(0.5D\), directed \(30^\circ\) outward on
 > each side, and jointly exposing a \(180^\circ\) panorama with a \(60^\circ\) frontal
 > binocular overlap.
+
+---
+
+## 17. Amendments
+
+### 2026-07-25 — Amendment: control naming and inferential scope
+
+**What this amendment does and does not touch.** It changes *terminology* and the *claims
+licensed* by an already-emitted comparison. It changes **no** geometry, **no** parameter, and
+**no** artifact. `discovery_small_v1` is unchanged, the primary morphology is unchanged, and
+its manifest hash remains
+`2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366`. This amendment supersedes
+the 2026-07-21 duplicated-channel wording in §9 and clarifies the §12 configuration invariant;
+both locations carry a pointer here.
+
+#### 17.1 The emitted zero-separation arm is the duplicated-channel capacity control
+
+The arm tagged `interocular_ratio = 0`, `\alpha = 0^\circ` emitted in `discovery_small_v1` is
+the **duplicated-channel capacity control**. It is **not** the co-located divergent control and
+must not be described as such in active documentation or docstrings.
+
+Its identical left/right observations are produced by **two coincident casts**, not by a copied
+cast: `binocular.sample_binocular` unconditionally casts once per eye, and at
+`interocular_ratio == 0` the two derived eye specs coincide exactly in both origin and axis, so
+the two independent casts are deterministically bit-identical. There is no copy step and no
+axis special-casing anywhere in the derivation path.
+
+#### 17.2 Exact geometric consequence of `interocular_ratio: 0.5 → 0.0`
+
+Under the radial derivation of §5/§6 the lateral offset, the eye axis, and the forward anchor
+are *jointly* derived from `interocular_ratio`. Changing it therefore changes more than the
+interocular separation.
+
+For the **primary** morphology:
+
+- body radius \(r=D/2\);
+- full interocular baseline \(b=0.5D\);
+- lateral offset per eye \(s=b/2=D/4\);
+- eye axes \(\alpha=\pm30^\circ\);
+- forward anchor
+  \[
+  f_{\text{primary}}=\sqrt{r^2-s^2}=\frac{\sqrt3}{4}D\approx0.4330127D;
+  \]
+- effective union panorama \(180^\circ\).
+
+For the **duplicated-channel capacity control**:
+
+- \(b=0\), \(s=0\), \(\alpha=0^\circ\), \(f=r=0.5D\);
+- effective union panorama \(120^\circ\);
+- the two strips and the two latents are identical bit-for-bit.
+
+The duplicated sensor origin therefore sits approximately
+
+\[
+0.5D-0.4330127D=0.0669873D
+\]
+
+farther forward, relative to the body center, than the primary mean anterior position.
+
+#### 17.3 The five bundled differences
+
+The primary-versus-duplicated comparison bundles **five** geometric or informational
+differences:
+
+1. interocular separation and the resulting parallax;
+2. eye-axis orientation;
+3. effective panorama: \(180^\circ\) versus \(120^\circ\);
+4. inter-channel diversity: distinct versus identical observations;
+5. eye-origin longitudinal position: the duplicated origins are approximately \(0.0669873D\)
+   farther forward.
+
+**Channel capacity is not a sixth changing difference.** The comparison holds constant the
+number of channels, the left/right channel ordering, the dimensionality of each channel
+(\(384\)-d per eye), and the total model-facing input dimensionality. If Stage B applies the
+same downstream architecture and training protocol to both arms, downstream parameter count is
+held constant too.
+
+Accordingly the duplicated arm is a **valid capacity-matched control**: it can reject the
+explanation that an advantage appears merely because the model receives two channels or a
+larger model-facing input. It does **not** isolate interocular separation.
+
+#### 17.4 Inferential scope
+
+> Any primary-over-duplicated advantage is evidence for a benefit of the tested full binocular
+> morphology package relative to the duplicated-channel capacity control. It is **not**
+> evidence for a causal effect of interocular separation alone.
+
+Such a result cannot initially be attributed specifically to parallax, to eye-axis divergence,
+to the wider panorama, to inter-channel diversity, or to forward sensor placement. Nothing
+about `discovery_small_v1` changes; only the claims licensed by the existing comparison do.
+
+#### 17.5 Reserved: the co-located divergent control
+
+The **co-located divergent control** remains reserved and was **not** emitted in
+`discovery_small_v1`. Its required geometry is specified in §9. It is not implemented,
+instantiated, hashed, or generated by this amendment.
+
+#### 17.6 Canonical condition table
+
+| Condition | Eye origins | Axes | Union panorama | Interocular parallax | Channels | Dataset status |
+|---|---|---:|---:|---|---|---|
+| **Primary binocular** | Laterally separated on the anterior arc; mean forward anchor \(f_{\text{primary}}\) | \(\pm30^\circ\) | \(180^\circ\) | Yes | Distinct | Emitted in `discovery_small_v1` |
+| **Co-located divergent control** | Both at \(\mathbf p+f_{\text{primary}}\mathbf h\) | \(\pm30^\circ\) | \(180^\circ\) | No lateral baseline | Distinct | Reserved; not generated |
+| **Duplicated-channel capacity control** | Both at \(\mathbf p+r\mathbf h\) | \(0^\circ\) | \(120^\circ\) | No | Identical | Emitted in `discovery_small_v1` |
+
+Canonical comparisons:
+
+- **Primary vs duplicated** — full binocular morphology package versus capacity-matched
+  duplicated input.
+- **Primary vs co-located divergent** — lateral separation and the resulting parallax, with
+  axes, panorama, forward anchor, and channel structure held fixed.
+- **Co-located divergent vs duplicated** — a *compound* contrast involving eye-axis divergence,
+  panorama, inter-channel diversity, and forward-anchor position. It must **not** be labelled a
+  pure panorama effect.
+
+#### 17.7 Vocabulary and prohibited descriptions
+
+Active editable documentation and docstrings use exactly three names: `primary binocular`,
+`duplicated-channel capacity control`, `co-located divergent control`. `co-located control`
+without the qualifier *divergent* is not used, because both non-primary conditions are
+spatially co-located in different ways.
+
+The duplicated condition is **not** called a parallax control, the co-located divergent
+control, or a separation-isolating control. The future divergent condition is **not** called a
+simple `interocular_ratio = 0` arm.
+
+#### 17.8 Preserved legacy identifiers
+
+The string `colocated` predates this amendment and is embedded in executable identifiers, in
+schema fields, and in hashed artifacts. It is **not** renamed: `eye_placement` is a hashed
+morphology-manifest field, and it is also part of the canonical core hashed into every
+`transition_id`, so renaming it would invalidate every emitted transition identifier and every
+morphology-manifest hash.
+
+Wherever it appears — as the `eye_placement` value, the arm name `colocated`, the
+`colocated_payload.npz` / `colocated_provenance.json` filenames, or the
+`morphology_manifest_sha256`
+`33dae11d3a40de5f2ce07ec61c6f3a12705dd37de5997ecad219f4345b4ccd47` — the canonical
+interpretation is now exactly one thing: **the duplicated-channel capacity control**.
+
+#### 17.9 Dataset status of record
+
+- `discovery_small_v1` contains **only** the primary and duplicated arms (3,200 transitions
+  each).
+- The co-located divergent arm was **not** generated.
+- The primary morphology did **not** change.
+- The primary morphology manifest hash remains
+  `2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366`.
