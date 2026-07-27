@@ -11,8 +11,8 @@ controls are settled in advance; the numbers and the confirmatory hypothesis are
 
 **Date:** 2026-07-20
 
-**Last amended:** 2026-07-25 (control naming and inferential scope — see the 2026-07-25
-amendment below)
+**Last amended:** 2026-07-27 (Stage B v2 early adaptation window and the movement refocus —
+see the 2026-07-27 project note below; the 2026-07-25 control-naming amendment precedes it)
 
 **Where this sits.** `PREREGISTRATION.md` (v0.1) is frozen and unchanged by this document.
 `V0_1_CLOSING.md` records what v0.1 taught. **This document holds the v0.2 boundary and
@@ -524,6 +524,71 @@ contract §17.8.
 arms (3,200 transitions each); the co-located divergent arm was not generated; the primary
 morphology did not change; its manifest hash remains
 `2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366`.
+
+---
+
+## 2026-07-27 — Project note: the Stage B v2 early adaptation window and the movement refocus
+
+**Prospective and append-only.** This note records an observation made *after* Stage B v2 ran,
+an operational budget decision for the *next* registered phase, and an *exploratory*
+hypothesis. Nothing here was pre-registered, and no earlier decision in this document is
+rewritten as if it had been. Detailed record:
+[`V0_2_ADAPTATION_EFFICIENCY_NOTE.md`](V0_2_ADAPTATION_EFFICIENCY_NOTE.md).
+
+**`stage_b_first_look_v2` is complete.** Six of six registered runs finished the 20,000-step
+budget. All six selected their best observed validation checkpoint **before step 1,000**, in
+the range **steps 500–700** (primary binocular: 600, 700, 700; duplicated-channel control:
+600, 600, 500). No run selected step 100, so the minimum is **bracketed on both sides** within
+the registered grid, resolving the left-censoring of the Stage B v1 observation. Shared-step
+parity with v1 was exact — maximum absolute validation difference `0.0`, and the step-1,000
+weight hashes matched the committed v1 checkpoints — so the denser schedule changed checkpoint
+*observation and localization*, not the training trajectory. Validation degraded after the
+early observed minimum under continued exposure to the same finite corpus.
+
+**Operational decision.** The next registered v0.2 **agent-generated movement phase** will use
+**1,000 training steps as its maximum default budget**, unless a separately versioned protocol
+frozen before execution authorizes otherwise. This is a prudent margin beyond the latest Stage
+B v2 minimum (step 700). It is **not** a performance target, success criterion, mandatory
+stopping point, or universal constant, and it changes no executable default here. Its purpose
+is to stop spending compute on repeated optimization over the same small corpus and redirect
+it toward **more varied experience** — live trajectories, actions, layouts, perturbations, and
+environmental variation. If validation is still improving at step 1,000, the result is
+reported as right-censored at the registered boundary and the budget is **not** raised
+afterwards.
+
+**Preliminary cross-version observation.** Under the executed v2 protocol, v0.2 reached its
+best validation checkpoints substantially earlier *in optimizer-step coordinates* than the
+useful training regime previously observed in v0.1. This is **not** proven sample-efficient
+adaptation: corpus size, batch size, repeated exposure, morphology, aperture, target
+complexity, and validation schedules all differ between versions. The exposure accounting in
+the detailed note reports both optimizer steps and examples/transitions/epochs, and marks what
+is not recoverable from committed artifacts.
+
+**Exploratory hypothesis (not a claim).** *Perceptual systems that organize action-relevant
+structure more effectively may reduce the experience required for adaptation.* The
+duplicated-channel control reached its minimum earlier in 2 of 3 paired seeds and at the same
+step in 1 of 3 — never later within the observed grid — which cautions against attributing the
+early window to binocular separation or perceptual diversity, without refuting the broader
+hypothesis, since the two arms also differ in panorama, inter-channel diversity, target
+dynamics, and predictive difficulty. Nothing here establishes binocular superiority, a causal
+effect of disparity or separation, or that data quantity is the only limitation. Metrics
+remain diagnostic instruments — the project is not optimizing them for their own sake.
+
+**The next step is unchanged: agent-generated movement, plus the comparison with v0.1** under
+a matched movement protocol wherever technically meaningful, reporting both optimizer-step
+timing and exposure accounting. Work so far used *replayed, pre-generated* movement-conditioned
+transitions; the next phase introduces *agent-generated / live* movement. Closed-loop
+trajectory generation and autonomous world motion remain separate, later introductions.
+
+**The monocular arm remains a reserved future morphology control** (contract §9) that may help
+isolate perceptual factors *after* the planned project-level movement comparison. It is not
+the primary route and must not replace, delay, or redefine that comparison.
+
+**Method lesson.** A plateau or adequacy rule expressed as *a number of evaluations* is coupled
+to validation cadence, so changing observation frequency can change when it fires even when
+the training trajectory is identical. Future stopping rules should use cadence-independent
+exposure units (training steps, optimizer updates, transitions presented). Stage B v1 and v2
+calculations are not retroactively altered.
 
 ---
 

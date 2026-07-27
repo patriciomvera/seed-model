@@ -127,6 +127,25 @@ Two conditions (primary binocular, duplicated-channel capacity control) × three
 `[0,1,2]`, 6 train / 2 validation discovery layouts, **0 held-out**. The four held-out layouts
 stay sealed: their IDs are read from the verified manifest for exclusion only.
 
+### Completed runs
+
+| Experiment | Status | What it established |
+|---|---|---|
+| [`stage_b_first_look_v1`](experiments/stage_b_first_look_v1/STAGE_B_FIRST_LOOK.md) | complete | First predictor evidence on the fixed two-eye substrate. Validated every 1,000 steps, so step 1,000 was the first eligible checkpoint and was selected in 6/6 runs — the minimum was **left-censored**. |
+| [`stage_b_first_look_v2`](experiments/stage_b_first_look_v2/STAGE_B_FIRST_LOOK_V2.md) | complete | Same protocol, **finer validation cadence only**. Selected checkpoints fall at **steps 500–700**, bracketed on both sides, resolving the v1 left-censoring. v1/v2 shared-step parity was exact (max abs Δ `0.0`; step-1,000 weight hashes matched), so the denser grid changed observation, not training. |
+
+Both experiments are frozen and reproducible; neither is rewritten in place. The project-level
+consequences — the early adaptation window, the **1,000-step maximum default budget** for the
+next registered agent-generated movement phase, and the exposure accounting behind the
+preliminary cross-version observation — are recorded in
+[`docs/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`](../docs/V0_2_ADAPTATION_EFFICIENCY_NOTE.md) and
+summarized in the 2026-07-27 project note in
+[`docs/V0_2_SCOPE.md`](../docs/V0_2_SCOPE.md).
+
+The next step is the **next agent-generated movement phase** plus the planned v0.1/v0.2
+comparison. The monocular arm remains a reserved future morphology control, not the current
+route.
+
 ## Running
 
 ```bash
