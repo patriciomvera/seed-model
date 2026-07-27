@@ -1,0 +1,94 @@
+{
+ "content": {
+  "schema": "stage_b_split_manifest",
+  "schema_version": "stage-b-split-1.0",
+  "experiment_id": "stage_b_first_look_v1",
+  "source_layout_manifest_sha256": "51cddac6d6a3f733776856d5b301350530b7782f5307560cd73aa8d699f17067",
+  "discovery_layout_ids": [
+   "layout_001",
+   "layout_003",
+   "layout_004",
+   "layout_005",
+   "layout_006",
+   "layout_008",
+   "layout_010",
+   "layout_011"
+  ],
+  "held_out_layout_ids": [
+   "layout_000",
+   "layout_002",
+   "layout_007",
+   "layout_009"
+  ],
+  "held_out_use": "read for exclusion only; never loaded, encoded, or evaluated",
+  "split": {
+   "algorithm": "stage_b_discovery_split_v1",
+   "rule": "sha256('stage_b_discovery_split_v1|' + layout_id), ascending; first 6 -> train, final 2 -> validation; ties by ascending layout_id",
+   "ranking": [
+    {
+     "rank": 0,
+     "layout_id": "layout_003",
+     "digest": "0319d7387b254ba6e7b3def6a287e1e9651547b199e97dec798f0765d0ef3c97",
+     "assignment": "train"
+    },
+    {
+     "rank": 1,
+     "layout_id": "layout_011",
+     "digest": "116869afca2acd85dfaf16744833549d06d3ffeafdd5a1bb0fb35bb41ca66239",
+     "assignment": "train"
+    },
+    {
+     "rank": 2,
+     "layout_id": "layout_001",
+     "digest": "24efe6ae1bb32903afcbc8d07fd5448d2eb9e06332df01470af1608c064e652a",
+     "assignment": "train"
+    },
+    {
+     "rank": 3,
+     "layout_id": "layout_010",
+     "digest": "409244fdc48532d50bac2ca098abc0f2148ba24b293502491652f325348a19ef",
+     "assignment": "train"
+    },
+    {
+     "rank": 4,
+     "layout_id": "layout_004",
+     "digest": "666b53e3f76b69272744fc400c68545c81cb35542c764560b71f49600eaf6400",
+     "assignment": "train"
+    },
+    {
+     "rank": 5,
+     "layout_id": "layout_005",
+     "digest": "9c86f63b52647e844ef3aefb500b2dc8a979a473a2f5edf7614656e08f646a42",
+     "assignment": "train"
+    },
+    {
+     "rank": 6,
+     "layout_id": "layout_008",
+     "digest": "ebe5bd32fdce33b4e3d0e6a20831e7755ff7333796f361643316b8702b991428",
+     "assignment": "validation"
+    },
+    {
+     "rank": 7,
+     "layout_id": "layout_006",
+     "digest": "f4744c0ab1e51bae4df216fed427ab526218ad7a3261fe4bde624533f9d75e2e",
+     "assignment": "validation"
+    }
+   ],
+   "train_layout_ids": [
+    "layout_003",
+    "layout_011",
+    "layout_001",
+    "layout_010",
+    "layout_004",
+    "layout_005"
+   ],
+   "validation_layout_ids": [
+    "layout_008",
+    "layout_006"
+   ],
+   "held_out_layout_ids_excluded": true
+  },
+  "shared_by": "both conditions and all training seeds"
+ },
+ "manifest_sha256": "0b97d24c10adc30c2142c626ec30800173e5fc1379ac7715e1a4a36cf4ba359b"
+}

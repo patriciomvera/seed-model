@@ -1,0 +1,209 @@
+{
+ "content": {
+  "schema": "stage_b_experiment_manifest",
+  "schema_version": "stage-b-experiment-1.0",
+  "experiment_id": "stage_b_first_look_v1",
+  "contract": {
+   "path": "docs/V0_2_STAGE_B_CONTRACT.md",
+   "sha256": "409eb15442694013633417146826af617508528ae3f55e3c0bf175c0c72dfe6b"
+  },
+  "source_commit": "a476b4c91eb1862450c197b2c4d7a3057fa71f8e",
+  "stage_a": {
+   "dataset_dir": "v0_2/datasets/discovery_small_v1",
+   "dataset_manifest_sha256": "cf260dc5c379b742b3c6335d7f4a97a00bcd254496a60a6068188e2480bff0b6",
+   "layout_manifest_sha256": "51cddac6d6a3f733776856d5b301350530b7782f5307560cd73aa8d699f17067",
+   "layout_manifest_file_sha256": "43d75613079fcaa1be80e55bdbecf6e5fea4c58d960bfa600816210287a9ed8b",
+   "discovery_layout_ids": [
+    "layout_001",
+    "layout_003",
+    "layout_004",
+    "layout_005",
+    "layout_006",
+    "layout_008",
+    "layout_010",
+    "layout_011"
+   ],
+   "held_out_layout_ids": [
+    "layout_000",
+    "layout_002",
+    "layout_007",
+    "layout_009"
+   ],
+   "encoder_manifest_sha256": "04817c73c6a36ddf97c831259c9b22237dfb173141def7b909975ebcd32a1bb1",
+   "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+   "perception_pipeline_manifest_sha256": "afb923084213bc21ac9c9f0ce2d38d93004f7c9f546bb2cd018bcf5c1e907308",
+   "policy_manifest_hash": "93bd051730d5c67b180e163c18a2f53617ab05fc7ae294c8e808eaf4087db7ff",
+   "primary_morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+   "duplicated_morphology_manifest_sha256": "33dae11d3a40de5f2ce07ec61c6f3a12705dd37de5997ecad219f4345b4ccd47",
+   "arms": {
+    "primary": {
+     "arm_name": "primary",
+     "payload_file": "primary_payload.npz",
+     "payload_sha256": "39313f4d00bbde48804e66761022081ec56cbe98eb0e39fa372dd14921e1bbb1",
+     "provenance_file": "primary_provenance.json",
+     "provenance_sha256": "fdb19237f4d806368407c5893ab5867802da41c3c0820d305d2ea2b268b98b72",
+     "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+     "n_transitions": 3200
+    },
+    "duplicated": {
+     "arm_name": "colocated",
+     "payload_file": "colocated_payload.npz",
+     "payload_sha256": "9c0e8365a474ea628cd119753e64d024bda8ae30e4d0ef8c664e435c6b51898b",
+     "provenance_file": "colocated_provenance.json",
+     "provenance_sha256": "a50a46fc301c2f267119313439f65421e237a5a8240e79e1df40ce168d841e8a",
+     "morphology_manifest_sha256": "33dae11d3a40de5f2ce07ec61c6f3a12705dd37de5997ecad219f4345b4ccd47",
+     "n_transitions": 3200
+    }
+   },
+   "stage_a_source_commit": "274c69be4b9e986c934bab38db3a5af36bfb333e",
+   "cross_arm_pairing_field": "provenance (layout_id, trajectory_id, step_index)"
+  },
+  "split": {
+   "split_manifest_sha256": "0b97d24c10adc30c2142c626ec30800173e5fc1379ac7715e1a4a36cf4ba359b",
+   "algorithm": "stage_b_discovery_split_v1",
+   "train_layout_ids": [
+    "layout_003",
+    "layout_011",
+    "layout_001",
+    "layout_010",
+    "layout_004",
+    "layout_005"
+   ],
+   "validation_layout_ids": [
+    "layout_008",
+    "layout_006"
+   ],
+   "held_out_layout_ids": [
+    "layout_000",
+    "layout_002",
+    "layout_007",
+    "layout_009"
+   ],
+   "held_out_opened": false
+  },
+  "conditions": [
+   {
+    "condition_id": "primary",
+    "stage_a_arm_name": "primary",
+    "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366"
+   },
+   {
+    "condition_id": "duplicated",
+    "stage_a_arm_name": "colocated",
+    "morphology_manifest_sha256": "33dae11d3a40de5f2ce07ec61c6f3a12705dd37de5997ecad219f4345b4ccd47"
+   }
+  ],
+  "inherited_from_executable_v0_1": {
+   "architecture": {
+    "model": "ResidualActionForwardModel (v0.1), latent width adapted 384 -> 768",
+    "source": "experiment/seed_world/predictor.py:ResidualActionForwardModel",
+    "action_encoder": "Linear(2,32) GELU Linear(32,32) GELU",
+    "trunk": "Linear(768+32,512) GELU LayerNorm Linear(512,512) GELU LayerNorm Linear(512,768)",
+    "activation": "GELU",
+    "normalization": "LayerNorm (2x, inside trunk)",
+    "dropout": "none (v0.1 defines no dropout)",
+    "residual_output_convention": "z_hat_next = z_t + delta",
+    "action_preprocessing": "normalize_action: turn/TURN_SUPPORT; forward linearly mapped [FORWARD_MIN, FORWARD_MAX] -> [-1, 1]",
+    "action_encoder_hidden": 32,
+    "trunk_hidden": 512,
+    "init": "torch.manual_seed(seed) then default PyTorch Linear/LayerNorm init (v0.1 build_model)"
+   },
+   "optimization": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "schedule": "none (constant learning rate; v0.1 defines no scheduler)",
+    "batch_size": 256,
+    "batch_sampling": "torch.randint(0, n, (batch_size,), generator=Generator().manual_seed(seed)) -- with replacement, exactly as v0.1 train_one_seed",
+    "grad_clip_norm": 1.0,
+    "max_optimizer_steps": 100000,
+    "validation_interval_steps": 1000,
+    "min_validation_evals": 20,
+    "plateau_window": 10,
+    "plateau_rel_improvement": 0.01,
+    "checkpoint_rule": "lowest equal-eye mean validation cosine error; ties -> earliest (v0.1 select_checkpoint)",
+    "stopping_rule": "v0.1 is_plateaued: after >= 20 validation evals, no eval in the last 10 improves >= 1% relative to the best validation error seen before it",
+    "source": "experiment/seed_world/train_predictor.py, predictor_config.py"
+   },
+   "loss": {
+    "training_loss": "equal-eye mean of the complete executable v0.1 composite: 0.5 * [ (cos(L) + 0.10*MSE(L)) + (cos(R) + 0.10*MSE(R)) ]",
+    "training_loss_source": "experiment/seed_world/predictor.py:predictor_loss",
+    "mse_weight": 0.1,
+    "checkpoint_and_plateau_metric": "equal-eye mean validation COSINE distance only (no MSE term)",
+    "checkpoint_metric_source": "experiment/seed_world/train_predictor.py:_val_cosine_error",
+    "reported_error_family": "cosine distance (1 - cosine similarity)",
+    "secondary_error_family": "per-eye and equal-eye mean latent MSE",
+    "pss": "PSS = 1 - E_model / E_copy  (experiment/seed_world/predictor.py:pss)",
+    "adi": "ADI = 1 - E_model / E_shuffle  (experiment/seed_world/predictor.py:adi)",
+    "note": "Training loss and reported/selection error intentionally differ, exactly as in executable v0.1: the composite drives gradients; cosine alone drives checkpoint selection, the plateau rule, and every reported error."
+   },
+   "action_support": {
+    "turn_support_rad": 0.3490658503988659,
+    "turn_support_deg": 20.0,
+    "forward_min": 0.2,
+    "forward_max": 0.6,
+    "forward_mid_neutral": 0.4,
+    "source": "v0_2 seed_world/policy.py (MAX_TURN_DEG / MIN_FORWARD / MAX_FORWARD), which is the policy that generated discovery_small_v1 and is identical to v0.1 instinct.py -- so the inherited v0.1 normalization applies unchanged."
+   }
+  },
+  "authorized_adaptation": {
+   "latent_width": "384 -> 768",
+   "residual_width": "384 -> 768",
+   "action_width": "unchanged (2)",
+   "input_order": "[z_L_t ; z_R_t ; a_t]",
+   "fusion_mechanism": "the first learned affine layer over the ordered concatenation; nothing else",
+   "hidden_topology": "inherited unchanged"
+  },
+  "loss": {
+   "training_loss": "equal-eye mean of the complete executable v0.1 composite: 0.5 * [ (cos(L) + 0.10*MSE(L)) + (cos(R) + 0.10*MSE(R)) ]",
+   "training_loss_source": "experiment/seed_world/predictor.py:predictor_loss",
+   "mse_weight": 0.1,
+   "checkpoint_and_plateau_metric": "equal-eye mean validation COSINE distance only (no MSE term)",
+   "checkpoint_metric_source": "experiment/seed_world/train_predictor.py:_val_cosine_error",
+   "reported_error_family": "cosine distance (1 - cosine similarity)",
+   "secondary_error_family": "per-eye and equal-eye mean latent MSE",
+   "pss": "PSS = 1 - E_model / E_copy  (experiment/seed_world/predictor.py:pss)",
+   "adi": "ADI = 1 - E_model / E_shuffle  (experiment/seed_world/predictor.py:adi)",
+   "note": "Training loss and reported/selection error intentionally differ, exactly as in executable v0.1: the composite drives gradients; cosine alone drives checkpoint selection, the plateau rule, and every reported error."
+  },
+  "metrics": {
+   "E_model": "equal-eye mean cosine distance to the actual next latent",
+   "E_copy": "equal-eye mean cosine distance from z_t to z_t1 (copy-last)",
+   "E_shuffle": "E_model recomputed with deterministically permuted action rows",
+   "PSS": "1 - E_model / E_copy",
+   "ADI": "1 - E_model / E_shuffle  (executed v0.1 definition)",
+   "secondary": "per-eye and equal-eye mean latent MSE"
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "parameter_count_per_model": 1069952,
+  "capacity_matched": true,
+  "deterministic_settings": {
+   "parameter_init": "torch.manual_seed(seed) immediately before model construction",
+   "batch_sampling": "torch.randint with a torch.Generator seeded by the training seed; identical stream for both arms at the same seed",
+   "action_shuffle": "stage_b_action_shuffle_v1",
+   "split": "stage_b_discovery_split_v1",
+   "torch_num_threads_pinned": 4,
+   "device": "cpu",
+   "cudnn": "not applicable (CPU)",
+   "reproducibility_tolerance": 1e-12
+  },
+  "environment": {
+   "python_version": "3.13.0",
+   "torch_version": "2.12.0+cpu",
+   "numpy_version": "2.3.3",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+   "machine": "AMD64",
+   "cpu_count": 8,
+   "torch_num_threads": 4,
+   "cuda_available": false,
+   "device": "cpu"
+  },
+  "freeze_timestamp": "2026-07-27T18:58:24.241040+00:00"
+ },
+ "manifest_sha256": "b195c7664bf183e71750b22d621ccafc76775999f9e0a4dac3121530c75456dc"
+}
