@@ -441,6 +441,38 @@ def interpretation_lines(metrics: Dict[str, Any]) -> List[str]:
         f"{s['n_units_primary_lower_error']} of {s['n_units']} paired units. No significance "
         f"threshold is applied and no verdict is issued.")
 
+    # The two arms have different copy-last denominators, so ΔE_model and ΔPSS need not
+    # agree in sign. The contract forbids reading a PSS difference without its denominator.
+    ep = agg["per_condition"]["primary"]["overall_equal_weight"]["E_copy"]
+    ed = agg["per_condition"]["duplicated"]["overall_equal_weight"]["E_copy"]
+    n_dpss_pos = sum(1 for r in agg["paired_contrasts"] if r["delta_PSS"] > 0)
+    out.append(
+        f"**The two arms do not share a copy-last denominator** — mean `E_copy` is "
+        f"{ep:.6f} for the primary arm and {ed:.6f} for the duplicated arm, so the same "
+        f"corpus is intrinsically less copy-predictable through the primary morphology. "
+        f"`ΔE_model` and `ΔPSS` therefore need not agree in sign, and here they do not: raw "
+        f"error favours the duplicated arm in {s['n_units'] - s['n_units_primary_lower_error']}"
+        f"/{s['n_units']} units while `ΔPSS` is positive in {n_dpss_pos}/{s['n_units']}. "
+        f"Neither number is interpreted without the other; per-layout denominators are "
+        f"tabulated above.")
+
+    # Checkpoint-selection behaviour: an operational fact that human review needs.
+    runs = metrics["runs"]
+    first_eval = [r for r in runs if r["selected_step"] == min(
+        st for st, _ in r["val_history"])]
+    if len(first_eval) == len(runs):
+        steps = sorted({r["total_steps"] for r in runs})
+        out.append(
+            f"**Checkpoint selection fell on the earliest validation evaluation in "
+            f"{len(runs)}/{len(runs)} runs** — every run's lowest equal-eye mean validation "
+            f"cosine error occurred at step "
+            f"{runs[0]['selected_step']:,}, the first evaluation, after which validation "
+            f"error did not improve through {steps[-1]:,} steps, when the inherited plateau "
+            f"rule stopped training. Under this fixed protocol the reported numbers are "
+            f"therefore those of a very early checkpoint, not of a long-optimized model. "
+            f"This is recorded as an observation about the run, not as a result about "
+            f"morphology, and no frozen choice was changed in response to it.")
+
     pss_ranges = [agg["per_condition"][cid]["PSS_range"] for cid, _ in cfg.CONDITIONS]
     out.append(
         f"**Variability** — observed PSS range across the two validation layouts and three "

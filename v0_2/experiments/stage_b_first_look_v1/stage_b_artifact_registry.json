@@ -1,0 +1,89 @@
+{
+ "schema": "stage_b_artifact_registry",
+ "schema_version": "stage-b-registry-1.0",
+ "experiment_id": "stage_b_first_look_v1",
+ "root": "v0_2/experiments/stage_b_first_look_v1",
+ "artifacts": [
+  {
+   "path": "STAGE_B_FIRST_LOOK.md",
+   "sha256": "af8c038602533268a39158b4e1994735884a1a260706bd3c65f07a810b0965c9",
+   "bytes": 20686
+  },
+  {
+   "path": "checkpoints/duplicated_seed0.pt",
+   "sha256": "8438eea97a05a91545de86bbb225bee7d5bc90b0b8c6ba74da40b33f18acd40f",
+   "bytes": 4285037
+  },
+  {
+   "path": "checkpoints/duplicated_seed1.pt",
+   "sha256": "522270cdd38f256f318b8edfd260546bf34ed47c57e035991cb19b61cbfe9477",
+   "bytes": 4285037
+  },
+  {
+   "path": "checkpoints/duplicated_seed2.pt",
+   "sha256": "88daefbd8710f8aab9352c9e49cfcf4fc770ff096e9406b1125febc750e0501a",
+   "bytes": 4285037
+  },
+  {
+   "path": "checkpoints/primary_seed0.pt",
+   "sha256": "b21a899b8a37c1e482b5124faa6efe0a60404790041bc606313280ac52af870e",
+   "bytes": 4284977
+  },
+  {
+   "path": "checkpoints/primary_seed1.pt",
+   "sha256": "6697ef3dee2f2d1956b8a2df423503d904e56674e2b87ab4a4a2d67093d975df",
+   "bytes": 4284977
+  },
+  {
+   "path": "checkpoints/primary_seed2.pt",
+   "sha256": "49507e980302c342db24ffb3a4b4d47f82b89c4a12ab3f55505a888cbd3ef847",
+   "bytes": 4284977
+  },
+  {
+   "path": "logs/duplicated_seed0_training_log.json",
+   "sha256": "a0bec5c4a4b14bf5f1fe32e945b83a05d06b993ae05718c495b869392599a265",
+   "bytes": 2753
+  },
+  {
+   "path": "logs/duplicated_seed1_training_log.json",
+   "sha256": "2c120c811aa917dd2488ee10eccfb99e78c0b9295fbf37db4832c4aa639d7792",
+   "bytes": 2754
+  },
+  {
+   "path": "logs/duplicated_seed2_training_log.json",
+   "sha256": "ce168fd593b9373ad0091078dd2847630588c19f1535b4a2938415e7562933e5",
+   "bytes": 2748
+  },
+  {
+   "path": "logs/primary_seed0_training_log.json",
+   "sha256": "f2f539dd93b26e089508296ccb3f0b8bffdd8281b2a7b10ec1571d4268d4d00b",
+   "bytes": 2749
+  },
+  {
+   "path": "logs/primary_seed1_training_log.json",
+   "sha256": "7db96240d5e3091dea1713c33200a3b25654bc9c1cb9a7da16327c0dc04cc1f2",
+   "bytes": 2754
+  },
+  {
+   "path": "logs/primary_seed2_training_log.json",
+   "sha256": "75849852c534096783c52d0df5c9d88e0d9be2f55c95252130e76f8420cd7048",
+   "bytes": 2744
+  },
+  {
+   "path": "stage_b_experiment_manifest.json",
+   "sha256": "3db032300175b7d64e96e9a5a51efe4ec22faf964b95bd66a504efd5db292df0",
+   "bytes": 9826
+  },
+  {
+   "path": "stage_b_metrics.json",
+   "sha256": "462b725d1d41471b891de8a47077348f415c8d153c9ff5b4162b7f765cb5a704",
+   "bytes": 42205
+  },
+  {
+   "path": "stage_b_split_manifest.json",
+   "sha256": "c21d3bcb42f4be903734cf7a1bee50e2838dfece4080a01dca71e3b2556582a0",
+   "bytes": 2689
+  }
+ ],
+ "n_artifacts": 16
+}
