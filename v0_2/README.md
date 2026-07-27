@@ -100,15 +100,49 @@ separation, is **reserved and was not generated**; it cannot be produced by
 layouts, 4 trajectories × 100 steps, **3200 transitions/arm**, latents float32. Generated on
 this CPU stack (torch 2.12.0+cpu, transformers 5.9.0); determinism is within-stack only.
 
+## Stage B — minimal binocular predictor (first look)
+
+The smallest learned action-conditioned predictor that consumes the two ordered eye latents.
+Authoritative design: `docs/V0_2_STAGE_B_CONTRACT.md`. It changes no body, perception,
+encoder, policy, layout, or emitted datum — Stage A is read-only input.
+
+| Module | Role |
+|---|---|
+| `stage_b_config.py` | The one frozen config; every value ported from **executable** v0.1 with its source symbol |
+| `stage_b_model.py` | `BinocularResidualActionForwardModel` (v0.1 model, latent width 384→768) + loss/metric library |
+| `stage_b_data.py` | Hash verification, deterministic 6/2 discovery split, cross-arm pairing, held-out rejection |
+| `stage_b_run.py` | Freeze (manifests) and run (train, evaluate, emit) — deliberately separate |
+| `stage_b_report.py` | Renders `STAGE_B_FIRST_LOOK.md` from the metrics artifact |
+
+**Only authorized adaptation:** latent width `384 → 768` over the ordered `[z_L; z_R]`
+concatenation, input order `[z_L; z_R; a]`. The **first learned affine layer is the entire
+fusion mechanism** — no disparity, interocular distance, pose, or left-minus-right channel.
+
+**Inherited from executable v0.1, not from narrative:** training loss is the *complete*
+composite `cos + 0.10·MSE` (per eye, equal weight); checkpoint selection and the plateau rule
+use **cosine only**; `PSS = 1 − E_model/E_copy`; `ADI = 1 − E_model/E_shuffle` (the executed
+definition — normalized by `E_shuffle`, not `E_copy`). See contract §14.
+
+Two conditions (primary binocular, duplicated-channel capacity control) × three paired seeds
+`[0,1,2]`, 6 train / 2 validation discovery layouts, **0 held-out**. The four held-out layouts
+stay sealed: their IDs are read from the verified manifest for exclusion only.
+
 ## Running
 
 ```bash
 cd v0_2
-pytest                          # gate + pipeline/dataset tests; '-m "not slow"' skips real-weights
+pytest                          # gate + pipeline/dataset/stage-b tests; '-m "not slow"' skips real-weights
 python -m seed_world.manifest   # regenerate manifests/morphology_manifest.json
 python tools/gen_golden_fixture.py     # regenerate the v0.1-config golden fixture
 python tools/generate_discovery.py     # regenerate the Small discovery dataset (~30 min CPU)
+
+# Stage B first look (freeze, then the one canonical run command)
+python tools/run_stage_b.py freeze --source-commit <implementation commit>
+python tools/run_stage_b.py run    --freeze-commit <freeze commit>
 ```
+
+Stage B outputs land in `experiments/stage_b_first_look_v1/` — never inside
+`datasets/discovery_small_v1/`.
 
 The `slow` tests verify the real frozen DINOv2-small weights against the committed
 `param_sha256` and reproduce the golden latent; they skip automatically when torch/
