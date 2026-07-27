@@ -191,8 +191,32 @@ def _validation_cosine(model: M.BinocularResidualActionForwardModel,
 def train_one(condition_id: str, seed: int, train: D.ConditionData, val: D.ConditionData,
               *, max_steps: int = cfg.MAX_OPTIMIZER_STEPS,
               val_interval: int = cfg.VALIDATION_INTERVAL_STEPS,
-              batch_size: int = cfg.BATCH_SIZE) -> Dict[str, Any]:
-    """Train one (condition, seed) run under the frozen protocol."""
+              batch_size: int = cfg.BATCH_SIZE,
+              validation_steps: Optional[Sequence[int]] = None,
+              stop_on_plateau: bool = True,
+              state_hash_steps: Sequence[int] = ()) -> Dict[str, Any]:
+    """Train one (condition, seed) run under the frozen protocol.
+
+    The three optional parameters exist for `stage_b_first_look_v2`, whose ONLY authorized
+    change is the validation cadence. Their defaults reproduce the v1 path exactly:
+
+    ``validation_steps``
+        Explicit set of steps at which to validate. ``None`` (default) keeps v1's
+        ``step % val_interval == 0``. Step 0 is never in this set: it is the pre-loop
+        untrained diagnostic and is not eligible for trained-checkpoint selection.
+    ``stop_on_plateau``
+        ``True`` (default) applies the inherited plateau rule to the running validation
+        history and breaks, exactly as v1. ``False`` runs the full ``max_steps`` budget and
+        leaves the plateau determination to the caller -- required by v2, because the
+        inherited rule counts *evaluations* rather than steps and is therefore
+        cadence-dependent (see ``docs/V0_2_STAGE_B_V2_PROTOCOL.md`` §5).
+    ``state_hash_steps``
+        Steps at which to record ``state_dict_sha256``, enabling bit-level weight-trajectory
+        parity checks against v1. Purely observational.
+
+    None of these consume randomness or touch the optimizer, so the training trajectory is
+    identical for any choice of them.
+    """
     _pin_threads()
     t0 = time.time()
     model = M.build_model(seed)
@@ -219,6 +243,9 @@ def train_one(condition_id: str, seed: int, train: D.ConditionData, val: D.Condi
 
     gen = torch.Generator().manual_seed(int(seed))
     batch_hasher_rows: List[np.ndarray] = []
+    val_steps = None if validation_steps is None else frozenset(int(s) for s in validation_steps)
+    hash_steps = frozenset(int(s) for s in state_hash_steps)
+    state_hashes: Dict[str, str] = {}
 
     val_history: List[Tuple[int, float]] = []
     train_loss_history: List[Tuple[int, float]] = []
@@ -241,7 +268,10 @@ def train_one(condition_id: str, seed: int, train: D.ConditionData, val: D.Condi
         opt.step()
         step += 1
         last_loss = float(loss.detach().item())
-        if step % val_interval == 0:
+        if step in hash_steps:
+            state_hashes[str(step)] = M.state_dict_sha256(model.state_dict())
+        do_validate = (step % val_interval == 0) if val_steps is None else (step in val_steps)
+        if do_validate:
             err = _validation_cosine(model, vzt, vac, vzn)
             val_history.append((step, err))
             train_loss_history.append((step, last_loss))
@@ -249,7 +279,7 @@ def train_one(condition_id: str, seed: int, train: D.ConditionData, val: D.Condi
                 best_err = err
                 best_step = step
                 best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
-            if M.is_plateaued([e for _, e in val_history]):
+            if stop_on_plateau and M.is_plateaued([e for _, e in val_history]):
                 plateaued = True
                 break
 
@@ -280,6 +310,7 @@ def train_one(condition_id: str, seed: int, train: D.ConditionData, val: D.Condi
         "initial_state_sha256": init_sha,
         "checkpoint_sha256": M.state_dict_sha256(best_state),
         "batch_order_sha256_first_100": batch_sha,
+        "state_hashes": state_hashes,
         "untrained_residual_diagnostic": untrained,
         "wall_clock_seconds": round(time.time() - t0, 3),
         "best_state": best_state,
