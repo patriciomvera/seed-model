@@ -127,8 +127,21 @@ def test_render_layer_imports_no_torch():
     Checked in a FRESH subprocess: the in-process ``sys.modules`` is polluted by other test
     modules that legitimately use torch (the predictor), so isolation is required to assert
     the property that actually matters — importing/using the render layer imports no torch.
+
+    The child inherits neither ``conftest.py``'s ``sys.path`` insertion nor a useful cwd, so
+    ``experiment/`` is passed explicitly via ``PYTHONPATH``. Without it the child fails with
+    ``ModuleNotFoundError: seed_world`` whenever pytest is invoked from the repository root —
+    an infrastructure failure that says nothing about the render/torch boundary this test
+    exists to protect.
     """
+    import os
+    import pathlib
     import subprocess
+
+    experiment_dir = str(pathlib.Path(__file__).resolve().parents[1])
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [experiment_dir] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     code = (
         "import sys, numpy as np\n"
         "from seed_world.perception import HorizonRenderer, StubEncoder\n"
@@ -138,7 +151,7 @@ def test_render_layer_imports_no_torch():
         "StubEncoder().encode(np.zeros((16, 16), dtype=np.float32))\n"
         "assert 'torch' not in sys.modules, 'render/stub path pulled in torch'\n"
     )
-    subprocess.check_call([sys.executable, "-c", code])
+    subprocess.check_call([sys.executable, "-c", code], env=env)
 
 
 # --------------------------------------------------------------------------

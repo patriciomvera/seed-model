@@ -317,10 +317,12 @@ def test_30_no_dinov2_or_substrate_sensitivity_dependency():
 # Documentation agreement (31-33, 35-36; 34/37 covered in test_docs_consistency.py)
 # ======================================================================
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-PREREG = (ROOT / "PREREGISTRATION.md").read_text(encoding="utf-8")
-README = (ROOT / "README.md").read_text(encoding="utf-8")
-PROTOCOL = (ROOT / "PROTOCOL.md").read_text(encoding="utf-8")
+from repo_docs import REPO_ROOT, read_doc
+
+ROOT = REPO_ROOT
+PREREG = read_doc("PREREGISTRATION.md")
+README = read_doc("README.md")
+PROTOCOL = read_doc("PROTOCOL.md")
 
 
 def test_31_split_and_manifest_commitments_agree_across_docs():

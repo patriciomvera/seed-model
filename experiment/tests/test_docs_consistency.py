@@ -14,9 +14,11 @@ import json
 import pathlib
 import re
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-PREREG = (ROOT / "PREREGISTRATION.md").read_text(encoding="utf-8")
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+from repo_docs import REPO_ROOT, read_doc
+
+ROOT = REPO_ROOT
+PREREG = read_doc("PREREGISTRATION.md")
+README = read_doc("README.md")
 NOTEBOOK = (ROOT / "experiment" / "colab" / "swm_dinov2_substrate_gate.ipynb").read_text(
     encoding="utf-8")
 
