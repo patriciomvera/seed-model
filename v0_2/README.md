@@ -196,10 +196,19 @@ confirmation token, the frozen protocol hash, and the exact registered run shape
 artifacts live under `experiments/online_random_walk_bridge_v1/_smoke/`, are marked
 `non_scientific_smoke`, and never enter a formal result index.
 
+**Formal execution and the campaign.** One job is
+`formal --arm <arm> --replicate <0-4> --out-dir <new-dir> --confirm <token>
+--protocol-sha256 <frozen>`; all ten are
+`campaign --campaign-dir <stable-dir> --confirm <token> --protocol-sha256 <frozen>`. The
+campaign derives the matrix (5 replicates × 2 arms, replicate-major, arms paired), runs each
+job in its own process, skips completed-and-revalidated jobs, preserves failed attempts as
+evidence, and stops at the first failure. It is resumable: the campaign directory on Drive is
+the durable state.
+
 **Colab runner:** [`notebooks/swm_online_random_walk_bridge_v1_colab.ipynb`](../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb)
-runs the GPU smoke test by default and, under explicit authorization, one formal arm ×
-replicate, writing every artifact to Google Drive. See implementation plan §14 — including
-§14.4, which records that the `formal` subcommand cannot yet start a run at the pinned commit.
+— pick a GPU runtime and `Run all`. It runs one smoke test covering **both arms**, verifies
+it, and then drives every pending formal job with no pause. There is no arm or replicate to
+choose. See implementation plan §14.
 
 The monocular arm remains a reserved future morphology control, not the current route.
 Independent world or object motion remains a **later** phase; this bridge keeps the world

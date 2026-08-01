@@ -463,10 +463,11 @@ The existing notebooks under `experiment/colab/` are **historical artifacts**; t
 opened, modified, or reused, and no new notebook was created *by this plan*.
 
 **Superseded 2026-08-01 by §14.** A Colab runner now exists at
-[`../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb`](../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb).
-Step 3 above anticipated a `run --arm … --seed … --freeze-commit …` interface that the runner
-does **not** provide; §14 records the interface as it actually is, and the blocker that follows
-from it.
+[`../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb`](../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb),
+and the one-session-per-job workflow above is superseded by the **resumable ten-job
+campaign**. Step 3 anticipated a `run --arm … --seed … --freeze-commit …` interface; the real
+interface is `formal --arm … --replicate … --out-dir …` for a single job and `campaign
+--campaign-dir …` for all ten. §14 is authoritative.
 
 ---
 
@@ -677,102 +678,141 @@ registry and the per-run checkpoint SHA-256 in each selection record.
 
 ---
 
-## 14. Colab runner notebook (2026-08-01)
+## 14. Formal execution and the Colab campaign (2026-08-01, revised)
 
-**Path:** [`../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb`](../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb)
-(new `notebooks/` directory; the historical `experiment/colab/` notebooks are untouched).
+Supersedes the first version of this section, which recorded a blocker that no longer exists.
 
-**Status:** created, statically validated, committed. **It was not executed.** No formal run,
-no GPU smoke run, and no Colab session was started while producing it.
+### 14.1 The blocker is removed
 
-### 14.1 What it does
+`RUNNER_COMMIT = 08f47632b1129cbb864012d847f4da37881d3151` implements the real formal
+execution path. The earlier `formal` subcommand refused unconditionally after the guard and
+accepted no `--arm`/`--replicate`; it now runs exactly one arm and one replicate through the
+canonical `run_one`.
 
-Runs the **GPU engineering smoke test** by default and, only under explicit authorization,
-**one formal run of one arm and one replicate**. It clones the repository at a pinned commit,
-mounts Drive, writes every artifact to an unrepeatable dated directory, verifies the protocol,
-registry, encoder and batch-encoder equivalence before running anything, and refuses to
-continue without a GPU.
+The **operational decision changed**: the previous restriction against launching all ten
+formal runs from one place is revoked. A single authorization now drives the whole campaign.
+This changes operations only — every scientific invariant listed in §9 of the protocol is
+untouched.
 
-Cell layout (21 cells: 11 markdown, 10 code):
-
-| # | Kind | Purpose |
-|---:|---|---|
-| 0 | md | Title, experiment framing, and the interpretation boundaries |
-| 1–2 | md + code | Configuration (`RUN_MODE`, `FORMAL_AUTHORIZED`, `ARM`, `REPLICATE_ID`, `DRIVE_ROOT`, frozen authorities) |
-| 3–4 | md + code | Drive mount, `RUN_DIR` with `exist_ok=False`, `run_status.json` = `running` |
-| 5–6 | md + code | Clone, token scrub, detached checkout at the pinned commit, clean-tree check |
-| 7–8 | md + code | Dependencies, GPU hard stop, environment record |
-| 9–10 | md + code | Pre-flight verification gate |
-| 11–12 | md + code | GPU smoke test via the runner |
-| 13–14 | md + code | Smoke verification → `GPU_SMOKE_OK` |
-| 15–16 | md + code | Formal run — one arm × one replicate, behind seven gates |
-| 17–18 | md + code | Finalize: validate artifacts, then `RUN_COMPLETE.json` |
-| 19–20 | md + code | Summary, figures, confirmatory-firewall confirmation |
-
-### 14.2 Commands it issues
-
-Both are argv lists executed with `subprocess`, never `shell=True`, from `REPO_DIR/v0_2`:
+### 14.2 The single formal job — `seed_world/online_formal.py`
 
 ```
-# smoke
-python tools/run_online_bridge.py smoke --out-dir <RUN_DIR>/smoke --encoder real
-
-# formal
 python tools/run_online_bridge.py formal \
-    --confirm <online_config.FORMAL_CONFIRMATION_TOKEN> \
-    --protocol-sha256 44f83b0f...f5f5f21
+  --arm {v01_derived|v02_binocular} --replicate {0..4} \
+  --out-dir <new-empty-dir> \
+  --confirm <token> --protocol-sha256 <frozen-sha>
 ```
 
-No flag is invented and the runner's logic is not duplicated in the notebook.
+Enforced order: validate arm / replicate / out-dir → `guard_formal` **before any material
+effect** → protocol and registry → the real hash-verified encoder → layouts and this arm's
+frozen validation bank → freeze the manifest → `run_one` **exactly once** → artifacts →
+existing validators → and only then `RUN_COMPLETE.json`.
 
-### 14.3 Guards against accidental execution
+The replicate is an **index into the registered list**; `online_seeds` derives its model,
+policy and pose seeds and the resolved mapping is recorded. No flag exists that can change
+steps, batch size, streams, layouts, replay, validation, selection, geometry, loss, or the
+predictor — `test_the_formal_cli_exposes_no_scientific_knob` asserts the argparse surface.
 
-`RUN_MODE` defaults to `gpu_smoke` and `FORMAL_AUTHORIZED` to `False`. The formal cell requires
-**all** of: `RUN_MODE == "formal"`; `FORMAL_AUTHORIZED is True`; the GPU smoke passed **in the
-same runtime**; a valid arm; a valid replicate; HEAD equal to the pinned commit; and the
-registered protocol hash equal to the frozen one — on top of the runner's own guard. There is
-**no cell that loops over replicates or arms**, so the ten formal runs cannot start by accident.
+`assert_reference_encoder` refuses anything that is not the frozen encoder. It guards against
+accidental substitution of a stub; it is not, and does not claim to be, a defence against
+in-process code that deliberately impersonates the encoder's identity.
 
-### 14.4 Blocker — the runner cannot start a formal run at the pinned commit
-
-At `66f4e15` the runner's `formal` subcommand:
-
-1. ends in an **unconditional refusal after `guard_formal` passes**, and
-2. accepts only `--confirm` and `--protocol-sha256` — there is **no `--arm` and no
-   `--replicate`**, and it never calls `run_one`.
-
-Reproduced with a correct token, the correct frozen hash, and the registered shape:
+### 14.3 The campaign — `seed_world/online_campaign.py`
 
 ```
-$ python tools/run_online_bridge.py formal --confirm <token> --protocol-sha256 44f83b0f...
-REFUSED: formal execution requires a separate authorization; this tool does not start one.
-(exit 2)
+python tools/run_online_bridge.py campaign \
+  --campaign-dir <stable-dir> \
+  --confirm <token> --protocol-sha256 <frozen-sha>
 ```
 
-This is a **material contradiction** between the notebook's required capability ("allow a later
-single-arm, single-replicate formal run") and the runner as frozen. It was **reported and not
-repaired**: completing that entry point is a change to the formal-execution path and needs its
-own authorization and a new pinned commit. The notebook therefore wires the *real* interface and
-surfaces the refusal explicitly rather than working around it.
+Ten jobs, derived from the registered configuration: five replicates × two arms,
+**replicate-major with the arms paired**. Each runs in its **own process** through the same
+canonical formal path. No confirmation is requested between successful jobs.
 
-### 14.5 Artifacts the notebook will leave in Drive
+The campaign directory is keyed by protocol version, protocol hash and runner commit:
 
-Under `{DRIVE_ROOT}/{smoke|formal}/{timestamp}_{arm}_replicate-{id}_{commit7}/`:
+```
+{DRIVE_ROOT}/formal_campaign/swm-orw-1.0_{sha8}_{commit7}/
+  campaign_manifest.json      campaign_status.json      campaign.lock
+  environment/<runtime-id>/
+  engineering_smoke/<runtime-id>/both-arms/
+  formal/replicate-N/<arm>/attempt-00K_<timestamp>/
+```
 
-`run_status.json`, `git_record.json`, `preflight.json`, `resolved_registered_settings.json`,
-`environment/{environment.json,pip_freeze.txt,nvidia_smi.txt}`, `smoke_command.json`,
-`smoke_stdout.log`, `smoke_verification.json`, `smoke/` (the runner's own manifests, selection
-records, figures, hashes and registry), and — for a formal run —`formal_command.json`,
-`formal_stdout.log`, `formal/`, `finalize.json`, `RUN_COMPLETE.json`. A failure adds
-`formal_traceback.txt` and leaves the state at `invalid_or_incomplete` with no
-`RUN_COMPLETE.json`.
+Recovery rules, all tested:
 
-### 14.6 Failure handling
+* the directory is **reopenable**; an incompatible protocol, commit, or encoder identity is
+  refused rather than merged;
+* an attempt directory is **never** overwritten or reused;
+* a job is complete only when its marker parses **and** the validators pass again — a
+  directory, or even a marker, is never sufficient;
+* an interrupted or corrupted attempt is **preserved as evidence** and marked
+  `invalid_or_incomplete`; a retry uses a **new** attempt directory and the **same registered
+  seed**;
+* nothing ever resumes from a partial checkpoint;
+* complete jobs are skipped; a complete campaign runs nothing;
+* a failure stops every subsequent job, and the experiment is never adapted to make it pass;
+* manifests and status use atomic write-plus-replace;
+* a lease lock with a heartbeat prevents two concurrent campaigns, and a stale lease (a
+  disconnected runtime) is taken over **without deleting evidence**.
 
-`run_status.json` is written as `running` before anything else. Any failure records timestamp,
-stage, exit code, error and log path, sets `invalid_or_incomplete`, and stops. The run is
-**never** resumed, reset, repaired, or re-pointed at the same directory; a retry uses a new
-`RUN_DIR`.
+The campaign index carries status, arm, replicate, attempt, paths, hashes, duration, memory,
+selected checkpoint, validation and provenance — and never a shared score, a shared loss, or a
+v0.1-versus-v0.2 conclusion.
+
+### 14.4 Two defects found and fixed at their real cause
+
+1. `online_records.assert_formal_index_clean` read `kind`/`mode` at the outer level of each run
+   entry, but `build_selection_record` nests them under `content`. It therefore rejected every
+   real record for the wrong reason and would never have caught an actual smoke record inside a
+   formal index. It now reads both shapes.
+2. `run_campaign` created the campaign directory and spawned the first job **before** checking
+   authorization. `guard_formal` now runs first, before any material effect; a parametrized
+   test asserts that an unauthorized campaign creates nothing at all.
+
+### 14.5 The notebook
+
+[`../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb`](../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb)
+— 19 cells (10 markdown, 9 code), pinned to `RUNNER_COMMIT`, GPU accelerator, no outputs, no
+execution counts, no widget state, no credentials.
+
+Visible configuration is three values:
+
+```python
+RUN_MODE = "smoke_only"            # smoke_only | formal_campaign
+FORMAL_CAMPAIGN_AUTHORIZED = False
+DRIVE_ROOT = "/content/drive/MyDrive/SeedModel/online_random_walk_bridge_v1"
+```
+
+**`ARM` and `REPLICATE_ID` are gone.** They never belonged to the smoke test and must not be
+chosen by hand for the campaign; the orchestrator derives the matrix.
+
+`Run all` performs, in order: configuration → Drive → clone and pin → dependencies, GPU hard
+stop and environment record → pre-flight → **one** smoke test covering **both arms** →
+smoke verification (`GPU_SMOKE_OK`) → the campaign, if authorized → summary. There is no cell
+edit, pause, or confirmation between jobs. The notebook is a thin wrapper: recovery lives in
+the repository module, and a test asserts the notebook does not re-implement it.
+
+Commands the notebook actually issues (argv lists, `subprocess`, never `shell=True`):
+
+```
+smoke   : python tools/run_online_bridge.py smoke --out-dir <SMOKE_DIR>/both-arms --encoder real
+campaign: python tools/run_online_bridge.py campaign --campaign-dir <CAMPAIGN_DIR> \
+              --confirm <token> --protocol-sha256 <frozen-sha>
+```
+
+### 14.6 Tests
+
+`tests/test_online_formal_campaign.py` (47) and `tests/test_online_notebook.py` (26) cover
+every item the authorization lists for the formal runner, the campaign and the notebook.
+
+```
+cd v0_2 && pytest -q -m "not slow"    -> 284 passed, 10 deselected
+python -m pytest experiment/tests -q  -> 300 passed, 1 skipped
+```
+
+No formal run, no GPU smoke test, no real-encoder execution and no Colab session took place
+while building this.
 
 ---
 
