@@ -11,8 +11,9 @@ controls are settled in advance; the numbers and the confirmatory hypothesis are
 
 **Date:** 2026-07-20
 
-**Last amended:** 2026-07-27 (Stage B v2 early adaptation window and the movement refocus —
-see the 2026-07-27 project note below; the 2026-07-25 control-naming amendment precedes it)
+**Last amended:** 2026-08-01 (project note: design has begun on the online random-walk bridge
+experiment — see the 2026-08-01 note below; the 2026-07-27 movement-refocus note and the
+2026-07-25 control-naming amendment precede it)
 
 **Where this sits.** `PREREGISTRATION.md` (v0.1) is frozen and unchanged by this document.
 `V0_1_CLOSING.md` records what v0.1 taught. **This document holds the v0.2 boundary and
@@ -589,6 +590,47 @@ to validation cadence, so changing observation frequency can change when it fire
 the training trajectory is identical. Future stopping rules should use cadence-independent
 exposure units (training steps, optimizer updates, transitions presented). Stage B v1 and v2
 calculations are not retroactively altered.
+
+---
+
+## 2026-08-01 — Project note: design has begun on the online random-walk bridge experiment
+
+**Prospective, append-only, and not a freeze.** Design work has **begun** on the first
+experiment after `stage_b_first_look_v2`: a prospective comparison of a **v0.1-derived arm**
+and the **current v0.2 primary binocular arm** under a common **online-generated random-walk**
+movement regime, with matched exposure accounting wherever technically meaningful. It is the
+bridge between the completed replay-based work and later movement regimes.
+
+Two **draft** documents now exist and are open for human review:
+
+- [`V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md) —
+  the draft protocol;
+- [`V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`](V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md) —
+  the repository-grounded implementation and smoke-test plan.
+
+The authorization for this design task is preserved verbatim at
+[`CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md`](CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md).
+
+**Status, stated plainly.** The protocol is **not frozen, not implemented, not tested, and not
+authorized for execution.** No smoke test and no experiment has been run under it. It changes
+no executable default, configuration, manifest, dataset, checkpoint, or completed result
+artifact. Eleven open items remain under its `Human decisions required before freeze` section
+— including the layout bank and split, the validation set size, the stopping-rule constants,
+and the adequacy thresholds that determine whether a cross-version competence coordinate exists
+at all.
+
+**What the draft carries forward unchanged from this document:** the unbiased random-walk
+policy; the **static** world (no independently moving objects, no other agents, no
+environmental dynamics); the **1,000-step maximum default budget** recorded in the 2026-07-27
+note; the reserved monocular arm as future work that must not replace or delay this
+project-level comparison; and the discipline that any v0.1/v0.2 result is a **package-level**
+comparison isolating no single mechanism.
+
+**One design consequence worth recording here.** Matching is by **exogenous attempted motor
+commands, not realized trajectories**: the v0.1 point agent and the v0.2 disc (radius `0.5D`,
+swept-disc collision with tangential sliding) will generally realize **different trajectories**
+under identical commands, and that divergence is treated as an expected measured outcome of
+morphology, never as an error to be conditioned away.
 
 ---
 

@@ -1,0 +1,498 @@
+# V0.2 — Online random-walk bridge experiment: implementation and smoke-test **PLAN**
+
+## 0. Status
+
+**Status:** **PLAN — for human review only.** Nothing here is implemented, tested, frozen, or
+authorized for execution. No smoke test and no experiment has been run. No executable code,
+configuration, manifest, dataset, checkpoint, or completed result artifact was modified in
+producing this plan.
+
+**Date:** 2026-08-01
+
+**Governing draft:**
+[`V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md)
+(also a draft; §18 of that document lists the open human decisions this plan cannot resolve).
+
+**Proposed experiment id:** `online_random_walk_bridge_v1`
+
+This plan describes *what would have to be built*, *what would have to be verified before any
+scientific run*, and *what it would cost*. It does not build it.
+
+---
+
+## 1. Existing modules to reuse unchanged
+
+Everything below is read-only input to the new work.
+
+### 1.1 v0.2 tree (`v0_2/seed_world/`)
+
+| Module | Reused for |
+|---|---|
+| `provenance.py` | `canonical_json` / `sha256_of` / `round_field` — the one hashing helper |
+| `geometry.py` | `World`, `Polygon`, `segment_array()`, `point_segment_distances` |
+| `morphology.py` | `MorphologyConfig` / `PRIMARY_MORPHOLOGY` — the single derivation path for Arm B |
+| `pose.py` | `BodyPose`, body-frame → world eye placement |
+| `collision.py` | `is_valid_center`, `swept_disc_move`, `swept_forward` (Arm B movement, and the joint-validity test for both arms) |
+| `raycasting.py` | `ray_offsets`, `cast_eye` — the **reference** implementation any vectorized variant must reproduce |
+| `binocular.py` | `sample_binocular` — synchronized ordered `(left, right)` |
+| `render.py` | `HorizonRenderer` — the bit-exact v0.1 strip rasterizer, shared by **both** arms |
+| `encoder.py`, `encoder_guard.py` | frozen DINOv2-small, `param_sha256` verification, `build_encoder_manifest` |
+| `pipeline.py` | `BinocularLatent`, `encode_binocular`, `renderer_for_world`, `build_perception_pipeline_manifest`, `verify_processor` |
+| `policy.py` | `random_walk_action`, `POLICY_MANIFEST`, `manifest_hash` — the frozen exogenous policy for **both** arms |
+| `layouts.py` | `generate_layout`, `build_layout_manifest`, `discovery_layout_ids`, `held_out_layout_ids`, `BODY_RADIUS` |
+| `manifest.py` | `build_morphology_manifest` |
+| `stage_b_model.py` | `BinocularResidualActionForwardModel`, `normalize_action`, `binocular_loss`, `binocular_cosine_error`, `per_eye_cosine`, `per_eye_mse`, `pss`, `adi`, `state_dict_sha256`, `action_shuffle_permutation`, `parameter_count` |
+| `stage_b_config.py` | every inherited executable-v0.1 constant (lr, weight decay, batch size, grad clip, loss weight, action support, torch threads, tolerance) |
+| `render_debug.py` | researcher-only top-down view — the starting point for Figure B |
+
+### 1.2 v0.1 tree (`experiment/seed_world/`) — read as the authority for Arm A
+
+| Module | Authority for |
+|---|---|
+| `world.py` | point-agent `Agent`, `Sensor` (100°, 64 rays), `perceive`, `slide_move`, `raycast_entity_ids` (investigator-only) |
+| `perception.py` | `HorizonRenderer` (already bit-exactly ported to `v0_2/seed_world/render.py`) |
+| `predictor.py` | `ResidualActionForwardModel`, `normalize_action`, `cosine_distance`, `latent_mse`, `predictor_loss`, `copy_last_error`, `model_error`, `pss`, `adi`, `shuffle_actions`, `select_checkpoint`, `is_plateaued`, `build_model` |
+| `predictor_config.py` | `LATENT_DIM`, `FOV_DEG`, `N_RAYS`, `ACTION_ENCODER_HIDDEN`, `TRUNK_HIDDEN`, `LOSS_MSE_WEIGHT`, `LEARNING_RATE`, `WEIGHT_DECAY`, `BATCH_SIZE`, `GRAD_CLIP_NORM` |
+| `instinct.py` | the authoritative random-walk constants and `INSTINCT_MANIFEST` |
+| `confirmatory.py` | the layout-generation scheme and `regime_of_pose` (the geometric-regime classifier used for the spatial analysis) |
+| `train_predictor.py` | the selection/reporting split (cosine-only selection over a composite training loss) |
+
+**None of these v0.1 files is modified.** They are read as authority, and their values are
+re-asserted by a test (§6.1), following the pattern already established by
+`v0_2/tests/test_stage_b_inheritance.py`.
+
+---
+
+## 2. Files likely to require later modification
+
+Listed so the review can see the blast radius. **None is modified now.**
+
+| Path | Expected change | Risk |
+|---|---|---|
+| `v0_2/seed_world/raycasting.py` | Add a batched cast alongside `cast_eye`; **do not change `cast_eye`** | Low if additive; a change to `cast_eye` would alter Stage A/B reproducibility |
+| `v0_2/seed_world/render.py` | Add a batched `render_many`; **do not change `render`** | Low if additive; `render` is golden-tested (`tests/test_render.py`, `test_golden_fixture.py`) |
+| `v0_2/seed_world/encoder.py` | Add `encode_batch`; **do not change `encode`** | **Medium** — batched inference may not be bit-identical to per-image inference (§8, risk R1) |
+| `v0_2/seed_world/collision.py` | Optionally vectorize `_first_contact` across segments | **Medium** — must be proven bit-identical to the current loop, or the Stage A physical-validity tests lose meaning |
+| `v0_2/seed_world/layouts.py` | Only if human decision A (new layout bank) is taken; then a **new** manifest version, never an in-place edit | **High** — changes a hashed manifest; requires its own authorization |
+| `v0_2/README.md` | Add a section for the new experiment once it exists | Low |
+| `docs/V0_2_SCOPE.md` | Dated note on freeze and on results, appended | Low |
+
+Anything under `v0_2/datasets/discovery_small_v1/`, `v0_2/experiments/stage_b_first_look_v1/`,
+`v0_2/experiments/stage_b_first_look_v2/`, `experiment/manifests/`, the root `README.md`, and
+`docs/PREREGISTRATION.md` is **strictly read-only, forever**.
+
+---
+
+## 3. New modules and entry points
+
+Proposed layout, following the existing `stage_b_*` naming idiom.
+
+```
+v0_2/seed_world/
+  online_policy_stream.py     # persistent per-stream RNG + attempted-command generation
+  online_streams.py           # the vectorized bank of persistent trajectory streams
+  online_arm_v01.py           # the v0.1-derived arm: point body, 100/64 sensor, 384-d predictor
+  online_arm_v02.py           # the v0.2 primary binocular arm: thin wrapper over existing modules
+  online_exposure.py          # exposure accounting + the cadence-independent stopping rule
+  online_config.py            # the one frozen config for this experiment
+  online_data.py              # integrity verification, layout roles, validation-stream build
+  online_run.py               # freeze / run entry points (deliberately separate, as Stage B)
+  online_report.py            # renders the human-readable report from the metrics artifact
+  online_figures.py           # deterministic figure generation from raw logged results
+v0_2/tools/
+  run_online_bridge.py        # canonical command: freeze | smoke | run | figures | report
+v0_2/tests/
+  test_online_policy_stream.py
+  test_online_streams.py
+  test_online_arm_v01_inheritance.py
+  test_online_exposure.py
+  test_online_vectorization_parity.py
+  test_online_artifacts.py
+  test_online_leakage.py
+```
+
+### 3.1 `online_arm_v01.py` — the adapter that matters most
+
+The v0.2 tree is deliberately self-contained and does not import `experiment/`
+(`v0_2/README.md`). Two options were considered:
+
+| Option | Assessment |
+|---|---|
+| Import `experiment/seed_world` directly from the v0.2 runner | Rejected. It couples two trees with different `World`/`Agent` classes and different module namespaces (`seed_world` in both), and it would require path surgery at runtime |
+| **Port the v0.1 point-body + monocular sensor + 384-d predictor into the v0.2 tree, with a test that re-reads the v0.1 sources and asserts value-for-value agreement** | **Recommended.** This is exactly the pattern `v0_2/seed_world/stage_b_config.py` + `v0_2/tests/test_stage_b_inheritance.py` already use for the Stage B inheritance, and it keeps the v0.2 tree self-contained |
+
+What `online_arm_v01.py` must contain, each item re-asserted against the v0.1 source by
+`test_online_arm_v01_inheritance.py`:
+
+- `PointBody` movement: `turned(turn)` then a point slide over `geometry.World.segment_array()`
+  reproducing `world.slide_move` semantics — advance to `dist − eps`, project the residual onto
+  the hit edge's **tangent**, bounded by `_MAX_SLIDE_ITERS = 8`, `clearance = _CONTACT_EPS =
+  1e-6`. Note the difference from `collision.swept_disc_move`, which projects out the **normal**
+  component against a radius-`R` capsule; the two are different response laws and must not be
+  merged.
+- `MonocularSensor`: FOV 100.0°, 64 rays, bin-center offsets
+  `-fov/2 + (i+0.5)·fov/n`, `max_range = 1e3`, `no_hit_value = max_range` —
+  identical to `world.Sensor` / `DEFAULT_SENSOR`.
+- `ResidualActionForwardModel` at `latent_dim = 384` with the exact v0.1 topology and
+  `torch.manual_seed(seed)` immediately before construction. Expected parameter count
+  **676,352** — to be asserted, not assumed.
+- `normalize_action` with the frozen support (`TURN_SUPPORT = radians(20)`,
+  `FORWARD_MIN = 0.2`, `FORWARD_MAX = 0.6`).
+- `predictor_loss = cosine + 0.10·MSE`; selection and reporting on **cosine only**.
+- `pss`, `adi` (normalized by `E_shuffle`), `copy_last_error`, `shuffle_actions`,
+  `neutral_normalized_action`.
+
+**One shared renderer and one shared encoder.** Both arms use
+`v0_2/seed_world/render.py:HorizonRenderer` with `render_range` = world diagonal and the same
+frozen DINOv2-small instance. The renderer is a bit-exact port of v0.1's, so no per-arm
+renderer is needed and none may be introduced.
+
+### 3.2 `online_arm_v02.py`
+
+A thin wrapper: `PRIMARY_MORPHOLOGY`, `collision.swept_forward`, `binocular.sample_binocular`,
+`pipeline.encode_binocular`, `stage_b_model.BinocularResidualActionForwardModel`. It adds
+nothing to the v0.2 package and changes nothing in it.
+
+---
+
+## 4. Persistent trajectory-stream design
+
+### 4.1 Stream state
+
+Each stream `i ∈ [0, 255]` holds:
+
+```
+stream_id            : int, stable across arms
+layout_id            : str, stable across arms
+rng                  : np.random.Generator, seeded default_rng([policy_seed_base, stream_id])
+pose_A               : point pose (x, y, heading)      -- Arm A only
+pose_B               : BodyPose (x, y, heading)        -- Arm B only
+z_cache              : the latent(s) at the current pose
+cum_attempted_dist   : float
+cum_realized_dist    : float
+collision_count      : int
+sliding_count        : int
+step_index           : int
+```
+
+Arms are run in **separate processes/runs**; the shared, body-independent state
+(`stream_id`, `layout_id`, `rng` seeding, start pose) is derived identically in both, so the
+attempted-command streams coincide by construction rather than by copying.
+
+### 4.2 One optimizer update
+
+```
+for each stream i (vectorized where possible):
+    turn_i, fwd_i   = policy.random_walk_action(rng_i)        # exogenous; RNG only
+    heading_i      += turn_i                                   # never blocked
+    attempted_i     = (cos(heading_i), sin(heading_i)) * fwd_i
+    realized_pose_i = body.move(world_i, pose_i, attempted_i)  # point slide | swept disc
+    percept_i       = cast(world_i, realized_pose_i)           # 1 eye | 2 eyes, batched
+    strip_i         = renderer.render_many(percept_i)
+    z_next_i        = encoder.encode_batch(strip_i)
+batch = (z_cache, action, z_next)                              # 256 rows, all fresh
+one AdamW step on batch
+z_cache <- z_next                                              # valid: same world, same pose
+```
+
+**Latent caching is exact, not approximate.** `z_{t+1}` for stream *i* at update *k* is the
+same world, the same pose, the same morphology, and the same deterministic pipeline as `z_t`
+at update *k+1*. The smoke test asserts cache-vs-recompute identity (§7, S8).
+
+**Batch composition is deterministic and trivial:** the batch *is* the 256 streams in stream
+order. There is no `torch.randint` sampling and therefore no batch-order seed to match — a
+named departure from Stage B's `randint`-with-replacement batching, and a consequence of the
+zero-replay design.
+
+### 4.3 Paired command streams
+
+`test_online_streams.py` must assert, for identical `(policy_seed_base, stream_id)`:
+
+- identical attempted `(turn, forward)` sequences across arms for all 1,000 steps;
+- identical heading sequences across arms for all 1,000 steps (a consequence of §7.4 of the
+  draft protocol: rotation is never blocked in either body);
+- identical attempted translation **vectors**;
+- **divergent realized positions** on at least some streams, with the divergence step recorded.
+
+### 4.4 Vectorization work
+
+| Target | Current state | Needed |
+|---|---|---|
+| Ray casting | `raycasting.cast_eye` loops `for i in range(n_rays)` in Python | Batched solve over `(streams × eyes × rays) × segments`. Arm B: 256 × 2 × 77 = **39,424 rays/update** against ~16 segments — trivial vectorized, prohibitive in a Python loop |
+| Strip rendering | `render.HorizonRenderer.render` handles one distance vector | `render_many` over a `(B, n_rays)` array producing `(B, 64, 224)` |
+| Encoder | `encoder.encode` handles one image | `encode_batch` with chunking (see risk R1) |
+| Disc collision | `collision._first_contact` loops over segments in Python | 256 calls/update × ~16 segments is tolerable; vectorizing across segments is an optimization, and must be proven bit-identical |
+| Point slide | To be written in `online_arm_v01.py` | Same structure; same bit-identity requirement against `world.slide_move` |
+
+**Every vectorized path must be proven equivalent to the reference scalar path** by
+`test_online_vectorization_parity.py`, on randomly sampled poses across every layout in the
+bank, at a stated tolerance (exact equality expected for pure-NumPy paths).
+
+---
+
+## 5. Exposure accounting, selection artifacts, and paths
+
+### 5.1 `online_exposure.py`
+
+A single accounting object updated once per optimizer step, so no number is ever recomputed
+from a narrative:
+
+```
+optimizer_step, batch_size, examples_presented,
+generated_transitions, distinct_transition_identities,
+n_active_streams, trajectory_length, reset_policy,
+replay_buffer_size, replay_sampling_policy, expected_reuse, observed_reuse,
+attempted_distance_total, realized_distance_total, collisions, slides,
+wall_clock_seconds
+```
+
+In the preferred candidate: `examples_presented == generated_transitions ==
+distinct_transition_identities == 256 × step`, `replay_buffer_size = None`,
+`expected_reuse = observed_reuse = 1.0` presentations per transition. The accounting object
+**asserts** these identities rather than assuming them, so a silent replay path would fail
+loudly.
+
+The cadence-independent stopping rule (draft §10.3) lives here, evaluated in **optimizer
+steps**, with `S_min`, `W`, `δ_rel` read from the frozen experiment manifest — never from a
+runtime argument. The manifest is binding on the run, exactly as `stage_b_v2.run` already
+enforces for its registered schedule and budget.
+
+### 5.2 Artifact paths
+
+```
+v0_2/experiments/online_random_walk_bridge_v1/
+  ONLINE_RANDOM_WALK_BRIDGE_V1.md               # human-readable report
+  online_experiment_manifest.json               # frozen BEFORE training
+  online_layout_role_manifest.json              # layouts + roles + hashes
+  online_validation_stream_manifest.json        # frozen validation set identity + hash
+  online_metrics.json                           # every layout-level and run-level value
+  online_selection_records.json                 # §14 of the draft: the durable selection record
+  online_artifact_registry.json                 # SHA-256 of every emitted artifact
+  logs/<arm>_seed<k>_training_log.json          # full validation curve + exposure per checkpoint
+  checkpoints/<arm>_seed<k>.pt                   # ~2.7 MB (Arm A) / ~4.3 MB (Arm B)
+  figures/learning_dynamics.png
+  figures/spatial_error_<arm>_seed<k>_stream<s>.png
+  figures/temporal_diagnostic_<arm>_stream<s>.png
+  diagnostics/<arm>_seed<k>_transitions.npz     # god's-eye sidecar (size in §9)
+```
+
+`online_selection_records.json` is the artifact that closes the v0.1 gap. It is **small, plain
+JSON, and tracked in Git**, and contains for every (arm, seed): the complete validation curve
+at all registered steps; the selected step; fixed-checkpoint metrics; the selection criterion
+as executed; the stopping reason; the right-censoring flag; examples presented / generated /
+distinct counts at every checkpoint; the checkpoint `state_dict` SHA-256; and all seeds and
+pairing metadata. **It never lives only under a git-ignored path**, and the report links to it.
+
+---
+
+## 6. Tests required before any execution
+
+All are engineering gates. None produces a scientific metric.
+
+### 6.1 Inheritance and integrity
+
+| Test | Asserts |
+|---|---|
+| `test_online_arm_v01_inheritance.py` | Re-reads `experiment/seed_world/{predictor,predictor_config,instinct,world}.py` and asserts every ported value agrees: sensor FOV/rays, latent dim, hidden sizes, loss weight, lr, weight decay, batch size, grad clip, action support, PSS/ADI formulas, `select_checkpoint` tie semantics. Asserts Arm A parameter count `676,352` |
+| `test_online_artifacts.py` | Manifest hashes verify; the frozen manifest is binding on the run; the protocol file hash matches; the artifact registry covers every emitted file |
+| Existing `v0_2/tests/*` | Must continue to pass unchanged — in particular `test_render.py`, `test_golden_fixture.py`, `test_physical_validity.py`, `test_policy.py`, `test_stage_b_*` |
+
+### 6.2 Stream, pairing, and determinism
+
+| Test | Asserts |
+|---|---|
+| `test_online_policy_stream.py` | Per-stream RNG is seeded from `(policy_seed_base, stream_id)` only; the command sequence is reproducible; the policy consumes no pose, percept, collision, or world argument |
+| `test_online_streams.py` | Paired attempted commands and paired headings across arms; realized divergence occurs and is recorded; stream state persists across updates; no reset in the candidate design |
+| `test_online_vectorization_parity.py` | Batched raycast ≡ `cast_eye`; `render_many` ≡ `render`; any vectorized collision ≡ the scalar reference; `encode_batch` vs `encode` within the stated tolerance (R1) |
+
+### 6.3 Accounting, leakage, and figures
+
+| Test | Asserts |
+|---|---|
+| `test_online_exposure.py` | The accounting identities of §5.1 hold at every step; the stopping rule is evaluated in optimizer steps and is invariant to the validation cadence (same run, two cadences → same stop step) |
+| `test_online_leakage.py` | The model-facing payload contains only `(z…, action, z_next…)`; the diagnostic loader exposes no model-facing API; no pose, layout id, regime label, entity id, collision flag, or future observation reaches any tensor entering the network or the policy |
+| Figure regeneration | Figures regenerate byte-identically from the same logged results, with no manual step |
+
+---
+
+## 7. The smoke test — designed here, **not executed**
+
+A **minimal, non-scientific** engineering validation. Its metrics may **never** be interpreted
+scientifically, included in formal aggregate results, or merged with formal experimental runs.
+Its outputs are written to a clearly separated directory
+(`v0_2/experiments/online_random_walk_bridge_v1/_smoke/`) that is excluded from the formal
+artifact registry.
+
+Proposed scale: **8 streams × 12 optimizer steps × 2 arms × 1 seed**, 2 train layouts,
+1 validation layout, batch size 8, validation every 4 steps. Small enough to run on CPU in
+minutes; large enough to exercise every path.
+
+| # | Check | Pass condition |
+|---|---|---|
+| S1 | Online trajectory generation | Attempted commands are produced during the loop; no pre-generated corpus is read |
+| S2 | Seed determinism | Two runs with identical seeds produce identical command streams, poses, latent hashes, and weights |
+| S3 | Persistent stream continuity | `pose_t+1` of update *k* equals `pose_t` of update *k+1* for every stream; RNG state advances exactly one draw-pair per stream per update |
+| S4 | Paired exogenous attempted-action streams | Arm A and Arm B command and heading sequences identical for all steps |
+| S5 | Jointly valid initial poses | Every start pose satisfies `is_valid_center(world, x, y, 0.5)`; the acceptance fraction is recorded per layout |
+| S6 | Expected point-versus-disc realized divergence | At least one stream diverges; the divergence step and cause (collision / slide) are logged; divergence is **never** treated as an error |
+| S7 | Valid poses, collision handling, tangential sliding | Every realized pose is body-valid for its arm; collisions and slides are counted; the disc invariants in `swept_disc_move` hold |
+| S8 | Fresh-transition accounting and latent caching | `examples == generated == distinct == batch × step`; cached `z_t` equals a recomputed `z_t` bit-for-bit |
+| S9 | Distinct-transition identity | All transition identities unique; identity is a hash over `(arm, layout, stream, step, pose_t, pose_t1, action)` |
+| S10 | Predictor forward and backward pass | Finite loss and gradients for both arms; grad-clip applied; optimizer step changes weights |
+| S11 | Artifact schema | Every artifact of §5.2 is written and validates against its schema |
+| S12 | Selection-record generation | `online_selection_records.json` is produced, complete, and contains the full curve and stopping reason |
+| S13 | Deterministic figure regeneration | All three figure families regenerate identically from the logs |
+| S14 | No god's-eye leakage | `test_online_leakage.py` passes against the smoke artifacts |
+| S15 | Both entry points | `run_online_bridge.py` runs the v0.1-derived and v0.2 arms end to end |
+| S16 | **Throughput measurement** | Wall-clock per update, broken down into policy / collision / raycast / render / preprocess / encode / optimizer, for both arms — the input to the resource decision in §9 |
+
+**The smoke test is not run during the design task, and must not be run until a separate
+authorization exists.**
+
+---
+
+## 8. Implementation risks
+
+| # | Risk | Impact | Mitigation |
+|---|---|---|---|
+| **R1** | **Batched DINOv2 inference may not be bit-identical to per-image inference.** `encoder.encode` currently processes one image; batched kernels can differ in the last bits | The frozen latent space is the shared measurement instrument; a silent numerical shift would affect both arms but is still a provenance break | Measure the discrepancy in the smoke test; register an explicit tolerance in the manifest; pin the chunk size and record it; if the discrepancy exceeds tolerance, fall back to a fixed chunk size that reproduces `encode` and pay the cost |
+| **R2** | **Preprocessing throughput is the likely dominant cost.** `BitImageProcessor` resizes each 64×224 strip so its shortest edge is 256 (→ 256×896, bicubic) then centre-crops 224×224. At 512 images per update × 1,000 updates that is 512,000 resizes per Arm B run | Could dominate wall-clock, plausibly by an order of magnitude over the GPU forward pass | Measure first (S16). Mitigations, in order of preference: batch the processor call; run preprocessing in a worker pool; only as a last resort replace the resize with a verified-equivalent tensor op — which requires a bit-identity proof against `verify_processor`'s constants |
+| **R3** | **Python-loop raycasting** (`cast_eye` loops over 77 rays) is far too slow at 39,424 rays per update | Makes the candidate infeasible without work | Batched solve; parity test against `cast_eye` (§6.2) |
+| **R4** | **Vectorizing collision changes physics silently** | Would invalidate the point-vs-disc comparison at its core | Bit-identity parity test against the current scalar implementations; if parity cannot be achieved, keep the scalar path |
+| **R5** | **Layout imbalance** — `256 / 6 = 42.67` streams per training layout under the current split | An uncontrolled imbalance in the training distribution | Human decision A/B in the draft protocol; report the realized per-layout stream counts regardless |
+| **R6** | **Cross-tree drift for Arm A** — the ported v0.1 semantics could diverge from `experiment/seed_world/` over time | Arm A would silently stop being "v0.1-derived" | `test_online_arm_v01_inheritance.py` re-reads the v0.1 sources on every test run |
+| **R7** | **Diagnostic-log size** grows with `256,000 × fields × runs` | Repository bloat | Sidecars as compressed `float32` `.npz`; commit hashes and the small selection record, not the bulk logs (draft §14) |
+| **R8** | **Colab session limits** — a multi-hour run may exceed a free session | Lost runs | Per-arm, per-seed runs are independent; checkpoint the exposure state; run one (arm, seed) per session |
+| **R9** | **Non-determinism from GPU nondeterministic kernels** | Reproducibility claim weakens | Claim determinism **within a pinned stack and device class only**, as `pipeline.build_perception_pipeline_manifest` already does; record the device in provenance; pin torch threads as Stage B does |
+| **R10** | **Silent substitution of the replay fallback** if the candidate proves too slow | Would change the meaning of "online" without a record | Draft §8.5 forbids it without a protocol re-version; `online_exposure` asserts the zero-replay identities so a buffer cannot appear silently |
+
+---
+
+## 9. Estimated resource requirements
+
+**All figures below are estimates for planning only.** Nothing was executed. The smoke test
+(S16) exists precisely to replace these with measurements before any resource commitment.
+
+### 9.1 Per-update work
+
+| Quantity | Arm A (point, 1 eye, 64 rays) | Arm B (disc, 2 eyes, 77 rays) |
+|---|---:|---:|
+| Policy draws | 256 | 256 |
+| Collision resolutions | 256 (point slide) | 256 (swept disc) |
+| Ray casts | 16,384 | 39,424 |
+| Strip renders | 256 | 512 |
+| Encoder forwards | 256 | 512 |
+| Optimizer step | 1 (batch 256 × 384) | 1 (batch 256 × 768) |
+
+### 9.2 Per-run totals at the 1,000-step ceiling
+
+| Quantity | Arm A | Arm B |
+|---|---:|---:|
+| Fresh transitions | 256,000 | 256,000 |
+| Encoder forwards | 256,000 | 512,000 |
+| Ray casts | 16.4 M | 39.4 M |
+| Strip renders | 256,000 | 512,000 |
+
+### 9.3 Time estimates
+
+| Component | Basis | Arm A / run | Arm B / run |
+|---|---|---:|---:|
+| DINOv2-small forward | ~400 img/s (T4-class, fp32) — **estimate** | ~11 min | ~21 min |
+| DINOv2-small forward | ~1,200 img/s (A100-class) — **estimate** | ~4 min | ~7 min |
+| Preprocessing (R2) | 1–3 ms/image, single-threaded — **estimate** | 4–13 min | 9–26 min |
+| Vectorized raycast + render | dominated by NumPy; **estimate** | 1–3 min | 2–6 min |
+| Collision (scalar) | 256 calls/update; **estimate** | ~1 min | ~1–2 min |
+| Optimizer | 1,000 tiny CPU/GPU steps | < 1 min | < 1 min |
+| **Per-run total (T4-class, unoptimized preprocessing)** | | **~20–30 min** | **~35–55 min** |
+
+With **3 seeds × 2 arms** and per-run stream regeneration (draft §18-L, recommended):
+**≈ 3–4 GPU-hours** on a T4-class device, **≈ 1–1.5 hours** on an A100-class device. If human
+decision L instead reuses one generated stream per arm across seeds, the generation cost falls
+by roughly ⅔ (to ≈ 1–1.5 T4-hours) but the online claim must be reworded for seeds 2 and 3.
+
+### 9.4 Memory
+
+| Item | Estimate |
+|---|---:|
+| Encoder input batch, 512 × 3 × 224 × 224 float32 | ≈ 308 MB (chunk to 4 × 128 → ≈ 77 MB) |
+| DINOv2-small weights + activations | < 2 GB |
+| Training batch, 256 × 768 float32 (×3 tensors) | < 3 MB |
+| Stream state (256 poses, RNGs, cached latents 256 × 768) | < 5 MB |
+| **Peak GPU** | **well inside 16 GB with chunking** |
+| CPU (world simulation, segment arrays, strips) | < 1 GB |
+
+### 9.5 Storage
+
+| Artifact | Estimate |
+|---|---:|
+| Checkpoints (6) | ≈ 21 MB (2.7 MB Arm A, 4.3 MB Arm B) — comparable to the 25 MB already committed for Stage B v2 |
+| Diagnostic sidecars (6 × 256,000 × ~20 float32) | ≈ 120 MB uncompressed, ≈ 40–70 MB compressed — **candidate for out-of-Git storage with committed hashes** |
+| Validation latent caches | ≈ 3,200 × 768 × 4 ≈ 10 MB per arm — regenerable; not committed |
+| Selection records, manifests, logs, metrics | < 5 MB — **committed** |
+| Figures | < 10 MB — committed |
+
+### 9.6 Local smoke-test requirements
+
+CPU only, no GPU: 8 streams × 12 steps × 2 arms ≈ **a few minutes**, < 1 GB RAM, < 50 MB
+scratch. The frozen DINOv2-small weights must be available locally, or the smoke test runs
+against the stub-encoder seam already used by `v0_2/tests` (in which case S8's latent-identity
+check still holds and the throughput measurement S16 is skipped and reported as skipped).
+
+---
+
+## 10. Later Colab execution path
+
+**Not executed, not opened, and not generated in this task.** For a subsequent, separately
+authorized task:
+
+1. Freeze the protocol and the experiment manifest in one commit (no metric exists yet).
+2. Run the smoke test locally under its own authorization; record its result; keep it out of
+   the formal artifacts.
+3. Only then, on Colab: clone the repository at the freeze commit, verify `param_sha256` for
+   the frozen encoder and the perception-pipeline manifest, and run one `(arm, seed)` per
+   session via `python tools/run_online_bridge.py run --arm <A|B> --seed <k>
+   --freeze-commit <sha>`.
+4. Copy the emitted artifacts back into the repository, regenerate figures deterministically,
+   render the report, build the artifact registry, and commit.
+
+The existing notebooks under `experiment/colab/` are **historical artifacts**; they are not
+opened, modified, or reused, and no new notebook is created by this plan.
+
+---
+
+## 11. Unresolved technical questions
+
+1. Can `encode_batch` be made bit-identical to `encode`, and at which chunk size? (R1)
+2. What is the true preprocessing throughput, and does it force a preprocessing redesign? (R2)
+3. Can the swept-disc contact solve be vectorized across segments with exact parity? (R4)
+4. Is a scalar Python collision loop of 256 calls/update fast enough to leave R4 unaddressed?
+5. What per-layout stream imbalance is actually acceptable, and does it force a new layout
+   bank? (R5, draft §18-A/B)
+6. Should the diagnostic sidecars be committed, or stored externally with committed hashes?
+   (draft §18-J)
+7. Does per-run stream regeneration fit the compute envelope, or does draft §18-L force stream
+   reuse across model seeds — and if so, how is the "online" vocabulary reworded?
+
+## 12. Unresolved scientific questions
+
+These belong to the draft protocol's §18 and are restated here only so the implementation is
+not built as if they were settled:
+
+- the layout bank and split (A, B);
+- the validation set size and shape (C);
+- the number of model seeds (D);
+- the stopping-rule constants `S_min`, `W`, `δ_rel` (E);
+- the adequacy thresholds, and therefore whether a cross-version competence coordinate exists
+  at all (F);
+- whether a third arm is required (G);
+- whether stream resets are permitted (H);
+- the fixed-exposure checkpoint list (I).
+
+**No implementation may hard-code a value for any of these.** Each must be read from the frozen
+experiment manifest, so that a runtime argument cannot silently execute a different protocol —
+the discipline `stage_b_v2.run` already enforces for its registered schedule and budget.
+
+---
+
+*This plan is a proposal for review. It builds nothing, runs nothing, and settles no open
+scientific decision.*
