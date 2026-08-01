@@ -491,3 +491,184 @@ checkpoints (I); artifact storage (J); Drive recovery deferred (K); per-replicat
 read from the frozen experiment manifest, so a runtime argument cannot silently execute a
 different protocol — the discipline `stage_b_v2.run` already enforces for its registered
 schedule and budget.
+
+---
+
+## 13. What was actually built (2026-08-01)
+
+Authoritative for the delivered state. Sections 1–12 are the pre-implementation plan; where
+they disagree with this section or with the frozen protocol, this section and the protocol
+win.
+
+### 13.1 Status
+
+| Item | Status |
+|---|---|
+| Protocol | **Frozen / registered** 2026-08-01, `swm-orw-1.0`, SHA-256 `44f83b0f…f5f5f21`, recorded in `online_protocol_registry.json` |
+| Test baseline | **Restored.** v0.1 suite green; v0.2 suite green (§13.5) |
+| Infrastructure | **Implemented** (§13.2) |
+| Non-scientific smoke test | **Executed locally with the real guarded encoder** (§13.6) |
+| 256-stream feasibility check | **Executed** for both arms (§13.7) |
+| Formal experiment | **NOT run.** Requires a separate authorization |
+| Google Colab | **Not used.** No notebook opened, modified, generated, or executed |
+| Sealed confirmatory data | **Not inspected.** Registered by id/role/seed/hash only |
+
+### 13.2 Delivered modules
+
+Common orchestration layer (`v0_2/seed_world/`):
+
+| Module | Owns |
+|---|---|
+| `online_config.py` | every registered value; asserts the registered arithmetic at import |
+| `online_seeds.py` | stable namespaced SHA-256 seed derivation and the resolved mapping |
+| `online_layouts.py` | the 48-layout bank, three roles, Stage-A disjointness, confirmatory sealing |
+| `online_streams.py` | persistent stream state, paired exogenous commands, jointly valid starts, the single advance |
+| `online_exposure.py` | exposure accounting and the registered invariants (**no stopping rule**) |
+| `online_records.py` | evaluation, selection, the durable selection record, sidecars, deterministic serialization |
+| `online_figures.py` | the three required figure families, deterministic |
+| `online_run.py` | run config, formal guard, layout context, validation bank, freeze, `run_one` |
+| `tools/run_online_bridge.py` | `verify` / `dry-run` / `smoke` / `capacity` / `formal` (refused) |
+
+Arm adapters (`online_arms.py`) own **only** the package-specific parts: body and pose
+validity, movement realization, collision and sliding, perception, latent targets, action
+representation, predictor, loss, and evaluation baselines. Nothing normalizes a scientific
+difference away, and no geometry, perception, encoding, collision, predictor, loss, or metric
+is re-implemented — `collision`, `binocular`, `render`, `encoder`, `pipeline`, `policy`, and
+`stage_b_model` are reused as they stand.
+
+The single genuinely new numeric path is `online_arms.point_slide_move`, which reproduces
+`experiment/seed_world/world.py:slide_move` (advance to `dist − eps`, project onto the hit
+edge's **tangent**, at most 8 iterations, `clearance = 1e-6`). It is deliberately *not* merged
+with `collision.swept_disc_move`, which removes the into-surface **normal** component against a
+radius-`R` capsule: that difference is the experiment.
+
+Additive, non-breaking change to existing code: `encoder.DINOv2Encoder.encode_batch`
+(`encode` untouched), used only when its equivalence to `encode` has been **measured** in the
+same run (§13.6).
+
+### 13.3 The one defect found, and its fix
+
+The 256-stream feasibility check across the full 32-layout bank raised
+`invalid realized pose for v02_binocular on orw_layout_022`. Diagnosis: the disc had come to
+rest at clearance `0.5000009999999994`, i.e. `9.9999999936e-07` above its radius — a fraction
+of a ULP below the `r + CONTACT_EPS` **spawn** threshold, but comfortably inside the
+`r − CONTACT_EPS` invariant that `collision.swept_disc_move` actually asserts. The frozen
+physics was correct; the new post-move check was using the wrong predicate.
+
+Fixed at the real cause by splitting the two predicates rather than loosening either:
+`is_valid_pose` remains the strict **spawn** predicate used for jointly valid starting poses,
+and a new `is_valid_realized_pose` asserts exactly the invariant each arm's own authoritative
+solver guarantees. No collision semantics changed, and a regression test
+(`test_realized_pose_validity_uses_the_movers_own_invariant`) pins the resting-contact case.
+
+### 13.4 Formal-execution guard
+
+`RunConfig.mode` defaults to `smoke`. `guard_formal` refuses a formal run unless **all** of:
+the exact confirmation token; a supplied protocol SHA-256 equal to the registered one; the
+on-disk protocol still matching its integrity record; and a run configuration that is exactly
+the registered formal shape. The `formal` subcommand refuses even when the guard passes. Tests
+assert every refusal path, that the default mode is never formal, and that the token appears
+in no non-formal code path.
+
+### 13.5 Test results
+
+| Command | Result |
+|---|---|
+| `python -m pytest experiment/tests -q` | **300 passed, 1 skipped** |
+| `cd v0_2 && python -m pytest -q -m "not slow"` | **211 passed, 10 deselected** |
+| `cd v0_2 && python -m pytest tests/test_online_bridge.py tests/test_online_artifacts.py -q` | **50 passed** |
+
+The 50 new tests cover every item the authorization lists: seed stability and the AST-level
+prohibition on `hash()`; different experience per replicate; identical paired commands and
+identical headings across arms; command-generator exogeneity; stream continuity and balance;
+jointly valid and deterministic initial poses; realized point-vs-disc divergence; pose validity
+after every move; collision and tangential sliding; no resets; unique paired and arm-specific
+identities; exact fresh-transition accounting with zero replay; the formal arithmetic at steps
+1 and 1,000; validation reuse, pairing, and seed isolation; latent-cache exactness; predictor
+forward/backward and finiteness; model-facing/diagnostic separation and leakage;
+selection-record completeness; exact-tie and step-0 selection; the boundary-censoring flag;
+deterministic JSON and byte-identical figure regeneration; the formal guard; and both arm
+entry points.
+
+### 13.6 Smoke test (non-scientific)
+
+Configuration: 4 train / 2 validation layouts, 2 streams per training layout (8 streams,
+batch 8), 8 optimizer updates, validation every 4 steps, 6 validation transitions per arm,
+one replicate, both arms. Its own directory
+(`v0_2/experiments/online_random_walk_bridge_v1/_smoke/`), its own sizes, and its own IDs.
+Sealed confirmatory layouts were never touched.
+
+The **real guarded `DINOv2Encoder`** was used; its committed `param_sha256`
+(`00d67c46…52409a4`) was verified before any inference. `encode_batch` was measured against
+per-image `encode` in the same run: `max_abs_delta = 0.0`, so batching was enabled **on
+evidence**, not on faith.
+
+Engineering outcomes: both arms completed the full registered step allocation with
+`run_status = complete`; exposure was exact at every step with `replay_ratio = 0` and
+`observed_reuse = 0`; attempted distance was **identical** across arms (pairing) while realized
+distance and collision counts **differed** (the expected morphology consequence); all three
+figure families were produced; and the selection records are complete and marked
+`non_scientific_smoke`.
+
+Determinism: two independent smoke runs produced **byte-identical figures** and identical
+layout/validation manifests, validation curves, initial-state hashes, checkpoint hashes,
+selected steps, and every exposure counter. The only differences were wall-clock timings and
+the timestamped experiment-manifest hash, which are not reproducible by construction. Recorded
+in `_smoke/smoke_determinism_check.json`.
+
+**No smoke value is interpreted here or anywhere else, and no arm is described as performing
+better than the other.**
+
+### 13.7 256-stream feasibility (measured)
+
+Full registered stream shape: **256 persistent streams over 32 training-role layouts, exactly
+8 per layout, balanced**; one generated batch; one predictor forward and backward pass. Both
+arms. Exposure after one update was exactly 256/256/256 with zero replay; losses and gradients
+finite; parameter counts asserted (676,352 / 1,069,952).
+
+| Measurement (this machine: CPU-only, torch 2.12.0+cpu, no CUDA) | Arm A (v0.1-derived) | Arm B (v0.2 binocular) |
+|---|---:|---:|
+| Stream build + first encode (256 / 512 strips) | 25.7 s | 51.0 s |
+| One update: simulate + encode | 23.9 s | 52.6 s |
+| One predictor forward + backward | 0.018 s | 0.033 s |
+| Peak traced host memory (Python allocations only — a lower bound; excludes torch arenas) | 19.0 MB | 34.9 MB |
+| Peak GPU memory | n/a (no CUDA) | n/a (no CUDA) |
+
+The measurement confirms the plan's central resource finding and sharpens it: **the encoder
+path dominates entirely** — Arm B's per-update cost is about 2.2 times Arm A's, tracking the
+512-vs-256 strip ratio, while the optimizer step is roughly 0.1% of the budget. Extrapolated
+naively, 1,000 updates would be about 6.6 CPU-hours (Arm A) and about 14.6 CPU-hours (Arm B)
+**per run** on this stack. A formal run of 5 replicates × 2 arms is therefore **not viable on
+CPU** and requires GPU execution under its own separate authorization. Risks R1 (batch
+equivalence) and R2 (preprocessing throughput) are now measured rather than estimated: R1 is
+exactly zero on this stack; R2 is confirmed as the dominant cost.
+
+### 13.8 Artifact retention
+
+Tracked in Git: the protocol, the protocol integrity record, all manifests, the resolved seed
+mapping, the complete validation curves, exposure at every checkpoint, fixed-exposure metrics,
+selection records, completion/invalidation reasons, boundary-censoring status, checkpoint
+SHA-256 values, the determinism record, the deterministic figures, the figure hashes, and the
+artifact registry.
+
+Not tracked, by the established artifact-size policy: the smoke `checkpoints/` and raw
+per-transition `diagnostics/` sidecars (about 6.7 MB of regenerable engineering byproduct).
+They are `.gitignore`d and their identities remain auditable through the committed artifact
+registry and the per-run checkpoint SHA-256 in each selection record.
+
+### 13.9 Remaining blockers and open items
+
+1. **GPU execution is required for the formal run** (§13.7). Not a defect; a resource fact.
+2. **Real-encoder batch equivalence is verified only on this CPU stack.** The runner
+   re-measures it at the start of every run and enables batching only when the measurement
+   passes, so a GPU stack that differs will fall back automatically — but the GPU number is
+   not yet known.
+3. Vectorizing the raycast/render inner loops (plan §4.4) was **not** undertaken: the
+   measurement shows the encoder, not the Python geometry loops, is the bottleneck, so
+   vectorizing them would not change the resource picture. Left as an available optimization.
+4. **Formal execution requires a separate authorization** and has not been requested here.
+
+---
+
+*Sections 1-12 are the pre-implementation plan as written before the freeze. Section 13 is
+authoritative for what was actually delivered. No formal experiment has been run.*

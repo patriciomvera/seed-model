@@ -137,6 +137,38 @@ class DINOv2Encoder:
             raise RuntimeError("DINOv2 produced a non-finite embedding.")
         return embedding
 
+    def encode_batch(self, images) -> np.ndarray:
+        """Encode several strips in ONE processor call and ONE model forward.
+
+        Additive convenience for the online bridge, where 256-512 strips are produced per
+        optimizer update and per-image calls dominate wall-clock. It is **not** a different
+        pipeline: ``_to_pil`` is applied per image exactly as in :meth:`encode`, and the same
+        processor performs the same resize / crop / rescale / normalize on each image (the
+        HuggingFace processor maps over a list element-wise). Only the *batching* differs.
+
+        Batched matmuls may still select different kernels than single-image ones, so
+        equivalence with :meth:`encode` is **verified, never assumed** — see
+        ``online_arms.verify_encoder_batch_equivalence``, which the runner calls before it
+        enables this path and whose measured deviation it records.
+
+        Returns ``(n, 384)`` float32.
+        """
+        import torch  # lazy
+        pil = [self._to_pil(img) for img in images]
+        if not pil:
+            return np.empty((0, self.embedding_dim), dtype=np.float32)
+        inputs = self.processor(images=pil, return_tensors="pt")
+        inputs = {name: tensor.to(self.device) for name, tensor in inputs.items()}
+        with torch.inference_mode():
+            outputs = self.model(**inputs)
+            embedding = outputs.last_hidden_state[:, CLS_TOKEN_INDEX, :]
+        out = embedding.detach().float().cpu().numpy().astype(np.float32, copy=False)
+        if out.shape != (len(pil), self.embedding_dim):
+            raise RuntimeError(f"Unexpected batch embedding shape: {out.shape}")
+        if not np.isfinite(out).all():
+            raise RuntimeError("DINOv2 produced a non-finite embedding.")
+        return out
+
     # -- provenance --------------------------------------------------------------------
 
     def runtime_provenance(self) -> Dict[str, object]:

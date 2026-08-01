@@ -625,9 +625,34 @@ replicates** with stable namespaced seed derivation; **no early stopping of any 
 importantly — **no common cross-version competence coordinate is authorized**, so claims such
 as "v0.2 learned faster than v0.1" are prohibited.
 
-**Status, stated plainly.** The protocol is frozen. **No formal experiment has been run.** No
-Google Colab notebook has been used. No sealed confirmatory payload has been inspected. Formal
-execution requires a separate authorization.
+**Status, stated plainly.**
+
+| Item | Status |
+|---|---|
+| Protocol | **frozen / registered** (2026-08-01) |
+| Infrastructure | **implemented** — orchestration layer plus two arm adapters under `v0_2/seed_world/online_*.py`, entry point `v0_2/tools/run_online_bridge.py` |
+| Test baseline | **restored and green** — v0.1 `300 passed, 1 skipped`; v0.2 `211 passed, 10 deselected` |
+| Non-scientific smoke test | **executed locally** with the real hash-verified DINOv2-small encoder; both arms completed; figures regenerate byte-identically |
+| 256-stream feasibility | **measured** for both arms (32 layouts × 8 streams, balanced; exposure exact; finite loss and gradients) |
+| Formal experiment | **NOT run** |
+| Google Colab | **not used** — no notebook opened, modified, generated, or executed |
+| Sealed confirmatory data | **not inspected** |
+
+**Remaining blocker.** The measured per-update cost is dominated by encoder inference, so a
+formal run of 5 replicates × 2 arms is **not viable on CPU** and requires GPU execution.
+**Formal execution requires a separate authorization.**
+
+No smoke-test value is interpreted scientifically, no smoke record enters any formal result
+index, and nothing here claims the adaptation-efficiency hypothesis has been tested. The
+delivered state is recorded in
+[`V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`](V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md)
+§13.
+
+**Visualization rule, recorded in active documentation:**
+
+> Visualizations may reveal implementation failures and generate new hypotheses, but they may
+> not retroactively change preregistered criteria or interpretation rules for the run that
+> produced them.
 
 **What the protocol carries forward unchanged from this document:** the unbiased random-walk
 policy; the **static** world (no independently moving objects, no other agents, no

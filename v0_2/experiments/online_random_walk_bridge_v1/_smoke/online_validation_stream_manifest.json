@@ -1,0 +1,143 @@
+{
+ "content": {
+  "excluded_from_training_exposure": true,
+  "experiment_id": "online_random_walk_bridge_v1",
+  "frozen_once": true,
+  "identical_across_replicates": true,
+  "latent_caching": "encoder is frozen, so validation latents are encoded once per arm",
+  "n_transitions_per_arm": 6,
+  "n_validation_layouts": 2,
+  "paired_across_arms": true,
+  "paired_command_identity_sha256": {
+   "v01_derived": "d1733a192be6612f9389c6396c51868766fe343a9913365889224e7a3dc79f8a",
+   "v02_binocular": "d1733a192be6612f9389c6396c51868766fe343a9913365889224e7a3dc79f8a"
+  },
+  "per_arm": {
+   "v01_derived": {
+    "layout_ids": [
+     "orw_layout_004",
+     "orw_layout_012"
+    ],
+    "movement": {
+     "arm": "v01_derived",
+     "attempted_distance_total": 2.3317069968298716,
+     "collisions": 0,
+     "n_streams": 2,
+     "realized_distance_total": 2.331706996829873,
+     "reset_policy": "none",
+     "resets_performed": 0,
+     "slides": 0,
+     "timesteps_per_stream": 3
+    },
+    "streams": [
+     {
+      "collisions": 0,
+      "cumulative_attempted_distance": 0.962282688,
+      "cumulative_realized_distance": 0.962282688,
+      "layout_id": "orw_layout_004",
+      "n_pose_proposals": 1,
+      "namespace": "validation",
+      "policy_seed": 16295057099394563788,
+      "pose_seed": 5292918912071273205,
+      "replicate": null,
+      "role": "validation",
+      "slides": 0,
+      "start_pose": [
+       13.799918407,
+       7.603678205,
+       5.601814658
+      ],
+      "stream_id": 0,
+      "timestep": 3
+     },
+     {
+      "collisions": 0,
+      "cumulative_attempted_distance": 1.369424308,
+      "cumulative_realized_distance": 1.369424308,
+      "layout_id": "orw_layout_012",
+      "n_pose_proposals": 1,
+      "namespace": "validation",
+      "policy_seed": 3801357873161512819,
+      "pose_seed": 11703842933330917695,
+      "replicate": null,
+      "role": "validation",
+      "slides": 0,
+      "start_pose": [
+       5.027786981,
+       3.081884766,
+       1.002970798
+      ],
+      "stream_id": 1,
+      "timestep": 3
+     }
+    ]
+   },
+   "v02_binocular": {
+    "layout_ids": [
+     "orw_layout_004",
+     "orw_layout_012"
+    ],
+    "movement": {
+     "arm": "v02_binocular",
+     "attempted_distance_total": 2.3317069968298716,
+     "collisions": 0,
+     "n_streams": 2,
+     "realized_distance_total": 2.331706996829873,
+     "reset_policy": "none",
+     "resets_performed": 0,
+     "slides": 0,
+     "timesteps_per_stream": 3
+    },
+    "streams": [
+     {
+      "collisions": 0,
+      "cumulative_attempted_distance": 0.962282688,
+      "cumulative_realized_distance": 0.962282688,
+      "layout_id": "orw_layout_004",
+      "n_pose_proposals": 1,
+      "namespace": "validation",
+      "policy_seed": 16295057099394563788,
+      "pose_seed": 5292918912071273205,
+      "replicate": null,
+      "role": "validation",
+      "slides": 0,
+      "start_pose": [
+       13.799918407,
+       7.603678205,
+       5.601814658
+      ],
+      "stream_id": 0,
+      "timestep": 3
+     },
+     {
+      "collisions": 0,
+      "cumulative_attempted_distance": 1.369424308,
+      "cumulative_realized_distance": 1.369424308,
+      "layout_id": "orw_layout_012",
+      "n_pose_proposals": 1,
+      "namespace": "validation",
+      "policy_seed": 3801357873161512819,
+      "pose_seed": 11703842933330917695,
+      "replicate": null,
+      "role": "validation",
+      "slides": 0,
+      "start_pose": [
+       5.027786981,
+       3.081884766,
+       1.002970798
+      ],
+      "stream_id": 1,
+      "timestep": 3
+     }
+    ]
+   }
+  },
+  "protocol_version": "swm-orw-1.0",
+  "reused_unchanged_at_every_checkpoint": true,
+  "schema": "online_validation_stream_manifest",
+  "schema_version": "online-validation-stream-1.0",
+  "streams_per_layout": 1,
+  "transitions_per_stream": 3
+ },
+ "manifest_sha256": "73084431f6692e495b1d5b2a62e52dffd884d848bfc6a7ae2816b922635b8262"
+}

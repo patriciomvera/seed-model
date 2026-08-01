@@ -142,9 +142,63 @@ preliminary cross-version observation — are recorded in
 summarized in the 2026-07-27 project note in
 [`docs/V0_2_SCOPE.md`](../docs/V0_2_SCOPE.md).
 
-The next step is the **next agent-generated movement phase** plus the planned v0.1/v0.2
-comparison. The monocular arm remains a reserved future morphology control, not the current
-route.
+## Online random-walk bridge (`online_random_walk_bridge_v1`)
+
+The first experiment after Stage B: a prospective comparison of a **v0.1-derived arm** (point
+body, 100°/64-ray monocular sensor, 384-d latent) and the **current v0.2 primary binocular
+arm** (disc `r = 0.5D`, two 120°/77-ray eyes, 768-d ordered latent) under a common
+**online-generated random-walk** regime in a **static** world.
+
+Authoritative design: [`docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`](../docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md)
+— **frozen 2026-08-01**, protocol version `swm-orw-1.0`, integrity hash recorded outside the
+protocol in `experiments/online_random_walk_bridge_v1/online_protocol_registry.json`.
+
+| Module | Role |
+|---|---|
+| `online_config.py` | the one registered configuration; asserts the registered arithmetic at import |
+| `online_seeds.py` | stable namespaced SHA-256 seed derivation (Python `hash()` prohibited) |
+| `online_layouts.py` | the 48-layout bank — 32 train / 8 validation / 8 **sealed** confirmatory |
+| `online_streams.py` | persistent trajectory streams, paired exogenous commands, jointly valid starts |
+| `online_arms.py` | the two arm adapters — body, movement, perception, predictor, loss, metrics |
+| `online_exposure.py` | exposure accounting and its registered invariants (**no stopping rule**) |
+| `online_records.py` | evaluation, selection, the durable selection record, god's-eye sidecars |
+| `online_figures.py` | the three required figure families, deterministic |
+| `online_run.py` | run config, the formal-execution guard, freeze, and one (arm, replicate) run |
+
+**Registered design.** 256 persistent training streams (exactly 8 per training layout), batch
+256, **one fresh sequential transition per stream per optimizer update**, **no replay, no
+resets**, exactly **1,000 updates** — 256,000 generated = distinct = presented transitions,
+each presented once. That is 24,000 fewer than historical v0.1's 280,000 distinct training
+transitions (91.43%, an 8.57% shortfall): similar in magnitude, **not identical**. Validation
+is a frozen bank of 3,200 transitions per arm, reused unchanged at every checkpoint. Five
+paired replicates. Validation at step 0 (initialization diagnostic, never eligible) and every
+25 steps to 1,000 — 40 eligible checkpoints, nine of them inside the 500–700 window.
+
+**Matched movement** means matched *exogenous attempted commands*, not matched realized
+trajectories. The point and the disc receive identical commands, identical starting poses, and
+identical heading sequences, and they generally realize **different positions** — an expected,
+measured consequence of morphology, never conditioned away.
+
+**No common cross-version competence coordinate is authorized.** Claims such as "v0.2 learned
+faster than v0.1" are prohibited by the protocol (§10.5).
+
+```bash
+cd v0_2
+python tools/run_online_bridge.py verify     # protocol vs its frozen integrity record
+python tools/run_online_bridge.py dry-run    # manifests only, no training
+python tools/run_online_bridge.py smoke      # the NON-SCIENTIFIC engineering smoke test
+python tools/run_online_bridge.py capacity   # 256-stream feasibility check
+```
+
+The default mode is **smoke**, never formal. Formal execution requires an explicit
+confirmation token, the frozen protocol hash, and the exact registered run shape — and
+**requires a separate authorization**, which this repository state does not carry. Smoke
+artifacts live under `experiments/online_random_walk_bridge_v1/_smoke/`, are marked
+`non_scientific_smoke`, and never enter a formal result index.
+
+The monocular arm remains a reserved future morphology control, not the current route.
+Independent world or object motion remains a **later** phase; this bridge keeps the world
+static.
 
 ## Running
 

@@ -1,0 +1,590 @@
+{
+ "content": {
+  "arms": {
+   "v01_derived": {
+    "adi": "1 - E_model / E_shuffle (executed v0.1 definition)",
+    "arm_id": "v01_derived",
+    "baselines": [
+     "copy_last",
+     "action_shuffle",
+     "no_action_neutral"
+    ],
+    "body": "point agent, no body radius",
+    "latent_dim": 384,
+    "movement": "turned() then point slide with contact epsilon 1e-6, tangent projection, <= 8 slide iterations (v0.1 world.slide_move)",
+    "n_channels": 1,
+    "package": "v0.1-derived (NOT v0.1, NOT a rerun of v0.1)",
+    "parameter_count": 676352,
+    "pss": "1 - E_model / E_copy",
+    "selection_metric": "validation cosine error (single 384-d latent)",
+    "selection_metric_source": "experiment/seed_world/train_predictor.py",
+    "sensor": {
+     "fov_deg": 100.0,
+     "max_range": 1000.0,
+     "n_rays": 64,
+     "no_hit_value": 1000.0,
+     "sampling": "bin_center",
+     "signal": "first_surface_metric_distance"
+    },
+    "training_loss": "cosine + 0.10 * MSE (experiment/seed_world/predictor.py)"
+   },
+   "v02_binocular": {
+    "adi": "1 - E_model / E_shuffle (executed v0.1 definition)",
+    "arm_id": "v02_binocular",
+    "baselines": [
+     "copy_last",
+     "action_shuffle",
+     "no_action_neutral"
+    ],
+    "body": "disc, D=1.0, r=0.5",
+    "latent_dim": 768,
+    "movement": "turned() then swept-disc collision with tangential sliding (collision.swept_disc_move), CONTACT_EPS distinct from the radius",
+    "n_channels": 2,
+    "package": "v0.2 primary binocular (current authoritative package)",
+    "parameter_count": 1069952,
+    "pss": "1 - E_model / E_copy",
+    "selection_metric": "equal-eye mean validation cosine error",
+    "selection_metric_source": "v0_2/seed_world/stage_b_run.py",
+    "sensor": {
+     "eye_axis_offset_deg": 30.000000000000004,
+     "eye_fov_deg": 120.0,
+     "interocular_ratio": 0.5,
+     "max_range": 1000.0,
+     "n_rays_per_eye": 77,
+     "no_hit_value": 1000.0,
+     "panorama_interval_deg": [
+      -90.0,
+      90.0
+     ],
+     "sampling": "bin_center",
+     "signal": "first_surface_metric_distance"
+    },
+    "training_loss": "equal-eye mean of cosine + 0.10 * MSE"
+   }
+  },
+  "deterministic_settings": {
+   "batch_composition": "the batch IS the stream bank in stream order; no randint sampling and therefore no batch-order seed",
+   "note": "bit-identical reproduction is guaranteed only within a pinned software stack and device class; cross-device identity is not claimed",
+   "parameter_init": "torch.manual_seed(replicate) immediately before construction",
+   "python_hash_prohibited": true,
+   "seed_derivation": "int(SHA256(protocol_version|role|replicate|layout_id|stream_id|extra)[:16], 16)  -> unsigned 64-bit, passed to numpy.random.default_rng",
+   "torch_num_threads_pinned": 4
+  },
+  "encoder": {
+   "class": "DINOv2Encoder",
+   "device": "cpu",
+   "is_reference_geometry": true,
+   "model_id": "facebook/dinov2-small",
+   "param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+   "revision": null,
+   "torch_version": "2.12.0+cpu",
+   "transformers_version": "5.9.0"
+  },
+  "encoder_manifest_sha256": "04817c73c6a36ddf97c831259c9b22237dfb173141def7b909975ebcd32a1bb1",
+  "environment": {
+   "cpu_count": 8,
+   "cuda_available": false,
+   "device": "cpu",
+   "machine": "AMD64",
+   "numpy_version": "2.3.3",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "python_version": "3.13.0",
+   "torch_num_threads": 4,
+   "torch_version": "2.12.0+cpu"
+  },
+  "experiment_id": "online_random_walk_bridge_v1",
+  "freeze_timestamp": "2026-08-01T19:39:32.513449+00:00",
+  "inherited_from_executable_v0_1": {
+   "action_support": {
+    "forward_max": 0.6,
+    "forward_mid_neutral": 0.4,
+    "forward_min": 0.2,
+    "source": "v0_2 seed_world/policy.py (MAX_TURN_DEG / MIN_FORWARD / MAX_FORWARD), which is the policy that generated discovery_small_v1 and is identical to v0.1 instinct.py -- so the inherited v0.1 normalization applies unchanged.",
+    "turn_support_deg": 20.0,
+    "turn_support_rad": 0.3490658503988659
+   },
+   "architecture": {
+    "action_encoder": "Linear(2,32) GELU Linear(32,32) GELU",
+    "action_encoder_hidden": 32,
+    "action_preprocessing": "normalize_action: turn/TURN_SUPPORT; forward linearly mapped [FORWARD_MIN, FORWARD_MAX] -> [-1, 1]",
+    "activation": "GELU",
+    "dropout": "none (v0.1 defines no dropout)",
+    "init": "torch.manual_seed(seed) then default PyTorch Linear/LayerNorm init (v0.1 build_model)",
+    "model": "ResidualActionForwardModel (v0.1), latent width adapted 384 -> 768",
+    "normalization": "LayerNorm (2x, inside trunk)",
+    "residual_output_convention": "z_hat_next = z_t + delta",
+    "source": "experiment/seed_world/predictor.py:ResidualActionForwardModel",
+    "trunk": "Linear(768+32,512) GELU LayerNorm Linear(512,512) GELU LayerNorm Linear(512,768)",
+    "trunk_hidden": 512
+   },
+   "loss": {
+    "adi": "ADI = 1 - E_model / E_shuffle  (experiment/seed_world/predictor.py:adi)",
+    "checkpoint_and_plateau_metric": "equal-eye mean validation COSINE distance only (no MSE term)",
+    "checkpoint_metric_source": "experiment/seed_world/train_predictor.py:_val_cosine_error",
+    "mse_weight": 0.1,
+    "note": "Training loss and reported/selection error intentionally differ, exactly as in executable v0.1: the composite drives gradients; cosine alone drives checkpoint selection, the plateau rule, and every reported error.",
+    "pss": "PSS = 1 - E_model / E_copy  (experiment/seed_world/predictor.py:pss)",
+    "reported_error_family": "cosine distance (1 - cosine similarity)",
+    "secondary_error_family": "per-eye and equal-eye mean latent MSE",
+    "training_loss": "equal-eye mean of the complete executable v0.1 composite: 0.5 * [ (cos(L) + 0.10*MSE(L)) + (cos(R) + 0.10*MSE(R)) ]",
+    "training_loss_source": "experiment/seed_world/predictor.py:predictor_loss"
+   },
+   "optimization": {
+    "batch_sampling": "torch.randint(0, n, (batch_size,), generator=Generator().manual_seed(seed)) -- with replacement, exactly as v0.1 train_one_seed",
+    "batch_size": 256,
+    "checkpoint_rule": "lowest equal-eye mean validation cosine error; ties -> earliest (v0.1 select_checkpoint)",
+    "grad_clip_norm": 1.0,
+    "learning_rate": 0.001,
+    "max_optimizer_steps": 100000,
+    "min_validation_evals": 20,
+    "optimizer": "AdamW",
+    "plateau_rel_improvement": 0.01,
+    "plateau_window": 10,
+    "schedule": "none (constant learning rate; v0.1 defines no scheduler)",
+    "source": "experiment/seed_world/train_predictor.py, predictor_config.py",
+    "stopping_rule": "v0.1 is_plateaued: after >= 20 validation evals, no eval in the last 10 improves >= 1% relative to the best validation error seen before it",
+    "validation_interval_steps": 1000,
+    "weight_decay": 0.0001
+   }
+  },
+  "is_registered_formal_shape": false,
+  "layout_manifest_sha256": "0bbf12124d440dd2570e2a1643f2f4967a293b541f25717b6075065abc7be5b7",
+  "mode": "smoke",
+  "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+  "perception_pipeline_manifest_sha256": "afb923084213bc21ac9c9f0ce2d38d93004f7c9f546bb2cd018bcf5c1e907308",
+  "policy": {
+   "exogenous": true,
+   "manifest": {
+    "draw_order": [
+     "turn_rad",
+     "forward"
+    ],
+    "inherited_from": "v0.1 instinct.random_walk_action",
+    "locality_gate": true,
+    "parameters": {
+     "max_forward": 0.6,
+     "max_turn_deg": 20.0,
+     "min_forward": 0.2
+    },
+    "policy_source": "policy.random_walk (unbiased; inherited from v0.1 instinct.random_walk_action)",
+    "surface_clearance_note": "v0.1's declared 0.3 SURFACE_CLEARANCE was never applied in the committed v0.1 rollouts; in v0.2 the physical disc body provides clearance via swept-disc collision, so the scalar is deliberately not reintroduced.",
+    "uses_global_state": false,
+    "uses_perception": false,
+    "version": "0.2"
+   },
+   "manifest_hash": "93bd051730d5c67b180e163c18a2f53617ab05fc7ae294c8e808eaf4087db7ff",
+   "note": "consumes only its RNG; reads no pose, percept, collision, world"
+  },
+  "protocol": {
+   "matches": true,
+   "on_disk_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21",
+   "protocol_path": "docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md",
+   "registered_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21"
+  },
+  "protocol_version": "swm-orw-1.0",
+  "registered_settings": {
+   "action_support": {
+    "forward_max": 0.6,
+    "forward_mid_neutral": 0.4,
+    "forward_min": 0.2,
+    "source": "v0_2 seed_world/policy.py (MAX_TURN_DEG / MIN_FORWARD / MAX_FORWARD), which is the policy that generated discovery_small_v1 and is identical to v0.1 instinct.py -- so the inherited v0.1 normalization applies unchanged.",
+    "turn_support_deg": 20.0,
+    "turn_support_rad": 0.3490658503988659
+   },
+   "arms": [
+    "v01_derived",
+    "v02_binocular"
+   ],
+   "competence_coordinate": "NONE AUTHORIZED \u2014 no common cross-version competence or adequacy threshold exists; cross-version 'learned faster' claims are prohibited (\u00a710.5)",
+   "determinism": {
+    "latent_cache_tolerance": 0.0,
+    "note": "bit-identical reproduction is guaranteed only within a pinned software stack and device class; cross-device identity is not claimed",
+    "torch_num_threads": 4
+   },
+   "experiment_id": "online_random_walk_bridge_v1",
+   "exposure_arithmetic": {
+    "absolute_difference_fewer": 24000,
+    "fraction_of_v0_1": 0.9142857142857143,
+    "fraction_of_v0_1_pct": 91.43,
+    "generated_training_transitions": 256000,
+    "note": "similar in magnitude but NOT identical; never described as identical (protocol \u00a78.2)",
+    "relative_shortfall_pct": 8.57,
+    "v0_1_distinct_training_transitions": 280000
+   },
+   "fixed_exposure_steps": [
+    100,
+    250,
+    500,
+    600,
+    700,
+    1000
+   ],
+   "layout_bank": {
+    "confirmatory_sealing": "registered by id, role, generation seed, geometry hash and spawn validity ONLY; geometry not written, not rendered, not encoded, not evaluated (\u00a79.2)",
+    "id_prefix": "orw_layout",
+    "layout_seed_base": 20260801,
+    "n_confirmatory_test": 8,
+    "n_layouts": 48,
+    "n_train": 32,
+    "n_validation": 8,
+    "split_seed": 811419
+   },
+   "loss_inherited_from_executable_v0_1": {
+    "adi": "ADI = 1 - E_model / E_shuffle  (experiment/seed_world/predictor.py:adi)",
+    "checkpoint_and_plateau_metric": "equal-eye mean validation COSINE distance only (no MSE term)",
+    "checkpoint_metric_source": "experiment/seed_world/train_predictor.py:_val_cosine_error",
+    "mse_weight": 0.1,
+    "note": "Training loss and reported/selection error intentionally differ, exactly as in executable v0.1: the composite drives gradients; cosine alone drives checkpoint selection, the plateau rule, and every reported error.",
+    "pss": "PSS = 1 - E_model / E_copy  (experiment/seed_world/predictor.py:pss)",
+    "reported_error_family": "cosine distance (1 - cosine similarity)",
+    "secondary_error_family": "per-eye and equal-eye mean latent MSE",
+    "training_loss": "equal-eye mean of the complete executable v0.1 composite: 0.5 * [ (cos(L) + 0.10*MSE(L)) + (cos(R) + 0.10*MSE(R)) ]",
+    "training_loss_source": "experiment/seed_world/predictor.py:predictor_loss"
+   },
+   "optimization_inherited_from_executable_v0_1": {
+    "batch_sampling": "torch.randint(0, n, (batch_size,), generator=Generator().manual_seed(seed)) -- with replacement, exactly as v0.1 train_one_seed",
+    "batch_size": 256,
+    "checkpoint_rule": "lowest equal-eye mean validation cosine error; ties -> earliest (v0.1 select_checkpoint)",
+    "grad_clip_norm": 1.0,
+    "learning_rate": 0.001,
+    "max_optimizer_steps": 100000,
+    "min_validation_evals": 20,
+    "optimizer": "AdamW",
+    "plateau_rel_improvement": 0.01,
+    "plateau_window": 10,
+    "schedule": "none (constant learning rate; v0.1 defines no scheduler)",
+    "source": "experiment/seed_world/train_predictor.py, predictor_config.py",
+    "stopping_rule": "v0.1 is_plateaued: after >= 20 validation evals, no eval in the last 10 improves >= 1% relative to the best validation error seen before it",
+    "validation_interval_steps": 1000,
+    "weight_decay": 0.0001
+   },
+   "protocol_path": "docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md",
+   "protocol_registered_date": "2026-08-01",
+   "protocol_version": "swm-orw-1.0",
+   "replicates": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "selection": {
+    "boundary_censoring": "selection_boundary_censored when the selected step is 1000",
+    "early_stopping": "none \u2014 no early, plateau, or success-based stopping (\u00a78.1)",
+    "rule": "lowest arm-authoritative validation cosine error over the eligible grid; exact ties -> earliest eligible step (err < best - 1e-15)",
+    "tie_break": "earliest eligible step",
+    "tie_epsilon": 1e-15
+   },
+   "training_streams": {
+    "batch_size": 256,
+    "n_streams": 256,
+    "presentations_per_generated_transition": 1,
+    "replay_buffer_size": null,
+    "replay_sampling_policy": "none",
+    "reset_policy": "none",
+    "streams_per_train_layout": 8,
+    "total_steps": 1000,
+    "transitions_per_stream_per_update": 1
+   },
+   "validation_bank": {
+    "excluded_from_training_exposure": true,
+    "frozen": true,
+    "identical_across_replicates": true,
+    "n_transitions_per_arm": 3200,
+    "n_validation_layouts": 8,
+    "reused_unchanged_at_every_checkpoint": true,
+    "streams_per_layout": 4,
+    "transitions_per_stream": 100
+   },
+   "validation_schedule": {
+    "eligible_steps": [
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     225,
+     250,
+     275,
+     300,
+     325,
+     350,
+     375,
+     400,
+     425,
+     450,
+     475,
+     500,
+     525,
+     550,
+     575,
+     600,
+     625,
+     650,
+     675,
+     700,
+     725,
+     750,
+     775,
+     800,
+     825,
+     850,
+     875,
+     900,
+     925,
+     950,
+     975,
+     1000
+    ],
+    "interval": 25,
+    "n_eligible": 40,
+    "n_evaluations": 41,
+    "n_reference_window_steps": 9,
+    "reference_window": [
+     500,
+     700
+    ],
+    "reference_window_steps": [
+     500,
+     525,
+     550,
+     575,
+     600,
+     625,
+     650,
+     675,
+     700
+    ],
+    "schedule": [
+     0,
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     225,
+     250,
+     275,
+     300,
+     325,
+     350,
+     375,
+     400,
+     425,
+     450,
+     475,
+     500,
+     525,
+     550,
+     575,
+     600,
+     625,
+     650,
+     675,
+     700,
+     725,
+     750,
+     775,
+     800,
+     825,
+     850,
+     875,
+     900,
+     925,
+     950,
+     975,
+     1000
+    ],
+    "step_0": "initialization_diagnostic_never_eligible"
+   }
+  },
+  "run_config": {
+   "batch_size": 8,
+   "eligible_steps": [
+    4,
+    8
+   ],
+   "fixed_exposure_steps": [
+    4,
+    8
+   ],
+   "layout_seed_base": 20260801,
+   "mode": "smoke",
+   "n_confirmatory_layouts": 8,
+   "n_eligible": 2,
+   "n_layouts": 48,
+   "n_streams": 8,
+   "n_train_layouts": 4,
+   "n_validation_layouts": 2,
+   "n_validation_transitions": 6,
+   "replay_buffer_size": null,
+   "replicates": [
+    0
+   ],
+   "reset_policy": "none",
+   "streams_per_train_layout": 2,
+   "total_steps": 8,
+   "val_streams_per_layout": 1,
+   "val_transitions_per_stream": 3,
+   "validation_interval": 4,
+   "validation_schedule": [
+    0,
+    4,
+    8
+   ]
+  },
+  "schema": "online_experiment_manifest",
+  "schema_version": "online-experiment-1.0",
+  "sealed_confirmatory_layout_ids": [
+   "orw_layout_005",
+   "orw_layout_010",
+   "orw_layout_019",
+   "orw_layout_021",
+   "orw_layout_028",
+   "orw_layout_039",
+   "orw_layout_042",
+   "orw_layout_044"
+  ],
+  "sealed_opened": false,
+  "seed_mapping": {
+   "confirmatory_seeds_derived": 0,
+   "counts": {
+    "model_init": 1,
+    "training_initial_pose": 8,
+    "training_policy": 8,
+    "validation_initial_pose": 2,
+    "validation_policy": 2
+   },
+   "model_init": {
+    "0": {
+     "key": "swm-orw-1.0|model_init|0|||",
+     "seed": 12070024799657390318
+    }
+   },
+   "rule": {
+    "absent_component_encoding": "empty string",
+    "algorithm": "int(SHA256(protocol_version|role|replicate|layout_id|stream_id|extra)[:16], 16)  -> unsigned 64-bit, passed to numpy.random.default_rng",
+    "consequences": [
+     "movement-generating roles are arm-independent, so both bodies receive bit-identical attempted commands and starting poses (protocol \u00a712.1)",
+     "training_policy depends on the replicate, so each replicate has a different deterministic experience (protocol \u00a79.5, \u00a718-L)",
+     "validation_policy does not depend on the replicate, so the validation bank is identical across replicates (protocol \u00a710.1)"
+    ],
+    "protocol_version": "swm-orw-1.0",
+    "python_hash_prohibited": true,
+    "roles": {
+     "action_shuffle": {
+      "depends_on": [
+       "arm",
+       "replicate",
+       "layout_id"
+      ],
+      "independent_of": [
+       "stream_id"
+      ]
+     },
+     "initial_pose": {
+      "depends_on": [
+       "replicate",
+       "layout_id",
+       "stream_id"
+      ],
+      "independent_of": [
+       "arm"
+      ]
+     },
+     "layout_bank": {
+      "depends_on": [
+       "protocol_version"
+      ],
+      "independent_of": [
+       "replicate",
+       "arm"
+      ]
+     },
+     "model_init": {
+      "depends_on": [
+       "replicate"
+      ],
+      "independent_of": [
+       "layout_id",
+       "stream_id"
+      ]
+     },
+     "training_policy": {
+      "depends_on": [
+       "replicate",
+       "layout_id",
+       "stream_id"
+      ],
+      "independent_of": [
+       "arm"
+      ]
+     },
+     "validation_policy": {
+      "depends_on": [
+       "layout_id",
+       "stream_id"
+      ],
+      "independent_of": [
+       "replicate",
+       "arm"
+      ]
+     }
+    }
+   },
+   "training_initial_pose": {
+    "0/orw_layout_000/0": 736178294484769588,
+    "0/orw_layout_000/1": 8474267968763629451,
+    "0/orw_layout_001/0": 4189570296218046283,
+    "0/orw_layout_001/1": 14586166471521932329,
+    "0/orw_layout_002/0": 17169444041494052697,
+    "0/orw_layout_002/1": 9724055971465886287,
+    "0/orw_layout_003/0": 1687812893263658168,
+    "0/orw_layout_003/1": 11339206073822529885
+   },
+   "training_policy": {
+    "0/orw_layout_000/0": 9321131998125698418,
+    "0/orw_layout_000/1": 8510000094417456841,
+    "0/orw_layout_001/0": 14462685851262251853,
+    "0/orw_layout_001/1": 3993951367298289732,
+    "0/orw_layout_002/0": 4589656530020949294,
+    "0/orw_layout_002/1": 15538719091472415630,
+    "0/orw_layout_003/0": 10838007427798344982,
+    "0/orw_layout_003/1": 3809185326510139076
+   },
+   "validation_initial_pose": {
+    "orw_layout_004/0": 5292918912071273205,
+    "orw_layout_012/0": 11703842933330917695
+   },
+   "validation_policy": {
+    "orw_layout_004/0": 16295057099394563788,
+    "orw_layout_012/0": 3801357873161512819
+   }
+  },
+  "source_commit": "6bb0b732f95b4a892949a342c21edc67fe4d1296",
+  "stage_a_disjointness": {
+   "disjoint": true,
+   "n_online": 48,
+   "n_stage_a": 12,
+   "overlap": []
+  },
+  "train_layout_ids": [
+   "orw_layout_000",
+   "orw_layout_001",
+   "orw_layout_002",
+   "orw_layout_003"
+  ],
+  "validation_layout_ids": [
+   "orw_layout_004",
+   "orw_layout_012"
+  ],
+  "validation_manifest_sha256": "73084431f6692e495b1d5b2a62e52dffd884d848bfc6a7ae2816b922635b8262"
+ },
+ "manifest_sha256": "8073b1f94bc7e97fedb09c00a77c7b97b2d71dc195f1ec48f16934bb8aada63f"
+}

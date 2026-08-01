@@ -14,3 +14,10 @@ node_modules/
 # OS / editor
 .DS_Store
 .vscode/
+# Online bridge: large NON-SCIENTIFIC smoke binaries. The small authoritative records
+# (manifests, selection records, figures, hashes, registry) ARE tracked; the checkpoints and
+# raw per-transition sidecars are regenerable engineering byproducts and are hashed in the
+# committed artifact registry rather than stored.
+v0_2/experiments/online_random_walk_bridge_v1/_smoke/checkpoints/
+v0_2/experiments/online_random_walk_bridge_v1/_smoke/diagnostics/
+v0_2/experiments/online_random_walk_bridge_v1/_smoke*/capacity_v01/

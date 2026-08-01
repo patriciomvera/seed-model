@@ -1,0 +1,64 @@
+{
+ "check": "smoke_determinism",
+ "conclusion": "every scientifically load-bearing artifact reproduced exactly; the only differences are wall-clock timings and the timestamped manifest hash, which are not reproducible by construction",
+ "expected_differences_only": [
+  "wall_clock_seconds",
+  "timings.*",
+  "experiment_manifest_sha256 (contains the freeze timestamp and environment record)",
+  "record_sha256 (contains timings)"
+ ],
+ "figure_sha256": {
+  "learning_dynamics.png": "ea413eae245398f7590d667874fac35e479197bdac23e0d59580b797c6ce165a",
+  "spatial_error.png": "9d12aa7c24f2b7c137268c376bd3737f83e7fc8bc08d55d9a5118dd0b38fdf23",
+  "temporal_diagnostic_v01_derived.png": "ca4e5c371c50edbae2bddb5c8002e08551bccd80d6ee2a71b9ab64faf49d3982",
+  "temporal_diagnostic_v02_binocular.png": "93eb8f24f3169840c9fbe0ea255f77891e06d387fd8ff31c9a762094411a1140"
+ },
+ "figures_byte_identical": true,
+ "kind": "non_scientific_smoke",
+ "layout_manifest_identical": true,
+ "marker": "NON-SCIENTIFIC ENGINEERING SMOKE TEST \u2014 DO NOT AGGREGATE",
+ "method": "two independent smoke runs into separate output directories, with the real guarded encoder, compared field by field",
+ "per_run": [
+  {
+   "arm": "v01_derived",
+   "checkpoint_sha256_identical": true,
+   "exposure_identical": {
+    "attempted_distance_total": true,
+    "collisions": true,
+    "distinct_transitions": true,
+    "examples_presented": true,
+    "generated_transitions": true,
+    "observed_reuse": true,
+    "realized_distance_total": true,
+    "replay_ratio": true,
+    "slides": true
+   },
+   "fixed_exposure_metrics_identical": true,
+   "initial_state_sha256_identical": true,
+   "replicate": 0,
+   "selected_step_identical": true,
+   "validation_curve_identical": true
+  },
+  {
+   "arm": "v02_binocular",
+   "checkpoint_sha256_identical": true,
+   "exposure_identical": {
+    "attempted_distance_total": true,
+    "collisions": true,
+    "distinct_transitions": true,
+    "examples_presented": true,
+    "generated_transitions": true,
+    "observed_reuse": true,
+    "realized_distance_total": true,
+    "replay_ratio": true,
+    "slides": true
+   },
+   "fixed_exposure_metrics_identical": true,
+   "initial_state_sha256_identical": true,
+   "replicate": 0,
+   "selected_step_identical": true,
+   "validation_curve_identical": true
+  }
+ ],
+ "validation_manifest_identical": true
+}

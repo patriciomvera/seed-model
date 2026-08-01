@@ -1,0 +1,79 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2710821,
+   "path": "checkpoints/v01_derived_replicate0.pt",
+   "sha256": "14594db9f20531d0c91384e99aa657c4a4577e184393edf085a6aa6d6768e17f"
+  },
+  {
+   "bytes": 4285261,
+   "path": "checkpoints/v02_binocular_replicate0.pt",
+   "sha256": "4dc3baa77b6dad27ec2abfb1530532d4a6a8af96c306cf34b4167c57f6bed6ff"
+  },
+  {
+   "bytes": 19853,
+   "path": "diagnostics/v01_derived_replicate0.npz",
+   "sha256": "7fe1ed055c122903973f5156aac23a5e0f6b6542de7a05208519b0d4ed3cde18"
+  },
+  {
+   "bytes": 19819,
+   "path": "diagnostics/v02_binocular_replicate0.npz",
+   "sha256": "5e3fa1b23402cb13fb49d8c7b83f1c34f103b8f3c6592c55afbc49163d99a608"
+  },
+  {
+   "bytes": 405,
+   "path": "figure_hashes.json",
+   "sha256": "2ffc45baba14d89c0665837ffb4e39648a56cfe482cb025443d9423d18621d7f"
+  },
+  {
+   "bytes": 58638,
+   "path": "figures/learning_dynamics.png",
+   "sha256": "ea413eae245398f7590d667874fac35e479197bdac23e0d59580b797c6ce165a"
+  },
+  {
+   "bytes": 73490,
+   "path": "figures/spatial_error.png",
+   "sha256": "9d12aa7c24f2b7c137268c376bd3737f83e7fc8bc08d55d9a5118dd0b38fdf23"
+  },
+  {
+   "bytes": 94147,
+   "path": "figures/temporal_diagnostic_v01_derived.png",
+   "sha256": "ca4e5c371c50edbae2bddb5c8002e08551bccd80d6ee2a71b9ab64faf49d3982"
+  },
+  {
+   "bytes": 99317,
+   "path": "figures/temporal_diagnostic_v02_binocular.png",
+   "sha256": "93eb8f24f3169840c9fbe0ea255f77891e06d387fd8ff31c9a762094411a1140"
+  },
+  {
+   "bytes": 19398,
+   "path": "online_experiment_manifest.json",
+   "sha256": "daa0a2a29d9afdbeb4bf5646abeeaf48d97c5de14e5a78a5ca301a58f6d854c7"
+  },
+  {
+   "bytes": 59306,
+   "path": "online_layout_role_manifest.json",
+   "sha256": "658e7f55cb310f602f8dfabbb6a3b969e9d9ddc5b7331b57c4dbb5f31bba46cd"
+  },
+  {
+   "bytes": 33331,
+   "path": "online_selection_records.json",
+   "sha256": "fe1a399e6aed1a30329f4b6686ed131fec51d6dd0d646516f6763731ee13bcbd"
+  },
+  {
+   "bytes": 3885,
+   "path": "online_validation_stream_manifest.json",
+   "sha256": "786203ebd74e7f9f1958c47f2597e6cdfd150f351ce18abc094301e33997d844"
+  },
+  {
+   "bytes": 2354,
+   "path": "smoke_determinism_check.json",
+   "sha256": "1a9ae55dc6218bae1ea7ad88750f5fe233af197526c41f874e4e9eae8faa27b3"
+  }
+ ],
+ "experiment_id": "online_random_walk_bridge_v1",
+ "n_artifacts": 14,
+ "root": "v0_2/experiments/online_random_walk_bridge_v1/_smoke",
+ "schema": "online_artifact_registry",
+ "schema_version": "online-artifact-registry-1.0"
+}

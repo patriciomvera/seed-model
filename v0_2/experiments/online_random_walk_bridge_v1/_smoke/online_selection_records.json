@@ -1,0 +1,1031 @@
+{
+ "config": {
+  "batch_size": 8,
+  "eligible_steps": [
+   4,
+   8
+  ],
+  "fixed_exposure_steps": [
+   4,
+   8
+  ],
+  "layout_seed_base": 20260801,
+  "mode": "smoke",
+  "n_confirmatory_layouts": 8,
+  "n_eligible": 2,
+  "n_layouts": 48,
+  "n_streams": 8,
+  "n_train_layouts": 4,
+  "n_validation_layouts": 2,
+  "n_validation_transitions": 6,
+  "replay_buffer_size": null,
+  "replicates": [
+   0
+  ],
+  "reset_policy": "none",
+  "streams_per_train_layout": 2,
+  "total_steps": 8,
+  "val_streams_per_layout": 1,
+  "val_transitions_per_stream": 3,
+  "validation_interval": 4,
+  "validation_schedule": [
+   0,
+   4,
+   8
+  ]
+ },
+ "experiment_id": "online_random_walk_bridge_v1",
+ "hashes": {
+  "encoder_batch_equivalence": {
+   "available": true,
+   "exact": true,
+   "max_abs_delta": 0.0,
+   "n_images": 2
+  },
+  "experiment_manifest_sha256": "8073b1f94bc7e97fedb09c00a77c7b97b2d71dc195f1ec48f16934bb8aada63f",
+  "git_commit": "6bb0b732f95b4a892949a342c21edc67fe4d1296",
+  "layout_manifest_sha256": "0bbf12124d440dd2570e2a1643f2f4967a293b541f25717b6075065abc7be5b7",
+  "protocol": {
+   "matches": true,
+   "on_disk_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21",
+   "protocol_path": "docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md",
+   "registered_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21"
+  },
+  "validation_manifest_sha256": "73084431f6692e495b1d5b2a62e52dffd884d848bfc6a7ae2816b922635b8262"
+ },
+ "kind": "non_scientific_smoke",
+ "marker": "NON-SCIENTIFIC ENGINEERING SMOKE TEST \u2014 DO NOT AGGREGATE",
+ "mode": "smoke",
+ "runs": [
+  {
+   "content": {
+    "arm": "v01_derived",
+    "arm_record": {
+     "adi": "1 - E_model / E_shuffle (executed v0.1 definition)",
+     "arm_id": "v01_derived",
+     "baselines": [
+      "copy_last",
+      "action_shuffle",
+      "no_action_neutral"
+     ],
+     "body": "point agent, no body radius",
+     "latent_dim": 384,
+     "movement": "turned() then point slide with contact epsilon 1e-6, tangent projection, <= 8 slide iterations (v0.1 world.slide_move)",
+     "n_channels": 1,
+     "package": "v0.1-derived (NOT v0.1, NOT a rerun of v0.1)",
+     "parameter_count": 676352,
+     "pss": "1 - E_model / E_copy",
+     "selection_metric": "validation cosine error (single 384-d latent)",
+     "selection_metric_source": "experiment/seed_world/train_predictor.py",
+     "sensor": {
+      "fov_deg": 100.0,
+      "max_range": 1000.0,
+      "n_rays": 64,
+      "no_hit_value": 1000.0,
+      "sampling": "bin_center",
+      "signal": "first_surface_metric_distance"
+     },
+     "training_loss": "cosine + 0.10 * MSE (experiment/seed_world/predictor.py)"
+    },
+    "checkpoint_sha256": "6cd4f7b563524a74395ddcdfcd806f7a94ef366ab27052d890ad7958794a8d7a",
+    "early_stopping": "none \u2014 the protocol defines no early, plateau, or success stop",
+    "experiment_id": "online_random_walk_bridge_v1",
+    "exposure": {
+     "attempted_distance_total": 24.777163204016414,
+     "batch_size": 8,
+     "collisions": 3,
+     "distinct_paired_commands": 64,
+     "distinct_transitions": 64,
+     "examples_presented": 64,
+     "expected_reuse": 0.0,
+     "generated_transitions": 64,
+     "layouts": {
+      "layout_stream_counts": {
+       "orw_layout_000": 2,
+       "orw_layout_001": 2,
+       "orw_layout_002": 2,
+       "orw_layout_003": 2
+      },
+      "streams_per_train_layout": 2,
+      "train_layout_ids": [
+       "orw_layout_000",
+       "orw_layout_001",
+       "orw_layout_002",
+       "orw_layout_003"
+      ],
+      "validation_layout_ids": [
+       "orw_layout_004",
+       "orw_layout_012"
+      ]
+     },
+     "movement_generation_method": "online random-walk trajectory generation; attempted commands drawn during trajectory production from a frozen exogenous policy (protocol \u00a77)",
+     "movement_summary": {
+      "arm": "v01_derived",
+      "attempted_distance_total": 24.777163204016414,
+      "collisions": 3,
+      "n_streams": 8,
+      "realized_distance_total": 24.035703522592,
+      "reset_policy": "none",
+      "resets_performed": 0,
+      "slides": 3,
+      "timesteps_per_stream": 8
+     },
+     "n_active_streams": 8,
+     "observed_reuse": 0.0,
+     "optimizer_step": 8,
+     "presentations_per_transition": 1,
+     "realized_distance_total": 24.035703522592016,
+     "replay_buffer_size": null,
+     "replay_ratio": 0.0,
+     "replay_sampling_policy": "none",
+     "reset_policy": "none",
+     "resets_performed": 0,
+     "seeds": {
+      "model_seed": 0,
+      "policy_seeds": [
+       9321131998125698418,
+       8510000094417456841,
+       14462685851262251853,
+       3993951367298289732,
+       4589656530020949294,
+       15538719091472415630,
+       10838007427798344982,
+       3809185326510139076
+      ],
+      "pose_seeds": [
+       736178294484769588,
+       8474267968763629451,
+       4189570296218046283,
+       14586166471521932329,
+       17169444041494052697,
+       9724055971465886287,
+       1687812893263658168,
+       11339206073822529885
+      ]
+     },
+     "slides": 3,
+     "trajectory_length": 8,
+     "validation": {
+      "excluded_from_training_totals": true,
+      "identity_sha256": "d1733a192be6612f9389c6396c51868766fe343a9913365889224e7a3dc79f8a",
+      "n_transitions": 6
+     },
+     "wall_clock_seconds": 10.113
+    },
+    "exposure_at_checkpoint": {
+     "0": {
+      "batch_size": 8,
+      "distinct_paired_commands": 0,
+      "distinct_transitions": 0,
+      "examples_presented": 0,
+      "expected_reuse": 0.0,
+      "generated_transitions": 0,
+      "observed_reuse": 0.0,
+      "optimizer_step": 0,
+      "presentations_per_transition": 1,
+      "replay_ratio": 0.0
+     },
+     "4": {
+      "batch_size": 8,
+      "distinct_paired_commands": 32,
+      "distinct_transitions": 32,
+      "examples_presented": 32,
+      "expected_reuse": 0.0,
+      "generated_transitions": 32,
+      "observed_reuse": 0.0,
+      "optimizer_step": 4,
+      "presentations_per_transition": 1,
+      "replay_ratio": 0.0
+     },
+     "8": {
+      "batch_size": 8,
+      "distinct_paired_commands": 64,
+      "distinct_transitions": 64,
+      "examples_presented": 64,
+      "expected_reuse": 0.0,
+      "generated_transitions": 64,
+      "observed_reuse": 0.0,
+      "optimizer_step": 8,
+      "presentations_per_transition": 1,
+      "replay_ratio": 0.0
+     }
+    },
+    "fixed_exposure_metrics": {
+     "4": {
+      "aggregate": {
+       "ADI": 0.0004408258243135954,
+       "E_copy": 0.05068959907829235,
+       "E_model": 0.053056122976661804,
+       "E_no_action": 0.05302961507652432,
+       "E_shuffle": 0.05307462148592956,
+       "MSE": 0.7253212165898427,
+       "PSS": -0.05174960274882745,
+       "PSS_max": -0.029627488203233465,
+       "PSS_min": -0.07387171729442144,
+       "PSS_range": 0.04424422909118797,
+       "action_shuffle_ratio": 1.0004412165767305,
+       "n_units": 2,
+       "note": "equal weight across validation layouts; descriptive only; never compared across arms as if commensurable (protocol \u00a711.3)"
+      },
+      "cells": [
+       {
+        "ADI": 0.0008836347322862537,
+        "E_copy": 0.03908841525381882,
+        "E_model": 0.041975943614935875,
+        "E_no_action": 0.04199182824323522,
+        "E_shuffle": 0.042013067820872295,
+        "MSE": 0.555472706173475,
+        "PSS": -0.07387171729442144,
+        "action_shuffle": {
+         "algorithm": "stage_b_action_shuffle_v1",
+         "digest": "02e8e58f05fd4059428bb9d141c4f2b9d6962827ad2dbdb2a46fc201f32759c7",
+         "identity_rotation_applied": false,
+         "n": 3,
+         "pcg64_state_uint64": 209669785116295257,
+         "permutation_sha256": "53afea624a503a0bf39e469e8979f67fcb1890ea0392adf9e155124f5ede9ebb"
+        },
+        "action_shuffle_ratio": 1.0008844162331876,
+        "all_finite": true,
+        "arm": "v01_derived",
+        "layout_id": "orw_layout_004",
+        "n_transitions": 3,
+        "replicate": 0
+       },
+       {
+        "ADI": -1.9830836590628564e-06,
+        "E_copy": 0.06229078290276587,
+        "E_model": 0.06413630233838774,
+        "E_no_action": 0.06406740190981342,
+        "E_shuffle": 0.06413617515098684,
+        "MSE": 0.8951697270062104,
+        "PSS": -0.029627488203233465,
+        "action_shuffle": {
+         "algorithm": "stage_b_action_shuffle_v1",
+         "digest": "684f2d75f684de365d54cd6447f770b9c80d285d08a8360b0d7665e5319e64d7",
+         "identity_rotation_applied": false,
+         "n": 3,
+         "pcg64_state_uint64": 7516276287774973494,
+         "permutation_sha256": "0f004f117335020e1d19c25b8767278bf1edb2fa6ff3fac943d843b6003d0eb5"
+        },
+        "action_shuffle_ratio": 0.9999980169202735,
+        "all_finite": true,
+        "arm": "v01_derived",
+        "layout_id": "orw_layout_012",
+        "n_transitions": 3,
+        "replicate": 0
+       }
+      ],
+      "exposure": {
+       "batch_size": 8,
+       "distinct_paired_commands": 32,
+       "distinct_transitions": 32,
+       "examples_presented": 32,
+       "expected_reuse": 0.0,
+       "generated_transitions": 32,
+       "observed_reuse": 0.0,
+       "optimizer_step": 4,
+       "presentations_per_transition": 1,
+       "replay_ratio": 0.0
+      }
+     },
+     "8": {
+      "aggregate": {
+       "ADI": 0.0003761692405818695,
+       "E_copy": 0.05068959907829235,
+       "E_model": 0.054630245525362345,
+       "E_no_action": 0.054646726482160776,
+       "E_shuffle": 0.05464749450217833,
+       "MSE": 0.7268295632398802,
+       "PSS": -0.09551957073255268,
+       "PSS_max": -0.017837645238661715,
+       "PSS_min": -0.17320149622644365,
+       "PSS_range": 0.15536385098778194,
+       "action_shuffle_ratio": 1.0003764537217665,
+       "n_units": 2,
+       "note": "equal weight across validation layouts; descriptive only; never compared across arms as if commensurable (protocol \u00a711.3)"
+      },
+      "cells": [
+       {
+        "ADI": 0.000754009665493327,
+        "E_copy": 0.03908841525381882,
+        "E_model": 0.045858587260900786,
+        "E_no_action": 0.0459322279202062,
+        "E_shuffle": 0.04589319117062377,
+        "MSE": 0.5861549755854482,
+        "PSS": -0.17320149622644365,
+        "action_shuffle": {
+         "algorithm": "stage_b_action_shuffle_v1",
+         "digest": "02e8e58f05fd4059428bb9d141c4f2b9d6962827ad2dbdb2a46fc201f32759c7",
+         "identity_rotation_applied": false,
+         "n": 3,
+         "pcg64_state_uint64": 209669785116295257,
+         "permutation_sha256": "53afea624a503a0bf39e469e8979f67fcb1890ea0392adf9e155124f5ede9ebb"
+        },
+        "action_shuffle_ratio": 1.00075457862507,
+        "all_finite": true,
+        "arm": "v01_derived",
+        "layout_id": "orw_layout_004",
+        "n_transitions": 3,
+        "replicate": 0
+       },
+       {
+        "ADI": -1.6711843295880158e-06,
+        "E_copy": 0.06229078290276587,
+        "E_model": 0.06340190378982391,
+        "E_no_action": 0.06336122504411534,
+        "E_shuffle": 0.0634017978337329,
+        "MSE": 0.8675041508943123,
+        "PSS": -0.017837645238661715,
+        "action_shuffle": {
+         "algorithm": "stage_b_action_shuffle_v1",
+         "digest": "684f2d75f684de365d54cd6447f770b9c80d285d08a8360b0d7665e5319e64d7",
+         "identity_rotation_applied": false,
+         "n": 3,
+         "pcg64_state_uint64": 7516276287774973494,
+         "permutation_sha256": "0f004f117335020e1d19c25b8767278bf1edb2fa6ff3fac943d843b6003d0eb5"
+        },
+        "action_shuffle_ratio": 0.9999983288184632,
+        "all_finite": true,
+        "arm": "v01_derived",
+        "layout_id": "orw_layout_012",
+        "n_transitions": 3,
+        "replicate": 0
+       }
+      ],
+      "exposure": {
+       "batch_size": 8,
+       "distinct_paired_commands": 64,
+       "distinct_transitions": 64,
+       "examples_presented": 64,
+       "expected_reuse": 0.0,
+       "generated_transitions": 64,
+       "observed_reuse": 0.0,
+       "optimizer_step": 8,
+       "presentations_per_transition": 1,
+       "replay_ratio": 0.0
+      }
+     }
+    },
+    "hashes": {
+     "encoder_batch_equivalence": {
+      "available": true,
+      "exact": true,
+      "max_abs_delta": 0.0,
+      "n_images": 2
+     },
+     "experiment_manifest_sha256": "8073b1f94bc7e97fedb09c00a77c7b97b2d71dc195f1ec48f16934bb8aada63f",
+     "git_commit": "6bb0b732f95b4a892949a342c21edc67fe4d1296",
+     "layout_manifest_sha256": "0bbf12124d440dd2570e2a1643f2f4967a293b541f25717b6075065abc7be5b7",
+     "protocol": {
+      "matches": true,
+      "on_disk_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21",
+      "protocol_path": "docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md",
+      "registered_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21"
+     },
+     "validation_manifest_sha256": "73084431f6692e495b1d5b2a62e52dffd884d848bfc6a7ae2816b922635b8262"
+    },
+    "initial_state_sha256": "8695d1db8c57f11e30186b937e82172d487cc28bcc6dd09550781e291affa489",
+    "kind": "non_scientific_smoke",
+    "marker": "NON-SCIENTIFIC ENGINEERING SMOKE TEST \u2014 DO NOT AGGREGATE",
+    "mode": "smoke",
+    "model_seed": 0,
+    "n_validation_points": 3,
+    "pairing": {
+     "not_paired_on": [
+      "realized trajectories",
+      "observations",
+      "collision and sliding exposure",
+      "traveled distance",
+      "latent dimensionality",
+      "parameter count"
+     ],
+     "paired_on": [
+      "layout roles",
+      "stream identities",
+      "starting poses",
+      "attempted commands",
+      "policy seed namespace"
+     ],
+     "paired_with": [
+      "v02_binocular"
+     ]
+    },
+    "protocol_version": "swm-orw-1.0",
+    "replicate": 0,
+    "run_status": "complete",
+    "schema": "online_selection_record",
+    "schema_version": "online-selection-record-1.0",
+    "seeds": {
+     "derivation": "int(SHA256(protocol_version|role|replicate|layout_id|stream_id|extra)[:16], 16)  -> unsigned 64-bit, passed to numpy.random.default_rng",
+     "model_seed": 0,
+     "replicate": 0,
+     "stream_specs": [
+      {
+       "layout_id": "orw_layout_000",
+       "namespace": "training",
+       "policy_seed": 9321131998125698418,
+       "pose_seed": 736178294484769588,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 0
+      },
+      {
+       "layout_id": "orw_layout_000",
+       "namespace": "training",
+       "policy_seed": 8510000094417456841,
+       "pose_seed": 8474267968763629451,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 1
+      },
+      {
+       "layout_id": "orw_layout_001",
+       "namespace": "training",
+       "policy_seed": 14462685851262251853,
+       "pose_seed": 4189570296218046283,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 2
+      },
+      {
+       "layout_id": "orw_layout_001",
+       "namespace": "training",
+       "policy_seed": 3993951367298289732,
+       "pose_seed": 14586166471521932329,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 3
+      },
+      {
+       "layout_id": "orw_layout_002",
+       "namespace": "training",
+       "policy_seed": 4589656530020949294,
+       "pose_seed": 17169444041494052697,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 4
+      },
+      {
+       "layout_id": "orw_layout_002",
+       "namespace": "training",
+       "policy_seed": 15538719091472415630,
+       "pose_seed": 9724055971465886287,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 5
+      },
+      {
+       "layout_id": "orw_layout_003",
+       "namespace": "training",
+       "policy_seed": 10838007427798344982,
+       "pose_seed": 1687812893263658168,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 6
+      },
+      {
+       "layout_id": "orw_layout_003",
+       "namespace": "training",
+       "policy_seed": 3809185326510139076,
+       "pose_seed": 11339206073822529885,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 7
+      }
+     ]
+    },
+    "selected_step": 4,
+    "selection": {
+     "boundary_note": "the best observed checkpoint lies at the registered boundary, so the curve could not be bracketed on its right within this allocation; this is NOT a competence or timing claim (\u00a710.4)",
+     "boundary_step": 8,
+     "criterion": "lowest arm-authoritative validation cosine error over the eligible grid; exact ties -> earliest eligible step (err < best - 1e-15)",
+     "eligible_steps": [
+      4,
+      8
+     ],
+     "selected_error": 0.05305612087249756,
+     "selected_step": 4,
+     "selection_boundary_censored": false,
+     "step_0_eligible": false,
+     "step_0_role": "initialization_diagnostic_never_eligible",
+     "tie_break": "earliest eligible step",
+     "tie_epsilon": 1e-15
+    },
+    "selection_boundary_censored": false,
+    "status_reason": "registered_step_allocation_completed",
+    "timings": {
+     "artifacts": 0.0211,
+     "optimizer": 0.1393,
+     "simulation_and_encode": 9.0388,
+     "stream_build": 0.8574,
+     "validation": 0.0065
+    },
+    "validation_curve": [
+     [
+      0,
+      0.0764695480465889
+     ],
+     [
+      4,
+      0.05305612087249756
+     ],
+     [
+      8,
+      0.054630231112241745
+     ]
+    ],
+    "warning": "engineering validation only; these values have no scientific meaning and must never be aggregated or compared across arms"
+   },
+   "record_sha256": "75d59ef05f7da4fabd1c9f73cb13fbb39c3681fb9e0abddaef5ba5b845726320"
+  },
+  {
+   "content": {
+    "arm": "v02_binocular",
+    "arm_record": {
+     "adi": "1 - E_model / E_shuffle (executed v0.1 definition)",
+     "arm_id": "v02_binocular",
+     "baselines": [
+      "copy_last",
+      "action_shuffle",
+      "no_action_neutral"
+     ],
+     "body": "disc, D=1.0, r=0.5",
+     "latent_dim": 768,
+     "movement": "turned() then swept-disc collision with tangential sliding (collision.swept_disc_move), CONTACT_EPS distinct from the radius",
+     "n_channels": 2,
+     "package": "v0.2 primary binocular (current authoritative package)",
+     "parameter_count": 1069952,
+     "pss": "1 - E_model / E_copy",
+     "selection_metric": "equal-eye mean validation cosine error",
+     "selection_metric_source": "v0_2/seed_world/stage_b_run.py",
+     "sensor": {
+      "eye_axis_offset_deg": 30.000000000000004,
+      "eye_fov_deg": 120.0,
+      "interocular_ratio": 0.5,
+      "max_range": 1000.0,
+      "n_rays_per_eye": 77,
+      "no_hit_value": 1000.0,
+      "panorama_interval_deg": [
+       -90.0,
+       90.0
+      ],
+      "sampling": "bin_center",
+      "signal": "first_surface_metric_distance"
+     },
+     "training_loss": "equal-eye mean of cosine + 0.10 * MSE"
+    },
+    "checkpoint_sha256": "2f818da44fba4d54a0954b4a235e7f0549735e6e454895fe4ebfcad922bc1ad7",
+    "early_stopping": "none \u2014 the protocol defines no early, plateau, or success stop",
+    "experiment_id": "online_random_walk_bridge_v1",
+    "exposure": {
+     "attempted_distance_total": 24.777163204016414,
+     "batch_size": 8,
+     "collisions": 5,
+     "distinct_paired_commands": 64,
+     "distinct_transitions": 64,
+     "examples_presented": 64,
+     "expected_reuse": 0.0,
+     "generated_transitions": 64,
+     "layouts": {
+      "layout_stream_counts": {
+       "orw_layout_000": 2,
+       "orw_layout_001": 2,
+       "orw_layout_002": 2,
+       "orw_layout_003": 2
+      },
+      "streams_per_train_layout": 2,
+      "train_layout_ids": [
+       "orw_layout_000",
+       "orw_layout_001",
+       "orw_layout_002",
+       "orw_layout_003"
+      ],
+      "validation_layout_ids": [
+       "orw_layout_004",
+       "orw_layout_012"
+      ]
+     },
+     "movement_generation_method": "online random-walk trajectory generation; attempted commands drawn during trajectory production from a frozen exogenous policy (protocol \u00a77)",
+     "movement_summary": {
+      "arm": "v02_binocular",
+      "attempted_distance_total": 24.777163204016414,
+      "collisions": 5,
+      "n_streams": 8,
+      "realized_distance_total": 23.649853851223398,
+      "reset_policy": "none",
+      "resets_performed": 0,
+      "slides": 5,
+      "timesteps_per_stream": 8
+     },
+     "n_active_streams": 8,
+     "observed_reuse": 0.0,
+     "optimizer_step": 8,
+     "presentations_per_transition": 1,
+     "realized_distance_total": 23.649853851223405,
+     "replay_buffer_size": null,
+     "replay_ratio": 0.0,
+     "replay_sampling_policy": "none",
+     "reset_policy": "none",
+     "resets_performed": 0,
+     "seeds": {
+      "model_seed": 0,
+      "policy_seeds": [
+       9321131998125698418,
+       8510000094417456841,
+       14462685851262251853,
+       3993951367298289732,
+       4589656530020949294,
+       15538719091472415630,
+       10838007427798344982,
+       3809185326510139076
+      ],
+      "pose_seeds": [
+       736178294484769588,
+       8474267968763629451,
+       4189570296218046283,
+       14586166471521932329,
+       17169444041494052697,
+       9724055971465886287,
+       1687812893263658168,
+       11339206073822529885
+      ]
+     },
+     "slides": 5,
+     "trajectory_length": 8,
+     "validation": {
+      "excluded_from_training_totals": true,
+      "identity_sha256": "d1733a192be6612f9389c6396c51868766fe343a9913365889224e7a3dc79f8a",
+      "n_transitions": 6
+     },
+     "wall_clock_seconds": 20.887
+    },
+    "exposure_at_checkpoint": {
+     "0": {
+      "batch_size": 8,
+      "distinct_paired_commands": 0,
+      "distinct_transitions": 0,
+      "examples_presented": 0,
+      "expected_reuse": 0.0,
+      "generated_transitions": 0,
+      "observed_reuse": 0.0,
+      "optimizer_step": 0,
+      "presentations_per_transition": 1,
+      "replay_ratio": 0.0
+     },
+     "4": {
+      "batch_size": 8,
+      "distinct_paired_commands": 32,
+      "distinct_transitions": 32,
+      "examples_presented": 32,
+      "expected_reuse": 0.0,
+      "generated_transitions": 32,
+      "observed_reuse": 0.0,
+      "optimizer_step": 4,
+      "presentations_per_transition": 1,
+      "replay_ratio": 0.0
+     },
+     "8": {
+      "batch_size": 8,
+      "distinct_paired_commands": 64,
+      "distinct_transitions": 64,
+      "examples_presented": 64,
+      "expected_reuse": 0.0,
+      "generated_transitions": 64,
+      "observed_reuse": 0.0,
+      "optimizer_step": 8,
+      "presentations_per_transition": 1,
+      "replay_ratio": 0.0
+     }
+    },
+    "fixed_exposure_metrics": {
+     "4": {
+      "aggregate": {
+       "ADI": -4.639274051010389e-05,
+       "E_copy": 0.029621454458749197,
+       "E_model": 0.034629953405635565,
+       "E_no_action": 0.0346438913780804,
+       "E_shuffle": 0.03462844309254912,
+       "MSE": 0.47022322335651834,
+       "PSS": -0.20301527896551963,
+       "PSS_max": -0.12590543306350233,
+       "PSS_min": -0.28012512486753693,
+       "PSS_range": 0.1542196918040346,
+       "action_shuffle_ratio": 0.9999536094632303,
+       "n_units": 2,
+       "note": "equal weight across validation layouts; descriptive only; never compared across arms as if commensurable (protocol \u00a711.3)"
+      },
+      "cells": [
+       {
+        "ADI": -5.357334450506457e-05,
+        "E_copy": 0.016586687216467038,
+        "E_model": 0.021233035044118647,
+        "E_no_action": 0.021244190607064246,
+        "E_shuffle": 0.02123189758035508,
+        "MSE": 0.2862703220461605,
+        "PSS": -0.28012512486753693,
+        "action_shuffle": {
+         "algorithm": "stage_b_action_shuffle_v1",
+         "digest": "1f5af0d28d4e681255b7dfa179865e3de13e98001a2427b4e1fd24d2a22a286f",
+         "identity_rotation_applied": false,
+         "n": 3,
+         "pcg64_state_uint64": 2259382950184249362,
+         "permutation_sha256": "b3db6650e4598ca51942f83e2b5f5adc1d65b806fb1224619d7c385d3642de1c"
+        },
+        "action_shuffle_ratio": 0.9999464295254444,
+        "all_finite": true,
+        "arm": "v02_binocular",
+        "layout_id": "orw_layout_004",
+        "n_transitions": 3,
+        "replicate": 0
+       },
+       {
+        "ADI": -3.9212136515143214e-05,
+        "E_copy": 0.04265622170103136,
+        "E_model": 0.04802687176715248,
+        "E_no_action": 0.04804359214909656,
+        "E_shuffle": 0.04802498860474317,
+        "MSE": 0.6541761246668762,
+        "PSS": -0.12590543306350233,
+        "action_shuffle": {
+         "algorithm": "stage_b_action_shuffle_v1",
+         "digest": "3bc1171a948af783ef1b9532fc8f50a9c4fbf61b1d7e45922c7566c8faf24e4f",
+         "identity_rotation_applied": false,
+         "n": 3,
+         "pcg64_state_uint64": 4305748121671628675,
+         "permutation_sha256": "e92b80d2ee5ab0f63d286728dc9849450b7cf439c2c2718d3bac632a510fd50c"
+        },
+        "action_shuffle_ratio": 0.9999607894010162,
+        "all_finite": true,
+        "arm": "v02_binocular",
+        "layout_id": "orw_layout_012",
+        "n_transitions": 3,
+        "replicate": 0
+       }
+      ],
+      "exposure": {
+       "batch_size": 8,
+       "distinct_paired_commands": 32,
+       "distinct_transitions": 32,
+       "examples_presented": 32,
+       "expected_reuse": 0.0,
+       "generated_transitions": 32,
+       "observed_reuse": 0.0,
+       "optimizer_step": 4,
+       "presentations_per_transition": 1,
+       "replay_ratio": 0.0
+      }
+     },
+     "8": {
+      "aggregate": {
+       "ADI": -1.819855379048274e-05,
+       "E_copy": 0.029621454458749197,
+       "E_model": 0.03377243218437067,
+       "E_no_action": 0.033773803876445505,
+       "E_shuffle": 0.03377174834861851,
+       "MSE": 0.47183191254483514,
+       "PSS": -0.18406563958823308,
+       "PSS_max": -0.08423154123619514,
+       "PSS_min": -0.283899737940271,
+       "PSS_range": 0.19966819670407587,
+       "action_shuffle_ratio": 0.9999818018081871,
+       "n_units": 2,
+       "note": "equal weight across validation layouts; descriptive only; never compared across arms as if commensurable (protocol \u00a711.3)"
+      },
+      "cells": [
+       {
+        "ADI": -1.2648962913308637e-05,
+        "E_copy": 0.016586687216467038,
+        "E_model": 0.021295643370519275,
+        "E_no_action": 0.021295824231000016,
+        "E_shuffle": 0.021295374006123247,
+        "MSE": 0.29559855603482094,
+        "PSS": -0.283899737940271,
+        "action_shuffle": {
+         "algorithm": "stage_b_action_shuffle_v1",
+         "digest": "1f5af0d28d4e681255b7dfa179865e3de13e98001a2427b4e1fd24d2a22a286f",
+         "identity_rotation_applied": false,
+         "n": 3,
+         "pcg64_state_uint64": 2259382950184249362,
+         "permutation_sha256": "b3db6650e4598ca51942f83e2b5f5adc1d65b806fb1224619d7c385d3642de1c"
+        },
+        "action_shuffle_ratio": 0.9999873511970809,
+        "all_finite": true,
+        "arm": "v02_binocular",
+        "layout_id": "orw_layout_004",
+        "n_transitions": 3,
+        "replicate": 0
+       },
+       {
+        "ADI": -2.3748144667656845e-05,
+        "E_copy": 0.04265622170103136,
+        "E_model": 0.04624922099822206,
+        "E_no_action": 0.046251783521890986,
+        "E_shuffle": 0.04624812269111378,
+        "MSE": 0.6480652690548494,
+        "PSS": -0.08423154123619514,
+        "action_shuffle": {
+         "algorithm": "stage_b_action_shuffle_v1",
+         "digest": "3bc1171a948af783ef1b9532fc8f50a9c4fbf61b1d7e45922c7566c8faf24e4f",
+         "identity_rotation_applied": false,
+         "n": 3,
+         "pcg64_state_uint64": 4305748121671628675,
+         "permutation_sha256": "e92b80d2ee5ab0f63d286728dc9849450b7cf439c2c2718d3bac632a510fd50c"
+        },
+        "action_shuffle_ratio": 0.9999762524192932,
+        "all_finite": true,
+        "arm": "v02_binocular",
+        "layout_id": "orw_layout_012",
+        "n_transitions": 3,
+        "replicate": 0
+       }
+      ],
+      "exposure": {
+       "batch_size": 8,
+       "distinct_paired_commands": 64,
+       "distinct_transitions": 64,
+       "examples_presented": 64,
+       "expected_reuse": 0.0,
+       "generated_transitions": 64,
+       "observed_reuse": 0.0,
+       "optimizer_step": 8,
+       "presentations_per_transition": 1,
+       "replay_ratio": 0.0
+      }
+     }
+    },
+    "hashes": {
+     "encoder_batch_equivalence": {
+      "available": true,
+      "exact": true,
+      "max_abs_delta": 0.0,
+      "n_images": 2
+     },
+     "experiment_manifest_sha256": "8073b1f94bc7e97fedb09c00a77c7b97b2d71dc195f1ec48f16934bb8aada63f",
+     "git_commit": "6bb0b732f95b4a892949a342c21edc67fe4d1296",
+     "layout_manifest_sha256": "0bbf12124d440dd2570e2a1643f2f4967a293b541f25717b6075065abc7be5b7",
+     "protocol": {
+      "matches": true,
+      "on_disk_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21",
+      "protocol_path": "docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md",
+      "registered_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21"
+     },
+     "validation_manifest_sha256": "73084431f6692e495b1d5b2a62e52dffd884d848bfc6a7ae2816b922635b8262"
+    },
+    "initial_state_sha256": "a7e06431fbeb3532233a7c085d44f6e353c35e3d2ed6e5e8958305c20a8cf5e8",
+    "kind": "non_scientific_smoke",
+    "marker": "NON-SCIENTIFIC ENGINEERING SMOKE TEST \u2014 DO NOT AGGREGATE",
+    "mode": "smoke",
+    "model_seed": 0,
+    "n_validation_points": 3,
+    "pairing": {
+     "not_paired_on": [
+      "realized trajectories",
+      "observations",
+      "collision and sliding exposure",
+      "traveled distance",
+      "latent dimensionality",
+      "parameter count"
+     ],
+     "paired_on": [
+      "layout roles",
+      "stream identities",
+      "starting poses",
+      "attempted commands",
+      "policy seed namespace"
+     ],
+     "paired_with": [
+      "v01_derived"
+     ]
+    },
+    "protocol_version": "swm-orw-1.0",
+    "replicate": 0,
+    "run_status": "complete",
+    "schema": "online_selection_record",
+    "schema_version": "online-selection-record-1.0",
+    "seeds": {
+     "derivation": "int(SHA256(protocol_version|role|replicate|layout_id|stream_id|extra)[:16], 16)  -> unsigned 64-bit, passed to numpy.random.default_rng",
+     "model_seed": 0,
+     "replicate": 0,
+     "stream_specs": [
+      {
+       "layout_id": "orw_layout_000",
+       "namespace": "training",
+       "policy_seed": 9321131998125698418,
+       "pose_seed": 736178294484769588,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 0
+      },
+      {
+       "layout_id": "orw_layout_000",
+       "namespace": "training",
+       "policy_seed": 8510000094417456841,
+       "pose_seed": 8474267968763629451,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 1
+      },
+      {
+       "layout_id": "orw_layout_001",
+       "namespace": "training",
+       "policy_seed": 14462685851262251853,
+       "pose_seed": 4189570296218046283,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 2
+      },
+      {
+       "layout_id": "orw_layout_001",
+       "namespace": "training",
+       "policy_seed": 3993951367298289732,
+       "pose_seed": 14586166471521932329,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 3
+      },
+      {
+       "layout_id": "orw_layout_002",
+       "namespace": "training",
+       "policy_seed": 4589656530020949294,
+       "pose_seed": 17169444041494052697,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 4
+      },
+      {
+       "layout_id": "orw_layout_002",
+       "namespace": "training",
+       "policy_seed": 15538719091472415630,
+       "pose_seed": 9724055971465886287,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 5
+      },
+      {
+       "layout_id": "orw_layout_003",
+       "namespace": "training",
+       "policy_seed": 10838007427798344982,
+       "pose_seed": 1687812893263658168,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 6
+      },
+      {
+       "layout_id": "orw_layout_003",
+       "namespace": "training",
+       "policy_seed": 3809185326510139076,
+       "pose_seed": 11339206073822529885,
+       "replicate": 0,
+       "role": "train",
+       "stream_id": 7
+      }
+     ]
+    },
+    "selected_step": 8,
+    "selection": {
+     "boundary_note": "the best observed checkpoint lies at the registered boundary, so the curve could not be bracketed on its right within this allocation; this is NOT a competence or timing claim (\u00a710.4)",
+     "boundary_step": 8,
+     "criterion": "lowest arm-authoritative validation cosine error over the eligible grid; exact ties -> earliest eligible step (err < best - 1e-15)",
+     "eligible_steps": [
+      4,
+      8
+     ],
+     "selected_error": 0.03377246484160423,
+     "selected_step": 8,
+     "selection_boundary_censored": true,
+     "step_0_eligible": false,
+     "step_0_role": "initialization_diagnostic_never_eligible",
+     "tie_break": "earliest eligible step",
+     "tie_epsilon": 1e-15
+    },
+    "selection_boundary_censored": true,
+    "status_reason": "registered_step_allocation_completed",
+    "timings": {
+     "artifacts": 0.0188,
+     "optimizer": 0.1901,
+     "simulation_and_encode": 18.1892,
+     "stream_build": 2.4246,
+     "validation": 0.0087
+    },
+    "validation_curve": [
+     [
+      0,
+      0.054419033229351044
+     ],
+     [
+      4,
+      0.034629981964826584
+     ],
+     [
+      8,
+      0.03377246484160423
+     ]
+    ],
+    "warning": "engineering validation only; these values have no scientific meaning and must never be aggregated or compared across arms"
+   },
+   "record_sha256": "2e4ec36af4255dfd914afae5f2230493f4b6c77651940b1bf03ddbf31501d712"
+  }
+ ],
+ "schema": "online_selection_records",
+ "schema_version": "online-selection-1.0"
+}
