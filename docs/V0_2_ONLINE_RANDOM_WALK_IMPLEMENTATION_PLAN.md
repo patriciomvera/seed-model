@@ -3,9 +3,10 @@
 ## 0. Status
 
 **Status:** Implementation plan for a **frozen** protocol. Superseded in part by
-§13 (*What was actually built*), which is authoritative for the delivered state.
+§13 (*What was actually built*) and §14 (*Colab runner notebook*), which are authoritative
+for the delivered state.
 
-**Date:** 2026-08-01 (planned); §13 records the delivered state.
+**Date:** 2026-08-01 (planned); §13-§14 record the delivered state.
 
 **Governing protocol (frozen 2026-08-01):**
 [`V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md). All twelve
@@ -15,7 +16,7 @@ re-open them.
 **Experiment id:** `online_random_walk_bridge_v1`
 
 Sections 1–12 are the pre-implementation plan, preserved as written. **Where they disagree with
-the frozen protocol or with §13, the protocol and §13 win.** In particular the protocol has no
+the frozen protocol or with §13-§14, the protocol and §13-§14 win.** In particular the protocol has no
 early-stopping rule of any kind (§10.3 of the protocol), so any reference below to a stopping
 rule or to cadence-invariance is obsolete and has been struck.
 
@@ -459,7 +460,13 @@ authorized task:
    render the report, build the artifact registry, and commit.
 
 The existing notebooks under `experiment/colab/` are **historical artifacts**; they are not
-opened, modified, or reused, and no new notebook is created by this plan.
+opened, modified, or reused, and no new notebook was created *by this plan*.
+
+**Superseded 2026-08-01 by §14.** A Colab runner now exists at
+[`../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb`](../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb).
+Step 3 above anticipated a `run --arm … --seed … --freeze-commit …` interface that the runner
+does **not** provide; §14 records the interface as it actually is, and the blocker that follows
+from it.
 
 ---
 
@@ -670,5 +677,104 @@ registry and the per-run checkpoint SHA-256 in each selection record.
 
 ---
 
-*Sections 1-12 are the pre-implementation plan as written before the freeze. Section 13 is
+## 14. Colab runner notebook (2026-08-01)
+
+**Path:** [`../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb`](../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb)
+(new `notebooks/` directory; the historical `experiment/colab/` notebooks are untouched).
+
+**Status:** created, statically validated, committed. **It was not executed.** No formal run,
+no GPU smoke run, and no Colab session was started while producing it.
+
+### 14.1 What it does
+
+Runs the **GPU engineering smoke test** by default and, only under explicit authorization,
+**one formal run of one arm and one replicate**. It clones the repository at a pinned commit,
+mounts Drive, writes every artifact to an unrepeatable dated directory, verifies the protocol,
+registry, encoder and batch-encoder equivalence before running anything, and refuses to
+continue without a GPU.
+
+Cell layout (21 cells: 11 markdown, 10 code):
+
+| # | Kind | Purpose |
+|---:|---|---|
+| 0 | md | Title, experiment framing, and the interpretation boundaries |
+| 1–2 | md + code | Configuration (`RUN_MODE`, `FORMAL_AUTHORIZED`, `ARM`, `REPLICATE_ID`, `DRIVE_ROOT`, frozen authorities) |
+| 3–4 | md + code | Drive mount, `RUN_DIR` with `exist_ok=False`, `run_status.json` = `running` |
+| 5–6 | md + code | Clone, token scrub, detached checkout at the pinned commit, clean-tree check |
+| 7–8 | md + code | Dependencies, GPU hard stop, environment record |
+| 9–10 | md + code | Pre-flight verification gate |
+| 11–12 | md + code | GPU smoke test via the runner |
+| 13–14 | md + code | Smoke verification → `GPU_SMOKE_OK` |
+| 15–16 | md + code | Formal run — one arm × one replicate, behind seven gates |
+| 17–18 | md + code | Finalize: validate artifacts, then `RUN_COMPLETE.json` |
+| 19–20 | md + code | Summary, figures, confirmatory-firewall confirmation |
+
+### 14.2 Commands it issues
+
+Both are argv lists executed with `subprocess`, never `shell=True`, from `REPO_DIR/v0_2`:
+
+```
+# smoke
+python tools/run_online_bridge.py smoke --out-dir <RUN_DIR>/smoke --encoder real
+
+# formal
+python tools/run_online_bridge.py formal \
+    --confirm <online_config.FORMAL_CONFIRMATION_TOKEN> \
+    --protocol-sha256 44f83b0f...f5f5f21
+```
+
+No flag is invented and the runner's logic is not duplicated in the notebook.
+
+### 14.3 Guards against accidental execution
+
+`RUN_MODE` defaults to `gpu_smoke` and `FORMAL_AUTHORIZED` to `False`. The formal cell requires
+**all** of: `RUN_MODE == "formal"`; `FORMAL_AUTHORIZED is True`; the GPU smoke passed **in the
+same runtime**; a valid arm; a valid replicate; HEAD equal to the pinned commit; and the
+registered protocol hash equal to the frozen one — on top of the runner's own guard. There is
+**no cell that loops over replicates or arms**, so the ten formal runs cannot start by accident.
+
+### 14.4 Blocker — the runner cannot start a formal run at the pinned commit
+
+At `66f4e15` the runner's `formal` subcommand:
+
+1. ends in an **unconditional refusal after `guard_formal` passes**, and
+2. accepts only `--confirm` and `--protocol-sha256` — there is **no `--arm` and no
+   `--replicate`**, and it never calls `run_one`.
+
+Reproduced with a correct token, the correct frozen hash, and the registered shape:
+
+```
+$ python tools/run_online_bridge.py formal --confirm <token> --protocol-sha256 44f83b0f...
+REFUSED: formal execution requires a separate authorization; this tool does not start one.
+(exit 2)
+```
+
+This is a **material contradiction** between the notebook's required capability ("allow a later
+single-arm, single-replicate formal run") and the runner as frozen. It was **reported and not
+repaired**: completing that entry point is a change to the formal-execution path and needs its
+own authorization and a new pinned commit. The notebook therefore wires the *real* interface and
+surfaces the refusal explicitly rather than working around it.
+
+### 14.5 Artifacts the notebook will leave in Drive
+
+Under `{DRIVE_ROOT}/{smoke|formal}/{timestamp}_{arm}_replicate-{id}_{commit7}/`:
+
+`run_status.json`, `git_record.json`, `preflight.json`, `resolved_registered_settings.json`,
+`environment/{environment.json,pip_freeze.txt,nvidia_smi.txt}`, `smoke_command.json`,
+`smoke_stdout.log`, `smoke_verification.json`, `smoke/` (the runner's own manifests, selection
+records, figures, hashes and registry), and — for a formal run —`formal_command.json`,
+`formal_stdout.log`, `formal/`, `finalize.json`, `RUN_COMPLETE.json`. A failure adds
+`formal_traceback.txt` and leaves the state at `invalid_or_incomplete` with no
+`RUN_COMPLETE.json`.
+
+### 14.6 Failure handling
+
+`run_status.json` is written as `running` before anything else. Any failure records timestamp,
+stage, exit code, error and log path, sets `invalid_or_incomplete`, and stops. The run is
+**never** resumed, reset, repaired, or re-pointed at the same directory; a retry uses a new
+`RUN_DIR`.
+
+---
+
+*Sections 1-12 are the pre-implementation plan as written before the freeze. Sections 13-14 are
 authoritative for what was actually delivered. No formal experiment has been run.*

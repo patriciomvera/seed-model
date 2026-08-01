@@ -196,6 +196,11 @@ confirmation token, the frozen protocol hash, and the exact registered run shape
 artifacts live under `experiments/online_random_walk_bridge_v1/_smoke/`, are marked
 `non_scientific_smoke`, and never enter a formal result index.
 
+**Colab runner:** [`notebooks/swm_online_random_walk_bridge_v1_colab.ipynb`](../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb)
+runs the GPU smoke test by default and, under explicit authorization, one formal arm ×
+replicate, writing every artifact to Google Drive. See implementation plan §14 — including
+§14.4, which records that the `formal` subcommand cannot yet start a run at the pinned commit.
+
 The monocular arm remains a reserved future morphology control, not the current route.
 Independent world or object motion remains a **later** phase; this bridge keeps the world
 static.
