@@ -2,21 +2,22 @@
 
 ## 0. Status
 
-**Status:** **PLAN — for human review only.** Nothing here is implemented, tested, frozen, or
-authorized for execution. No smoke test and no experiment has been run. No executable code,
-configuration, manifest, dataset, checkpoint, or completed result artifact was modified in
-producing this plan.
+**Status:** Implementation plan for a **frozen** protocol. Superseded in part by
+§13 (*What was actually built*), which is authoritative for the delivered state.
 
-**Date:** 2026-08-01
+**Date:** 2026-08-01 (planned); §13 records the delivered state.
 
-**Governing draft:**
-[`V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md)
-(also a draft; §18 of that document lists the open human decisions this plan cannot resolve).
+**Governing protocol (frozen 2026-08-01):**
+[`V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md). All twelve
+formerly open decisions (A–L) are **resolved and binding** in its §18; nothing in this plan may
+re-open them.
 
-**Proposed experiment id:** `online_random_walk_bridge_v1`
+**Experiment id:** `online_random_walk_bridge_v1`
 
-This plan describes *what would have to be built*, *what would have to be verified before any
-scientific run*, and *what it would cost*. It does not build it.
+Sections 1–12 are the pre-implementation plan, preserved as written. **Where they disagree with
+the frozen protocol or with §13, the protocol and §13 win.** In particular the protocol has no
+early-stopping rule of any kind (§10.3 of the protocol), so any reference below to a stopping
+rule or to cadence-invariance is obsolete and has been struck.
 
 ---
 
@@ -93,7 +94,7 @@ v0_2/seed_world/
   online_streams.py           # the vectorized bank of persistent trajectory streams
   online_arm_v01.py           # the v0.1-derived arm: point body, 100/64 sensor, 384-d predictor
   online_arm_v02.py           # the v0.2 primary binocular arm: thin wrapper over existing modules
-  online_exposure.py          # exposure accounting + the cadence-independent stopping rule
+  online_exposure.py          # exposure accounting (no stopping rule: runs always complete 1,000 updates)
   online_config.py            # the one frozen config for this experiment
   online_data.py              # integrity verification, layout roles, validation-stream build
   online_run.py               # freeze / run entry points (deliberately separate, as Stage B)
@@ -210,7 +211,7 @@ zero-replay design.
 
 - identical attempted `(turn, forward)` sequences across arms for all 1,000 steps;
 - identical heading sequences across arms for all 1,000 steps (a consequence of §7.4 of the
-  draft protocol: rotation is never blocked in either body);
+  protocol §7.4: rotation is never blocked in either body);
 - identical attempted translation **vectors**;
 - **divergent realized positions** on at least some streams, with the divergence step recorded.
 
@@ -252,10 +253,12 @@ distinct_transition_identities == 256 × step`, `replay_buffer_size = None`,
 **asserts** these identities rather than assuming them, so a silent replay path would fail
 loudly.
 
-The cadence-independent stopping rule (draft §10.3) lives here, evaluated in **optimizer
-steps**, with `S_min`, `W`, `δ_rel` read from the frozen experiment manifest — never from a
-runtime argument. The manifest is binding on the run, exactly as `stage_b_v2.run` already
-enforces for its registered schedule and budget.
+**There is no stopping rule.** The frozen protocol (§8.1, §10.3) allocates exactly 1,000
+optimizer updates to every valid run: no early stopping, no plateau rule, no success-based
+stopping, and nothing whose behaviour could depend on the validation cadence. The accounting
+object therefore only accounts; it never terminates a run. The frozen manifest is binding on
+the run — schedule, allocation, and stream design are read back from it and never from a
+runtime argument — exactly as `stage_b_v2.run` already enforces.
 
 ### 5.2 Artifact paths
 
@@ -266,7 +269,7 @@ v0_2/experiments/online_random_walk_bridge_v1/
   online_layout_role_manifest.json              # layouts + roles + hashes
   online_validation_stream_manifest.json        # frozen validation set identity + hash
   online_metrics.json                           # every layout-level and run-level value
-  online_selection_records.json                 # §14 of the draft: the durable selection record
+  online_selection_records.json                 # protocol §14: the durable selection record
   online_artifact_registry.json                 # SHA-256 of every emitted artifact
   logs/<arm>_seed<k>_training_log.json          # full validation curve + exposure per checkpoint
   checkpoints/<arm>_seed<k>.pt                   # ~2.7 MB (Arm A) / ~4.3 MB (Arm B)
@@ -309,7 +312,7 @@ All are engineering gates. None produces a scientific metric.
 
 | Test | Asserts |
 |---|---|
-| `test_online_exposure.py` | The accounting identities of §5.1 hold at every step; the stopping rule is evaluated in optimizer steps and is invariant to the validation cadence (same run, two cadences → same stop step) |
+| `test_online_exposure.py` | The accounting identities of §5.1 hold at every step; the exact formal arithmetic holds at steps 1 and 1,000; replay ratio and observed reuse are zero |
 | `test_online_leakage.py` | The model-facing payload contains only `(z…, action, z_next…)`; the diagnostic loader exposes no model-facing API; no pose, layout id, regime label, entity id, collision flag, or future observation reaches any tensor entering the network or the policy |
 | Figure regeneration | Figures regenerate byte-identically from the same logged results, with no manual step |
 
@@ -359,9 +362,9 @@ authorization exists.**
 | **R2** | **Preprocessing throughput is the likely dominant cost.** `BitImageProcessor` resizes each 64×224 strip so its shortest edge is 256 (→ 256×896, bicubic) then centre-crops 224×224. At 512 images per update × 1,000 updates that is 512,000 resizes per Arm B run | Could dominate wall-clock, plausibly by an order of magnitude over the GPU forward pass | Measure first (S16). Mitigations, in order of preference: batch the processor call; run preprocessing in a worker pool; only as a last resort replace the resize with a verified-equivalent tensor op — which requires a bit-identity proof against `verify_processor`'s constants |
 | **R3** | **Python-loop raycasting** (`cast_eye` loops over 77 rays) is far too slow at 39,424 rays per update | Makes the candidate infeasible without work | Batched solve; parity test against `cast_eye` (§6.2) |
 | **R4** | **Vectorizing collision changes physics silently** | Would invalidate the point-vs-disc comparison at its core | Bit-identity parity test against the current scalar implementations; if parity cannot be achieved, keep the scalar path |
-| **R5** | **Layout imbalance** — `256 / 6 = 42.67` streams per training layout under the current split | An uncontrolled imbalance in the training distribution | Human decision A/B in the draft protocol; report the realized per-layout stream counts regardless |
+| **R5** | **Layout imbalance** — `256 / 6 = 42.67` streams per training layout under the current split | An uncontrolled imbalance in the training distribution | **Resolved**: protocol §18-A/B — 32 training layouts x exactly 8 streams = 256, perfectly balanced. Per-layout stream counts are still reported |
 | **R6** | **Cross-tree drift for Arm A** — the ported v0.1 semantics could diverge from `experiment/seed_world/` over time | Arm A would silently stop being "v0.1-derived" | `test_online_arm_v01_inheritance.py` re-reads the v0.1 sources on every test run |
-| **R7** | **Diagnostic-log size** grows with `256,000 × fields × runs` | Repository bloat | Sidecars as compressed `float32` `.npz`; commit hashes and the small selection record, not the bulk logs (draft §14) |
+| **R7** | **Diagnostic-log size** grows with `256,000 × fields × runs` | Repository bloat | Sidecars as compressed `float32` `.npz`; commit hashes and the small selection record, not the bulk logs (protocol §14) |
 | **R8** | **Colab session limits** — a multi-hour run may exceed a free session | Lost runs | Per-arm, per-seed runs are independent; checkpoint the exposure state; run one (arm, seed) per session |
 | **R9** | **Non-determinism from GPU nondeterministic kernels** | Reproducibility claim weakens | Claim determinism **within a pinned stack and device class only**, as `pipeline.build_perception_pipeline_manifest` already does; record the device in provenance; pin torch threads as Stage B does |
 | **R10** | **Silent substitution of the replay fallback** if the candidate proves too slow | Would change the meaning of "online" without a record | Draft §8.5 forbids it without a protocol re-version; `online_exposure` asserts the zero-replay identities so a buffer cannot appear silently |
@@ -405,7 +408,7 @@ authorization exists.**
 | Optimizer | 1,000 tiny CPU/GPU steps | < 1 min | < 1 min |
 | **Per-run total (T4-class, unoptimized preprocessing)** | | **~20–30 min** | **~35–55 min** |
 
-With **3 seeds × 2 arms** and per-run stream regeneration (draft §18-L, recommended):
+With **3 seeds × 2 arms** and per-run stream regeneration (protocol §18-L: each replicate has its own deterministic experience, so streams are regenerated per replicate):
 **≈ 3–4 GPU-hours** on a T4-class device, **≈ 1–1.5 hours** on an A100-class device. If human
 decision L instead reuses one generated stream per arm across seeds, the generation cost falls
 by roughly ⅔ (to ≈ 1–1.5 T4-hours) but the online claim must be reworded for seeds 2 and 3.
@@ -466,33 +469,25 @@ opened, modified, or reused, and no new notebook is created by this plan.
 2. What is the true preprocessing throughput, and does it force a preprocessing redesign? (R2)
 3. Can the swept-disc contact solve be vectorized across segments with exact parity? (R4)
 4. Is a scalar Python collision loop of 256 calls/update fast enough to leave R4 unaddressed?
-5. What per-layout stream imbalance is actually acceptable, and does it force a new layout
-   bank? (R5, draft §18-A/B)
+5. **Resolved** by protocol §18-A/B: 32 training layouts × exactly 8 streams = 256, perfectly
+   balanced. No imbalance remains to tolerate.
 6. Should the diagnostic sidecars be committed, or stored externally with committed hashes?
-   (draft §18-J)
-7. Does per-run stream regeneration fit the compute envelope, or does draft §18-L force stream
-   reuse across model seeds — and if so, how is the "online" vocabulary reworded?
+   (protocol §18-J allows either; §13.6 records the delivered choice)
+7. **Resolved** by protocol §18-L: each replicate has its own deterministic training
+   experience, so streams are regenerated per replicate and every formal run is genuinely
+   online.
 
-## 12. Unresolved scientific questions
+## 12. Scientific decisions — all resolved
 
-These belong to the draft protocol's §18 and are restated here only so the implementation is
-not built as if they were settled:
+The twelve decisions this plan previously listed as open are **resolved and binding** in
+[`V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md) §18: layout bank
+and roles (A); training layout distribution (B); validation bank (C); replicates and seed
+derivation (D); training duration and selection, with **no early stopping** (E); **no common
+competence coordinate** (F); exactly two arms (G); no stream resets (H); fixed-exposure
+checkpoints (I); artifact storage (J); Drive recovery deferred (K); per-replicate experience
+(L).
 
-- the layout bank and split (A, B);
-- the validation set size and shape (C);
-- the number of model seeds (D);
-- the stopping-rule constants `S_min`, `W`, `δ_rel` (E);
-- the adequacy thresholds, and therefore whether a cross-version competence coordinate exists
-  at all (F);
-- whether a third arm is required (G);
-- whether stream resets are permitted (H);
-- the fixed-exposure checkpoint list (I).
-
-**No implementation may hard-code a value for any of these.** Each must be read from the frozen
-experiment manifest, so that a runtime argument cannot silently execute a different protocol —
-the discipline `stage_b_v2.run` already enforces for its registered schedule and budget.
-
----
-
-*This plan is a proposal for review. It builds nothing, runs nothing, and settles no open
-scientific decision.*
+**No implementation hard-codes a value that the protocol owns.** Every registered quantity is
+read from the frozen experiment manifest, so a runtime argument cannot silently execute a
+different protocol — the discipline `stage_b_v2.run` already enforces for its registered
+schedule and budget.

@@ -1,10 +1,15 @@
 # Authorization — v0.2 online random-walk bridge experiment, **design task** (tracked provenance record)
 
 **Recorded:** 2026-08-01. This document is the verbatim authorization under which
-[`V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md) and
+`docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md` and
 [`V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`](V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md)
 were written, and the 2026-08-01 note was appended to
 [`V0_2_SCOPE.md`](V0_2_SCOPE.md).
+
+**Path note (added at freeze).** The draft was later promoted by `git mv` to the registered
+protocol [`V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md) under
+[`CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_FREEZE_PROMPT.md`](CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_FREEZE_PROMPT.md).
+The draft path below is retained verbatim as it was written; it no longer exists on disk.
 
 It is a **provenance record**, not a design document. It authorizes **documentation only**:
 experimental design, repository inspection, and writing. It authorized **no** change to

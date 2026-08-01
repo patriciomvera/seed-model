@@ -1,0 +1,61 @@
+{
+ "content": {
+  "schema": "online_protocol_registry",
+  "schema_version": "online-protocol-registry-1.0",
+  "experiment_id": "online_random_walk_bridge_v1",
+  "protocol_version": "swm-orw-1.0",
+  "registered_status": "frozen",
+  "registered_date": "2026-08-01",
+  "promoted_from": {
+   "path": "docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md",
+   "commit": "21492e094cde1c732056828f91838a55477990b3",
+   "method": "git mv (history preserved)"
+  },
+  "documents": {
+   "protocol": {
+    "path": "docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md",
+    "sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21",
+    "bytes": 65134
+   },
+   "implementation_plan": {
+    "path": "docs/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md",
+    "sha256": "3abe8ee4ea20fb11046ac54c74af30563331993f4eb4d967fbf7d00af05901fb",
+    "bytes": 31902
+   },
+   "design_authorization": {
+    "path": "docs/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md",
+    "sha256": "887ba0d222dbcb9800562be6e6b7d68acbc243314442f4ad4214bfc9b6b49983",
+    "bytes": 36875
+   },
+   "freeze_authorization": {
+    "path": "docs/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_FREEZE_PROMPT.md",
+    "sha256": "3130492043cf6086154610bfd377f7a2a7fa12a78b060619a5f2c6ab1964a5ea",
+    "bytes": 33369
+   }
+  },
+  "self_hash_note": "This record hashes the protocol and its companion documents; it never hashes itself. manifest_sha256 covers `content` only, so there is no circular self-hash.",
+  "binding_note": "The runner re-verifies documents.protocol.sha256 against the on-disk protocol before any formal execution. A mismatch means the protocol changed after freeze.",
+  "decisions_resolved": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L"
+  ],
+  "n_decisions_resolved": 12,
+  "n_decisions_open": 0
+ },
+ "manifest_sha256": "d74446b81c773d3368be2ea43474633f30988ebb761cdf2a1bacd4a400028d0d",
+ "provenance": {
+  "source_commit": "21492e094cde1c732056828f91838a55477990b3",
+  "creation_timestamp": "2026-08-01",
+  "note": "provenance excluded from manifest_sha256 (content only)."
+ }
+}

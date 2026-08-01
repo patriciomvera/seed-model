@@ -11,9 +11,9 @@ controls are settled in advance; the numbers and the confirmatory hypothesis are
 
 **Date:** 2026-07-20
 
-**Last amended:** 2026-08-01 (project note: design has begun on the online random-walk bridge
-experiment — see the 2026-08-01 note below; the 2026-07-27 movement-refocus note and the
-2026-07-25 control-naming amendment precede it)
+**Last amended:** 2026-08-01 (project note: the online random-walk bridge protocol is
+registered and frozen — see the 2026-08-01 note below; the 2026-07-27 movement-refocus note and
+the 2026-07-25 control-naming amendment precede it)
 
 **Where this sits.** `PREREGISTRATION.md` (v0.1) is frozen and unchanged by this document.
 `V0_1_CLOSING.md` records what v0.1 taught. **This document holds the v0.2 boundary and
@@ -593,38 +593,48 @@ calculations are not retroactively altered.
 
 ---
 
-## 2026-08-01 — Project note: design has begun on the online random-walk bridge experiment
+## 2026-08-01 — Project note: the online random-walk bridge protocol is **registered**
 
-**Prospective, append-only, and not a freeze.** Design work has **begun** on the first
-experiment after `stage_b_first_look_v2`: a prospective comparison of a **v0.1-derived arm**
-and the **current v0.2 primary binocular arm** under a common **online-generated random-walk**
-movement regime, with matched exposure accounting wherever technically meaningful. It is the
-bridge between the completed replay-based work and later movement regimes.
+**Append-only.** The first experiment after `stage_b_first_look_v2` is a prospective comparison
+of a **v0.1-derived arm** and the **current v0.2 primary binocular arm** under a common
+**online-generated random-walk** movement regime. It is the bridge between the completed
+replay-based work and later movement regimes.
 
-Two **draft** documents now exist and are open for human review:
+The protocol is **frozen and registered** as of 2026-08-01:
 
-- [`V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md) —
-  the draft protocol;
+- [`V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`](V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md) — the registered
+  protocol, experiment id `online_random_walk_bridge_v1`, protocol version `swm-orw-1.0`
+  (promoted by `git mv` from the 2026-08-01 draft, so draft history is preserved);
 - [`V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`](V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md) —
-  the repository-grounded implementation and smoke-test plan.
+  the implementation and smoke-test plan;
+- `../v0_2/experiments/online_random_walk_bridge_v1/online_protocol_registry.json` — the
+  protocol integrity record (the protocol's SHA-256, held outside the protocol so there is no
+  circular self-hash).
 
-The authorization for this design task is preserved verbatim at
-[`CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md`](CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md).
+Authorizations preserved verbatim:
+[design](CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md) and
+[freeze + implementation](CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_FREEZE_PROMPT.md).
 
-**Status, stated plainly.** The protocol is **not frozen, not implemented, not tested, and not
-authorized for execution.** No smoke test and no experiment has been run under it. It changes
-no executable default, configuration, manifest, dataset, checkpoint, or completed result
-artifact. Eleven open items remain under its `Human decisions required before freeze` section
-— including the layout bank and split, the validation set size, the stopping-rule constants,
-and the adequacy thresholds that determine whether a cross-version competence coordinate exists
-at all.
+**All twelve human decisions (A–L) are resolved and binding** (protocol §18). Headline
+resolutions: a new common bank of **48 layouts — 32 train / 8 validation / 8 sealed
+confirmatory test**; **256 persistent training streams, exactly 8 per training layout**, batch
+256, one fresh sequential transition per stream per update, **no replay and no resets**,
+**1,000 updates**, 256,000 generated = distinct = presented transitions; a frozen bank of
+**3,200 validation transitions per arm** reused unchanged at every checkpoint; **five paired
+replicates** with stable namespaced seed derivation; **no early stopping of any kind**; and —
+importantly — **no common cross-version competence coordinate is authorized**, so claims such
+as "v0.2 learned faster than v0.1" are prohibited.
 
-**What the draft carries forward unchanged from this document:** the unbiased random-walk
+**Status, stated plainly.** The protocol is frozen. **No formal experiment has been run.** No
+Google Colab notebook has been used. No sealed confirmatory payload has been inspected. Formal
+execution requires a separate authorization.
+
+**What the protocol carries forward unchanged from this document:** the unbiased random-walk
 policy; the **static** world (no independently moving objects, no other agents, no
-environmental dynamics); the **1,000-step maximum default budget** recorded in the 2026-07-27
-note; the reserved monocular arm as future work that must not replace or delay this
-project-level comparison; and the discipline that any v0.1/v0.2 result is a **package-level**
-comparison isolating no single mechanism.
+environmental dynamics); the **1,000-step allocation** recorded in the 2026-07-27 note; the
+reserved monocular arm as future work that must not replace or delay this project-level
+comparison; and the discipline that any v0.1/v0.2 result is a **package-level** comparison
+isolating no single mechanism.
 
 **One design consequence worth recording here.** Matching is by **exogenous attempted motor
 commands, not realized trajectories**: the v0.1 point agent and the v0.2 disc (radius `0.5D`,
@@ -632,9 +642,14 @@ swept-disc collision with tangential sliding) will generally realize **different
 under identical commands, and that divergence is treated as an expected measured outcome of
 morphology, never as an error to be conditioned away.
 
+**Immediate phase.** Online **self-movement in a static world**. Independent world or object
+motion remains a **later** phase, still gated by the frozen `WORLD_DYNAMICS_MANIFEST`
+requirement above.
+
 ---
 
 *This document fixes scope and method in advance and leaves every empirical question to
 measurement. Success is defined only in the eventual `V0_2_PREREGISTRATION.md`; nothing here
-confirms anything. The moving world, faced through two eyes, is next — and we test it to see
-what happens.*
+confirms anything. The immediate phase is **online self-movement in a static world**, faced
+through two eyes; **independent world or object motion remains a later phase** — and we test
+each in turn to see what happens.*
