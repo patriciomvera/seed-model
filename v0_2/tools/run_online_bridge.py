@@ -1,19 +1,29 @@
-"""Canonical command for the online random-walk bridge — smoke by default, never formal.
+"""Canonical command for the online random-walk bridge.
 
     cd v0_2
     python tools/run_online_bridge.py verify                  # protocol integrity only
     python tools/run_online_bridge.py dry-run                 # manifests, no training
     python tools/run_online_bridge.py smoke                   # the engineering smoke test
     python tools/run_online_bridge.py capacity                # 256-stream feasibility check
-    python tools/run_online_bridge.py figures --in <dir>      # regenerate figures from a log
 
-``formal`` exists as a subcommand so the guard is testable, but it refuses unless BOTH the
-explicit confirmation token and the frozen protocol SHA-256 are supplied, and it is not
-invoked by any test, tool default, or documented workflow in this repository. Formal
-execution requires a separate authorization.
+    # one formal job: exactly one arm, exactly one replicate
+    python tools/run_online_bridge.py formal \
+        --arm v01_derived --replicate 0 --out-dir <new-dir> \
+        --confirm <token> --protocol-sha256 <frozen-sha>
 
-Nothing here opens a sealed confirmatory layout, touches Colab, or writes into a formal
-result index from a smoke run.
+    # the resumable ten-job campaign (two arms x five registered replicates)
+    python tools/run_online_bridge.py campaign \
+        --campaign-dir <stable-dir> \
+        --confirm <token> --protocol-sha256 <frozen-sha>
+
+``smoke`` remains the default mode. ``formal`` and ``campaign`` both require the explicit
+confirmation token AND the frozen protocol SHA-256, and both run ``guard_formal`` before any
+material effect. Neither exposes a flag that can change steps, batch size, streams, layouts,
+replay, validation, selection, geometry, loss, or the predictor: the only choices are which
+arm and which registered replicate.
+
+Nothing here opens a sealed confirmatory layout, and no smoke record ever enters a formal
+index.
 """
 
 from __future__ import annotations
@@ -252,15 +262,47 @@ def cmd_figures(args) -> int:
 
 
 def cmd_formal(args) -> int:
-    config = R.RunConfig(mode=cfg.MODE_FORMAL)
+    """One arm, one replicate, through the canonical formal path."""
+    from seed_world import online_formal as FML
+
     try:
-        R.guard_formal(config, confirm=args.confirm, protocol_sha256=args.protocol_sha256)
+        result = FML.run_formal_job(
+            arm_id=args.arm, replicate=args.replicate, out_dir=args.out_dir,
+            confirm=args.confirm, protocol_sha256=args.protocol_sha256,
+            source_commit=_commit(), timestamp=_utc_now(),
+            allow_batch_encoding=not args.no_batch_encoding)
+    except (R.FormalRunRefused, FML.FormalJobError) as exc:
+        print(f"REFUSED: {exc}")
+        return 2
+    m = result["marker"]
+    print(f"[formal] {m['arm']} replicate {m['replicate']} complete in "
+          f"{m['wall_clock_seconds']}s | selected_step={m['selected_step']} | "
+          f"boundary_censored={m['selection_boundary_censored']}")
+    print(f"[formal] {FML.RUN_COMPLETE_NAME} written -> {result['out_dir']}")
+    return 0
+
+
+def cmd_campaign(args) -> int:
+    """Drive every pending formal job; skip complete ones; stop at the first failure."""
+    from seed_world import online_campaign as CAMP
+
+    try:
+        status = CAMP.run_campaign(
+            args.campaign_dir, confirm=args.confirm,
+            protocol_sha256=args.protocol_sha256, runner_commit=_commit(),
+            lease_seconds=args.lease_seconds, takeover_stale=not args.no_takeover_stale)
     except R.FormalRunRefused as exc:
         print(f"REFUSED: {exc}")
         return 2
-    print("REFUSED: formal execution requires a separate authorization; this tool does not "
-          "start one.")
-    return 2
+    except CAMP.CampaignLocked as exc:
+        print(f"REFUSED: {exc}")
+        return 3
+    except CAMP.CampaignError as exc:
+        print(f"CAMPAIGN STOPPED: {exc}")
+        return 4
+    print()
+    print(CAMP.summary_table(status))
+    return 0 if status["campaign_complete"] else 5
 
 
 def _shape(args) -> dict:
@@ -297,13 +339,29 @@ def main(argv=None) -> int:
     cap.add_argument("--arm", choices=list(cfg.ARMS), default=None)
     cap.add_argument("--encode-chunk", type=int, default=64)
     sub.add_parser("figures", help="regenerate figures from a completed run directory")
-    f = sub.add_parser("formal", help="REFUSED without a separate authorization")
+
+    f = sub.add_parser("formal", help="one formal job: one arm, one registered replicate")
+    f.add_argument("--arm", choices=list(cfg.ARMS), required=True)
+    f.add_argument("--replicate", type=int, choices=list(cfg.REPLICATES), required=True)
+    f.add_argument("--out-dir", required=True,
+                   help="a NEW, empty directory; attempts are never overwritten or reused")
     f.add_argument("--confirm", default=None)
     f.add_argument("--protocol-sha256", default=None)
+    f.add_argument("--no-batch-encoding", action="store_true")
+
+    c = sub.add_parser("campaign", help="the resumable ten-job formal campaign")
+    c.add_argument("--campaign-dir", required=True,
+                   help="stable directory keyed by protocol version, hash and runner commit")
+    c.add_argument("--confirm", default=None)
+    c.add_argument("--protocol-sha256", default=None)
+    from seed_world import online_campaign as _CAMP
+    c.add_argument("--lease-seconds", type=int, default=_CAMP.DEFAULT_LEASE_SECONDS)
+    c.add_argument("--no-takeover-stale", action="store_true")
 
     args = ap.parse_args(argv)
     handlers = {"verify": cmd_verify, "dry-run": cmd_dry_run, "smoke": cmd_smoke,
-                "capacity": cmd_capacity, "figures": cmd_figures, "formal": cmd_formal}
+                "capacity": cmd_capacity, "figures": cmd_figures, "formal": cmd_formal,
+                "campaign": cmd_campaign}
     return handlers[args.command](args)
 
 

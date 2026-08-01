@@ -230,8 +230,8 @@ def guard_formal(config: RunConfig, *, confirm: Optional[str],
         return {"formal": False, "mode": config.mode}
     if confirm != cfg.FORMAL_CONFIRMATION_TOKEN:
         raise FormalRunRefused(
-            "formal execution requires the explicit confirmation token; this task and the "
-            "ordinary test/tool paths never supply it")
+            "formal execution requires the explicit confirmation token; no default, test, or "
+            "ordinary tool path supplies it — it must be passed deliberately")
     check = verify_protocol(registry_path=registry_path)
     if not protocol_sha256:
         raise FormalRunRefused("formal execution requires the frozen protocol SHA-256")

@@ -218,12 +218,21 @@ def build_selection_record(*, arm: A.OnlineArm, replicate: int, mode: str,
 
 
 def assert_formal_index_clean(index: Dict[str, Any]) -> None:
-    """Refuse a formal result index that contains any smoke record."""
+    """Refuse a formal result index that contains any smoke record.
+
+    A run entry emitted by :func:`build_selection_record` nests its fields under ``content``;
+    a bare mapping is also accepted so a hand-built index can be checked. Both shapes are
+    read, because reading only the outer level would silently pass every real record.
+    """
     for entry in index.get("runs", []):
-        if entry.get("kind") == cfg.SMOKE_RECORD_KIND or entry.get("mode") != cfg.MODE_FORMAL:
+        fields = entry.get("content", entry) if isinstance(entry, dict) else {}
+        kind = fields.get("kind")
+        mode = fields.get("mode", index.get("mode"))
+        if kind == cfg.SMOKE_RECORD_KIND or kind != "formal" or mode != cfg.MODE_FORMAL:
             raise RuntimeError(
-                f"smoke or non-formal record {entry.get('arm')}/{entry.get('replicate')} "
-                "found in a formal result index; smoke results are never aggregated")
+                f"smoke or non-formal record {fields.get('arm')}/{fields.get('replicate')} "
+                f"(kind={kind!r}, mode={mode!r}) found in a formal result index; "
+                "smoke results are never aggregated")
 
 
 # ---------------------------------------------------------------------------
