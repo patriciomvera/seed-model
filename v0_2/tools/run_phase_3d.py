@@ -196,6 +196,111 @@ def cmd_validate(args) -> int:
     return 0 if report["ok"] else 1
 
 
+def cmd_factorial(args) -> int:
+    """One bounded exploratory factorial run with the five imported formal checkpoints.
+
+    Explicitly EXPLORATORY: the world parameters are reversible candidates, recorded and
+    hashed but not frozen and not approved. It is discovery, it confirms nothing, and it never
+    opens the sealed confirmatory split.
+    """
+    import time
+    from seed_world import phase3d_experiment as EXP
+    from seed_world import phase3d_import as IMP
+    from seed_world.online_records import write_json as wj
+
+    config = EXP.ExploratoryConfig(
+        streams_per_layout=args.streams_per_layout,
+        transitions_per_stream=args.transitions_per_stream,
+        n_discovery_layouts=args.n_discovery_layouts,
+        n_calibration_layouts=args.n_calibration_layouts)
+    out_dir = args.out_dir or os.path.join(R.DEFAULT_CAMPAIGN_DIR, "exploratory_factorial_v1")
+
+    imported = IMP.import_formal_checkpoints(source_commit=R.git_commit(),
+                                             timestamp=R.utc_now())
+    manifest = imported["manifest"]
+    predictors = CK.load_manifest_ordered(manifest, IMP.LOCAL_ARTIFACT_DIR)
+    print(f"[factorial] {len(predictors)} formal checkpoints verified and frozen:")
+    for p in predictors:
+        i = p.identity()
+        print(f"           block {i['block_id']}  formal replicate {i['formal_replicate']}  "
+              f"update {i['selected_update']}  right_censored={i['right_censored']}  "
+              f"{i['checkpoint_sha256'][:16]}")
+
+    encoder = _encoder(args.encoder)
+    bank = PL.build_bank()
+    t0 = time.time()
+
+    def progress(split, lid, k, cursor):
+        print(f"[factorial] {split:11} {lid} stream {k}  {cursor} pairs  "
+              f"{time.time() - t0:6.0f}s", flush=True)
+
+    splits = {}
+    for split, n in ((cfg.SPLIT_CALIBRATION, config.n_calibration_layouts),
+                     (cfg.SPLIT_DISCOVERY, config.n_discovery_layouts)):
+        splits[split] = EXP.build_split_data(bank, split, config, encoder, n_layouts=n,
+                                             progress=progress)
+
+    results = {}
+    for split, data in splits.items():
+        cells = EXP.run_factorial(data, predictors)
+        results[split] = {"cells": cells, "summary": EXP.summarize(cells, data)}
+
+    disc = results[cfg.SPLIT_DISCOVERY]["summary"]
+    print(f"\n[factorial] DISCOVERY overall cells: "
+          + "  ".join(f"{k}={disc['cells'][k]:.6f}" for k in cfg.CELLS))
+    print(f"[factorial] DISCOVERY contrasts:      "
+          + "  ".join(f"{k}={disc['contrasts'][k]:+.6f}" for k in cfg.CONTRASTS))
+    print(f"[factorial] delta_world relative to E_SC: "
+          f"{disc['delta_world_relative_to_E_SC']:+.4%}")
+    c = disc["consistency"]
+    print(f"[factorial] consistency: overall>0={c['delta_world_positive_overall']}  "
+          f"layouts {c['layouts_positive']}/{c['layouts_total']}  "
+          f"checkpoints {c['checkpoints_positive']}/{c['checkpoints_total']}  "
+          f"survives co-location exclusion={c['survives_co_location_exclusion']}")
+    print(f"[factorial] co-located {disc['n_co_located']}/{disc['n_matched_pairs']}  "
+          f"visible change {disc['n_visible_change']}/{disc['n_matched_pairs']}")
+
+    payload = {
+        "schema": "phase3d_exploratory_factorial_result",
+        "experiment_id": cfg.EXPERIMENT_ID,
+        "protocol_status": cfg.PROTOCOL_STATUS,
+        "phase": "discovery (NOT confirmation)",
+        "configuration": config.record(),
+        "checkpoint_manifest_sha256": manifest["manifest_sha256"],
+        "checkpoints": [p.identity() for p in predictors],
+        "right_censoring": cfg.bridge_right_censoring(),
+        "splits": {s: results[s]["summary"] for s in results},
+        "qualifies_for_threshold_step": EXP.qualifies(disc),
+        "wall_clock_seconds": round(time.time() - t0, 1),
+    }
+
+    if EXP.qualifies(disc):
+        payload["threshold_evaluation"] = EXP.threshold_evaluation(
+            results[cfg.SPLIT_CALIBRATION]["cells"], results[cfg.SPLIT_DISCOVERY]["cells"],
+            splits[cfg.SPLIT_DISCOVERY], config)
+        o = payload["threshold_evaluation"]["overall"]
+        print(f"\n[factorial] fixed threshold (calibration {config.static_percentile}th pct), "
+              f"applied once to held-out discovery layouts:")
+        print(f"           static false-positive rate {o['static_false_positive_rate']:.4f}  "
+              f"moving detection {o['moving_detection_rate']:.4f}  "
+              f"AUROC {o['auroc_static_vs_moving']:.4f}")
+    else:
+        payload["threshold_evaluation"] = None
+        print("\n[factorial] consistency criteria NOT met -> no detector is built, no "
+              "parameter is tuned, and no further experiment is launched.")
+
+    wj(os.path.join(out_dir, "exploratory_factorial_result.json"), payload)
+    wj(os.path.join(out_dir, "f_self_checkpoint_manifest.json"), manifest)
+    for split, data in splits.items():
+        wj(os.path.join(out_dir, f"raw_cells_{split}.json"),
+           {"split": split, "units": [c.as_record() for c in results[split]["cells"]]})
+        wj(os.path.join(out_dir, f"sidecar_{split}.json"),
+           {"split": split, "note": "god's-eye only; never a predictor input",
+            "rows": data.annotations})
+    print(f"\n[factorial] written -> {out_dir}")
+    return 0
+
+
 def cmd_discovery(args) -> int:
     """The discovery entry point. It refuses, and it says exactly why."""
     config = R.RunConfig(mode=cfg.MODE_DISCOVERY, split=args.split)
@@ -270,6 +375,15 @@ def main(argv=None) -> int:
                     help="validate a campaign reconstructed from its export packages")
     va.add_argument("--dest", default=None)
 
+    fa = sub.add_parser("factorial",
+                        help="one bounded EXPLORATORY factorial with the formal checkpoints")
+    fa.add_argument("--out-dir", default=None)
+    fa.add_argument("--encoder", choices=["real", "fixture"], default="real")
+    fa.add_argument("--streams-per-layout", type=int, default=4)
+    fa.add_argument("--transitions-per-stream", type=int, default=64)
+    fa.add_argument("--n-discovery-layouts", type=int, default=4)
+    fa.add_argument("--n-calibration-layouts", type=int, default=4)
+
     dc = sub.add_parser("discovery", help="the real discovery run (refuses in this state)")
     dc.add_argument("--split", default=cfg.SPLIT_DISCOVERY)
     dc.add_argument("--out-dir", default=None)
@@ -280,7 +394,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     handlers = {"verify": cmd_verify, "coverage-audit": cmd_coverage_audit,
                 "dry-run": cmd_dry_run, "smoke": cmd_smoke, "package": cmd_package,
-                "validate": cmd_validate, "discovery": cmd_discovery}
+                "validate": cmd_validate, "factorial": cmd_factorial,
+                "discovery": cmd_discovery}
     if args.command == "validate" and not (args.campaign_dir or args.export_dir):
         ap.error("validate needs --campaign-dir or --export-dir")
     return handlers[args.command](args)

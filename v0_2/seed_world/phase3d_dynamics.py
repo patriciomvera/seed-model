@@ -289,13 +289,30 @@ class ConstantVelocityReflecting(AutonomousDynamics):
     law_id = LAW_CONSTANT_VELOCITY_REFLECTING
     n_objects = 1
 
+    #: Vertices used to approximate a circle for raycasting. The eyes cast against polygon
+    #: edges, so an "opaque circle" is necessarily a polygon; 32 vertices keeps the maximum
+    #: radial error below 0.13% of the radius, which is far under one ray's angular footprint.
+    CIRCLE_VERTICES: int = 32
+
+    SHAPE_SQUARE: str = "square"
+    SHAPE_CIRCLE: str = "opaque_circle"
+
     def __init__(self, *, side: float | None = None, speed_min: float | None = None,
                  speed_max: float | None = None, arena_inset: float | None = None,
-                 orientation_rad: float = 0.0, object_id: str = "auto_obj_0"):
+                 orientation_rad: float = 0.0, object_id: str = "auto_obj_0",
+                 shape: str | None = None, radius: float | None = None):
         geom = cfg.candidate(cfg.DECISION_OBJECT_GEOMETRY)
         vel = cfg.candidate(cfg.DECISION_VELOCITY)
         bounds = cfg.CANDIDATE_DECISIONS[cfg.DECISION_VELOCITY]["bounds"]
 
+        self.shape = str(shape or geom.get("shape", self.SHAPE_SQUARE))
+        if self.shape not in (self.SHAPE_SQUARE, self.SHAPE_CIRCLE):
+            raise DynamicsError(
+                f"unknown object shape {self.shape!r}; expected "
+                f"{(self.SHAPE_SQUARE, self.SHAPE_CIRCLE)}")
+        self.radius = float(radius) if radius is not None else None
+        if self.shape == self.SHAPE_CIRCLE and self.radius is None:
+            raise DynamicsError("an opaque_circle object needs an explicit radius")
         self.side = float(geom["side"] if side is None else side)
         self.speed_min = float(vel["speed_min"] if speed_min is None else speed_min)
         self.speed_max = float(vel["speed_max"] if speed_max is None else speed_max)
@@ -318,14 +335,19 @@ class ConstantVelocityReflecting(AutonomousDynamics):
 
     # -- arena --------------------------------------------------------------------
 
+    @property
+    def half_extent(self) -> float:
+        """The object's maximum reach from its centre — half-side, or the circle's radius."""
+        return self.radius if self.shape == self.SHAPE_CIRCLE else self.side / 2.0
+
     def arena(self, world: World) -> Tuple[float, float, float, float]:
         """``(lo_x, lo_y, hi_x, hi_y)`` of the object arena for ``world``.
 
-        The half-side is included so the whole square stays inside the inset rectangle,
-        which keeps the object from poking through an outer wall and producing a percept the
-        geometry never intended.
+        The half-extent is included so the whole object stays inside the inset rectangle,
+        which keeps it from poking through an outer wall and producing a percept the geometry
+        never intended.
         """
-        h = self.side / 2.0
+        h = self.half_extent
         lo_x = self.arena_inset + h
         lo_y = self.arena_inset + h
         hi_x = world.width - self.arena_inset - h
@@ -400,11 +422,18 @@ class ConstantVelocityReflecting(AutonomousDynamics):
                            n_boundary_events=state.n_boundary_events + events)
 
     def polygon(self, state: ObjectState) -> Polygon:
-        """The opaque square this object presents to raycasting.
+        """The opaque shape this object presents to raycasting.
 
         ``kind`` is a debug-only label (``geometry.Polygon``); it is never perceived — the
         eyes return distance only.
         """
+        if self.shape == self.SHAPE_CIRCLE:
+            n = self.CIRCLE_VERTICES
+            verts = tuple(
+                (state.x + self.radius * math.cos(self.orientation_rad + 2.0 * math.pi * i / n),
+                 state.y + self.radius * math.sin(self.orientation_rad + 2.0 * math.pi * i / n))
+                for i in range(n))
+            return Polygon(vertices=verts, kind="autonomous_object")
         return square((state.x, state.y), self.side, angle=self.orientation_rad,
                       kind="autonomous_object")
 
@@ -423,7 +452,15 @@ class ConstantVelocityReflecting(AutonomousDynamics):
                       "direction": "radians"},
             "parameter_bounds": dict(vel["bounds"]),
             "object_geometry": {
-                "shape": "square", "side": round_field(self.side),
+                "shape": self.shape,
+                "side": round_field(self.side),
+                "radius": round_field(self.radius) if self.radius is not None else None,
+                "half_extent": round_field(self.half_extent),
+                "circle_vertices": (self.CIRCLE_VERTICES
+                                    if self.shape == self.SHAPE_CIRCLE else None),
+                "circle_note": ("the eyes cast against polygon edges, so an opaque circle is "
+                                "necessarily a polygon approximation; the radial error is "
+                                "below 0.13% of the radius at 32 vertices"),
                 "orientation_rad": round_field(self.orientation_rad), "rotates": False,
                 "object_id": self.object_id,
             },
@@ -509,6 +546,8 @@ def reconstruct_trajectory(manifest: Dict[str, Any], world: World,
     if law == LAW_CONSTANT_VELOCITY_REFLECTING:
         dyn: AutonomousDynamics = ConstantVelocityReflecting(
             side=float(geom["side"]),
+            shape=geom.get("shape"),
+            radius=(float(geom["radius"]) if geom.get("radius") is not None else None),
             speed_min=float(content["velocity_distribution"]["speed_min"]),
             speed_max=float(content["velocity_distribution"]["speed_max"]),
             arena_inset=float(content["boundary_response"]["arena_inset"]),
