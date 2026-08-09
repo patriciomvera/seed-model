@@ -20,12 +20,18 @@ invent.
 statistic would be caught as readily as a change to a weight. Nothing in Phase 3-D constructs
 an optimizer over these parameters, and nothing fine-tunes on autonomous motion.
 
-**The missing-artifact case is a blocker, not a workaround.** The formal campaign's
-checkpoint files are not present in this repository. :func:`expected_formal_entries` therefore
-returns entries whose ``checkpoint_sha256`` is ``None`` and whose availability is
-``UNAVAILABLE_IN_THIS_REPOSITORY``, and :func:`assert_provenance_complete` refuses them. No
-unverified weights are substituted, and the production hash requirements are left intact; the
-loading contract is exercised against **signed fixtures** instead.
+**The missing-artifact case is a blocker, not a workaround.** :func:`expected_formal_entries`
+returns the five checkpoints the campaign selected with their identities preserved and their
+hashes empty, and :func:`assert_provenance_complete` refuses them. Nothing loads on faith. When
+the real artifacts *are* supplied out of band, they are registered through
+``phase3d_import.py``, which recomputes both hashes and cross-checks them against the
+campaign's own selection records.
+
+**Two hashes, never conflated** (:data:`HASH_SEMANTICS`). ``file_sha256`` certifies the
+serialized bytes arrived intact; ``checkpoint_sha256`` certifies the *weights* and is the value
+the online bridge's selection records carry. A re-serialized checkpoint changes the first and
+keeps the second — which is precisely the case where only one of them answers the question that
+matters.
 """
 
 from __future__ import annotations
@@ -52,10 +58,32 @@ AVAILABILITY_FIXTURE: str = "SIGNED_TEST_FIXTURE"
 
 #: Provenance fields every entry must carry before a real discovery run may start.
 REQUIRED_PROVENANCE_FIELDS: Tuple[str, ...] = (
-    "checkpoint_sha256", "encoder_param_sha256", "morphology_manifest_sha256",
-    "perception_pipeline_manifest_sha256", "training_manifest_sha256",
-    "selection_record_sha256",
+    "file_sha256", "checkpoint_sha256", "encoder_param_sha256",
+    "morphology_manifest_sha256", "perception_pipeline_manifest_sha256",
+    "training_manifest_sha256", "selection_record_sha256",
 )
+
+#: **Two hashes, and they are not interchangeable.**
+#:
+#: ``file_sha256``
+#:     SHA-256 of the serialized ``.pt`` bytes. It certifies the artifact was transported
+#:     intact, and it changes with the torch serialization format, the zip container, and any
+#:     re-save — so it is a *custody* check, not an identity.
+#: ``checkpoint_sha256``
+#:     SHA-256 over the model state itself (``stage_b_model.state_dict_sha256``: parameter
+#:     names in sorted order, then their raw bytes). This is the **identity** the online
+#:     bridge's own selection records carry, and it is what travels into every Phase 3-D cell,
+#:     contrast, CSV row and figure.
+#:
+#: The two are never equal, and conflating them is a real failure mode: a re-serialized
+#: checkpoint has a different ``file_sha256`` and the *same* ``checkpoint_sha256``, which is
+#: exactly the case where only one of the two answers "are these the same weights?".
+HASH_SEMANTICS: Dict[str, str] = {
+    "file_sha256": "SHA-256 of the serialized .pt bytes (transport custody)",
+    "checkpoint_sha256": ("SHA-256 over the model state via stage_b_model.state_dict_sha256 "
+                          "(weight identity; the value the campaign's selection records use)"),
+    "expected_to_be_equal": "false",
+}
 
 
 class CheckpointError(RuntimeError):
@@ -95,8 +123,11 @@ class CheckpointEntry:
     formal_replicate: int
     selected_update: int
     relative_path: str
+    #: Weight identity — see :data:`HASH_SEMANTICS`. This is the value the campaign's own
+    #: selection records call ``checkpoint_sha256``, and the one that travels downstream.
     checkpoint_sha256: Optional[str] = None
-    state_dict_sha256: Optional[str] = None
+    #: Transport custody — the serialized ``.pt`` bytes. Never equal to the above.
+    file_sha256: Optional[str] = None
     availability: str = AVAILABILITY_MISSING
     arm: str = cfg.ARM
     latent_dim: int = sbcfg.BINOCULAR_LATENT_DIM
@@ -138,7 +169,8 @@ class CheckpointEntry:
         return {
             **self.identity(),
             "relative_path": self.relative_path,
-            "state_dict_sha256": self.state_dict_sha256,
+            "file_sha256": self.file_sha256,
+            "hash_semantics": HASH_SEMANTICS,
             "availability": self.availability,
             "arm": self.arm,
             "latent_dim": int(self.latent_dim),
@@ -269,7 +301,7 @@ def entries_from_manifest(manifest: Dict[str, Any]) -> List[CheckpointEntry]:
             selected_update=int(rec["selected_update"]),
             relative_path=rec["relative_path"],
             checkpoint_sha256=rec.get("checkpoint_sha256"),
-            state_dict_sha256=rec.get("state_dict_sha256"),
+            file_sha256=rec.get("file_sha256"),
             availability=rec.get("availability", AVAILABILITY_MISSING),
             arm=rec.get("arm", cfg.ARM),
             latent_dim=int(rec.get("latent_dim", sbcfg.BINOCULAR_LATENT_DIM)),
@@ -410,16 +442,13 @@ def load_checkpoint(entry: CheckpointEntry, root: str, *,
             f"{entry.block_id}: checkpoint file not found at {entry.relative_path}; a real "
             "discovery run is blocked until the formal artifact is supplied")
 
+    # 1. Transport custody: did the bytes arrive intact?
     digest = file_sha256(path)
-    if verify_hash:
-        if not entry.checkpoint_sha256:
-            raise CheckpointError(
-                f"{entry.block_id}: no expected checkpoint_sha256 recorded; loading "
-                "unverified weights is forbidden")
-        if digest != entry.checkpoint_sha256:
-            raise CheckpointError(
-                f"{entry.block_id}: checkpoint hash mismatch at {entry.relative_path}: "
-                f"file {digest} != manifest {entry.checkpoint_sha256}")
+    if verify_hash and entry.file_sha256 and digest != entry.file_sha256:
+        raise CheckpointError(
+            f"{entry.block_id}: file_sha256 mismatch at {entry.relative_path}: "
+            f"file {digest} != manifest {entry.file_sha256}. The serialized artifact was "
+            "truncated, re-saved, or substituted.")
 
     state = torch.load(path, map_location="cpu", weights_only=True)
     module = M.BinocularResidualActionForwardModel(latent_dim=int(entry.latent_dim))
@@ -429,11 +458,19 @@ def load_checkpoint(entry: CheckpointEntry, root: str, *,
         p.requires_grad_(False)
         p.grad = None
 
+    # 2. Weight identity: are these the weights the campaign selected? This is the check that
+    #    cannot be skipped, because it is the one that answers the scientific question.
     state_sha = M.state_dict_sha256(module.state_dict())
-    if entry.state_dict_sha256 and state_sha != entry.state_dict_sha256:
-        raise CheckpointError(
-            f"{entry.block_id}: state-dict hash mismatch: {state_sha} != "
-            f"{entry.state_dict_sha256}")
+    if verify_hash:
+        if not entry.checkpoint_sha256:
+            raise CheckpointError(
+                f"{entry.block_id}: no expected checkpoint_sha256 recorded; loading "
+                "unverified weights is forbidden")
+        if state_sha != entry.checkpoint_sha256:
+            raise CheckpointError(
+                f"{entry.block_id}: checkpoint_sha256 mismatch at {entry.relative_path}: "
+                f"model state {state_sha} != manifest {entry.checkpoint_sha256}. These are "
+                "not the weights the campaign selected.")
 
     predictor = FrozenPredictor(entry=entry, module=module, fingerprint_at_load="")
     object.__setattr__(predictor, "fingerprint_at_load", predictor.fingerprint())
@@ -484,8 +521,8 @@ def write_fixture_checkpoint(path: str, *, seed: int, latent_dim: int =
     module = M.build_model(int(seed), latent_dim=int(latent_dim))
     state = {k: v.detach().clone() for k, v in module.state_dict().items()}
     torch.save(state, path)
-    return {"path": path, "checkpoint_sha256": file_sha256(path),
-            "state_dict_sha256": M.state_dict_sha256(state),
+    return {"path": path, "file_sha256": file_sha256(path),
+            "checkpoint_sha256": M.state_dict_sha256(state),
             "latent_dim": int(latent_dim), "seed": int(seed)}
 
 

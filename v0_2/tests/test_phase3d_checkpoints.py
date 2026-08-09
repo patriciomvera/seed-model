@@ -45,7 +45,7 @@ def _signed_entries(root, n=N_BLOCKS, **overrides):
             block_index=i, formal_replicate=int(cfg.BRIDGE_REPLICATES[i]),
             selected_update=int(updates[i]), relative_path=rel,
             checkpoint_sha256=signed["checkpoint_sha256"],
-            state_dict_sha256=signed["state_dict_sha256"],
+            file_sha256=signed["file_sha256"],
             availability=CK.AVAILABILITY_FIXTURE,
             encoder_param_sha256=EG.COMMITTED_ENCODER_PARAM_SHA256,
             morphology_manifest_sha256=morph,
@@ -100,32 +100,67 @@ def test_morphology_manifest_hash_is_verified_and_tampering_is_detected(tmp_path
         CK.assert_provenance_complete(entries, allow_fixtures=True)
 
 
-def test_checkpoint_hash_mismatch_refuses_the_load(tmp_path):
-    """Protects checkpoint hash verification: drifted weights must never load."""
-    entries = _signed_entries(str(tmp_path), n=1)
-    good = CK.load_checkpoint(entries[0], str(tmp_path))
-    assert good.entry.checkpoint_sha256 == CK.file_sha256(
-        os.path.join(str(tmp_path), entries[0].relative_path))
+def test_the_two_hashes_are_distinct_and_mean_different_things(tmp_path):
+    """Protects the distinction the campaign's own records rely on.
 
-    path = tmp_path / entries[0].relative_path
-    path.write_bytes(path.read_bytes() + b"\x00")
-    with pytest.raises(CK.CheckpointError, match="hash mismatch"):
-        CK.load_checkpoint(entries[0], str(tmp_path))
+    ``file_sha256`` hashes the serialized ``.pt`` bytes (transport custody);
+    ``checkpoint_sha256`` hashes the model state (weight identity, and the value the online
+    bridge's selection records carry). They are never equal, and only the second answers
+    "are these the same weights?".
+    """
+    (entry,) = _signed_entries(str(tmp_path), n=1)
+    path = os.path.join(str(tmp_path), entry.relative_path)
+    assert entry.file_sha256 == CK.file_sha256(path)
+    assert entry.checkpoint_sha256 == M.state_dict_sha256(
+        torch.load(path, map_location="cpu", weights_only=True))
+    assert entry.file_sha256 != entry.checkpoint_sha256
+    assert CK.HASH_SEMANTICS["expected_to_be_equal"] == "false"
+    assert entry.identity()["checkpoint_sha256"] == entry.checkpoint_sha256
 
 
-def test_loading_without_a_recorded_hash_is_forbidden(tmp_path):
+def test_identity_survives_re_serialization_on_this_stack(tmp_path):
+    """Records what re-serializing actually does here, rather than what one might assume.
+
+    On this torch build, saving an identical state produces byte-identical output, so a plain
+    re-save changes *neither* hash. The point stands anyway and is what this pins: the identity
+    hash is computed from the loaded weights, so it is invariant to how they were serialized —
+    which is why it, not the custody hash, is the check that answers the scientific question.
+    """
+    (entry,) = _signed_entries(str(tmp_path), n=1)
+    path = os.path.join(str(tmp_path), entry.relative_path)
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    torch.save(state, path)
+
+    assert M.state_dict_sha256(
+        torch.load(path, map_location="cpu", weights_only=True)) == entry.checkpoint_sha256
+    assert CK.load_checkpoint(entry, str(tmp_path)).entry.checkpoint_sha256 == \
+        entry.checkpoint_sha256
+
+
+def test_wrong_weights_are_refused_even_when_the_file_hash_is_consistent(tmp_path):
+    """Protects the identity layer: the bytes arriving intact is not the scientific check."""
+    (entry,) = _signed_entries(str(tmp_path), n=1)
+    other = CK.write_fixture_checkpoint(os.path.join(str(tmp_path), "other.pt"), seed=999)
+    swapped = CK.CheckpointEntry(**{**entry.__dict__, "relative_path": "other.pt",
+                                    "file_sha256": other["file_sha256"]})
+    with pytest.raises(CK.CheckpointError, match="checkpoint_sha256 mismatch"):
+        CK.load_checkpoint(swapped, str(tmp_path))
+
+
+def test_loading_without_a_recorded_identity_hash_is_forbidden(tmp_path):
     """Protects against unverified weights entering by omission rather than by decision."""
     (entry,) = _signed_entries(str(tmp_path), n=1, checkpoint_sha256=None)
     with pytest.raises(CK.CheckpointError, match="unverified"):
         CK.load_checkpoint(entry, str(tmp_path))
 
 
-def test_state_dict_hash_mismatch_is_detected_even_when_the_file_hash_matches(tmp_path):
-    """Protects the second layer: the loaded weights, not merely the bytes on disk."""
+def test_a_truncated_checkpoint_is_refused_by_the_custody_hash(tmp_path):
+    """Protects against a truncated or corrupt transfer being loaded."""
     (entry,) = _signed_entries(str(tmp_path), n=1)
-    wrong = CK.CheckpointEntry(**{**entry.__dict__, "state_dict_sha256": "0" * 64})
-    with pytest.raises(CK.CheckpointError, match="state-dict hash mismatch"):
-        CK.load_checkpoint(wrong, str(tmp_path))
+    path = tmp_path / entry.relative_path
+    path.write_bytes(path.read_bytes()[:-4096])
+    with pytest.raises(CK.CheckpointError, match="file_sha256 mismatch"):
+        CK.load_checkpoint(entry, str(tmp_path))
 
 
 def test_a_missing_checkpoint_file_is_a_blocker_not_a_skip(tmp_path):

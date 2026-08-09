@@ -30,3 +30,8 @@ v0_2/experiments/online_random_walk_bridge_v1/_smoke*/capacity_v01/
 v0_2/experiments/phase_3d_discovery_v1/_smoke/
 v0_2/experiments/phase_3d_discovery_v1/_dry_run/
 v0_2/experiments/phase_3d_discovery_v1/_coverage_audit/
+
+# Phase 3-D: imported formal campaign artifacts. The five f_self checkpoints are ~4.3 MB
+# each and are reproducible from the campaign export archives via
+# `seed_world/phase3d_import.py`; the manifest that records both of their hashes IS tracked.
+v0_2/experiments/phase_3d_discovery_v1/_local_artifacts/

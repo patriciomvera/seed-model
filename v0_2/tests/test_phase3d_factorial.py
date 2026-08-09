@@ -50,7 +50,7 @@ def unit(tmp_path_factory):
             block_index=i, formal_replicate=int(cfg.BRIDGE_REPLICATES[i]),
             selected_update=int(cfg.BRIDGE_SELECTED_UPDATES[cfg.ARM][i]),
             relative_path=rel, checkpoint_sha256=signed["checkpoint_sha256"],
-            state_dict_sha256=signed["state_dict_sha256"],
+            file_sha256=signed["file_sha256"],
             availability=CK.AVAILABILITY_FIXTURE, encoder_param_sha256="e",
             morphology_manifest_sha256="m", perception_pipeline_manifest_sha256="p",
             training_manifest_sha256="t", selection_record_sha256="s"))
