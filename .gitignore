@@ -21,3 +21,12 @@ node_modules/
 v0_2/experiments/online_random_walk_bridge_v1/_smoke/checkpoints/
 v0_2/experiments/online_random_walk_bridge_v1/_smoke/diagnostics/
 v0_2/experiments/online_random_walk_bridge_v1/_smoke*/capacity_v01/
+
+# Phase 3-D: local, NON-SCIENTIFIC engineering output written by the default
+# `tools/run_phase_3d.py` out-dirs. The signed fixture checkpoints and the export ZIPs are
+# large, regenerable, and hashed in the campaign index; they are byproducts of an engineering
+# smoke, never a scientific artifact. A real campaign directory is chosen explicitly with
+# --out-dir / --campaign-dir and is not covered by these rules.
+v0_2/experiments/phase_3d_discovery_v1/_smoke/
+v0_2/experiments/phase_3d_discovery_v1/_dry_run/
+v0_2/experiments/phase_3d_discovery_v1/_coverage_audit/
