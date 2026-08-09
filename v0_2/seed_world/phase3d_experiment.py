@@ -157,6 +157,43 @@ def _separation(pose: Tuple[float, float, float], obj: Dict[str, Any]) -> float:
     return math.hypot(pose[0] - float(obj["x"]), pose[1] - float(obj["y"]))
 
 
+class _VisibilityProbe:
+    """Per-branch object visibility by raycasting. God's-eye only; never a model input.
+
+    ``visible_change`` says the two branches *differed*; it cannot say which branch had the
+    object in view. That distinction is what separates a genuine result from a selection
+    asymmetry: the static branch pins the object at one place for a whole stream while the
+    moving branch spreads it along a trajectory, so a subset selected on "the branches differ"
+    can be systematically enriched for one branch having the object and the other not.
+
+    A ray is "on the object" when it returns a shorter range against the perception world than
+    against the object-free collision world. The object-free cast depends on neither branch nor
+    step, so it is computed once per pose and reused — which keeps this cheap relative to
+    encoding (raycasting is pure NumPy; the encoder is the expensive stage).
+    """
+
+    def __init__(self, worlds: PW.BranchWorlds, morphology=PRIMARY_MORPHOLOGY):
+        self.worlds = worlds
+        self.morphology = morphology
+        self._bare: Dict[Tuple[float, float, float], np.ndarray] = {}
+
+    def _cast(self, world, pose: Tuple[float, float, float]) -> np.ndarray:
+        from seed_world.binocular import sample_binocular
+        from seed_world.pose import BodyPose
+        p = sample_binocular(world, BodyPose(x=pose[0], y=pose[1], heading=pose[2]),
+                             self.morphology)
+        return np.concatenate([np.asarray(p.left.distances, dtype=float),
+                               np.asarray(p.right.distances, dtype=float)])
+
+    def n_rays_on_object(self, branch: str, step: int,
+                         pose: Tuple[float, float, float]) -> int:
+        key = (pose[0], pose[1], pose[2])
+        if key not in self._bare:
+            self._bare[key] = self._cast(self.worlds.collision_world, pose)
+        with_obj = self._cast(self.worlds.perception_world(branch, step), pose)
+        return int((with_obj < self._bare[key] - 1e-9).sum())
+
+
 def annotate_transitions(paired: RO.PairedStream, static: RO.ModelBatch,
                          moving: RO.ModelBatch, config: ExploratoryConfig
                          ) -> List[Dict[str, Any]]:
@@ -164,10 +201,18 @@ def annotate_transitions(paired: RO.PairedStream, static: RO.ModelBatch,
 
     ``visible_change`` is read off the latents rather than labelled: the perception pipeline
     is deterministic, so identical strips encode to identical latents and any difference
-    between the branches *is* a difference in what the agent saw.
+    between the branches *is* a difference in what the agent saw. ``visible_static`` and
+    ``visible_moving`` are measured separately by :class:`_VisibilityProbe`, so the symmetric
+    "visible in BOTH branches" subset can be analysed on its own.
     """
+    probe_s = _VisibilityProbe(paired.static.worlds)
+    probe_m = _VisibilityProbe(paired.moving.worlds)
     rows: List[Dict[str, Any]] = []
     for i, (s, m) in enumerate(zip(paired.static.transitions, paired.moving.transitions)):
+        rays_s = max(probe_s.n_rays_on_object(cfg.BRANCH_STATIC, s.timestep, s.pose_t),
+                     probe_s.n_rays_on_object(cfg.BRANCH_STATIC, s.timestep + 1, s.pose_t1))
+        rays_m = max(probe_m.n_rays_on_object(cfg.BRANCH_MOVING, m.timestep, m.pose_t),
+                     probe_m.n_rays_on_object(cfg.BRANCH_MOVING, m.timestep + 1, m.pose_t1))
         seps = [_separation(m.pose_t, m.object_state_t),
                 _separation(m.pose_t1, m.object_state_t1)]
         static_seps = [_separation(s.pose_t, s.object_state_t),
@@ -191,6 +236,13 @@ def annotate_transitions(paired: RO.PairedStream, static: RO.ModelBatch,
             "latent_delta_t": delta_t,
             "latent_delta_t1": delta_t1,
             "visible_change": bool(delta_t > 0.0 or delta_t1 > 0.0),
+            "n_rays_on_object_static": rays_s,
+            "n_rays_on_object_moving": rays_m,
+            "visible_static": bool(rays_s > 0),
+            "visible_moving": bool(rays_m > 0),
+            "visible_both": bool(rays_s > 0 and rays_m > 0),
+            "visible_static_only": bool(rays_s > 0 and rays_m == 0),
+            "visible_moving_only": bool(rays_m > 0 and rays_s == 0),
         })
     return rows
 
@@ -306,6 +358,10 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
     """
     co_located = np.asarray([a["co_located"] for a in data.annotations], dtype=bool)
     visible = np.asarray([a["visible_change"] for a in data.annotations], dtype=bool)
+    # The symmetric subset: the object is in view in BOTH branches, so neither branch is
+    # advantaged by simply having no object to predict. This is the comparison that
+    # distinguishes a genuine effect of autonomous motion from a selection asymmetry.
+    both_vis = np.asarray([a.get("visible_both", False) for a in data.annotations], dtype=bool)
     keep = ~co_located
 
     per_unit: List[Dict[str, Any]] = []
@@ -313,6 +369,7 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
         lo, hi = data.per_layout[c.layout_id]
         unit_keep = keep[lo:hi]
         unit_visible = visible[lo:hi]
+        unit_both = both_vis[lo:hi]
         raw = {k: float(c.cell_means[k]) for k in cfg.CELLS}
         excl = {k: float(np.mean(c.per_transition[k][unit_keep]))
                 if unit_keep.any() else float("nan") for k in cfg.CELLS}
@@ -322,8 +379,14 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
         # configuration, not about the predictor.
         vis = {k: float(np.mean(c.per_transition[k][unit_visible]))
                if unit_visible.any() else float("nan") for k in cfg.CELLS}
+        bothc = {k: float(np.mean(c.per_transition[k][unit_both]))
+                 if unit_both.any() else float("nan") for k in cfg.CELLS}
         per_unit.append({
             "n_visible_change": int(unit_visible.sum()),
+            "n_visible_both": int(unit_both.sum()),
+            "cells_visible_both": bothc,
+            "contrasts_visible_both": (FA.contrasts(bothc) if unit_both.any()
+                                       else {k: float("nan") for k in cfg.CONTRASTS}),
             "cells_visible_change_only": vis,
             "contrasts_visible_change_only": (FA.contrasts(vis) if unit_visible.any()
                                               else {k: float("nan") for k in cfg.CONTRASTS}),
@@ -381,6 +444,12 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
             "contrasts_visible_change_only": (
                 {k: agg(vis_rows, k, "contrasts_visible_change_only") for k in cfg.CONTRASTS}
                 if vis_rows else {k: float("nan") for k in cfg.CONTRASTS}),
+            "contrasts_visible_both": (
+                {k: agg([r for r in rows if r["n_visible_both"] > 0], k,
+                        "contrasts_visible_both") for k in cfg.CONTRASTS}
+                if any(r["n_visible_both"] > 0 for r in rows)
+                else {k: float("nan") for k in cfg.CONTRASTS}),
+            "n_visible_both": int(sum(r["n_visible_both"] for r in rows)),
             "delta_world_relative_to_E_SC": float(np.mean(
                 [r["delta_world_relative_to_E_SC"] for r in rows])),
         }
@@ -389,6 +458,10 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
     overall = FA.contrasts(overall_cells)
     overall_excl_cells = {k: float(np.mean([r["cells_excluding_co_located"][k]
                                             for r in per_unit])) for k in cfg.CELLS}
+    both_units = [r for r in per_unit if r["n_visible_both"] > 0]
+    overall_both_cells = ({k: float(np.mean([r["cells_visible_both"][k]
+                                             for r in both_units])) for k in cfg.CELLS}
+                          if both_units else {k: float("nan") for k in cfg.CELLS})
     vis_units = [r for r in per_unit if r["n_visible_change"] > 0]
     overall_vis_cells = ({k: float(np.mean([r["cells_visible_change_only"][k]
                                             for r in vis_units])) for k in cfg.CELLS}
@@ -412,10 +485,28 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
         "cells": overall_cells,
         "cells_excluding_co_located": overall_excl_cells,
         "cells_visible_change_only": overall_vis_cells,
+        "cells_visible_both_branches": overall_both_cells,
         "contrasts": overall,
         "contrasts_excluding_co_located": FA.contrasts(overall_excl_cells),
         "contrasts_visible_change_only": (FA.contrasts(overall_vis_cells) if vis_units
                                           else {k: float("nan") for k in cfg.CONTRASTS}),
+        "contrasts_visible_both_branches": (FA.contrasts(overall_both_cells) if both_units
+                                            else {k: float("nan") for k in cfg.CONTRASTS}),
+        "visibility_breakdown": {
+            "n_visible_static": int(sum(a.get("visible_static", False)
+                                        for a in data.annotations)),
+            "n_visible_moving": int(sum(a.get("visible_moving", False)
+                                        for a in data.annotations)),
+            "n_visible_both": int(both_vis.sum()),
+            "n_visible_static_only": int(sum(a.get("visible_static_only", False)
+                                             for a in data.annotations)),
+            "n_visible_moving_only": int(sum(a.get("visible_moving_only", False)
+                                             for a in data.annotations)),
+            "note": ("a large static-only vs moving-only imbalance would mean the "
+                     "visible-change subset selects asymmetrically between branches, which "
+                     "would explain a negative Delta_world without any real effect of "
+                     "autonomous motion"),
+        },
         "visible_change_note": (
             "the visible-change subset is every transition whose paired latents differ "
             "between branches. A Delta_world over ALL transitions is diluted by the "

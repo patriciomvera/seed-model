@@ -321,8 +321,8 @@
  },
  "manifest_sha256": "289eb4c9afa6b4f77c62e5fdd409c854bf81a49e055e3cefbe085612f6f14ca9",
  "provenance": {
-  "creation_timestamp": "2026-08-09T19:38:44.300557+00:00",
+  "creation_timestamp": "2026-08-09T20:23:03.264267+00:00",
   "note": "provenance excluded from manifest_sha256 (content only).",
-  "source_commit": "be532056a616ec07e58d13476fcd3f9bc7b904dd"
+  "source_commit": "60256f2b22a072504b249228a271c6675c80ca90"
  }
 }

@@ -148,6 +148,11 @@
       "delta_self": 0.04093829226832421,
       "delta_world": 0.00011803215138024743
      },
+     "contrasts_visible_both": {
+      "I": 0.002867585863504135,
+      "delta_self": 0.019324545324091245,
+      "delta_world": 0.0016111316100098846
+     },
      "contrasts_visible_change_only": {
       "I": 0.0051134743975418395,
       "delta_self": 0.01788135156956921,
@@ -155,6 +160,7 @@
      },
      "delta_world_relative_to_E_SC": -0.007815855764643628,
      "n_units": 4,
+     "n_visible_both": 175,
      "n_visible_change": 117
     },
     "block-01": {
@@ -184,6 +190,11 @@
       "delta_self": 0.04164566152641169,
       "delta_world": 0.00010357005243012696
      },
+     "contrasts_visible_both": {
+      "I": 0.0016647259496024719,
+      "delta_self": 0.020886558342489304,
+      "delta_world": 0.0015580075910460681
+     },
      "contrasts_visible_change_only": {
       "I": 0.003610697579437293,
       "delta_self": 0.019939094421667,
@@ -191,6 +202,7 @@
      },
      "delta_world_relative_to_E_SC": -0.008256017765442734,
      "n_units": 4,
+     "n_visible_both": 175,
      "n_visible_change": 117
     },
     "block-02": {
@@ -220,6 +232,11 @@
       "delta_self": 0.04101100808159508,
       "delta_world": -7.999257002549304e-06
      },
+     "contrasts_visible_both": {
+      "I": 0.002979029133542605,
+      "delta_self": 0.018892291463806138,
+      "delta_world": 0.0003820959974024582
+     },
      "contrasts_visible_change_only": {
       "I": 0.005590483523027247,
       "delta_self": 0.018508175925890297,
@@ -227,6 +244,7 @@
      },
      "delta_world_relative_to_E_SC": -0.010434522352489572,
      "n_units": 4,
+     "n_visible_both": 175,
      "n_visible_change": 117
     },
     "block-03": {
@@ -256,6 +274,11 @@
       "delta_self": 0.04159066947793933,
       "delta_world": 5.508103217930112e-05
      },
+     "contrasts_visible_both": {
+      "I": 0.0014015261380087348,
+      "delta_self": 0.020120667018723993,
+      "delta_world": 0.000852935928321032
+     },
      "contrasts_visible_change_only": {
       "I": 0.003838956414863221,
       "delta_self": 0.017518061664720887,
@@ -263,6 +286,7 @@
      },
      "delta_world_relative_to_E_SC": -0.009780199803254693,
      "n_units": 4,
+     "n_visible_both": 175,
      "n_visible_change": 117
     },
     "block-04": {
@@ -292,6 +316,11 @@
       "delta_self": 0.041282399598349166,
       "delta_world": 2.0893380509912768e-05
      },
+     "contrasts_visible_both": {
+      "I": 0.0018821336934093345,
+      "delta_self": 0.02002382643373563,
+      "delta_world": 0.00018850099456800377
+     },
      "contrasts_visible_change_only": {
       "I": 0.003922847382437578,
       "delta_self": 0.018856247958894085,
@@ -299,6 +328,7 @@
      },
      "delta_world_relative_to_E_SC": -0.010375124777092811,
      "n_units": 4,
+     "n_visible_both": 175,
      "n_visible_change": 117
     }
    },
@@ -420,6 +450,12 @@
     "E_SC": 0.04902385210273722,
     "E_SS": 0.09031745829326111
    },
+   "cells_visible_both_branches": {
+    "E_MC": 0.07219350886436929,
+    "E_MS": 0.094202086736552,
+    "E_SC": 0.0712749744400998,
+    "E_SS": 0.09112455215666905
+   },
    "cells_visible_change_only": {
     "E_MC": 0.0860764008277391,
     "E_MS": 0.10903227899534881,
@@ -447,6 +483,11 @@
     "I": 0.0002808135926636243,
     "delta_self": 0.04129360619052389,
     "delta_world": 5.79154718994071e-05
+   },
+   "contrasts_visible_both_branches": {
+    "I": 0.002159000155613461,
+    "delta_self": 0.019849577716569256,
+    "delta_world": 0.0009185344242694932
    },
    "contrasts_visible_change_only": {
     "I": 0.0044152918594614066,
@@ -476,6 +517,12 @@
       "E_SC": 0.05696989580667309,
       "E_SS": 0.09622555261347487
      },
+     "cells_visible_both": {
+      "E_MC": 0.07464969204715581,
+      "E_MS": 0.11189354494247272,
+      "E_SC": 0.07106892265801638,
+      "E_SS": 0.10724732474187891
+     },
      "cells_visible_change_only": {
       "E_MC": 0.07370332769420915,
       "E_MS": 0.113721767603529,
@@ -502,6 +549,11 @@
       "delta_self": 0.039255656806801785,
       "delta_world": 0.0010473396632265652
      },
+     "contrasts_visible_both": {
+      "I": 0.0010654508114543854,
+      "delta_self": 0.036178402083862526,
+      "delta_world": 0.0035807693891394266
+     },
      "contrasts_visible_change_only": {
       "I": 0.002021624616605683,
       "delta_self": 0.037996815292714176,
@@ -512,6 +564,7 @@
      "layout_id": "p3d_layout_001",
      "n_co_located": 3,
      "n_transitions": 256,
+     "n_visible_both": 74,
      "n_visible_change": 39,
      "right_censored": false,
      "selected_update": 975,
@@ -530,6 +583,12 @@
       "E_MS": 0.0982475026202589,
       "E_SC": 0.04246274979923125,
       "E_SS": 0.09664443009879944
+     },
+     "cells_visible_both": {
+      "E_MC": 0.09707512110142058,
+      "E_MS": 0.12310676401947232,
+      "E_SC": 0.09179471652400575,
+      "E_SS": 0.10809781482358943
      },
      "cells_visible_change_only": {
       "E_MC": 0.09926175053904603,
@@ -557,6 +616,11 @@
       "delta_self": 0.05418168029956819,
       "delta_world": 0.0004826582819529787
      },
+     "contrasts_visible_both": {
+      "I": 0.00972854461846806,
+      "delta_self": 0.01630309829958368,
+      "delta_world": 0.005280404577414827
+     },
      "contrasts_visible_change_only": {
       "I": 0.013037547514257092,
       "delta_self": 0.015987629255858296,
@@ -567,6 +631,7 @@
      "layout_id": "p3d_layout_007",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 22,
      "right_censored": false,
      "selected_update": 975,
@@ -585,6 +650,12 @@
       "E_MS": 0.07777081702100311,
       "E_SC": 0.04735368437029117,
       "E_SS": 0.07928638579395644
+     },
+     "cells_visible_both": {
+      "E_MC": 0.04359257015536233,
+      "E_MS": 0.05379886821267931,
+      "E_SC": 0.04822726084167965,
+      "E_SS": 0.05940958663437878
      },
      "cells_visible_change_only": {
       "E_MC": 0.07069608427313652,
@@ -612,6 +683,11 @@
       "delta_self": 0.03193270142366527,
       "delta_world": -0.0013437889657268581
      },
+     "contrasts_visible_both": {
+      "I": -0.0009760277353821484,
+      "delta_self": 0.011182325792699128,
+      "delta_world": -0.004634690686317319
+     },
      "contrasts_visible_change_only": {
       "I": 0.002365369900264827,
       "delta_self": -0.0033028878780847343,
@@ -622,6 +698,7 @@
      "layout_id": "p3d_layout_016",
      "n_co_located": 4,
      "n_transitions": 256,
+     "n_visible_both": 45,
      "n_visible_change": 38,
      "right_censored": false,
      "selected_update": 975,
@@ -640,6 +717,12 @@
       "E_MS": 0.08737505046362751,
       "E_SC": 0.04849299873155266,
       "E_SS": 0.08687612927481424
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07150869158676765,
+      "E_MS": 0.08679542246646355,
+      "E_SC": 0.06929064842696504,
+      "E_SS": 0.0829250035471847
      },
      "cells_visible_change_only": {
       "E_MC": 0.09812762622251331,
@@ -667,6 +750,11 @@
       "delta_self": 0.038383130543261576,
       "delta_world": 0.0002859196260683039
      },
+     "contrasts_visible_both": {
+      "I": 0.0016523757594762434,
+      "delta_self": 0.013634355120219654,
+      "delta_world": 0.0022180431598026046
+     },
      "contrasts_visible_change_only": {
       "I": 0.0030293555590397564,
       "delta_self": 0.02084384960778911,
@@ -677,6 +765,7 @@
      "layout_id": "p3d_layout_026",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 18,
      "right_censored": false,
      "selected_update": 975,
@@ -695,6 +784,12 @@
       "E_MS": 0.0997300462673376,
       "E_SC": 0.05765310678632749,
       "E_SS": 0.0987089939625189
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07507861930889204,
+      "E_MS": 0.11443552825902052,
+      "E_SC": 0.07134100688927743,
+      "E_SS": 0.11094463321687012
      },
      "cells_visible_change_only": {
       "E_MC": 0.07595550634571255,
@@ -722,6 +817,11 @@
       "delta_self": 0.041055887176191415,
       "delta_world": 0.0010932146998082273
      },
+     "contrasts_visible_both": {
+      "I": -0.0002467173774642062,
+      "delta_self": 0.03960362632759269,
+      "delta_world": 0.003737612419614608
+     },
      "contrasts_visible_change_only": {
       "I": -0.0004681304085218524,
       "delta_self": 0.040221083084527126,
@@ -732,6 +832,7 @@
      "layout_id": "p3d_layout_001",
      "n_co_located": 3,
      "n_transitions": 256,
+     "n_visible_both": 74,
      "n_visible_change": 39,
      "right_censored": true,
      "selected_update": 1000,
@@ -750,6 +851,12 @@
       "E_MS": 0.09590822719200989,
       "E_SC": 0.041962428743927575,
       "E_SS": 0.09470997201465436
+     },
+     "cells_visible_both": {
+      "E_MC": 0.09453144010316303,
+      "E_MS": 0.12274387258496282,
+      "E_SC": 0.0904373853010983,
+      "E_SS": 0.11201772896231596
      },
      "cells_visible_change_only": {
       "E_MC": 0.09750867009275245,
@@ -777,6 +884,11 @@
       "delta_self": 0.05274754327072679,
       "delta_world": 0.0004587458141058279
      },
+     "contrasts_visible_both": {
+      "I": 0.006632088820582124,
+      "delta_self": 0.021580343661217666,
+      "delta_world": 0.004094054802064734
+     },
      "contrasts_visible_change_only": {
       "I": 0.008605199863269353,
       "delta_self": 0.022504411954909195,
@@ -787,6 +899,7 @@
      "layout_id": "p3d_layout_007",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 22,
      "right_censored": true,
      "selected_update": 1000,
@@ -805,6 +918,12 @@
       "E_MS": 0.07854784013534227,
       "E_SC": 0.04672109668888894,
       "E_SS": 0.08006722264401525
+     },
+     "cells_visible_both": {
+      "E_MC": 0.04444824377090548,
+      "E_MS": 0.054501846430151435,
+      "E_SC": 0.048522540377038785,
+      "E_SS": 0.06012906665386259
      },
      "cells_visible_change_only": {
       "E_MC": 0.07110041648905581,
@@ -832,6 +951,11 @@
       "delta_self": 0.03334612595512631,
       "delta_world": -0.0014566794124164367
      },
+     "contrasts_visible_both": {
+      "I": -0.0015529236175778477,
+      "delta_self": 0.011606526276823806,
+      "delta_world": -0.004074296606133308
+     },
      "contrasts_visible_change_only": {
       "I": 0.002957218246073645,
       "delta_self": -0.00018507946456179647,
@@ -842,6 +966,7 @@
      "layout_id": "p3d_layout_016",
      "n_co_located": 4,
      "n_transitions": 256,
+     "n_visible_both": 45,
      "n_visible_change": 38,
      "right_censored": true,
      "selected_update": 1000,
@@ -860,6 +985,12 @@
       "E_MS": 0.08879479758657675,
       "E_SC": 0.04880726718449886,
       "E_SS": 0.08824035688810111
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07368575600932943,
+      "E_MS": 0.0862679490865223,
+      "E_SC": 0.07121109626069119,
+      "E_SS": 0.08196683336501424
      },
      "cells_visible_change_only": {
       "E_MC": 0.1014909147159385,
@@ -887,6 +1018,11 @@
       "delta_self": 0.03943308970360225,
       "delta_world": 0.00031899910822288935
      },
+     "contrasts_visible_both": {
+      "I": 0.001826455972869817,
+      "delta_self": 0.010755737104323052,
+      "delta_world": 0.002474659748638239
+     },
      "contrasts_visible_change_only": {
       "I": 0.0033485026169280258,
       "delta_self": 0.01721596211179348,
@@ -897,6 +1033,7 @@
      "layout_id": "p3d_layout_026",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 18,
      "right_censored": true,
      "selected_update": 1000,
@@ -915,6 +1052,12 @@
       "E_MS": 0.09914991969454198,
       "E_SC": 0.05686774560105332,
       "E_SS": 0.09763054479707849
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07513481794005993,
+      "E_MS": 0.11514816918462405,
+      "E_SC": 0.07122540886600888,
+      "E_SS": 0.10995354960275558
      },
      "cells_visible_change_only": {
       "E_MC": 0.07509458462961956,
@@ -942,6 +1085,11 @@
       "delta_self": 0.040762799196025164,
       "delta_world": 0.0011434635236354934
      },
+     "contrasts_visible_both": {
+      "I": 0.001285210507817422,
+      "delta_self": 0.0387281407367467,
+      "delta_world": 0.003909409074051046
+     },
      "contrasts_visible_change_only": {
       "I": 0.002438604553294574,
       "delta_self": 0.04102020045921663,
@@ -952,6 +1100,7 @@
      "layout_id": "p3d_layout_001",
      "n_co_located": 3,
      "n_transitions": 256,
+     "n_visible_both": 74,
      "n_visible_change": 39,
      "right_censored": false,
      "selected_update": 975,
@@ -970,6 +1119,12 @@
       "E_MS": 0.09438246295523907,
       "E_SC": 0.042264030125116675,
       "E_SS": 0.0931207197500965
+     },
+     "cells_visible_both": {
+      "E_MC": 0.09562128733808829,
+      "E_MS": 0.12011256921531901,
+      "E_SC": 0.09435264837007062,
+      "E_SS": 0.10929483683593579
      },
      "cells_visible_change_only": {
       "E_MC": 0.09846799893904698,
@@ -997,6 +1152,11 @@
       "delta_self": 0.05085668962497983,
       "delta_world": 0.0001394993715733983
      },
+     "contrasts_visible_both": {
+      "I": 0.009549093411365561,
+      "delta_self": 0.014942188465865161,
+      "delta_world": 0.0012686389680176685
+     },
      "contrasts_visible_change_only": {
       "I": 0.013058837336077628,
       "delta_self": 0.014983443778875255,
@@ -1007,6 +1167,7 @@
      "layout_id": "p3d_layout_007",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 22,
      "right_censored": false,
      "selected_update": 975,
@@ -1025,6 +1186,12 @@
       "E_MS": 0.07970934361734493,
       "E_SC": 0.048044729960331475,
       "E_SS": 0.08143941334916988
+     },
+     "cells_visible_both": {
+      "E_MC": 0.046326124589893554,
+      "E_MS": 0.05667214700787057,
+      "E_SC": 0.0512921987818915,
+      "E_SS": 0.06308525812279171
      },
      "cells_visible_change_only": {
       "E_MC": 0.06807263778166477,
@@ -1052,6 +1219,11 @@
       "delta_self": 0.0333946833888384,
       "delta_world": -0.001484653417769044
      },
+     "contrasts_visible_both": {
+      "I": -0.001447036922923195,
+      "delta_self": 0.011793059340900212,
+      "delta_world": -0.004966074191997946
+     },
      "contrasts_visible_change_only": {
       "I": 0.0022282680499006863,
       "delta_self": 0.0011176116713231682,
@@ -1062,6 +1234,7 @@
      "layout_id": "p3d_layout_016",
      "n_co_located": 4,
      "n_transitions": 256,
+     "n_visible_both": 45,
      "n_visible_change": 38,
      "right_censored": false,
      "selected_update": 975,
@@ -1080,6 +1253,12 @@
       "E_MS": 0.0896996027068447,
       "E_SC": 0.05017406458501153,
       "E_SS": 0.08920392470154845
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07517251091748127,
+      "E_MS": 0.08780713776710437,
+      "E_SC": 0.0738561007779422,
+      "E_SS": 0.08396187808965468
      },
      "cells_visible_change_only": {
       "E_MC": 0.1007494493039372,
@@ -1107,6 +1286,11 @@
       "delta_self": 0.03902986011653692,
       "delta_world": 0.00016969349454995508
      },
+     "contrasts_visible_both": {
+      "I": 0.0025288495379106324,
+      "delta_self": 0.010105777311712472,
+      "delta_world": 0.0013164101395390648
+     },
      "contrasts_visible_change_only": {
       "I": 0.004636224152836099,
       "delta_self": 0.016911447794146134,
@@ -1117,6 +1301,7 @@
      "layout_id": "p3d_layout_026",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 18,
      "right_censored": false,
      "selected_update": 975,
@@ -1135,6 +1320,12 @@
       "E_MS": 0.09997026569590733,
       "E_SC": 0.05843951884669113,
       "E_SS": 0.09876921855707876
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07825224825681097,
+      "E_MS": 0.1155435501047346,
+      "E_SC": 0.07448598593603538,
+      "E_SS": 0.11143726731928019
      },
      "cells_visible_change_only": {
       "E_MC": 0.08012165500988035,
@@ -1162,6 +1353,11 @@
       "delta_self": 0.040329699710387634,
       "delta_world": 0.0011015945127960253
      },
+     "contrasts_visible_both": {
+      "I": 0.00034002046467881963,
+      "delta_self": 0.03695128138324481,
+      "delta_world": 0.003766262320775593
+     },
      "contrasts_visible_change_only": {
       "I": 0.0006451670355444999,
       "delta_self": 0.03710916532110216,
@@ -1172,6 +1368,7 @@
      "layout_id": "p3d_layout_001",
      "n_co_located": 3,
      "n_transitions": 256,
+     "n_visible_both": 74,
      "n_visible_change": 39,
      "right_censored": true,
      "selected_update": 1000,
@@ -1190,6 +1387,12 @@
       "E_MS": 0.09724094192405308,
       "E_SC": 0.042181641169771716,
       "E_SS": 0.09614103401970482
+     },
+     "cells_visible_both": {
+      "E_MC": 0.0952788550921277,
+      "E_MS": 0.12155753475607801,
+      "E_SC": 0.09113720814902414,
+      "E_SS": 0.11204879854342044
      },
      "cells_visible_change_only": {
       "E_MC": 0.09919998746384007,
@@ -1217,6 +1420,11 @@
       "delta_self": 0.053959392849933105,
       "delta_world": 0.0003797292369888683
      },
+     "contrasts_visible_both": {
+      "I": 0.0053670892695540096,
+      "delta_self": 0.0209115903943963,
+      "delta_world": 0.004141646943103566
+     },
      "contrasts_visible_change_only": {
       "I": 0.008380260856545599,
       "delta_self": 0.01971755302288271,
@@ -1227,6 +1435,7 @@
      "layout_id": "p3d_layout_007",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 22,
      "right_censored": true,
      "selected_update": 1000,
@@ -1245,6 +1454,12 @@
       "E_MS": 0.07835332707426346,
       "E_SC": 0.047720241510321865,
       "E_SS": 0.08014827182398468
+     },
+     "cells_visible_both": {
+      "E_MC": 0.04360057567313346,
+      "E_MS": 0.05345169302813674,
+      "E_SC": 0.04956165379370661,
+      "E_SS": 0.06161759713337703
      },
      "cells_visible_change_only": {
       "E_MC": 0.06949647405519173,
@@ -1272,6 +1487,11 @@
       "delta_self": 0.032428030313662815,
       "delta_world": -0.001449836007041426
      },
+     "contrasts_visible_both": {
+      "I": -0.00220482598466714,
+      "delta_self": 0.012055943339670416,
+      "delta_world": -0.00596107812057315
+     },
      "contrasts_visible_change_only": {
       "I": 0.002473392962835788,
       "delta_self": -0.003732045975930798,
@@ -1282,6 +1502,7 @@
      "layout_id": "p3d_layout_016",
      "n_co_located": 4,
      "n_transitions": 256,
+     "n_visible_both": 45,
      "n_visible_change": 38,
      "right_censored": true,
      "selected_update": 1000,
@@ -1300,6 +1521,12 @@
       "E_MS": 0.08827890587692798,
       "E_SC": 0.048173318802862186,
       "E_SS": 0.08781887384063594
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07117220302876304,
+      "E_MS": 0.08383987678881673,
+      "E_SC": 0.06970729045878492,
+      "E_SS": 0.08027114341636936
      },
      "cells_visible_change_only": {
       "E_MC": 0.09470514490014126,
@@ -1327,6 +1554,11 @@
       "delta_self": 0.039645555037773755,
       "delta_world": 0.00018883638597373686
      },
+     "contrasts_visible_both": {
+      "I": 0.00210382080246925,
+      "delta_self": 0.010563852957584441,
+      "delta_world": 0.001464912569978119
+     },
      "contrasts_visible_change_only": {
       "I": 0.003857004804526998,
       "delta_self": 0.01697757429082948,
@@ -1337,6 +1569,7 @@
      "layout_id": "p3d_layout_026",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 18,
      "right_censored": true,
      "selected_update": 1000,
@@ -1355,6 +1588,12 @@
       "E_MS": 0.09849299773314077,
       "E_SC": 0.05711904285405666,
       "E_SS": 0.097087891178758
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07483671183612178,
+      "E_MS": 0.1158978752387287,
+      "E_SC": 0.07099333086373937,
+      "E_SS": 0.11109392985685249
      },
      "cells_visible_change_only": {
       "E_MC": 0.07824391893689284,
@@ -1382,6 +1621,11 @@
       "delta_self": 0.03996884832470134,
       "delta_world": 0.0011241509563490112
      },
+     "contrasts_visible_both": {
+      "I": 0.0009605644094937971,
+      "delta_self": 0.04010059899311312,
+      "delta_world": 0.003843380972382418
+     },
      "contrasts_visible_change_only": {
       "I": 0.0018226093923728731,
       "delta_self": 0.04227727602026765,
@@ -1392,6 +1636,7 @@
      "layout_id": "p3d_layout_001",
      "n_co_located": 3,
      "n_transitions": 256,
+     "n_visible_both": 74,
      "n_visible_change": 39,
      "right_censored": true,
      "selected_update": 1000,
@@ -1410,6 +1655,12 @@
       "E_MS": 0.09595747174900991,
       "E_SC": 0.04247911829967108,
       "E_SS": 0.09507664442074514
+     },
+     "cells_visible_both": {
+      "E_MC": 0.0956264784896824,
+      "E_MS": 0.11781271658467694,
+      "E_SC": 0.09594504924855744,
+      "E_SS": 0.11137093698922429
      },
      "cells_visible_change_only": {
       "E_MC": 0.09927847519543204,
@@ -1437,6 +1688,11 @@
       "delta_self": 0.05259752612107405,
       "delta_world": 3.1410973849260726e-05
      },
+     "contrasts_visible_both": {
+      "I": 0.0067603503543276905,
+      "delta_self": 0.015425887740666847,
+      "delta_world": -0.0003185707588750364
+     },
      "contrasts_visible_change_only": {
       "I": 0.009884117578653415,
       "delta_self": 0.014431010486304033,
@@ -1447,6 +1703,7 @@
      "layout_id": "p3d_layout_007",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 22,
      "right_censored": true,
      "selected_update": 1000,
@@ -1465,6 +1722,12 @@
       "E_MS": 0.07922107621506314,
       "E_SC": 0.04786681374045934,
       "E_SS": 0.08097286984217368
+     },
+     "cells_visible_both": {
+      "E_MC": 0.04510456621880693,
+      "E_MS": 0.055252485720025085,
+      "E_SC": 0.0509512052563998,
+      "E_SS": 0.062310959979931614
      },
      "cells_visible_change_only": {
       "E_MC": 0.06905052222986616,
@@ -1492,6 +1755,11 @@
       "delta_self": 0.03310605610171434,
       "delta_world": -0.0014684824803375199
      },
+     "contrasts_visible_both": {
+      "I": -0.001211835222313662,
+      "delta_self": 0.011359754723531817,
+      "delta_world": -0.005846639037592867
+     },
      "contrasts_visible_change_only": {
       "I": 0.002115661299819868,
       "delta_self": -0.001281754177763328,
@@ -1502,6 +1770,7 @@
      "layout_id": "p3d_layout_016",
      "n_co_located": 4,
      "n_transitions": 256,
+     "n_visible_both": 45,
      "n_visible_change": 38,
      "right_censored": true,
      "selected_update": 1000,
@@ -1520,6 +1789,12 @@
       "E_MS": 0.08870862451710877,
       "E_SC": 0.04872354844800625,
       "E_SS": 0.08818071629391319
+     },
+     "cells_visible_both": {
+      "E_MC": 0.07317366382341989,
+      "E_MS": 0.08740218333318013,
+      "E_SC": 0.07009783102106239,
+      "E_SS": 0.08330689529869312
      },
      "cells_visible_change_only": {
       "E_MC": 0.1012028717369047,
@@ -1547,6 +1822,11 @@
       "delta_self": 0.03945716784590694,
       "delta_world": 0.000396494072178899
      },
+     "contrasts_visible_both": {
+      "I": 0.0010194552321295125,
+      "delta_self": 0.01320906427763073,
+      "delta_world": 0.0030758328023575005
+     },
      "contrasts_visible_change_only": {
       "I": 0.0018690012589041571,
       "delta_self": 0.019998459506767985,
@@ -1557,12 +1837,21 @@
      "layout_id": "p3d_layout_026",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 18,
      "right_censored": true,
      "selected_update": 1000,
      "split": "calibration"
     }
    ],
+   "visibility_breakdown": {
+    "n_visible_both": 175,
+    "n_visible_moving": 194,
+    "n_visible_moving_only": 19,
+    "n_visible_static": 231,
+    "n_visible_static_only": 56,
+    "note": "a large static-only vs moving-only imbalance would mean the visible-change subset selects asymmetrically between branches, which would explain a negative Delta_world without any real effect of autonomous motion"
+   },
    "visible_change_fraction": 0.1142578125,
    "visible_change_note": "the visible-change subset is every transition whose paired latents differ between branches. A Delta_world over ALL transitions is diluted by the transitions in which the object was never in view, which is a property of the world configuration rather than of the predictor"
   },
@@ -1596,6 +1885,11 @@
       "delta_self": 0.050382687432407466,
       "delta_world": -0.00040611245904498446
      },
+     "contrasts_visible_both": {
+      "I": -0.0001819503712959178,
+      "delta_self": 0.028371925326533178,
+      "delta_world": -0.0015543814975999617
+     },
      "contrasts_visible_change_only": {
       "I": -0.0018480611246735508,
       "delta_self": 0.01250433203196942,
@@ -1603,6 +1897,7 @@
      },
      "delta_world_relative_to_E_SC": -0.008726390204208827,
      "n_units": 4,
+     "n_visible_both": 125,
      "n_visible_change": 57
     },
     "block-01": {
@@ -1632,6 +1927,11 @@
       "delta_self": 0.0507442761993491,
       "delta_world": -0.0003766026585260412
      },
+     "contrasts_visible_both": {
+      "I": -0.0009672051225146656,
+      "delta_self": 0.03025711391339423,
+      "delta_world": -0.0015796491737431074
+     },
      "contrasts_visible_change_only": {
       "I": -0.0038770292011167003,
       "delta_self": 0.015379888009691017,
@@ -1639,6 +1939,7 @@
      },
      "delta_world_relative_to_E_SC": -0.008666904932767028,
      "n_units": 4,
+     "n_visible_both": 125,
      "n_visible_change": 57
     },
     "block-02": {
@@ -1668,6 +1969,11 @@
       "delta_self": 0.04916212555153533,
       "delta_world": -0.00037583744880251985
      },
+     "contrasts_visible_both": {
+      "I": -0.0002575708432205476,
+      "delta_self": 0.028586341640184157,
+      "delta_world": -0.0013349463424774735
+     },
      "contrasts_visible_change_only": {
       "I": -0.001636094661058976,
       "delta_self": 0.014199006507133138,
@@ -1675,6 +1981,7 @@
      },
      "delta_world_relative_to_E_SC": -0.008843301914987762,
      "n_units": 4,
+     "n_visible_both": 125,
      "n_visible_change": 57
     },
     "block-03": {
@@ -1704,6 +2011,11 @@
       "delta_self": 0.050850429979093184,
       "delta_world": -0.00036844293844620624
      },
+     "contrasts_visible_both": {
+      "I": -0.0012807106993214246,
+      "delta_self": 0.027799020658102316,
+      "delta_world": -0.001585481998045861
+     },
      "contrasts_visible_change_only": {
       "I": -0.003654947967269194,
       "delta_self": 0.01409627804799269,
@@ -1711,6 +2023,7 @@
      },
      "delta_world_relative_to_E_SC": -0.008792376302644647,
      "n_units": 4,
+     "n_visible_both": 125,
      "n_visible_change": 57
     },
     "block-04": {
@@ -1740,6 +2053,11 @@
       "delta_self": 0.048832866247589486,
       "delta_world": -0.00046100075324394946
      },
+     "contrasts_visible_both": {
+      "I": 2.979448583187265e-05,
+      "delta_self": 0.027581699798371724,
+      "delta_world": -0.0024347800435759095
+     },
      "contrasts_visible_change_only": {
       "I": -0.0005472102528388152,
       "delta_self": 0.01055588018656142,
@@ -1747,6 +2065,7 @@
      },
      "delta_world_relative_to_E_SC": -0.010029719165284936,
      "n_units": 4,
+     "n_visible_both": 125,
      "n_visible_change": 57
     }
    },
@@ -1868,6 +2187,12 @@
     "E_SC": 0.04352265724101077,
     "E_SS": 0.09351713432300571
    },
+   "cells_visible_both_branches": {
+    "E_MC": 0.06531122959392537,
+    "E_MS": 0.09329892135113835,
+    "E_SC": 0.06700907740501383,
+    "E_SS": 0.09552829767233097
+   },
    "cells_visible_change_only": {
     "E_MC": 0.086505860554164,
     "E_MS": 0.09754026886944209,
@@ -1895,6 +2220,11 @@
     "I": 1.4790332804819062e-05,
     "delta_self": 0.049994477081994934,
     "delta_world": -0.00039759925161273607
+   },
+   "contrasts_visible_both_branches": {
+    "I": -0.0005315285101041567,
+    "delta_self": 0.02851922026731714,
+    "delta_world": -0.0016978478110884626
    },
    "contrasts_visible_change_only": {
     "I": -0.0023126686413914577,
@@ -1924,6 +2254,12 @@
       "E_SC": 0.05602532601709346,
       "E_SS": 0.09801195398213053
      },
+     "cells_visible_both": {
+      "E_MC": 0.09287956613301382,
+      "E_MS": 0.1234653427601018,
+      "E_SC": 0.09627775924746364,
+      "E_SS": 0.1276488402393516
+     },
      "cells_visible_change_only": {
       "E_MC": 0.12109834112388856,
       "E_MS": 0.12360451469614109,
@@ -1950,6 +2286,11 @@
       "delta_self": 0.04198662796503707,
       "delta_world": -0.0012491538561252222
      },
+     "contrasts_visible_both": {
+      "I": -0.0007853043647999824,
+      "delta_self": 0.03137108099188797,
+      "delta_world": -0.0033981931144498184
+     },
      "contrasts_visible_change_only": {
       "I": -0.005286162860846877,
       "delta_self": 0.0077923364330994005,
@@ -1960,6 +2301,7 @@
      "layout_id": "p3d_layout_002",
      "n_co_located": 5,
      "n_transitions": 256,
+     "n_visible_both": 22,
      "n_visible_change": 11,
      "right_censored": false,
      "selected_update": 975,
@@ -1978,6 +2320,12 @@
       "E_MS": 0.0958972065794417,
       "E_SC": 0.050922520090142934,
       "E_SS": 0.0960738197979615
+     },
+     "cells_visible_both": {
+      "E_MC": 0.06678715998331888,
+      "E_MS": 0.08409241238232494,
+      "E_SC": 0.06720031515539397,
+      "E_SS": 0.08505439076404978
      },
      "cells_visible_change_only": {
       "E_MC": 0.07775860328048156,
@@ -2005,6 +2353,11 @@
       "delta_self": 0.04515129970781856,
       "delta_world": -7.58527073731613e-05
      },
+     "contrasts_visible_both": {
+      "I": -0.0005488232096497458,
+      "delta_self": 0.017854075608655803,
+      "delta_world": -0.00041315517207508867
+     },
      "contrasts_visible_change_only": {
       "I": -0.0009921034943668472,
       "delta_self": 0.010518150278176722,
@@ -2015,6 +2368,7 @@
      "layout_id": "p3d_layout_006",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 47,
      "n_visible_change": 26,
      "right_censored": false,
      "selected_update": 975,
@@ -2033,6 +2387,12 @@
       "E_MS": 0.08379002000909587,
       "E_SC": 0.032911997356180805,
       "E_SS": 0.0838723048406595
+     },
+     "cells_visible_both": {
+      "E_MC": 0.044093733819345525,
+      "E_MS": 0.07105884214991169,
+      "E_SC": 0.044368372461485096,
+      "E_SS": 0.07197470810122866
      },
      "cells_visible_change_only": {
       "E_MC": 0.08226769730236329,
@@ -2060,6 +2420,11 @@
       "delta_self": 0.05096030748447869,
       "delta_world": -2.4674565504728685e-05
      },
+     "contrasts_visible_both": {
+      "I": -0.0006412273091774001,
+      "delta_self": 0.027606335639743566,
+      "delta_world": -0.00027463864213957134
+     },
      "contrasts_visible_change_only": {
       "I": -0.003687057027770127,
       "delta_self": 0.008733881769586255,
@@ -2070,6 +2435,7 @@
      "layout_id": "p3d_layout_010",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 4,
      "right_censored": false,
      "selected_update": 975,
@@ -2088,6 +2454,12 @@
       "E_MS": 0.09704729325862374,
       "E_SC": 0.033728729963236906,
       "E_SS": 0.09716124453553246
+     },
+     "cells_visible_both": {
+      "E_MC": 0.05961827556717911,
+      "E_MS": 0.09752203803146793,
+      "E_SC": 0.061749814628914476,
+      "E_SS": 0.09840602369475984
      },
      "cells_visible_change_only": {
       "E_MC": 0.06985388449377657,
@@ -2115,6 +2487,11 @@
       "delta_self": 0.06343251457229555,
       "delta_world": -0.00027476870717682567
      },
+     "contrasts_visible_both": {
+      "I": 0.0012475533984434573,
+      "delta_self": 0.036656209065845366,
+      "delta_world": -0.0021315390617353686
+     },
      "contrasts_visible_change_only": {
       "I": 0.002573078884289648,
       "delta_self": 0.022972959647015304,
@@ -2125,6 +2502,7 @@
      "layout_id": "p3d_layout_012",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 16,
      "right_censored": false,
      "selected_update": 975,
@@ -2143,6 +2521,12 @@
       "E_MS": 0.09782264519672368,
       "E_SC": 0.05616584385085528,
       "E_SS": 0.09899179834859063
+     },
+     "cells_visible_both": {
+      "E_MC": 0.09156883670456852,
+      "E_MS": 0.12396516395843174,
+      "E_SC": 0.09511480941651325,
+      "E_SS": 0.13099732382341076
      },
      "cells_visible_change_only": {
       "E_MC": 0.11879482211698657,
@@ -2170,6 +2554,11 @@
       "delta_self": 0.04282595449773535,
       "delta_world": -0.001129132025714366
      },
+     "contrasts_visible_both": {
+      "I": -0.0034861871530342814,
+      "delta_self": 0.035882514406897506,
+      "delta_world": -0.0035459727119447337
+     },
      "contrasts_visible_change_only": {
       "I": -0.01025711667345397,
       "delta_self": 0.014374589152313516,
@@ -2180,6 +2569,7 @@
      "layout_id": "p3d_layout_002",
      "n_co_located": 5,
      "n_transitions": 256,
+     "n_visible_both": 22,
      "n_visible_change": 11,
      "right_censored": true,
      "selected_update": 1000,
@@ -2198,6 +2588,12 @@
       "E_MS": 0.09634581896164342,
       "E_SC": 0.051727187527509245,
       "E_SS": 0.09646651877567948
+     },
+     "cells_visible_both": {
+      "E_MC": 0.06729544583187798,
+      "E_MS": 0.08554884649672498,
+      "E_SC": 0.06796901705491505,
+      "E_SS": 0.0862062752710491
      },
      "cells_visible_change_only": {
       "E_MC": 0.07871357950395677,
@@ -2225,6 +2621,11 @@
       "delta_self": 0.044739331248170235,
       "delta_world": -0.00012366346672946366
      },
+     "contrasts_visible_both": {
+      "I": 1.614244871295245e-05,
+      "delta_self": 0.018237258216134047,
+      "delta_world": -0.0006735712230370727
+     },
      "contrasts_visible_change_only": {
       "I": 2.9180580365786857e-05,
       "delta_self": 0.01144647877290439,
@@ -2235,6 +2636,7 @@
      "layout_id": "p3d_layout_006",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 47,
      "n_visible_change": 26,
      "right_censored": true,
      "selected_update": 1000,
@@ -2253,6 +2655,12 @@
       "E_MS": 0.08328757506422721,
       "E_SC": 0.03209334273294893,
       "E_SS": 0.08343520593788716
+     },
+     "cells_visible_both": {
+      "E_MC": 0.04429577939856896,
+      "E_MS": 0.0732103981322364,
+      "E_SC": 0.04473010588003329,
+      "E_SS": 0.07485359394340795
      },
      "cells_visible_change_only": {
       "E_MC": 0.08508686663269341,
@@ -2280,6 +2688,11 @@
       "delta_self": 0.05134186320493823,
       "delta_world": -3.902151981906299e-05
      },
+     "contrasts_visible_both": {
+      "I": -0.0012088693297072212,
+      "delta_self": 0.030123488063374657,
+      "delta_world": -0.0004343264814643255
+     },
      "contrasts_visible_change_only": {
       "I": -0.006950998645816525,
       "delta_self": 0.012197054480744693,
@@ -2290,6 +2703,7 @@
      "layout_id": "p3d_layout_010",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 4,
      "right_censored": true,
      "selected_update": 1000,
@@ -2308,6 +2722,12 @@
       "E_MS": 0.09738895033126863,
       "E_SC": 0.033429161985654945,
       "E_SS": 0.09749911783220755
+     },
+     "cells_visible_both": {
+      "E_MC": 0.05830054060299969,
+      "E_MS": 0.0958958291141403,
+      "E_SC": 0.05996526688152599,
+      "E_SS": 0.0967504618486967
      },
      "cells_visible_change_only": {
       "E_MC": 0.06603738353413521,
@@ -2335,6 +2755,11 @@
       "delta_self": 0.0640699558465526,
       "delta_world": -0.00021459362184127195
      },
+     "contrasts_visible_both": {
+      "I": 0.0008100935439698878,
+      "delta_self": 0.03678519496717072,
+      "delta_world": -0.0016647262785262976
+     },
      "contrasts_visible_change_only": {
       "I": 0.001670817934437907,
       "delta_self": 0.023501429632801468,
@@ -2345,6 +2770,7 @@
      "layout_id": "p3d_layout_012",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 16,
      "right_censored": true,
      "selected_update": 1000,
@@ -2363,6 +2789,12 @@
       "E_MS": 0.09649167432176975,
       "E_SC": 0.05631179705205973,
       "E_SS": 0.0974694113746674
+     },
+     "cells_visible_both": {
+      "E_MC": 0.08869800615793223,
+      "E_MS": 0.12149995120010439,
+      "E_SC": 0.09062514854262496,
+      "E_SS": 0.12505944692376972
      },
      "cells_visible_change_only": {
       "E_MC": 0.11760909201199424,
@@ -2390,6 +2822,11 @@
       "delta_self": 0.04115761432260767,
       "delta_world": -0.0010180432222468075
      },
+     "contrasts_visible_both": {
+      "I": -0.001632353338972603,
+      "delta_self": 0.03443429838114476,
+      "delta_world": -0.0019271423846927288
+     },
      "contrasts_visible_change_only": {
       "I": -0.0061945014142068405,
       "delta_self": 0.012738261049572708,
@@ -2400,6 +2837,7 @@
      "layout_id": "p3d_layout_002",
      "n_co_located": 5,
      "n_transitions": 256,
+     "n_visible_both": 22,
      "n_visible_change": 11,
      "right_censored": false,
      "selected_update": 975,
@@ -2418,6 +2856,12 @@
       "E_MS": 0.094944120167051,
       "E_SC": 0.05225869120666081,
       "E_SS": 0.09516513173038418
+     },
+     "cells_visible_both": {
+      "E_MC": 0.06609778412004517,
+      "E_MS": 0.08509858661045079,
+      "E_SC": 0.06737689829213474,
+      "E_SS": 0.08630239427456346
      },
      "cells_visible_change_only": {
       "E_MC": 0.07711069393096964,
@@ -2445,6 +2889,11 @@
       "delta_self": 0.042906440523723374,
       "delta_world": -0.00023483736753207585
      },
+     "contrasts_visible_both": {
+      "I": 7.530650797689387e-05,
+      "delta_self": 0.018925495982428722,
+      "delta_world": -0.0012791141720895627
+     },
      "contrasts_visible_change_only": {
       "I": 0.00013613099518904048,
       "delta_self": 0.011011982973898535,
@@ -2455,6 +2904,7 @@
      "layout_id": "p3d_layout_006",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 47,
      "n_visible_change": 26,
      "right_censored": false,
      "selected_update": 975,
@@ -2473,6 +2923,12 @@
       "E_MS": 0.08289740058322966,
       "E_SC": 0.032436487081734106,
       "E_SS": 0.0829921913703284
+     },
+     "cells_visible_both": {
+      "E_MC": 0.04524894955689188,
+      "E_MS": 0.07207609633641684,
+      "E_SC": 0.04587758298117419,
+      "E_SS": 0.07313115901021162
      },
      "cells_visible_change_only": {
       "E_MC": 0.08096265547317161,
@@ -2500,6 +2956,11 @@
       "delta_self": 0.050555704288594294,
       "delta_world": -5.647878421286001e-05
      },
+     "contrasts_visible_both": {
+      "I": -0.0004264292495124722,
+      "delta_self": 0.027253576029037434,
+      "delta_world": -0.0006286334242823072
+     },
      "contrasts_visible_change_only": {
       "I": -0.0024519681846967567,
       "delta_self": 0.010345058490953102,
@@ -2510,6 +2971,7 @@
      "layout_id": "p3d_layout_010",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 4,
      "right_censored": false,
      "selected_update": 975,
@@ -2528,6 +2990,12 @@
       "E_MS": 0.09542016322491689,
       "E_SC": 0.03346253807745183,
       "E_SS": 0.09549128114866781
+     },
+     "cells_visible_both": {
+      "E_MC": 0.05654512083875914,
+      "E_MS": 0.09123030971451086,
+      "E_SC": 0.05805001622760444,
+      "E_SS": 0.09178201239573017
      },
      "cells_visible_change_only": {
       "E_MC": 0.06351851631272679,
@@ -2555,6 +3023,11 @@
       "delta_self": 0.06202874307121598,
       "delta_world": -0.00019399042121833604
      },
+     "contrasts_visible_both": {
+      "I": 0.0009531927076259911,
+      "delta_self": 0.03373199616812573,
+      "delta_world": -0.0015048953888452954
+     },
      "contrasts_visible_change_only": {
       "I": 0.0019659599594786525,
       "delta_self": 0.022700723514108206,
@@ -2565,6 +3038,7 @@
      "layout_id": "p3d_layout_012",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 16,
      "right_censored": false,
      "selected_update": 975,
@@ -2583,6 +3057,12 @@
       "E_MS": 0.09700770298921235,
       "E_SC": 0.056637311195327014,
       "E_SS": 0.09812594995952713
+     },
+     "cells_visible_both": {
+      "E_MC": 0.0905300784910971,
+      "E_MS": 0.11807298508990495,
+      "E_SC": 0.0934737469276823,
+      "E_SS": 0.12575353938379885
      },
      "cells_visible_change_only": {
       "E_MC": 0.11702135730001008,
@@ -2610,6 +3090,11 @@
       "delta_self": 0.041488638764200114,
       "delta_world": -0.0010420653029641971
      },
+     "contrasts_visible_both": {
+      "I": -0.0047368858573086925,
+      "delta_self": 0.03227979245611655,
+      "delta_world": -0.002943668436585209
+     },
      "contrasts_visible_change_only": {
       "I": -0.01191343559162332,
       "delta_self": 0.015261716176685647,
@@ -2620,6 +3105,7 @@
      "layout_id": "p3d_layout_002",
      "n_co_located": 5,
      "n_transitions": 256,
+     "n_visible_both": 22,
      "n_visible_change": 11,
      "right_censored": true,
      "selected_update": 1000,
@@ -2638,6 +3124,12 @@
       "E_MS": 0.0966146493759441,
       "E_SC": 0.051312057564162766,
       "E_SS": 0.09689194076191764
+     },
+     "cells_visible_both": {
+      "E_MC": 0.06666684709037393,
+      "E_MS": 0.08393540173831697,
+      "E_SC": 0.06753630532045835,
+      "E_SS": 0.08544575481936434
      },
      "cells_visible_change_only": {
       "E_MC": 0.07813948369417038,
@@ -2665,6 +3157,11 @@
       "delta_self": 0.04557988319775487,
       "delta_world": -0.00015962709692955712
      },
+     "contrasts_visible_both": {
+      "I": -0.0006408948509629558,
+      "delta_self": 0.017909449498905994,
+      "delta_world": -0.0008694582300844134
+     },
      "contrasts_visible_change_only": {
       "I": -0.0011585406921253705,
       "delta_self": 0.010855478913256916,
@@ -2675,6 +3172,7 @@
      "layout_id": "p3d_layout_006",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 47,
      "n_visible_change": 26,
      "right_censored": true,
      "selected_update": 1000,
@@ -2693,6 +3191,12 @@
       "E_MS": 0.08340837941445298,
       "E_SC": 0.03218576052993663,
       "E_SS": 0.08358286962465755
+     },
+     "cells_visible_both": {
+      "E_MC": 0.04597434429126817,
+      "E_MS": 0.07238675562911275,
+      "E_SC": 0.047354157205852405,
+      "E_SS": 0.07432890753399843
      },
      "cells_visible_change_only": {
       "E_MC": 0.07927501964742109,
@@ -2720,6 +3224,11 @@
       "delta_self": 0.05139710909472092,
       "delta_world": -0.0001239675665446749
      },
+     "contrasts_visible_both": {
+      "I": -0.0005623389903014475,
+      "delta_self": 0.026974750328146023,
+      "delta_world": -0.0013798129145842358
+     },
      "contrasts_visible_change_only": {
       "I": -0.0032334491942333093,
       "delta_self": 0.008985158617305047,
@@ -2730,6 +3239,7 @@
      "layout_id": "p3d_layout_010",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 4,
      "right_censored": true,
      "selected_update": 1000,
@@ -2748,6 +3258,12 @@
       "E_MS": 0.09766202865883142,
       "E_SC": 0.0327686994859244,
       "E_SS": 0.09770478834562123
+     },
+     "cells_visible_both": {
+      "E_MC": 0.05855020654581684,
+      "E_MS": 0.09339957379634495,
+      "E_SC": 0.05969919495674642,
+      "E_SS": 0.09373128530598714
      },
      "cells_visible_change_only": {
       "E_MC": 0.06595314834193867,
@@ -2775,6 +3291,11 @@
       "delta_self": 0.06493608885969682,
       "delta_world": -0.0001481117873463958
      },
+     "contrasts_visible_both": {
+      "I": 0.0008172769012873976,
+      "delta_self": 0.034032090349240714,
+      "delta_world": -0.0011489884109295856
+     },
      "contrasts_visible_change_only": {
       "I": 0.0016856336089052237,
       "delta_self": 0.02128275848472315,
@@ -2785,6 +3306,7 @@
      "layout_id": "p3d_layout_012",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 16,
      "right_censored": true,
      "selected_update": 1000,
@@ -2803,6 +3325,12 @@
       "E_MS": 0.09564620073817195,
       "E_SC": 0.05716960202110612,
       "E_SS": 0.09696021631565771
+     },
+     "cells_visible_both": {
+      "E_MC": 0.0907895420419144,
+      "E_MS": 0.12075681405563396,
+      "E_SC": 0.09643293920245967,
+      "E_SS": 0.12789093085514508
      },
      "cells_visible_change_only": {
       "E_MC": 0.1205773909952344,
@@ -2830,6 +3358,11 @@
       "delta_self": 0.03979061429455159,
       "delta_world": -0.0012851431676036834
      },
+     "contrasts_visible_both": {
+      "I": -0.001490719638965854,
+      "delta_self": 0.03145799165268541,
+      "delta_world": -0.005643397160545266
+     },
      "contrasts_visible_change_only": {
       "I": -0.006606153981558505,
       "delta_self": 0.008503410323828037,
@@ -2840,6 +3373,7 @@
      "layout_id": "p3d_layout_002",
      "n_co_located": 5,
      "n_transitions": 256,
+     "n_visible_both": 22,
      "n_visible_change": 11,
      "right_censored": true,
      "selected_update": 1000,
@@ -2858,6 +3392,12 @@
       "E_MS": 0.0949559406794695,
       "E_SC": 0.052284694671421626,
       "E_SS": 0.09519656904822806
+     },
+     "cells_visible_both": {
+      "E_MC": 0.06779318307648528,
+      "E_MS": 0.084404995185735,
+      "E_SC": 0.06906850328419022,
+      "E_SS": 0.08571565183259004
      },
      "cells_visible_change_only": {
       "E_MC": 0.0796561031328067,
@@ -2885,6 +3425,11 @@
       "delta_self": 0.04291187437680643,
       "delta_world": -0.00023414081938332582
      },
+     "contrasts_visible_both": {
+      "I": -3.533643915011597e-05,
+      "delta_self": 0.016647148548399826,
+      "delta_world": -0.001275320207704933
+     },
      "contrasts_visible_change_only": {
       "I": -6.387740923287366e-05,
       "delta_self": 0.008803238330957988,
@@ -2895,6 +3440,7 @@
      "layout_id": "p3d_layout_006",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 47,
      "n_visible_change": 26,
      "right_censored": true,
      "selected_update": 1000,
@@ -2913,6 +3459,12 @@
       "E_MS": 0.08283015934050036,
       "E_SC": 0.03225178555471471,
       "E_SS": 0.08289300502249199
+     },
+     "cells_visible_both": {
+      "E_MC": 0.04428864092336268,
+      "E_MS": 0.07328974779638586,
+      "E_SC": 0.04528316311802613,
+      "E_SS": 0.07398924756116211
      },
      "cells_visible_change_only": {
       "E_MC": 0.0827321866378827,
@@ -2940,6 +3492,11 @@
       "delta_self": 0.050641219467777276,
       "delta_world": -8.935160342679604e-05
      },
+     "contrasts_visible_both": {
+      "I": 0.0002950224298872012,
+      "delta_self": 0.02870608444313598,
+      "delta_world": -0.0009945221946634497
+     },
      "contrasts_visible_change_only": {
       "I": 0.001696378971851334,
       "delta_self": 0.004746718059749772,
@@ -2950,6 +3507,7 @@
      "layout_id": "p3d_layout_010",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 23,
      "n_visible_change": 4,
      "right_censored": true,
      "selected_update": 1000,
@@ -2968,6 +3526,12 @@
       "E_MS": 0.09629605099772792,
       "E_SC": 0.03436961085609321,
       "E_SS": 0.09635736770731587
+     },
+     "cells_visible_both": {
+      "E_MC": 0.06020255070368811,
+      "E_MS": 0.09506833684451005,
+      "E_SC": 0.0620284313150781,
+      "E_SS": 0.09554400586434378
      },
      "cells_visible_change_only": {
       "E_MC": 0.06795038561667174,
@@ -2995,6 +3559,11 @@
       "delta_self": 0.06198775685122266,
       "delta_world": -0.00023536742256199256
      },
+     "contrasts_visible_both": {
+      "I": 0.0013502115915562593,
+      "delta_self": 0.03351557454926568,
+      "delta_world": -0.0018258806113899892
+     },
      "contrasts_visible_change_only": {
       "I": 0.0027848114075847835,
       "delta_self": 0.02017015403170988,
@@ -3005,16 +3574,25 @@
      "layout_id": "p3d_layout_012",
      "n_co_located": 0,
      "n_transitions": 256,
+     "n_visible_both": 33,
      "n_visible_change": 16,
      "right_censored": true,
      "selected_update": 1000,
      "split": "discovery"
     }
    ],
+   "visibility_breakdown": {
+    "n_visible_both": 125,
+    "n_visible_moving": 143,
+    "n_visible_moving_only": 18,
+    "n_visible_static": 130,
+    "n_visible_static_only": 5,
+    "note": "a large static-only vs moving-only imbalance would mean the visible-change subset selects asymmetrically between branches, which would explain a negative Delta_world without any real effect of autonomous motion"
+   },
    "visible_change_fraction": 0.0556640625,
    "visible_change_note": "the visible-change subset is every transition whose paired latents differ between branches. A Delta_world over ALL transitions is diluted by the transitions in which the object was never in view, which is a property of the world configuration rather than of the predictor"
   }
  },
  "threshold_evaluation": null,
- "wall_clock_seconds": 1174.2
+ "wall_clock_seconds": 1186.9
 }

@@ -286,3 +286,35 @@ def test_pairing_and_the_predictor_input_boundary_survive_the_experiment_path(tm
     assert set(data.annotations[0]).isdisjoint(cfg.PREDICTOR_VISIBLE_FIELDS)
     assert {"co_located", "min_agent_object_separation", "visible_change"} <= \
         set(data.annotations[0])
+
+
+def test_per_branch_visibility_is_coherent_and_stays_in_the_sidecar():
+    """Protects the instrumentation that separates a real effect from a selection asymmetry.
+
+    Geometric visibility ("some ray lands on the object") is strictly weaker than perceptual
+    change ("the encoded strip differs"), because the strip is rasterised and a small
+    displacement can leave every pixel untouched. Both are recorded, neither may reach the
+    predictor, and the flags must stay mutually coherent.
+    """
+    from tests.fake_encoder import FakeEncoder
+    from seed_world import phase3d_experiment as EXP
+
+    bank = PL.build_bank()
+    config = EXP.ExploratoryConfig(streams_per_layout=1, transitions_per_stream=16)
+    data = EXP.build_split_data(bank, cfg.SPLIT_CALIBRATION, config, FakeEncoder(),
+                                n_layouts=1)
+    fields = {"visible_static", "visible_moving", "visible_both", "visible_static_only",
+              "visible_moving_only", "n_rays_on_object_static", "n_rays_on_object_moving"}
+    assert fields <= set(data.annotations[0])
+    assert fields.isdisjoint(cfg.PREDICTOR_VISIBLE_FIELDS)
+
+    for a in data.annotations:
+        assert a["visible_static"] == (a["n_rays_on_object_static"] > 0)
+        assert a["visible_moving"] == (a["n_rays_on_object_moving"] > 0)
+        assert a["visible_both"] == (a["visible_static"] and a["visible_moving"])
+        assert a["visible_static_only"] == (a["visible_static"] and not a["visible_moving"])
+        assert a["visible_moving_only"] == (a["visible_moving"] and not a["visible_static"])
+        # A perceptual change requires the object to be in view somewhere; the converse does
+        # not hold, which is exactly the resolution gap the run had to measure.
+        if a["visible_change"]:
+            assert a["visible_static"] or a["visible_moving"]
