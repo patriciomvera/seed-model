@@ -1,0 +1,328 @@
+{
+ "content": {
+  "arm": "v02_binocular",
+  "availability": {
+   "counts": {
+    "PRESENT": 5,
+    "SIGNED_TEST_FIXTURE": 0,
+    "UNAVAILABLE_IN_THIS_REPOSITORY": 0
+   },
+   "note": "a real discovery run requires every entry PRESENT with complete provenance; SIGNED_TEST_FIXTURE entries exercise the loading contract and may never enter a discovery index"
+  },
+  "checkpoint_set_decision": {
+   "decision_key": "use_all_five_selected_f_self_checkpoints",
+   "requirements_for_a_smaller_set": [
+    "Pato's explicit approval",
+    "an outcome-independent selection rule",
+    "a documented resource justification",
+    "preservation of the unused checkpoint identities in provenance"
+   ],
+   "resource_justification": null,
+   "status": "PENDING_APPROVAL",
+   "subset_selection_rule": null,
+   "subset_selection_rule_is_outcome_independent": null,
+   "uses_all_five_selected_checkpoints": true
+  },
+  "checkpoints": [
+   {
+    "arm": "v02_binocular",
+    "availability": "PRESENT",
+    "block_id": "block-00",
+    "block_index": 0,
+    "checkpoint_sha256": "fa87740f0ec984de65031182048f45cf6eb9c4ed6a0ebed508b05984d73aaa7b",
+    "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+    "file_sha256": "184a7f8b6222f3b8bd864a93ee80ca3935168d14e4fd50315e9b9b201311bc36",
+    "formal_replicate": 0,
+    "hash_semantics": {
+     "checkpoint_sha256": "SHA-256 over the model state via stage_b_model.state_dict_sha256 (weight identity; the value the campaign's selection records use)",
+     "expected_to_be_equal": "false",
+     "file_sha256": "SHA-256 of the serialized .pt bytes (transport custody)"
+    },
+    "latent_dim": 768,
+    "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+    "perception_pipeline_manifest_sha256": "afb923084213bc21ac9c9f0ce2d38d93004f7c9f546bb2cd018bcf5c1e907308",
+    "relative_path": "replicate-0_1/replicate-0/v02_binocular/attempt-001_20260808T173656Z/checkpoints/v02_binocular_replicate0.pt",
+    "right_censored": false,
+    "selected_update": 975,
+    "selection_record_sha256": "828b859ff282b186c6bcda7dd381efc504b8a7edb66724ced630a8a1ce125745",
+    "source_experiment_id": "online_random_walk_bridge_v1",
+    "source_protocol_version": "swm-orw-1.0",
+    "training_manifest_sha256": "ca0add1587a876f4fd1310f18a8ecf8b6272c58c500fa05215cea96969fb25aa"
+   },
+   {
+    "arm": "v02_binocular",
+    "availability": "PRESENT",
+    "block_id": "block-01",
+    "block_index": 1,
+    "checkpoint_sha256": "c669425883c767e9ada1ac4c0cca23e4725e767b1ccd9e532cdec06c3b74a713",
+    "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+    "file_sha256": "fc977c129bb92f49fcd3d6b046437a932204c5b38b18522dd96e1bafe60d9fec",
+    "formal_replicate": 1,
+    "hash_semantics": {
+     "checkpoint_sha256": "SHA-256 over the model state via stage_b_model.state_dict_sha256 (weight identity; the value the campaign's selection records use)",
+     "expected_to_be_equal": "false",
+     "file_sha256": "SHA-256 of the serialized .pt bytes (transport custody)"
+    },
+    "latent_dim": 768,
+    "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+    "perception_pipeline_manifest_sha256": "afb923084213bc21ac9c9f0ce2d38d93004f7c9f546bb2cd018bcf5c1e907308",
+    "relative_path": "replicate-0_1/replicate-1/v02_binocular/attempt-001_20260808T185745Z/checkpoints/v02_binocular_replicate1.pt",
+    "right_censored": true,
+    "selected_update": 1000,
+    "selection_record_sha256": "ce6acaf72bd60d7f9c86916c0c3d58602c781ab443ea77978db719affea86da1",
+    "source_experiment_id": "online_random_walk_bridge_v1",
+    "source_protocol_version": "swm-orw-1.0",
+    "training_manifest_sha256": "96f17832746cb3d0f752334bc5fa50aa5994e687c3b79920b2580986368d77b5"
+   },
+   {
+    "arm": "v02_binocular",
+    "availability": "PRESENT",
+    "block_id": "block-02",
+    "block_index": 2,
+    "checkpoint_sha256": "8a863d785f149ad6a95fe1b637020e267f4434fb3cdf96175f72536d8c0a727e",
+    "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+    "file_sha256": "77d012c3780123e2b103f3c0045f2f680d1471373e068b64063230f1058e0885",
+    "formal_replicate": 2,
+    "hash_semantics": {
+     "checkpoint_sha256": "SHA-256 over the model state via stage_b_model.state_dict_sha256 (weight identity; the value the campaign's selection records use)",
+     "expected_to_be_equal": "false",
+     "file_sha256": "SHA-256 of the serialized .pt bytes (transport custody)"
+    },
+    "latent_dim": 768,
+    "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+    "perception_pipeline_manifest_sha256": "afb923084213bc21ac9c9f0ce2d38d93004f7c9f546bb2cd018bcf5c1e907308",
+    "relative_path": "replicate-2_3/replicate-2/v02_binocular/attempt-001_20260808T201927Z/checkpoints/v02_binocular_replicate2.pt",
+    "right_censored": false,
+    "selected_update": 975,
+    "selection_record_sha256": "8a6c5e404c483022fe5f257b3b89d069cebf72af8a91301a953feaa8c902571a",
+    "source_experiment_id": "online_random_walk_bridge_v1",
+    "source_protocol_version": "swm-orw-1.0",
+    "training_manifest_sha256": "c79601e7965e270ba4fdc039d178b7c36684be771ad3a7f19a7977ef8f720c3a"
+   },
+   {
+    "arm": "v02_binocular",
+    "availability": "PRESENT",
+    "block_id": "block-03",
+    "block_index": 3,
+    "checkpoint_sha256": "30cf3cc04c1dec5a50f6d47d5f6c2b42a46c26b71cf17bb36d4ddcbd7c09743d",
+    "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+    "file_sha256": "224f8502fb674283f5c3988de1df2097f90c44c5e29b1ede6cdad376f37c6c1a",
+    "formal_replicate": 3,
+    "hash_semantics": {
+     "checkpoint_sha256": "SHA-256 over the model state via stage_b_model.state_dict_sha256 (weight identity; the value the campaign's selection records use)",
+     "expected_to_be_equal": "false",
+     "file_sha256": "SHA-256 of the serialized .pt bytes (transport custody)"
+    },
+    "latent_dim": 768,
+    "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+    "perception_pipeline_manifest_sha256": "afb923084213bc21ac9c9f0ce2d38d93004f7c9f546bb2cd018bcf5c1e907308",
+    "relative_path": "replicate-2_3/replicate-3/v02_binocular/attempt-001_20260808T214051Z/checkpoints/v02_binocular_replicate3.pt",
+    "right_censored": true,
+    "selected_update": 1000,
+    "selection_record_sha256": "0a4408422e4d3740406170595df4913cd4611fdcdbb593fd6a6178cf0feaa130",
+    "source_experiment_id": "online_random_walk_bridge_v1",
+    "source_protocol_version": "swm-orw-1.0",
+    "training_manifest_sha256": "1a2e91e18faaf073e306d7106633c336a639c5d91de3fcc251a60e15e4066b58"
+   },
+   {
+    "arm": "v02_binocular",
+    "availability": "PRESENT",
+    "block_id": "block-04",
+    "block_index": 4,
+    "checkpoint_sha256": "bcf9d5dddfa880a9b8469842ca349695b19d19d7ff49a38577f22f01ce08ce62",
+    "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+    "file_sha256": "85e2435d49eff97b24da6817fb226e4119519e124224f70e28770fb82771c256",
+    "formal_replicate": 4,
+    "hash_semantics": {
+     "checkpoint_sha256": "SHA-256 over the model state via stage_b_model.state_dict_sha256 (weight identity; the value the campaign's selection records use)",
+     "expected_to_be_equal": "false",
+     "file_sha256": "SHA-256 of the serialized .pt bytes (transport custody)"
+    },
+    "latent_dim": 768,
+    "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+    "perception_pipeline_manifest_sha256": "afb923084213bc21ac9c9f0ce2d38d93004f7c9f546bb2cd018bcf5c1e907308",
+    "relative_path": "replicate-4/replicate-4/v02_binocular/attempt-001_20260808T230131Z/checkpoints/v02_binocular_replicate4.pt",
+    "right_censored": true,
+    "selected_update": 1000,
+    "selection_record_sha256": "bbaf4030ce40337627830032e065a97819758dc56f0b02b7bdb9dbaaee93de54",
+    "source_experiment_id": "online_random_walk_bridge_v1",
+    "source_protocol_version": "swm-orw-1.0",
+    "training_manifest_sha256": "9e1d374b74f882aeeb17fd56c43c69473e3b5739bbbb61a54a09bff9211f0ef5"
+   }
+  ],
+  "experiment_id": "phase_3d_discovery_v1",
+  "freezing": {
+   "all_parameters_frozen": true,
+   "evaluation_mode": true,
+   "fine_tuned_on_autonomous_motion": false,
+   "optimizer_constructed": false,
+   "trained_in_phase_3d": false
+  },
+  "import": {
+   "artifact_root": "experiments/phase_3d_discovery_v1/_local_artifacts",
+   "artifact_root_is_git_ignored": true,
+   "campaign_identity": {
+    "anchors_checked": [
+     "encoder weights",
+     "protocol document",
+     "runner commit",
+     "experiment and protocol identity"
+    ],
+    "campaign_manifest_sha256": "e17a1d086d684117b47cf02e644d8ee96ed7684d42e354a286755eab9bad296b",
+    "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+    "identity": {
+     "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+     "experiment_id": "online_random_walk_bridge_v1",
+     "protocol_sha256": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21",
+     "protocol_version": "swm-orw-1.0",
+     "runner_commit": "08f47632b1129cbb864012d847f4da37881d3151"
+    },
+    "protocol_document": "docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md",
+    "protocol_sha256_on_disk": "44f83b0f39f0284501b2f8aebbc7d8f3436958d36204035dd3f70f836f5f5f21",
+    "runner_commit_in_history": true
+   },
+   "extraction": {},
+   "hash_semantics": {
+    "checkpoint_sha256": "SHA-256 over the model state via stage_b_model.state_dict_sha256 (weight identity; the value the campaign's selection records use)",
+    "expected_to_be_equal": "false",
+    "file_sha256": "SHA-256 of the serialized .pt bytes (transport custody)"
+   },
+   "imported": [
+    {
+     "attempt_dir": "attempt-001_20260808T173656Z",
+     "boundary_censored": false,
+     "bytes": 4285261,
+     "checkpoint_sha256": "fa87740f0ec984de65031182048f45cf6eb9c4ed6a0ebed508b05984d73aaa7b",
+     "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+     "experiment_manifest_sha256": "ca0add1587a876f4fd1310f18a8ecf8b6272c58c500fa05215cea96969fb25aa",
+     "file_sha256": "184a7f8b6222f3b8bd864a93ee80ca3935168d14e4fd50315e9b9b201311bc36",
+     "formal_replicate": 0,
+     "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+     "parameter_count": 1069952,
+     "relative_path": "replicate-0_1/replicate-0/v02_binocular/attempt-001_20260808T173656Z/checkpoints/v02_binocular_replicate0.pt",
+     "selected_update": 975,
+     "selection_record_sha256": "828b859ff282b186c6bcda7dd381efc504b8a7edb66724ced630a8a1ce125745"
+    },
+    {
+     "attempt_dir": "attempt-001_20260808T185745Z",
+     "boundary_censored": true,
+     "bytes": 4285261,
+     "checkpoint_sha256": "c669425883c767e9ada1ac4c0cca23e4725e767b1ccd9e532cdec06c3b74a713",
+     "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+     "experiment_manifest_sha256": "96f17832746cb3d0f752334bc5fa50aa5994e687c3b79920b2580986368d77b5",
+     "file_sha256": "fc977c129bb92f49fcd3d6b046437a932204c5b38b18522dd96e1bafe60d9fec",
+     "formal_replicate": 1,
+     "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+     "parameter_count": 1069952,
+     "relative_path": "replicate-0_1/replicate-1/v02_binocular/attempt-001_20260808T185745Z/checkpoints/v02_binocular_replicate1.pt",
+     "selected_update": 1000,
+     "selection_record_sha256": "ce6acaf72bd60d7f9c86916c0c3d58602c781ab443ea77978db719affea86da1"
+    },
+    {
+     "attempt_dir": "attempt-001_20260808T201927Z",
+     "boundary_censored": false,
+     "bytes": 4285261,
+     "checkpoint_sha256": "8a863d785f149ad6a95fe1b637020e267f4434fb3cdf96175f72536d8c0a727e",
+     "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+     "experiment_manifest_sha256": "c79601e7965e270ba4fdc039d178b7c36684be771ad3a7f19a7977ef8f720c3a",
+     "file_sha256": "77d012c3780123e2b103f3c0045f2f680d1471373e068b64063230f1058e0885",
+     "formal_replicate": 2,
+     "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+     "parameter_count": 1069952,
+     "relative_path": "replicate-2_3/replicate-2/v02_binocular/attempt-001_20260808T201927Z/checkpoints/v02_binocular_replicate2.pt",
+     "selected_update": 975,
+     "selection_record_sha256": "8a6c5e404c483022fe5f257b3b89d069cebf72af8a91301a953feaa8c902571a"
+    },
+    {
+     "attempt_dir": "attempt-001_20260808T214051Z",
+     "boundary_censored": true,
+     "bytes": 4285261,
+     "checkpoint_sha256": "30cf3cc04c1dec5a50f6d47d5f6c2b42a46c26b71cf17bb36d4ddcbd7c09743d",
+     "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+     "experiment_manifest_sha256": "1a2e91e18faaf073e306d7106633c336a639c5d91de3fcc251a60e15e4066b58",
+     "file_sha256": "224f8502fb674283f5c3988de1df2097f90c44c5e29b1ede6cdad376f37c6c1a",
+     "formal_replicate": 3,
+     "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+     "parameter_count": 1069952,
+     "relative_path": "replicate-2_3/replicate-3/v02_binocular/attempt-001_20260808T214051Z/checkpoints/v02_binocular_replicate3.pt",
+     "selected_update": 1000,
+     "selection_record_sha256": "0a4408422e4d3740406170595df4913cd4611fdcdbb593fd6a6178cf0feaa130"
+    },
+    {
+     "attempt_dir": "attempt-001_20260808T230131Z",
+     "boundary_censored": true,
+     "bytes": 4285261,
+     "checkpoint_sha256": "bcf9d5dddfa880a9b8469842ca349695b19d19d7ff49a38577f22f01ce08ce62",
+     "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+     "experiment_manifest_sha256": "9e1d374b74f882aeeb17fd56c43c69473e3b5739bbbb61a54a09bff9211f0ef5",
+     "file_sha256": "85e2435d49eff97b24da6817fb226e4119519e124224f70e28770fb82771c256",
+     "formal_replicate": 4,
+     "morphology_manifest_sha256": "2746ea7a6f309124a12275f6633e74170973dc4854e6cd53335b09576278a366",
+     "parameter_count": 1069952,
+     "relative_path": "replicate-4/replicate-4/v02_binocular/attempt-001_20260808T230131Z/checkpoints/v02_binocular_replicate4.pt",
+     "selected_update": 1000,
+     "selection_record_sha256": "bbaf4030ce40337627830032e065a97819758dc56f0b02b7bdb9dbaaee93de54"
+    }
+   ],
+   "note": "checkpoint binaries stay out of version control; this manifest plus the campaign export archives are sufficient to reproduce the import",
+   "rejected_archives": {
+    "engineering_smoke.zip": "non-scientific eight-update smoke weights; substituting one for a formal checkpoint would replace the science with a warm-up artifact",
+    "replicate-0_1(1).zip": "truncated or corrupt duplicate; superseded by the intact copy",
+    "replicate-2_3(1).zip": "truncated or corrupt duplicate; superseded by the intact copy"
+   }
+  },
+  "n_checkpoints": 5,
+  "order_is_authoritative": true,
+  "order_rule": "manifest order; loaders iterate it and never re-sort",
+  "protocol_status": "DRAFT_NOT_FROZEN",
+  "protocol_version": "swm-p3d-0.1-draft",
+  "replicate_unit": {
+   "not_replicate_units": [
+    "transitions",
+    "episodes",
+    "layouts",
+    "factorial cells"
+   ],
+   "note": "transitions, episodes, layouts and factorial cells are NOT independent model replicates and are never treated as such",
+   "unit": "f_self checkpoint block"
+  },
+  "right_censoring": {
+   "arm": "v02_binocular",
+   "convergence_established_within_budget": false,
+   "n_at_ceiling": 3,
+   "n_replicates": 5,
+   "note": "convergence was NOT established within the observed budget; the location of the eventual optimum is unknown. The Stage B 500-700 window did not transfer to the fresh online regime and must not be reused as an expected window. The 1,000-update ceiling must not be inherited as a justified future training budget. Checkpoint identity stays visible in every derived metric, CSV row, figure, and report.",
+   "right_censored": true,
+   "selected_updates": [
+    975,
+    1000,
+    975,
+    1000,
+    1000
+   ],
+   "stage_b_window_500_700_transferred": false,
+   "update_ceiling": 1000
+  },
+  "schema": "phase3d_f_self_checkpoint_manifest",
+  "schema_version": "phase3d-f-self-checkpoints-1.0",
+  "source_campaign": {
+   "campaign_date": "2026-08-08",
+   "experiment_id": "online_random_walk_bridge_v1",
+   "protocol_version": "swm-orw-1.0",
+   "selected_updates": [
+    975,
+    1000,
+    975,
+    1000,
+    1000
+   ]
+  },
+  "unused_checkpoint_identities": []
+ },
+ "manifest_sha256": "289eb4c9afa6b4f77c62e5fdd409c854bf81a49e055e3cefbe085612f6f14ca9",
+ "provenance": {
+  "creation_timestamp": "2026-08-09T19:38:44.300557+00:00",
+  "note": "provenance excluded from manifest_sha256 (content only).",
+  "source_commit": "be532056a616ec07e58d13476fcd3f9bc7b904dd"
+ }
+}

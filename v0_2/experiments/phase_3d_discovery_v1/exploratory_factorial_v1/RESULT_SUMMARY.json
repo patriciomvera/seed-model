@@ -1,0 +1,140 @@
+{
+ "calibration": {
+  "cells_all": {
+   "E_MC": 0.04913034919635917,
+   "E_MS": 0.09066531759493544,
+   "E_SC": 0.049570233436852865,
+   "E_SS": 0.0906794548607896
+  },
+  "cells_visible_change_only": {
+   "E_MC": 0.0860764008277391,
+   "E_MS": 0.10903227899534881,
+   "E_SC": 0.08821236212801045,
+   "E_SS": 0.10675294843615876
+  },
+  "contrasts_all": {
+   "I": 0.00042574697463954037,
+   "delta_self": 0.041109221423936734,
+   "delta_world": -0.0004398842404936959
+  },
+  "contrasts_visible_change_only": {
+   "I": 0.0044152918594614066,
+   "delta_self": 0.01854058630814831,
+   "delta_world": -0.002135961300271355
+  },
+  "n_visible_change": 117
+ },
+ "checkpoint_manifest_sha256": "289eb4c9afa6b4f77c62e5fdd409c854bf81a49e055e3cefbe085612f6f14ca9",
+ "checkpoints": [
+  {
+   "block_id": "block-00",
+   "checkpoint_sha256": "fa87740f0ec984de65031182048f45cf6eb9c4ed6a0ebed508b05984d73aaa7b",
+   "formal_replicate": 0,
+   "right_censored": false,
+   "selected_update": 975
+  },
+  {
+   "block_id": "block-01",
+   "checkpoint_sha256": "c669425883c767e9ada1ac4c0cca23e4725e767b1ccd9e532cdec06c3b74a713",
+   "formal_replicate": 1,
+   "right_censored": true,
+   "selected_update": 1000
+  },
+  {
+   "block_id": "block-02",
+   "checkpoint_sha256": "8a863d785f149ad6a95fe1b637020e267f4434fb3cdf96175f72536d8c0a727e",
+   "formal_replicate": 2,
+   "right_censored": false,
+   "selected_update": 975
+  },
+  {
+   "block_id": "block-03",
+   "checkpoint_sha256": "30cf3cc04c1dec5a50f6d47d5f6c2b42a46c26b71cf17bb36d4ddcbd7c09743d",
+   "formal_replicate": 3,
+   "right_censored": true,
+   "selected_update": 1000
+  },
+  {
+   "block_id": "block-04",
+   "checkpoint_sha256": "bcf9d5dddfa880a9b8469842ca349695b19d19d7ff49a38577f22f01ce08ce62",
+   "formal_replicate": 4,
+   "right_censored": true,
+   "selected_update": 1000
+  }
+ ],
+ "configuration_sha256": "d649e6dbc0f011014600cedde8789c4ffabdad3b379713c94b8670a4c0059f01",
+ "configuration_status": "exploratory_candidate",
+ "discovery": {
+  "cells_all": {
+   "E_MC": 0.043515488090597264,
+   "E_MS": 0.09338757353219942,
+   "E_SC": 0.04398323492891155,
+   "E_SS": 0.0939302684337697
+  },
+  "cells_visible_change_only": {
+   "E_MC": 0.086505860554164,
+   "E_MS": 0.09754026886944209,
+   "E_SC": 0.09712683971727032,
+   "E_SS": 0.11047391667393987
+  },
+  "consistency": {
+   "checkpoints_majority_positive": false,
+   "checkpoints_positive": 0,
+   "checkpoints_total": 5,
+   "criterion": "exploratory engineering criterion, NOT a confirmatory hypothesis: Delta_world > 0 overall, positive in a majority of layouts and a majority of checkpoints, and not dependent on co-located transitions alone",
+   "delta_world_positive_overall": false,
+   "layouts_majority_positive": false,
+   "layouts_positive": 0,
+   "layouts_total": 4,
+   "survives_co_location_exclusion": false
+  },
+  "contrasts_all": {
+   "I": -7.494806325598902e-05,
+   "delta_self": 0.04994703350485815,
+   "delta_world": -0.0004677468383142841
+  },
+  "contrasts_excluding_co_located": {
+   "I": 1.4790332804819062e-05,
+   "delta_self": 0.049994477081994934,
+   "delta_world": -0.00039759925161273607
+  },
+  "contrasts_visible_change_only": {
+   "I": -0.0023126686413914577,
+   "delta_self": 0.013347076956669549,
+   "delta_world": -0.010620979163106323
+  },
+  "delta_world_relative_to_E_SC": -0.010634662026799205,
+  "n_co_located": 5,
+  "n_visible_change": 57
+ },
+ "experiment_id": "phase_3d_discovery_v1",
+ "exposure": {
+  "checkpoint_blocks": 5,
+  "layouts_per_split": 4,
+  "matched_pairs_per_split": 1024,
+  "streams_per_layout": 4,
+  "transitions_per_stream": 64,
+  "unit": "evaluated transitions",
+  "units_per_split": 20
+ },
+ "headline": {
+  "delta_self_is_large_and_positive": true,
+  "delta_world_overall": -0.0004677468383142841,
+  "delta_world_positive_checkpoints": "0/5",
+  "delta_world_positive_layouts": "0/4",
+  "delta_world_visible_change_only": -0.010620979163106323,
+  "object_out_of_view_fraction": 0.9443359375
+ },
+ "interpretation_limit": "exploratory engineering result on one bounded configuration; it establishes nothing about self/world individuation and confirms nothing",
+ "outcome": "A_no_consistent_signal",
+ "phase": "discovery (NOT confirmation)",
+ "protocol_status": "DRAFT_NOT_FROZEN",
+ "reproduced_bit_identically_on_a_second_run": true,
+ "schema": "phase3d_exploratory_factorial_summary",
+ "schema_version": "phase3d-factorial-summary-1.0",
+ "smallest_bottleneck": "Delta_world is not merely absent, it is consistently NEGATIVE \u2014 on the subset where the object demonstrably changed the percept, the moving branch is EASIER to predict than the static branch (-0.0106, negative in 4/4 layouts and 5/5 checkpoints, and negative on the independent calibration split). Any world-parameter change made before that sign is explained would be tuning against an unexplained result.",
+ "smallest_next_step": "Record per-branch object visibility (visible-in-static / visible-in-moving / both) in the god's-eye sidecar and re-run this identical configuration. It changes no scientific parameter and launches no new experiment, and it distinguishes a selection asymmetry in the visible-change subset from a genuine finding that autonomous motion reduces this predictor's residual.",
+ "threshold_evaluation_reason": "the exploratory consistency criteria were not met, so no detector was built, no world parameter was tuned, no layout inclusion was altered, and no further experiment was launched",
+ "threshold_evaluation_run": false,
+ "wall_clock_seconds": 1174.2
+}
