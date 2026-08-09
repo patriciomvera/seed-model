@@ -293,7 +293,11 @@ def cmd_factorial(args) -> int:
     wj(os.path.join(out_dir, "f_self_checkpoint_manifest.json"), manifest)
     for split, data in splits.items():
         wj(os.path.join(out_dir, f"raw_cells_{split}.json"),
-           {"split": split, "units": [c.as_record() for c in results[split]["cells"]]})
+           {"split": split,
+            "note": ("per-transition errors are included so the run can be re-analysed "
+                     "without re-encoding; they are ~20k floats, not heavy data"),
+            "units": [c.as_record(include_per_transition=True)
+                      for c in results[split]["cells"]]})
         wj(os.path.join(out_dir, f"sidecar_{split}.json"),
            {"split": split, "note": "god's-eye only; never a predictor input",
             "rows": data.annotations})

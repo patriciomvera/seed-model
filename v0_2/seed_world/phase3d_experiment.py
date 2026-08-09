@@ -305,16 +305,28 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
     support the co-location sensitivity and the threshold check.
     """
     co_located = np.asarray([a["co_located"] for a in data.annotations], dtype=bool)
+    visible = np.asarray([a["visible_change"] for a in data.annotations], dtype=bool)
     keep = ~co_located
 
     per_unit: List[Dict[str, Any]] = []
     for c in cells:
         lo, hi = data.per_layout[c.layout_id]
         unit_keep = keep[lo:hi]
+        unit_visible = visible[lo:hi]
         raw = {k: float(c.cell_means[k]) for k in cfg.CELLS}
         excl = {k: float(np.mean(c.per_transition[k][unit_keep]))
                 if unit_keep.any() else float("nan") for k in cfg.CELLS}
+        # Restricted to transitions where the object actually altered what the agent saw.
+        # Without this, a Delta_world computed over every transition is diluted by however
+        # many transitions the object was invisible in — which is a fact about the world
+        # configuration, not about the predictor.
+        vis = {k: float(np.mean(c.per_transition[k][unit_visible]))
+               if unit_visible.any() else float("nan") for k in cfg.CELLS}
         per_unit.append({
+            "n_visible_change": int(unit_visible.sum()),
+            "cells_visible_change_only": vis,
+            "contrasts_visible_change_only": (FA.contrasts(vis) if unit_visible.any()
+                                              else {k: float("nan") for k in cfg.CONTRASTS}),
             "checkpoint_identity": c.checkpoint_identity,
             "block_id": c.checkpoint_identity["block_id"],
             "formal_replicate": c.checkpoint_identity["formal_replicate"],
@@ -339,12 +351,17 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
     by_layout: Dict[str, Any] = {}
     for lid in data.per_layout:
         rows = [r for r in per_unit if r["layout_id"] == lid]
+        vis_rows = [r for r in rows if r["n_visible_change"] > 0]
         by_layout[lid] = {
             "n_units": len(rows),
+            "n_visible_change": int(sum(r["n_visible_change"] for r in rows)),
             "cells": {k: float(np.mean([r["cells"][k] for r in rows])) for k in cfg.CELLS},
             "contrasts": {k: agg(rows, k) for k in cfg.CONTRASTS},
             "contrasts_excluding_co_located": {
                 k: agg(rows, k, "contrasts_excluding_co_located") for k in cfg.CONTRASTS},
+            "contrasts_visible_change_only": (
+                {k: agg(vis_rows, k, "contrasts_visible_change_only") for k in cfg.CONTRASTS}
+                if vis_rows else {k: float("nan") for k in cfg.CONTRASTS}),
             "delta_world_relative_to_E_SC": float(np.mean(
                 [r["delta_world_relative_to_E_SC"] for r in rows])),
         }
@@ -352,13 +369,18 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
     by_checkpoint: Dict[str, Any] = {}
     for block in sorted({r["block_id"] for r in per_unit}):
         rows = [r for r in per_unit if r["block_id"] == block]
+        vis_rows = [r for r in rows if r["n_visible_change"] > 0]
         by_checkpoint[block] = {
             "checkpoint_identity": rows[0]["checkpoint_identity"],
             "n_units": len(rows),
+            "n_visible_change": int(sum(r["n_visible_change"] for r in rows)),
             "cells": {k: float(np.mean([r["cells"][k] for r in rows])) for k in cfg.CELLS},
             "contrasts": {k: agg(rows, k) for k in cfg.CONTRASTS},
             "contrasts_excluding_co_located": {
                 k: agg(rows, k, "contrasts_excluding_co_located") for k in cfg.CONTRASTS},
+            "contrasts_visible_change_only": (
+                {k: agg(vis_rows, k, "contrasts_visible_change_only") for k in cfg.CONTRASTS}
+                if vis_rows else {k: float("nan") for k in cfg.CONTRASTS}),
             "delta_world_relative_to_E_SC": float(np.mean(
                 [r["delta_world_relative_to_E_SC"] for r in rows])),
         }
@@ -367,6 +389,10 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
     overall = FA.contrasts(overall_cells)
     overall_excl_cells = {k: float(np.mean([r["cells_excluding_co_located"][k]
                                             for r in per_unit])) for k in cfg.CELLS}
+    vis_units = [r for r in per_unit if r["n_visible_change"] > 0]
+    overall_vis_cells = ({k: float(np.mean([r["cells_visible_change_only"][k]
+                                            for r in vis_units])) for k in cfg.CELLS}
+                         if vis_units else {k: float("nan") for k in cfg.CELLS})
 
     dw = cfg.CONTRAST_DELTA_WORLD
     layouts_positive = sum(1 for v in by_layout.values() if v["contrasts"][dw] > 0)
@@ -385,8 +411,16 @@ def summarize(cells: Sequence[FA.FactorialCells], data: SplitData) -> Dict[str, 
             [a["visible_change"] for a in data.annotations])) if data.annotations else 0.0,
         "cells": overall_cells,
         "cells_excluding_co_located": overall_excl_cells,
+        "cells_visible_change_only": overall_vis_cells,
         "contrasts": overall,
         "contrasts_excluding_co_located": FA.contrasts(overall_excl_cells),
+        "contrasts_visible_change_only": (FA.contrasts(overall_vis_cells) if vis_units
+                                          else {k: float("nan") for k in cfg.CONTRASTS}),
+        "visible_change_note": (
+            "the visible-change subset is every transition whose paired latents differ "
+            "between branches. A Delta_world over ALL transitions is diluted by the "
+            "transitions in which the object was never in view, which is a property of the "
+            "world configuration rather than of the predictor"),
         "delta_world_relative_to_E_SC": (
             overall[dw] / overall_cells[cfg.CELL_SC] if overall_cells[cfg.CELL_SC] else
             float("nan")),
