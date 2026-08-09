@@ -211,8 +211,71 @@ it, and then drives every pending formal job with no pause. There is no arm or r
 choose. See implementation plan §14.
 
 The monocular arm remains a reserved future morphology control, not the current route.
-Independent world or object motion remains a **later** phase; this bridge keeps the world
-static.
+
+**The bridge is closed.** The formal campaign completed on 2026-08-08 — 10/10 runs, five
+paired replicates, one valid attempt per job, 256,000 fresh transitions per run, no replay.
+The closing record, including the limits on what may be said and the two lessons that alter
+the next design, is [`docs/V0_2_ONLINE_BRIDGE_CLOSING.md`](../docs/V0_2_ONLINE_BRIDGE_CLOSING.md).
+The one permitted reading is that the v0.2 binocular package makes the perceptual consequences
+of ego-motion legible to the predictor **much earlier** under paired fresh online experience —
+a statement about adaptive efficiency within the observed budget, **not** about eventual
+quality, and never attributable to binocular vision alone.
+
+## Phase 3-D — dynamic-world discovery (`phase_3d_discovery_v1`)
+
+The first phase in which **objects move on their own**. A frozen `f_self`, trained only in the
+static binocular world, is evaluated on matched static/moving counterfactuals to ask what
+structure appears in its residual when part of the world changes autonomously.
+
+Authoritative design: [`docs/V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md`](../docs/V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md)
+— a **DRAFT, not frozen, not a preregistration**, which cannot authorize a run. Build details:
+[`docs/V0_2_PHASE_3D_IMPLEMENTATION_PLAN.md`](../docs/V0_2_PHASE_3D_IMPLEMENTATION_PLAN.md).
+
+| Module | Role |
+|---|---|
+| `phase3d_config.py` | the one configuration; structural constants and the **eleven candidate decisions**, none approved |
+| `phase3d_seeds.py` | namespaced SHA-256 derivation for the four RNG domains (`policy`, `reset`, `world`, `shuffle`) |
+| `phase3d_layouts.py` | the four-way split bank — calibration / discovery / validation / **sealed** confirmatory |
+| `phase3d_dynamics.py` | the autonomous-dynamics interface, one candidate law, and the `WORLD_DYNAMICS_MANIFEST` |
+| `phase3d_world.py` | branch worlds: a collision world **without** the object, a perception world **with** it |
+| `phase3d_resets.py` | the manifest-driven periodic reset policy and its accounting |
+| `phase3d_rollout.py` | paired static/moving trajectories, pair and transition identity, the god's-eye sidecar |
+| `phase3d_checkpoints.py` | manifest-ordered `f_self` loading, hash and provenance verification, frozen-predictor enforcement |
+| `phase3d_factorial.py` | the four raw cells, the deterministic action shuffle, the three contrasts |
+| `phase3d_coverage.py` | the calibration-only spatial-coverage audit and reset-interval recommendation |
+| `phase3d_artifacts.py` | campaign index, export packaging, reconstruction, one-command validation |
+| `phase3d_run.py` | orchestration, the engineering smoke, and the discovery guard |
+
+**The instrument** (SCOPE 2026-07-20). All four raw cells are persisted **before** any derived
+quantity — `E_SC`, `E_SS`, `E_MC`, `E_MS` — and then `Δ_self = E_SS − E_SC`,
+`Δ_world = E_MC − E_SC`, and `I = (E_MS − E_MC) − (E_SS − E_SC)` are reported **separately and
+never collapsed into one score**. `E` is the authoritative Stage B metric (equal-eye mean
+cosine distance) and is not redefined.
+
+**The pairing.** The agent's trajectory is **bit-identical** across the static and moving
+branches, because the agent collides against a world the autonomous object is not in. In both
+branches the object is opaque, casts into range measurements, and can occlude — it simply
+cannot push, block, or deflect the agent. The static branch holds it at its counterfactual
+position and never omits it from rendering.
+
+**Exposure is counted in evaluated transitions**, not optimizer updates: Phase 3-D trains
+nothing, and the bridge's 1,000-update ceiling is not inherited.
+
+```bash
+cd v0_2
+python tools/run_phase_3d.py verify                    # config integrity + discovery blockers
+python tools/run_phase_3d.py coverage-audit            # calibration-only; no encoder, no predictor
+python tools/run_phase_3d.py smoke                     # the NON-SCIENTIFIC smoke (calibration only)
+python tools/run_phase_3d.py validate --campaign-dir <dir>
+python tools/run_phase_3d.py discovery                 # REFUSES, and says exactly why
+```
+
+**Not runnable, by design.** `discovery` refuses because the protocol is a draft, all eleven
+scientific decisions await Pato's approval, and the formally selected `f_self` checkpoint
+artifacts from the 2026-08-08 campaign are **not present in this repository**. The loading
+contract is exercised against signed fixtures; no unverified weights are substituted and the
+production hash requirements are intact. Green infrastructure is not a reason to run a
+campaign.
 
 ## Running
 

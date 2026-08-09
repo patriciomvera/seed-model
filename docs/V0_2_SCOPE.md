@@ -11,9 +11,10 @@ controls are settled in advance; the numbers and the confirmatory hypothesis are
 
 **Date:** 2026-07-20
 
-**Last amended:** 2026-08-01 (project note: the online random-walk bridge protocol is
-registered and frozen — see the 2026-08-01 note below; the 2026-07-27 movement-refocus note and
-the 2026-07-25 control-naming amendment precede it)
+**Last amended:** 2026-08-09 (project note: the online random-walk bridge is **closed** and
+Phase 3-D infrastructure is built but **not authorized to run** — see the 2026-08-09 note
+below; the 2026-08-01 bridge-registration note, the 2026-07-27 movement-refocus note, and the
+2026-07-25 control-naming amendment precede it)
 
 **Where this sits.** `PREREGISTRATION.md` (v0.1) is frozen and unchanged by this document.
 `V0_1_CLOSING.md` records what v0.1 taught. **This document holds the v0.2 boundary and
@@ -670,6 +671,98 @@ morphology, never as an error to be conditioned away.
 **Immediate phase.** Online **self-movement in a static world**. Independent world or object
 motion remains a **later** phase, still gated by the frozen `WORLD_DYNAMICS_MANIFEST`
 requirement above.
+
+---
+
+## 2026-08-09 — Project note: the online bridge is **closed**; Phase 3-D infrastructure is built, and **not** authorized to run
+
+**Append-only.** This note records a completed experiment, an engineering delivery, and a set
+of decisions that remain open. It rewrites no earlier entry, and it authorizes nothing.
+
+**The online random-walk bridge is closed.** The formal campaign completed on 2026-08-08:
+10/10 runs, five paired replicates, one valid attempt per job, 256,000 fresh transitions per
+run, no replay, paired commands and initial poses, and physical divergence between the arms
+recorded rather than removed. The full closing record — including the limits on what may be
+said — is [`V0_2_ONLINE_BRIDGE_CLOSING.md`](V0_2_ONLINE_BRIDGE_CLOSING.md). The one permitted
+reading:
+
+> Under paired, fresh online experience, the v0.2 binocular package makes the perceptual
+> consequences of ego-motion legible to the predictor much earlier.
+
+That is a statement about **adaptive efficiency within the observed budget**, not about
+eventual quality. It may not be attributed to binocular vision alone (the package bundles the
+five differences of the 2026-07-25 amendment), and it establishes no convergence rate.
+
+**Two lessons alter the next design, and both are recorded here because they contradict
+expectations formed earlier in this document.**
+
+1. **The Stage B `500–700` window did not transfer.** Every selected checkpoint of the online
+   campaign fell at or above 950. Three of the five selected binocular checkpoints sit on the
+   1,000-update ceiling, so convergence was **not** established within the budget and the
+   location of the eventual optimum is unknown. The result is **right-censored**, and it is
+   reported as such. Consequently `500–700` is not an expected window for any future phase,
+   the 1,000-update ceiling is **not** inherited as a justified training budget, and the
+   selected checkpoints are not described as fully converged predictors. This supersedes
+   nothing in the 2026-07-27 note — that note recorded what was observed then, and it stands
+   as written.
+2. **Without resets, the bounded random walk was dominated by the boundary** — roughly 81–83%
+   of transitions carried contact and realized distance was about 48% of intended distance.
+   Phase 3-D therefore adds a **periodic reset policy**: a preregistered sampling
+   intervention, driven entirely by a hashed manifest, independent of every scientific
+   residual, and explicitly *not* curiosity, planning, wall avoidance, or a motivated agent
+   policy. That distinction is the same one the 2026-07-20 out-of-scope entry draws, and it
+   is preserved.
+
+**Phase 3-D infrastructure is implemented and green; Phase 3-D is not running.**
+
+- [`V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md`](V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md) —
+  a **draft**, not a preregistration, and unable to authorize a run;
+- [`V0_2_PHASE_3D_IMPLEMENTATION_PLAN.md`](V0_2_PHASE_3D_IMPLEMENTATION_PLAN.md) — modules,
+  interfaces, manifest schemas, test plan, packaging, and the blockers.
+
+The 2×2 factorial fixed by the 2026-07-20 measurement-instrument entry is implemented exactly
+as written: the four raw cells `E_SC`, `E_SS`, `E_MC`, `E_MS` are persisted **before** any
+derived quantity, and `Δ_self`, `Δ_world` and `I` are reported separately and never collapsed.
+`E` is the authoritative Stage B / online-bridge metric and is not redefined. `f_self` is
+loaded from a **manifest-ordered list** of checkpoints, hash-verified, frozen, and evaluated
+in eval mode; `f_dynamic` is not trained. Phase 3-D's exposure budget is measured in
+**evaluated transitions**, not optimizer updates, because it trains nothing.
+
+**Status, stated plainly.**
+
+| Item | Status |
+|---|---|
+| Online bridge campaign | **closed** (2026-08-08), integrity verified |
+| Phase 3-D protocol | **draft — NOT frozen**, cannot authorize a run |
+| Phase 3-D infrastructure | **implemented** under `v0_2/seed_world/phase3d_*.py`, entry point `v0_2/tools/run_phase_3d.py` |
+| Test baseline | **green** — v0.1 `300 passed, 1 skipped`; v0.2 `500 passed` (pre-Phase-3-D baseline `294 passed`) |
+| Non-scientific smoke | **executed locally**, calibration layouts only |
+| Phase 3-D discovery campaign | **NOT run** |
+| Sealed confirmatory data | **not inspected** |
+| `f_dynamic` | **not trained** |
+
+**Two blockers, both real.** The formally selected `f_self` checkpoint artifacts from the
+2026-08-08 campaign are **not present in this repository**; the loading contract is exercised
+against signed fixtures, no unverified weights are substituted, and the production hash
+requirements are left intact. And every scientific parameter is still a **candidate awaiting
+Pato's approval**: the movement law, the velocity distribution and its bounds, the boundary
+response, the object geometry and initialization, the confirmation that the object stays
+non-collidable in both branches, the reset interval, the transition exposure, the number of
+layouts, the number and organization of replicates, whether all five selected checkpoints are
+used, and the action-shuffle construction. The discovery entry point refuses to start while
+any of them is unresolved.
+
+**Recorded so it cannot be forgotten:** green infrastructure is not a reason to run a
+campaign. Phase 3-D remains **discovery, not confirmation**; the confirmatory split stays
+sealed; and no transition, trajectory, seed, object motion, counterfactual, or layout used to
+select an axis, threshold, direction, regime, reset interval, or reporting rule may later
+enter Phase 3-C.
+
+**One requirement this note re-states because it is easy to weaken.** The autonomous process
+must be independent of the agent's action **in world coordinates**. Perceptual invariance is
+*not* required and is not tested for — an object's perceptual effect legitimately depends on
+agent pose, distance, occlusion, disparity, view direction, and the action-produced change in
+viewpoint. This is the 2026-07-20 rejection of the double-dissociation framing, unchanged.
 
 ---
 
