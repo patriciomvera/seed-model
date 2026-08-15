@@ -6,10 +6,10 @@ it never received, so a null result under that configuration is uninterpretable:
 distinguish "the agent cannot model autonomous change" from "the agent never saw any".
 
 This module fixes that *before* any predictor is loaded, and it is deliberately built so it
-**cannot** consult a predictor: it imports no model module, no checkpoint module and no
-residual, and :data:`FORBIDDEN_IMPORT_PREFIXES` is asserted against its own import graph by
-the tests. Its only evidence is world geometry, raycasting, rendered horizon strips, and the
-frozen encoder's output.
+**cannot** consult a predictor: :func:`assert_predictor_free` parses this file's own source and
+refuses if it names a model, a checkpoint, or a residual metric
+(:data:`FORBIDDEN_SYMBOLS`). Its only evidence is world geometry, raycasting, rendered horizon
+strips, and the frozen encoder's output.
 
 **What it measures**, over transitions in which the object is *co-visible* — in view both
 before and after the world update, from one fixed viewpoint so the agent's own motion cannot
@@ -42,7 +42,6 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from seed_world import phase3d_config as p3d
 from seed_world import phase3d_layouts as PL
 from seed_world import phase3d_resets as RS
 from seed_world import phase3d_rollout as RO

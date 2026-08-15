@@ -26,10 +26,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
-import numpy as np
-
 from seed_world import phase3d_checkpoints as CK
-from seed_world import phase3d_config as p3d
 from seed_world import phase3d_import as IMP
 from seed_world import phase3d_layouts as PL
 from seed_world import phase3d_run as R3D
