@@ -241,6 +241,7 @@ def run(out_dir: str, encoder, *, mode: str = cfg.MODE_SMOKE,
                 "residual_online": [round_field(v) for v in result.residual_online],
                 "residual_anchor": [round_field(v) for v in result.residual_anchor],
                 "post_reset": [bool(v) for v in result.post_reset],
+                "encoded_aperture_change": [bool(v) for v in result.aperture_change],
             }
             say(f"[3e] {result.unit_id}: static={metrics['online']['static_baseline']:.5f} "
                 f"shock=+{metrics['online']['shock_increase_over_static']:+.5f} "

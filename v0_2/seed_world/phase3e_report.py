@@ -113,6 +113,37 @@ def unit_metrics(result: StreamResult) -> Dict[str, Any]:
             },
         }
 
+    # The stratification the sensory guard's shortfall demands. The frozen encoder receives
+    # only the middle 25% of each eye, so most of the object's motion never reaches the latent
+    # at all. Restricted to the transitions where it DID, the same windows answer the same
+    # question without the dilution. The static window is deliberately absent: by construction
+    # the object does not move before the onset, so no static transition can be in this subset.
+    hit = np.asarray(result.aperture_change, dtype=bool)
+    out["n_transitions_reaching_the_encoded_aperture"] = int(hit.sum())
+    out["encoded_aperture_change_rate_moving"] = (
+        float(hit[cfg.MOTION_ONSET_STEP:].mean()) if hit.size > cfg.MOTION_ONSET_STEP
+        else float("nan"))
+    for model, series in (("online", result.residual_online),
+                          ("anchor", result.residual_anchor)):
+        windows = {name: _window_mean(series, w, hit)
+                   for name, w in WINDOWS if name != "static"}
+        recovery, fraction = _recovery(windows["early_moving"], windows["late_moving"],
+                                       out[model]["static_baseline"])
+        out[model]["reaching_the_encoded_aperture"] = {
+            **windows,
+            "n_early": int(hit[cfg.EARLY_WINDOW[0]:cfg.EARLY_WINDOW[1]].sum()),
+            "n_late": int(hit[cfg.LATE_WINDOW[0]:cfg.LATE_WINDOW[1]].sum()),
+            "n_moving": int(hit[cfg.MOVING_WINDOW[0]:cfg.MOVING_WINDOW[1]].sum()),
+            "shock_increase_over_static": windows["shock"] - out[model]["static_baseline"],
+            "early_to_late_recovery": recovery,
+            "recovery_fraction": fraction,
+            "static_window_omitted": ("the object does not move before the onset, so no "
+                                      "static transition can reach the encoded aperture"),
+        }
+    out["late_anchor_minus_online_reaching_the_encoded_aperture"] = (
+        out["anchor"]["reaching_the_encoded_aperture"]["late_moving"]
+        - out["online"]["reaching_the_encoded_aperture"]["late_moving"])
+
     out["late_anchor_minus_online"] = out["anchor"]["late_moving"] - out["online"]["late_moving"]
     out["cumulative_anchor_minus_online"] = (out["anchor"]["cumulative_moving"]
                                              - out["online"]["cumulative_moving"])
@@ -207,6 +238,19 @@ def _summary_block(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     for model in ("online", "anchor"):
         block[model]["n_units_with_defined_recovery_fraction"] = int(sum(
             1 for r in rows if np.isfinite(float(r[model]["recovery_fraction"]))))
+        block[model]["reaching_the_encoded_aperture"] = {
+            key: _mean(rows, (model, "reaching_the_encoded_aperture", key))
+            for key in ("shock", "early_moving", "late_moving", "cumulative_moving",
+                        "shock_increase_over_static", "early_to_late_recovery",
+                        "recovery_fraction")}
+        block[model]["reaching_the_encoded_aperture"]["n_early_total"] = int(sum(
+            r[model]["reaching_the_encoded_aperture"]["n_early"] for r in rows))
+        block[model]["reaching_the_encoded_aperture"]["n_late_total"] = int(sum(
+            r[model]["reaching_the_encoded_aperture"]["n_late"] for r in rows))
+    block["late_anchor_minus_online_reaching_the_encoded_aperture"] = _mean(
+        rows, ("late_anchor_minus_online_reaching_the_encoded_aperture",))
+    block["encoded_aperture_change_rate_moving"] = _mean(
+        rows, ("encoded_aperture_change_rate_moving",))
     block["late_anchor_minus_online"] = _mean(rows, ("late_anchor_minus_online",))
     block["cumulative_anchor_minus_online"] = _mean(rows, ("cumulative_anchor_minus_online",))
     block["static_anchor_minus_online"] = _mean(rows, ("static_anchor_minus_online",))
@@ -339,7 +383,15 @@ def diagnose_chain(summary: Dict[str, Any], guard: Dict[str, Any],
                        and (g["latent_change_rate"] or 0.0) >= cfg.MIN_LATENT_CHANGE_RATE),
          "evidence": {"rendered_change_rate": g["rendered_change_rate"],
                       "latent_change_rate": g["latent_change_rate"],
-                      "median_occupancy_rays": g["median_occupancy_rays"]}},
+                      "median_occupancy_rays": g["median_occupancy_rays"],
+                      "encoded_aperture": guard["content"].get("encoded_aperture"),
+                      "moving_transitions_reaching_the_encoded_aperture":
+                          overall["encoded_aperture_change_rate_moving"],
+                      "note": ("the rendered strip changes in every co-visible transition, but "
+                               "the frozen encoder receives only the middle 25% of each eye, "
+                               "so most of that change never reaches the latent. The stratified "
+                               "windows under 'reaching_the_encoded_aperture' are the same "
+                               "measurement without the dilution")}},
         {"link": "prediction surprise",
          "holds": bool(overall["online"]["shock_increase_over_static"] > 0),
          "evidence": {"shock_increase_over_static":
@@ -391,6 +443,17 @@ def headline(summary: Dict[str, Any], chain: Dict[str, Any]) -> Dict[str, Any]:
         "recovery_fraction": o["online"]["recovery_fraction"],
         "action_sensitivity_after": o["action_sensitivity"]["moving_world_post_sensitivity"],
         "static_world_error_change": o["action_sensitivity"]["static_world_error_change"],
+        "moving_transitions_reaching_the_encoded_aperture":
+            o["encoded_aperture_change_rate_moving"],
+        "reaching_the_encoded_aperture": {
+            "early_moving_online": o["online"]["reaching_the_encoded_aperture"]["early_moving"],
+            "late_moving_online": o["online"]["reaching_the_encoded_aperture"]["late_moving"],
+            "late_moving_anchor": o["anchor"]["reaching_the_encoded_aperture"]["late_moving"],
+            "early_to_late_recovery": o["online"]["reaching_the_encoded_aperture"][
+                "early_to_late_recovery"],
+            "late_anchor_minus_online":
+                o["late_anchor_minus_online_reaching_the_encoded_aperture"],
+        },
         "all_evidence_conditions_met": summary["all_conditions_met"],
         "unmet_conditions": summary["unmet_conditions"],
         "first_broken_link": chain["first_broken_link"],

@@ -36,6 +36,7 @@ from seed_world import phase3d_resets as RS
 from seed_world import phase3d_rollout as RO
 from seed_world import phase3e_config as cfg
 from seed_world.geometry import Polygon, World
+from seed_world.morphology import PRIMARY_MORPHOLOGY
 from seed_world.online_arms import V02BinocularArm
 from seed_world.provenance import round_field, sha256_of
 
@@ -216,20 +217,48 @@ class AccommodationStream:
 
 
 def annotate_stream(rollout: RO.StreamRollout, *, onset_step: int,
-                    reset_policy: RS.ResetPolicy) -> List[Dict[str, Any]]:
+                    reset_policy: RS.ResetPolicy,
+                    morphology=None) -> List[Dict[str, Any]]:
     """God's-eye per-transition annotations. Sidecar only; never a predictor input.
 
     ``post_reset`` matters for reading the residual series: a reset teleports the agent, so
     the transition immediately after one carries a large perceptual jump that has nothing to
     do with the object. Every window statistic is therefore reported twice — as measured, and
     with post-reset transitions removed.
+
+    ``encoded_aperture_change`` matters more. The frozen encoder sees only the middle 25% of
+    each eye's field of view (see :func:`phase3e_sensory.encoded_aperture`), so a world change
+    outside that window changes the rendered strip and *cannot* change the latent the
+    predictor consumes. This flag says, per transition and by raycasting alone, whether the
+    object's own motion altered a ray reading the encoder actually receives. It is what turns
+    "the perceptual-change link is only partially established" from a caveat into a partition
+    of the residual series.
     """
+    from seed_world import phase3e_sensory as SG          # local: keeps the guard leaf-level
+    from seed_world.binocular import sample_binocular
+    from seed_world.pose import BodyPose
+
+    morph = morphology or PRIMARY_MORPHOLOGY
+    retained = SG.retained_ray_mask(morph)
+    worlds = rollout.worlds
+
     rows: List[Dict[str, Any]] = []
     for tr in rollout.transitions:
         o_t, o_t1 = tr.object_state_t, tr.object_state_t1
         moved = round_field(float(np.hypot(float(o_t1["x"]) - float(o_t["x"]),
                                            float(o_t1["y"]) - float(o_t["y"]))))
+        view = BodyPose(x=tr.pose_t1[0], y=tr.pose_t1[1], heading=tr.pose_t1[2])
+        before = sample_binocular(worlds.perception_world(rollout.branch, tr.timestep),
+                                  view, morph)
+        after = sample_binocular(worlds.perception_world(rollout.branch, tr.timestep + 1),
+                                 view, morph)
+        in_aperture = bool(
+            (np.asarray(before.left.distances)[retained]
+             != np.asarray(after.left.distances)[retained]).any()
+            or (np.asarray(before.right.distances)[retained]
+                != np.asarray(after.right.distances)[retained]).any())
         rows.append({
+            "encoded_aperture_change": in_aperture,
             "pair_id": tr.pair_id,
             "transition_id": tr.transition_id,
             "layout_id": tr.layout_id,
@@ -268,7 +297,8 @@ def build_stream(layout: PL.Phase3DLayout, *, stream_id: int, encoder,
         raise Phase3EWorldError(
             f"encoded {len(batch)} transitions, expected {n_transitions}")
 
-    annotations = annotate_stream(rollout, onset_step=onset_step, reset_policy=policy)
+    annotations = annotate_stream(rollout, onset_step=onset_step, reset_policy=policy,
+                                  morphology=arm.morphology)
     _assert_onset_semantics(annotations, onset_step=int(onset_step))
     return AccommodationStream(layout_id=layout.layout_id, split=layout.split,
                                stream_id=int(stream_id), rollout=rollout, batch=batch,
@@ -314,6 +344,11 @@ def onset_report(annotations: Sequence[Dict[str, Any]], *, onset_step: int) -> D
                                                    if disp else None),
         "n_post_reset_transitions": sum(1 for r in annotations if r["post_reset"]),
         "n_collision_transitions": sum(1 for r in annotations if r["collision"]),
+        "n_moving_transitions_reaching_the_encoded_aperture": sum(
+            1 for r in after if r["encoded_aperture_change"]),
+        "encoded_aperture_change_rate_moving": (
+            round_field(sum(1 for r in after if r["encoded_aperture_change"]) / len(after))
+            if after else None),
         "only_environmental_intervention": "motion onset",
     }
 

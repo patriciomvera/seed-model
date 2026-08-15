@@ -332,6 +332,10 @@ class StreamResult:
     loss_online: np.ndarray = field(repr=False, default_factory=lambda: np.zeros(0))
     grad_norm: np.ndarray = field(repr=False, default_factory=lambda: np.zeros(0))
     post_reset: np.ndarray = field(repr=False, default_factory=lambda: np.zeros(0, dtype=bool))
+    #: Per transition: did the object's own motion alter a ray the frozen encoder receives?
+    #: God's-eye, from raycasting alone, and never a predictor input.
+    aperture_change: np.ndarray = field(repr=False,
+                                        default_factory=lambda: np.zeros(0, dtype=bool))
     ordering: Dict[str, Any] = field(default_factory=dict)
     integrity: Dict[str, Any] = field(default_factory=dict)
     probes: Dict[str, Any] = field(default_factory=dict)
@@ -454,6 +458,8 @@ def run_stream_unit(anchor: CK.FrozenPredictor, stream: AccommodationStream) -> 
         residual_online=residual_online, residual_anchor=residual_anchor,
         loss_online=loss_online, grad_norm=grad_norm,
         post_reset=np.asarray([bool(r["post_reset"]) for r in stream.annotations], dtype=bool),
+        aperture_change=np.asarray([bool(r.get("encoded_aperture_change", False))
+                                    for r in stream.annotations], dtype=bool),
         ordering=ordering, integrity=integrity, probes=probes)
 
 

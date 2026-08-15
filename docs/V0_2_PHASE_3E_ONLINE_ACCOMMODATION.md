@@ -245,6 +245,15 @@ Derived: the shock increase over static, the early-to-late recovery, the recover
 `(early − late) / (early − static)` — reported as NaN, never clipped, when motion produced no
 excess to recover from — and the late `f_anchor` − `f_online` difference.
 
+Because the guard found that only the middle 25% of each eye is encoded, every window is also
+reported **restricted to the transitions whose world change actually reached the encoder** —
+`reaching_the_encoded_aperture`. The flag is per transition, computed by raycasting alone
+against the retained ray indices, and it is a god's-eye sidecar that never touches a predictor
+input. It is a stratification of the same residual series, not a second experiment: no
+parameter, world, exposure or architecture changes with it. The static window is deliberately
+absent from that stratum, because by construction the object does not move before the onset,
+so no static transition can be in it.
+
 Two probes run with **learning disabled**, on frozen snapshots of `f_online` taken at motion
 onset (`pre_accommodation`) and at the end of the stream (`post_accommodation`), each evaluated
 on the stream's static-world and moving-world transitions with the correct actions and with a
