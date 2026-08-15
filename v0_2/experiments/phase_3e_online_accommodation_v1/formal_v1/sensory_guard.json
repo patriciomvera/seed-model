@@ -1,0 +1,750 @@
+{
+ "content": {
+  "admissible_evidence": [
+   "world geometry",
+   "raycasting",
+   "rendered horizon strips",
+   "frozen encoder output"
+  ],
+  "compares_candidates_using_delta_world": false,
+  "configuration_status": "exploratory_candidate",
+  "criteria": {
+   "all_met": false,
+   "checks": {
+    "latent_change_rate": {
+     "met": false,
+     "target": 0.75,
+     "value": 0.677083333
+    },
+    "median_displacement_ray_bins": {
+     "met": true,
+     "target": 2.0,
+     "value": 2.031913039
+    },
+    "median_occupancy_rays": {
+     "met": true,
+     "target": 8.0,
+     "value": 13.0
+    },
+    "rendered_change_rate": {
+     "met": true,
+     "target": 0.75,
+     "value": 1.0
+    }
+   },
+   "unmet": [
+    "latent_change_rate"
+   ]
+  },
+  "encoded_aperture": {
+   "binocular_overlap_survives_encoding": false,
+   "crop_width": 224.0,
+   "encoded_fov_deg_per_eye": 30.0,
+   "encoded_fraction_of_panorama": 0.333333333,
+   "encoded_window_deg": {
+    "left": [
+     15.0,
+     45.0
+    ],
+    "right": [
+     -45.0,
+     -15.0
+    ]
+   },
+   "encoded_windows_overlap": false,
+   "note": "derived from the frozen processor's own resize/crop constants and the renderer's strip width; the ray-to-column map is linear, so a width fraction is a field-of-view fraction",
+   "panorama_deg": [
+    -90.0,
+    90.0
+   ],
+   "resize_shortest_edge": 256.0,
+   "resized_width": 896.0,
+   "retained_ray_index_window": [
+    28.875,
+    48.125
+   ],
+   "retained_ray_indices": [
+    29,
+    47
+   ],
+   "retained_strip_columns": [
+    84,
+    140
+   ],
+   "retained_width_fraction": 0.25,
+   "strip_shape": [
+    64,
+    224
+   ]
+  },
+  "experiment_id": "phase_3e_online_accommodation_v1",
+  "forbidden_evidence": [
+   "predictor residuals",
+   "prediction error",
+   "Delta_world",
+   "any model output"
+  ],
+  "frozen_configuration": {
+   "arena_inset": 1.0,
+   "motion_law": "constant_velocity_reflecting_after_onset",
+   "motion_onset_step": 64,
+   "non_collidable": true,
+   "object_radius": 1.702477183,
+   "object_shape": "opaque_circle",
+   "object_speed_per_transition": 0.6,
+   "participates_in_raycasting": true,
+   "rung": 15,
+   "status": "exploratory_candidate"
+  },
+  "ladder": {
+   "max_rungs": 24,
+   "n_rungs_measured": 24,
+   "radius_and_speed_move_together": true,
+   "rungs": [
+    {
+     "co_visible_fraction": 0.135742188,
+     "encoded_aperture_change_rate": 0.330935252,
+     "latent_change_rate": 0.416666667,
+     "median_displacement_ray_bins": 0.629580189,
+     "median_occupancy_rays": 2.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 2.0,
+      "object_radius": 0.150808151,
+      "object_speed_per_transition": 0.2135909,
+      "occupancy_target_rays": 8.0,
+      "reference_distance": 2.773582941,
+      "rung": 0,
+      "speed_clamped_at_recorded_bound": false
+     },
+     "unmet": [
+      "median_occupancy_rays",
+      "median_displacement_ray_bins",
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.1484375,
+     "encoded_aperture_change_rate": 0.368421053,
+     "latent_change_rate": 0.552083333,
+     "median_displacement_ray_bins": 2.198445998,
+     "median_occupancy_rays": 4.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 2.5,
+      "object_radius": 0.44110361,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 10.0,
+      "reference_distance": 6.491834821,
+      "rung": 1,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "median_occupancy_rays",
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.138671875,
+     "encoded_aperture_change_rate": 0.366197183,
+     "latent_change_rate": 0.53125,
+     "median_displacement_ray_bins": 2.035895436,
+     "median_occupancy_rays": 6.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 3.0,
+      "object_radius": 0.64659096,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 12.0,
+      "reference_distance": 7.932727809,
+      "rung": 2,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "median_occupancy_rays",
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.142578125,
+     "encoded_aperture_change_rate": 0.253424658,
+     "latent_change_rate": 0.364583333,
+     "median_displacement_ray_bins": 2.160708543,
+     "median_occupancy_rays": 7.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 3.5,
+      "object_radius": 0.786697164,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 14.0,
+      "reference_distance": 8.276140442,
+      "rung": 3,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "median_occupancy_rays",
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.13671875,
+     "encoded_aperture_change_rate": 0.278571429,
+     "latent_change_rate": 0.40625,
+     "median_displacement_ray_bins": 2.185667571,
+     "median_occupancy_rays": 8.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 4.0,
+      "object_radius": 0.895901098,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 16.0,
+      "reference_distance": 8.250672446,
+      "rung": 4,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.139648438,
+     "encoded_aperture_change_rate": 0.286713287,
+     "latent_change_rate": 0.395833333,
+     "median_displacement_ray_bins": 2.176054649,
+     "median_occupancy_rays": 8.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 4.5,
+      "object_radius": 0.961580295,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 18.0,
+      "reference_distance": 7.875717066,
+      "rung": 5,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.166015625,
+     "encoded_aperture_change_rate": 0.317647059,
+     "latent_change_rate": 0.416666667,
+     "median_displacement_ray_bins": 2.301380071,
+     "median_occupancy_rays": 10.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 5.0,
+      "object_radius": 1.077558018,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 20.0,
+      "reference_distance": 7.947716644,
+      "rung": 6,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.173828125,
+     "encoded_aperture_change_rate": 0.348314607,
+     "latent_change_rate": 0.4375,
+     "median_displacement_ray_bins": 2.291424645,
+     "median_occupancy_rays": 10.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 5.5,
+      "object_radius": 1.111290014,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 22.0,
+      "reference_distance": 7.456207172,
+      "rung": 7,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.173828125,
+     "encoded_aperture_change_rate": 0.393258427,
+     "latent_change_rate": 0.5,
+     "median_displacement_ray_bins": 2.312633451,
+     "median_occupancy_rays": 11.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 6.0,
+      "object_radius": 1.194052365,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 24.0,
+      "reference_distance": 7.349093795,
+      "rung": 8,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.172851562,
+     "encoded_aperture_change_rate": 0.418079096,
+     "latent_change_rate": 0.541666667,
+     "median_displacement_ray_bins": 2.235638103,
+     "median_occupancy_rays": 11.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 6.5,
+      "object_radius": 1.23557876,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 26.0,
+      "reference_distance": 7.025125504,
+      "rung": 9,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.169921875,
+     "encoded_aperture_change_rate": 0.459770115,
+     "latent_change_rate": 0.645833333,
+     "median_displacement_ray_bins": 2.113302073,
+     "median_occupancy_rays": 11.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 7.0,
+      "object_radius": 1.328273773,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 28.0,
+      "reference_distance": 7.018573524,
+      "rung": 10,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.178710938,
+     "encoded_aperture_change_rate": 0.475409836,
+     "latent_change_rate": 0.635416667,
+     "median_displacement_ray_bins": 2.04599838,
+     "median_occupancy_rays": 12.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 7.5,
+      "object_radius": 1.458384574,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 30.0,
+      "reference_distance": 7.198787473,
+      "rung": 11,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.182617188,
+     "encoded_aperture_change_rate": 0.518716578,
+     "latent_change_rate": 0.666666667,
+     "median_displacement_ray_bins": 2.024927731,
+     "median_occupancy_rays": 13.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 8.0,
+      "object_radius": 1.553002843,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 32.0,
+      "reference_distance": 7.193613078,
+      "rung": 12,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.184570312,
+     "encoded_aperture_change_rate": 0.492063492,
+     "latent_change_rate": 0.666666667,
+     "median_displacement_ray_bins": 2.040101147,
+     "median_occupancy_rays": 12.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 8.5,
+      "object_radius": 1.649287034,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 34.0,
+      "reference_distance": 7.19756207,
+      "rung": 13,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.185546875,
+     "encoded_aperture_change_rate": 0.489473684,
+     "latent_change_rate": 0.677083333,
+     "median_displacement_ray_bins": 1.991577419,
+     "median_occupancy_rays": 12.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 9.0,
+      "object_radius": 1.597413609,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 36.0,
+      "reference_distance": 6.591030534,
+      "rung": 14,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "median_displacement_ray_bins",
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.185546875,
+     "encoded_aperture_change_rate": 0.494736842,
+     "latent_change_rate": 0.677083333,
+     "median_displacement_ray_bins": 2.031913039,
+     "median_occupancy_rays": 13.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 9.5,
+      "object_radius": 1.702477183,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 38.0,
+      "reference_distance": 6.662444442,
+      "rung": 15,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.18359375,
+     "encoded_aperture_change_rate": 0.5,
+     "latent_change_rate": 0.677083333,
+     "median_displacement_ray_bins": 2.012958643,
+     "median_occupancy_rays": 12.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 10.0,
+      "object_radius": 1.61832136,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 40.0,
+      "reference_distance": 6.023726737,
+      "rung": 16,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.1796875,
+     "encoded_aperture_change_rate": 0.559782609,
+     "latent_change_rate": 0.635416667,
+     "median_displacement_ray_bins": 2.096945086,
+     "median_occupancy_rays": 15.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 10.5,
+      "object_radius": 1.882755077,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 42.0,
+      "reference_distance": 6.682774252,
+      "rung": 17,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.182617188,
+     "encoded_aperture_change_rate": 0.550802139,
+     "latent_change_rate": 0.635416667,
+     "median_displacement_ray_bins": 2.061952125,
+     "median_occupancy_rays": 14.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 11.0,
+      "object_radius": 1.833460932,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 44.0,
+      "reference_distance": 6.220284123,
+      "rung": 18,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.173828125,
+     "encoded_aperture_change_rate": 0.561797753,
+     "latent_change_rate": 0.625,
+     "median_displacement_ray_bins": 2.072478696,
+     "median_occupancy_rays": 16.5,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 11.5,
+      "object_radius": 1.932812039,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 46.0,
+      "reference_distance": 6.28100698,
+      "rung": 19,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.16796875,
+     "encoded_aperture_change_rate": 0.558139535,
+     "latent_change_rate": 0.572916667,
+     "median_displacement_ray_bins": 2.025756825,
+     "median_occupancy_rays": 18.5,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 12.0,
+      "object_radius": 2.057573387,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 48.0,
+      "reference_distance": 6.417193534,
+      "rung": 20,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.174804688,
+     "encoded_aperture_change_rate": 0.553072626,
+     "latent_change_rate": 0.59375,
+     "median_displacement_ray_bins": 2.084799706,
+     "median_occupancy_rays": 17.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 12.5,
+      "object_radius": 1.956306665,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 50.0,
+      "reference_distance": 5.866227233,
+      "rung": 21,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.171875,
+     "encoded_aperture_change_rate": 0.551136364,
+     "latent_change_rate": 0.572916667,
+     "median_displacement_ray_bins": 2.046656196,
+     "median_occupancy_rays": 20.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 13.0,
+      "object_radius": 2.161802894,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 52.0,
+      "reference_distance": 6.24299546,
+      "rung": 22,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    },
+    {
+     "co_visible_fraction": 0.170898438,
+     "encoded_aperture_change_rate": 0.571428571,
+     "latent_change_rate": 0.604166667,
+     "median_displacement_ray_bins": 2.045469475,
+     "median_occupancy_rays": 19.0,
+     "rendered_change_rate": 1.0,
+     "rung": {
+      "displacement_target_ray_bins": 13.5,
+      "object_radius": 2.122647983,
+      "object_speed_per_transition": 0.6,
+      "occupancy_target_rays": 54.0,
+      "reference_distance": 5.912624011,
+      "rung": 23,
+      "speed_clamped_at_recorded_bound": true
+     },
+     "unmet": [
+      "latent_change_rate"
+     ]
+    }
+   ],
+   "speed_max_hard": 0.6
+  },
+  "measurement": {
+   "binocular": {
+    "definition": "left/right centroid ray-index difference minus the fixed 60-degree axis separation, so only genuine parallax counts",
+    "disparity_fraction_when_jointly_visible": 0.96875,
+    "jointly_visible_fraction": 0.336842105,
+    "median_abs_disparity_ray_bins": 3.5,
+    "n_jointly_visible": 64,
+    "n_with_nonzero_disparity": 62,
+    "zero_parallax_offset_bins": 38.5
+   },
+   "co_visible_fraction": 0.185546875,
+   "displacement_ge_target_fraction": 0.505263158,
+   "encoded_aperture_change_rate": 0.494736842,
+   "latent_change_rate": 0.677083333,
+   "latent_measurement": {
+    "agreement_with_encoded_aperture_predictor": 0.96875,
+    "comparison": "exact float32 inequality of the frozen encoder's output",
+    "encoder_is_reference_geometry": true,
+    "latent_change_rate": 0.677083333,
+    "max_abs_latent_delta": 7.990865231,
+    "measured": true,
+    "n_changed": 65,
+    "n_encoder_calls": 214,
+    "n_transitions": 96,
+    "unit": "one transition's ordered [z_L; z_R] pair"
+   },
+   "mean_occupancy_rays": 27.784210526,
+   "median_changed_rays": 14.0,
+   "median_displacement_ray_bins": 2.031913039,
+   "median_object_distance": 6.023726737,
+   "median_occupancy_rays": 13.0,
+   "median_occupancy_rays_left_eye": 9.0,
+   "median_occupancy_rays_right_eye": 4.0,
+   "n_co_visible": 190,
+   "n_moving_transitions": 1024,
+   "rendered_change_rate": 1.0,
+   "rung": {
+    "displacement_target_ray_bins": 9.5,
+    "object_radius": 1.702477183,
+    "object_speed_per_transition": 0.6,
+    "occupancy_target_rays": 38.0,
+    "reference_distance": 6.662444442,
+    "rung": 15,
+    "speed_clamped_at_recorded_bound": true
+   },
+   "uses_predictor_output": false,
+   "viewpoint": "the transition's end pose, held fixed while the world state advances, so the agent's own motion contributes nothing"
+  },
+  "protocol_version": "swm-p3e-0.1-exploratory",
+  "purpose": "a deterministic existence check performed BEFORE any predictor is loaded: does this object exist, perceptibly, for this body?",
+  "ray_geometry": {
+   "binocular_overlap_interval_deg": [
+    -29.999999999999996,
+    29.999999999999996
+   ],
+   "eye_axis_offset_deg": 30.0,
+   "eye_fov_deg": 120.0,
+   "interocular_distance": 0.5,
+   "n_rays_per_eye": 77,
+   "n_rays_total": 154,
+   "ray_resolution_deg": 1.558441558,
+   "ray_resolution_rad": 0.027199936,
+   "zero_parallax_eye_offset_bins": 38.5
+  },
+  "recorded_exception": {
+   "attained": 0.677083333,
+   "blocked_by": "the frozen encoder's centre-crop aperture",
+   "encoded_aperture": {
+    "binocular_overlap_survives_encoding": false,
+    "crop_width": 224.0,
+    "encoded_fov_deg_per_eye": 30.0,
+    "encoded_fraction_of_panorama": 0.333333333,
+    "encoded_window_deg": {
+     "left": [
+      15.0,
+      45.0
+     ],
+     "right": [
+      -45.0,
+      -15.0
+     ]
+    },
+    "encoded_windows_overlap": false,
+    "note": "derived from the frozen processor's own resize/crop constants and the renderer's strip width; the ray-to-column map is linear, so a width fraction is a field-of-view fraction",
+    "panorama_deg": [
+     -90.0,
+     90.0
+    ],
+    "resize_shortest_edge": 256.0,
+    "resized_width": 896.0,
+    "retained_ray_index_window": [
+     28.875,
+     48.125
+    ],
+    "retained_ray_indices": [
+     29,
+     47
+    ],
+    "retained_strip_columns": [
+     84,
+     140
+    ],
+    "retained_width_fraction": 0.25,
+    "strip_shape": [
+     64,
+     224
+    ]
+   },
+   "fraction_of_target": 0.902777777,
+   "met_targets": [
+    "median_occupancy_rays",
+    "median_displacement_ray_bins",
+    "rendered_change_rate"
+   ],
+   "reported_target": "latent_change_rate",
+   "selection_rule": "fewest unmet targets, then the largest attained value on the criterion still unmet; no target was lowered",
+   "shortfall": 0.072916667,
+   "target": 0.75,
+   "unmet_targets": [
+    "latent_change_rate"
+   ],
+   "what_this_means_for_the_result": "the causal chain is reported link by link. A world change that never reaches the latent cannot be accommodated to, and that is a finding about this perceptual pipeline rather than about the predictor.",
+   "why_not_raised": "the frozen BitImageProcessor resizes the 64x224 strip to 256x896 and centre-crops 224x224, so only the middle 25% of each eye's field of view is ever encoded. A world change outside that window changes the rendered strip and cannot change the latent. Enlarging the object raises the hit rate but cannot remove the window, and changing the preprocessing would break the frozen perception pipeline that every prior v0.1 and v0.2 result depends on."
+  },
+  "reference_distance_seed": {
+   "n_rays_sampled": 202048,
+   "p25": 0.185551521,
+   "p75": 7.017640123,
+   "reference_distance": 2.7735829410716457,
+   "source": "object-free binocular casts along the run's own policy",
+   "statistic": "median finite ray range",
+   "uses_predictor_output": false
+  },
+  "sampling": {
+   "latent_sample_strips": 96,
+   "layout_ids": [
+    "p3d_layout_002",
+    "p3d_layout_006",
+    "p3d_layout_005",
+    "p3d_layout_008"
+   ],
+   "moving_phase_only": true,
+   "streams_per_layout": 1,
+   "transitions_per_stream": 320
+  },
+  "schema": "phase3e_sensory_guard",
+  "schema_version": "phase3e-sensory-guard-1.0",
+  "status": "PASS_AT_RECORDED_BOUND",
+  "targets": {
+   "latent_change_rate": 0.75,
+   "median_displacement_ray_bins": 2.0,
+   "median_occupancy_rays": 8.0,
+   "rendered_change_rate": 0.75
+  },
+  "uses_predictor_residuals": false
+ },
+ "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616"
+}

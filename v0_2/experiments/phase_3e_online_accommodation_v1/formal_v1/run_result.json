@@ -1,0 +1,1311 @@
+{
+ "causal_chain": {
+  "broken_links": [
+   "perceptual change",
+   "prediction surprise",
+   "future error reduction"
+  ],
+  "chain": [
+   "world change",
+   "perceptual change",
+   "prediction surprise",
+   "weight update",
+   "future error reduction"
+  ],
+  "complete": false,
+  "first_broken_link": "perceptual change",
+  "links": [
+   {
+    "evidence": {
+     "co_visible_moving_transitions": 190,
+     "median_displacement_ray_bins": 2.031913039,
+     "median_object_distance": 6.023726737
+    },
+    "holds": true,
+    "link": "world change"
+   },
+   {
+    "evidence": {
+     "encoded_aperture": {
+      "binocular_overlap_survives_encoding": false,
+      "crop_width": 224.0,
+      "encoded_fov_deg_per_eye": 30.0,
+      "encoded_fraction_of_panorama": 0.333333333,
+      "encoded_window_deg": {
+       "left": [
+        15.0,
+        45.0
+       ],
+       "right": [
+        -45.0,
+        -15.0
+       ]
+      },
+      "encoded_windows_overlap": false,
+      "note": "derived from the frozen processor's own resize/crop constants and the renderer's strip width; the ray-to-column map is linear, so a width fraction is a field-of-view fraction",
+      "panorama_deg": [
+       -90.0,
+       90.0
+      ],
+      "resize_shortest_edge": 256.0,
+      "resized_width": 896.0,
+      "retained_ray_index_window": [
+       28.875,
+       48.125
+      ],
+      "retained_ray_indices": [
+       29,
+       47
+      ],
+      "retained_strip_columns": [
+       84,
+       140
+      ],
+      "retained_width_fraction": 0.25,
+      "strip_shape": [
+       64,
+       224
+      ]
+     },
+     "latent_change_rate": 0.677083333,
+     "median_occupancy_rays": 13.0,
+     "moving_transitions_reaching_the_encoded_aperture": 0.09716796875,
+     "note": "the rendered strip changes in every co-visible transition, but the frozen encoder receives only the middle 25% of each eye, so most of that change never reaches the latent. The stratified windows under 'reaching_the_encoded_aperture' are the same measurement without the dilution",
+     "rendered_change_rate": 1.0
+    },
+    "holds": false,
+    "link": "perceptual change"
+   },
+   {
+    "evidence": {
+     "cumulative_moving_excess": -0.008494613953255653,
+     "shock_increase_over_static": -0.020828481995511496,
+     "units_with_positive_shock": 11
+    },
+    "holds": false,
+    "link": "prediction surprise"
+   },
+   {
+    "evidence": {
+     "all_anchors_unchanged": true,
+     "all_online_models_changed": true,
+     "mean_l2_parameter_distance_from_initialisation": 1.366186614,
+     "updates_per_stream": 320
+    },
+    "holds": true,
+    "link": "weight update"
+   },
+   {
+    "evidence": {
+     "early_to_late_recovery": -0.007966364309257398,
+     "late_anchor_minus_online": -0.0020357106589870737,
+     "recovery_fraction": -3.388613451327766
+    },
+    "holds": false,
+    "link": "future error reduction"
+   }
+  ]
+ },
+ "causal_contract": {
+  "anchor_and_online_receive_identical_observations_actions_targets_and_world": true,
+  "both_models_initialised_from_the_same_formal_checkpoint_per_stream": true,
+  "encoder_frozen": true,
+  "f_anchor_frozen": true,
+  "future_transition_access": false,
+  "never_evaluates_a_sample_after_training_on_it": true,
+  "never_updates_before_scoring_the_current_transition": true,
+  "offline_batches": false,
+  "optimizer_state_reset_between_streams": true,
+  "plastic_from_the_first_transition": true,
+  "replay_from_later_in_the_stream": false,
+  "update_order": [
+   "1. observe z_t",
+   "2. receive the actual action a_t",
+   "3. predict z_hat_t+1 with the CURRENT parameters (both models)",
+   "4. observe z_t+1",
+   "5. score the PRE-UPDATE prediction error of both models",
+   "6. update f_online exactly once from (z_t, a_t, z_t+1)",
+   "7. the updated parameters are used only from the NEXT transition onward"
+  ],
+  "updates_forward_predictor_weights_not_an_auxiliary_score": true
+ },
+ "configuration_status": "exploratory_candidate",
+ "experiment_id": "phase_3e_online_accommodation_v1",
+ "frozen_object_configuration": {
+  "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+  "guard_status": "PASS_AT_RECORDED_BOUND",
+  "object_radius": 1.702477183,
+  "object_speed_per_transition": 0.6,
+  "source": "the sensory-existence guard, frozen before any predictor was loaded"
+ },
+ "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+ "guard_status": "PASS_AT_RECORDED_BOUND",
+ "headline": {
+  "action_sensitivity_after": 0.052689159707336695,
+  "all_evidence_conditions_met": false,
+  "cumulative_moving_online": 0.04609059433938932,
+  "early_moving_online": 0.044331972880398966,
+  "early_to_late_recovery": -0.007966364309257398,
+  "first_broken_link": "perceptual change",
+  "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+  "late_anchor_minus_online": -0.0020357106589870737,
+  "late_moving_anchor": 0.0502626265306693,
+  "late_moving_online": 0.052298337189656374,
+  "moving_transitions_reaching_the_encoded_aperture": 0.09716796875,
+  "n_units_with_defined_recovery_fraction": 39,
+  "reaching_the_encoded_aperture": {
+   "early_moving_online": 0.12780895721331156,
+   "early_to_late_recovery": -0.047437782380272325,
+   "late_anchor_minus_online": -0.00036318721901771613,
+   "late_moving_anchor": 0.16084268879778338,
+   "late_moving_online": 0.16120587601680111
+  },
+  "recovery_fraction": -3.388613451327766,
+  "shock_increase_anchor": -0.02132195502714041,
+  "shock_increase_online": -0.020828481995511496,
+  "static_baseline_anchor": 0.054435382578813266,
+  "static_baseline_online": 0.054585208292644974,
+  "static_world_error_change": 0.006106687860077345,
+  "unmet_conditions": [
+   "1_motion_produced_initial_surprise",
+   "2_online_residual_falls_early_to_late",
+   "3_late_online_below_late_anchor",
+   "4_direction_reasonably_consistent"
+  ]
+ },
+ "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+ "manifest_sha256": "2bb09c5bc54b86be21dedcda379cfc5d6dda9cf7fd6ef6782840ecc5ac40f14f",
+ "mode": "formal",
+ "onset": [
+  {
+   "encoded_aperture_change_rate_moving": 0.14453125,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 120,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 37,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.240649975,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.12890625,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 135,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 33,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.340005035,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.05078125,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 153,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 13,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.241043755,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.203125,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 103,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 52,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.418694924,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.10546875,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 137,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 27,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.130311748,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.1015625,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 154,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 26,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.292716004,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.109375,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 183,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 28,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.099426127,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.06640625,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 210,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 17,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.210341891,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.08203125,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 105,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 21,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.044757957,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.16015625,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 113,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 41,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.094642203,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.04296875,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 154,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 11,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.27847971,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.1171875,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 138,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 30,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.37465899,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.046875,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 214,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 12,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.251178671,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.0859375,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 160,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 22,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.149003861,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.0078125,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 233,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 2,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.20123501,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  },
+  {
+   "encoded_aperture_change_rate_moving": 0.1015625,
+   "motion_onset_step": 64,
+   "n_collision_transitions": 180,
+   "n_moving_transitions": 256,
+   "n_moving_transitions_reaching_the_encoded_aperture": 26,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.388221693,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  }
+ ],
+ "phase": "exploratory online accommodation (NOT confirmation)",
+ "protocol_version": "swm-p3e-0.1-exploratory",
+ "run_shape": {
+  "identical_configuration_to_the_other_mode": true,
+  "mode": "formal",
+  "n_checkpoints": 5,
+  "n_discovery_layouts": 2,
+  "n_layouts": 4,
+  "n_streams": 16,
+  "n_units": 80,
+  "n_validation_layouts": 2,
+  "streams_per_layout": 4,
+  "transitions_per_stream": 320
+ },
+ "schema": "phase3e_run_result",
+ "schema_version": "phase3e-run-result-1.0",
+ "summary": {
+  "aggregation": "unweighted means over (checkpoint, layout, stream) units; individual transitions are NOT independent replicates",
+  "all_conditions_met": false,
+  "by_checkpoint": {
+   "block-00": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.052531353207620174,
+     "moving_world_pre_sensitivity": 0.048692196858669316,
+     "n_units_sensitivity_positive_after": 16,
+     "n_units_static_world_deteriorated": 16,
+     "static_world_error_change": 0.006600435700394576,
+     "static_world_post_sensitivity": 0.045147798836943115,
+     "static_world_pre_sensitivity": 0.04794475944679322
+    },
+    "anchor": {
+     "cumulative_moving": 0.043863608578844845,
+     "early_moving": 0.041996643799267916,
+     "early_to_late_recovery": -0.008140904646575624,
+     "excluding_post_reset": {
+      "early_moving": 0.04141199270572829,
+      "early_to_late_recovery": -0.008541170054384574,
+      "late_moving": 0.04995316276011286,
+      "recovery_fraction": -0.6387478585931383,
+      "shock_increase_over_static": -0.021778182721081694,
+      "static": 0.053874594705926884
+     },
+     "late_moving": 0.05013754844584355,
+     "n_units_with_defined_recovery_fraction": 6,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12084622090443745,
+      "early_moving": 0.12495991099355515,
+      "early_to_late_recovery": -0.04895431452232725,
+      "late_moving": 0.16031387188563556,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.8886897013419685,
+      "shock": 0.04630095139582591,
+      "shock_increase_over_static": -0.021905962246203836
+     },
+     "recovery_fraction": -3.8326912090760277,
+     "shock": 0.03209641198484518,
+     "shock_increase_over_static": -0.0218715350332077,
+     "static_baseline": 0.05396794701805289
+    },
+    "cumulative_anchor_minus_online": -0.0022039256472953734,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 2,
+     "online_beats_anchor_late": 0,
+     "online_recovers_early_to_late": 6
+    },
+    "encoded_aperture_change_rate_moving": 0.09716796875,
+    "late_anchor_minus_online": -0.00223826945945617,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": -0.00210981111825137,
+    "n_units": 16,
+    "online": {
+     "cumulative_moving": 0.046067534226140225,
+     "early_moving": 0.044218865723199385,
+     "early_to_late_recovery": -0.00815695218210033,
+     "excluding_post_reset": {
+      "early_moving": 0.0435522811251646,
+      "early_to_late_recovery": -0.008667248741972137,
+      "late_moving": 0.05221952986713673,
+      "recovery_fraction": -2.751274128267173,
+      "shock_increase_over_static": -0.021014120553201482,
+      "static": 0.05435894042777327
+     },
+     "late_moving": 0.052375817905299715,
+     "n_units_with_defined_recovery_fraction": 8,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12313107270676939,
+      "early_moving": 0.1291881512527779,
+      "early_to_late_recovery": -0.04835362141957673,
+      "late_moving": 0.16242368300388693,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.722401818891562,
+      "shock": 0.04862399920348187,
+      "shock_increase_over_static": -0.020857162424633202
+     },
+     "recovery_fraction": -4.714585407181052,
+     "shock": 0.033344819874571795,
+     "shock_increase_over_static": -0.021118488107477747,
+     "static_baseline": 0.05446330798204954
+    },
+    "static_anchor_minus_online": -0.0004953609639966542
+   },
+   "block-01": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.05257336210209391,
+     "moving_world_pre_sensitivity": 0.04809957518375668,
+     "n_units_sensitivity_positive_after": 16,
+     "n_units_static_world_deteriorated": 16,
+     "static_world_error_change": 0.005829867718000318,
+     "static_world_post_sensitivity": 0.045561481462309705,
+     "static_world_pre_sensitivity": 0.04745619527529389
+    },
+    "anchor": {
+     "cumulative_moving": 0.04398119135302591,
+     "early_moving": 0.0422225767701766,
+     "early_to_late_recovery": -0.007732274380087558,
+     "excluding_post_reset": {
+      "early_moving": 0.04163156538219405,
+      "early_to_late_recovery": -0.008147592118404847,
+      "late_moving": 0.04977915750059889,
+      "recovery_fraction": 0.07500592289402312,
+      "shock_increase_over_static": -0.020641715531128032,
+      "static": 0.054475808657820465
+     },
+     "late_moving": 0.04995485115026416,
+     "n_units_with_defined_recovery_fraction": 8,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12184052662387254,
+      "early_moving": 0.12517433571370284,
+      "early_to_late_recovery": -0.0451368008478917,
+      "late_moving": 0.15979441158351262,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.8772839360899469,
+      "shock": 0.04528384990899703,
+      "shock_increase_over_static": -0.025216679777876075
+     },
+     "recovery_fraction": -58.645652221127804,
+     "shock": 0.03383409312669243,
+     "shock_increase_over_static": -0.02072297873830442,
+     "static_baseline": 0.05455707186499685
+    },
+    "cumulative_anchor_minus_online": -0.002176334298835835,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 2,
+     "online_beats_anchor_late": 1,
+     "online_recovers_early_to_late": 7
+    },
+    "encoded_aperture_change_rate_moving": 0.09716796875,
+    "late_anchor_minus_online": -0.0020529903952007087,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": -0.00030835585574993815,
+    "n_units": 16,
+    "online": {
+     "cumulative_moving": 0.04615752565186175,
+     "early_moving": 0.044356186730437466,
+     "early_to_late_recovery": -0.007651654815027399,
+     "excluding_post_reset": {
+      "early_moving": 0.043727874389631334,
+      "early_to_late_recovery": -0.008142457956352628,
+      "late_moving": 0.051870332345983955,
+      "recovery_fraction": -2.0395690735556027,
+      "shock_increase_over_static": -0.019911722371812345,
+      "static": 0.05438190461485656
+     },
+     "late_moving": 0.05200784154546487,
+     "n_units_with_defined_recovery_fraction": 8,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12290121363883422,
+      "early_moving": 0.12765635746651452,
+      "early_to_late_recovery": -0.0456151937715132,
+      "late_moving": 0.16010276743926258,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.6784829660868802,
+      "shock": 0.04675815690306834,
+      "shock_increase_over_static": -0.02514264884396078
+     },
+     "recovery_fraction": -3.6786928201846574,
+     "shock": 0.03447018224304422,
+     "shock_increase_over_static": -0.020017288593093034,
+     "static_baseline": 0.05448747083613726
+    },
+    "static_anchor_minus_online": 6.960102885958971e-05
+   },
+   "block-02": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.05264688191688407,
+     "moving_world_pre_sensitivity": 0.04815484678169304,
+     "n_units_sensitivity_positive_after": 16,
+     "n_units_static_world_deteriorated": 16,
+     "static_world_error_change": 0.006323221990430745,
+     "static_world_post_sensitivity": 0.045333986555859386,
+     "static_world_pre_sensitivity": 0.04697068337304117
+    },
+    "anchor": {
+     "cumulative_moving": 0.04411873694834356,
+     "early_moving": 0.04224216823106958,
+     "early_to_late_recovery": -0.008286083971712838,
+     "excluding_post_reset": {
+      "early_moving": 0.04174466297878461,
+      "early_to_late_recovery": -0.00858892385446309,
+      "late_moving": 0.05033358683324769,
+      "recovery_fraction": -34.01637057667899,
+      "shock_increase_over_static": -0.020793050142728253,
+      "static": 0.05433058410061045
+     },
+     "late_moving": 0.05052825220278241,
+     "n_units_with_defined_recovery_fraction": 7,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12151663133033719,
+      "early_moving": 0.12474770236958291,
+      "early_to_late_recovery": -0.04989403954243719,
+      "late_moving": 0.16167535483399822,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.9053790632898207,
+      "shock": 0.04733469219024522,
+      "shock_increase_over_static": -0.02352938329788261
+     },
+     "recovery_fraction": -0.9357239419482797,
+     "shock": 0.0335375339578822,
+     "shock_increase_over_static": -0.02086698190824733,
+     "static_baseline": 0.05440451586612953
+    },
+    "cumulative_anchor_minus_online": -0.0019911183121979095,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 2,
+     "online_beats_anchor_late": 1,
+     "online_recovers_early_to_late": 7
+    },
+    "encoded_aperture_change_rate_moving": 0.09716796875,
+    "late_anchor_minus_online": -0.0018893737087095062,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": -0.0018579647479136463,
+    "n_units": 16,
+    "online": {
+     "cumulative_moving": 0.04610985526054147,
+     "early_moving": 0.04443214429147337,
+     "early_to_late_recovery": -0.007985481620018543,
+     "excluding_post_reset": {
+      "early_moving": 0.043836962181122374,
+      "early_to_late_recovery": -0.00841374889473284,
+      "late_moving": 0.0522507110758552,
+      "recovery_fraction": -9.51846884644901,
+      "shock_increase_over_static": -0.020806729309624794,
+      "static": 0.054585213882879124
+     },
+     "late_moving": 0.05241762591149192,
+     "n_units_with_defined_recovery_fraction": 7,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12317862919352572,
+      "early_moving": 0.12722076272121893,
+      "early_to_late_recovery": -0.05113106860344531,
+      "late_moving": 0.16353331958191183,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.7536560371353884,
+      "shock": 0.04412581788880571,
+      "shock_increase_over_static": -0.028268613842121496
+     },
+     "recovery_fraction": -0.5098211278221724,
+     "shock": 0.03377848457325433,
+     "shock_increase_over_static": -0.020887100638400595,
+     "static_baseline": 0.05466558521165493
+    },
+    "static_anchor_minus_online": -0.0002610693455253933
+   },
+   "block-03": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.05295260734250305,
+     "moving_world_pre_sensitivity": 0.04836869104452715,
+     "n_units_sensitivity_positive_after": 16,
+     "n_units_static_world_deteriorated": 16,
+     "static_world_error_change": 0.0057463947671809925,
+     "static_world_post_sensitivity": 0.04538914765495519,
+     "static_world_pre_sensitivity": 0.04761572976216743
+    },
+    "anchor": {
+     "cumulative_moving": 0.043965596850563955,
+     "early_moving": 0.04220000647485819,
+     "early_to_late_recovery": -0.007671330154184962,
+     "excluding_post_reset": {
+      "early_moving": 0.041611849180166346,
+      "early_to_late_recovery": -0.008050203561267039,
+      "late_moving": 0.04966205274143339,
+      "recovery_fraction": -9.284744366314232,
+      "shock_increase_over_static": -0.021342884327743415,
+      "static": 0.054386994553200674
+     },
+     "late_moving": 0.04987133662904315,
+     "n_units_with_defined_recovery_fraction": 8,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12188471155344446,
+      "early_moving": 0.1262236723711439,
+      "early_to_late_recovery": -0.046004984382232786,
+      "late_moving": 0.15933614870059457,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -1.1434915560674326,
+      "shock": 0.04709861450433167,
+      "shock_increase_over_static": -0.022698912742165234
+     },
+     "recovery_fraction": -18.419785568873593,
+     "shock": 0.03304411022545725,
+     "shock_increase_over_static": -0.02139671804082391,
+     "static_baseline": 0.05444082826628116
+    },
+    "cumulative_anchor_minus_online": -0.002151425275806122,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 2,
+     "online_beats_anchor_late": 1,
+     "online_recovers_early_to_late": 6
+    },
+    "encoded_aperture_change_rate_moving": 0.09716796875,
+    "late_anchor_minus_online": -0.0022362802137067114,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": -0.000477789044760374,
+    "n_units": 16,
+    "online": {
+     "cumulative_moving": 0.04611702212637008,
+     "early_moving": 0.0443724151622432,
+     "early_to_late_recovery": -0.007735201680506662,
+     "excluding_post_reset": {
+      "early_moving": 0.04373595493023542,
+      "early_to_late_recovery": -0.00819273468698796,
+      "late_moving": 0.05192868961722338,
+      "recovery_fraction": -1.5908718576669063,
+      "shock_increase_over_static": -0.020953881498471966,
+      "static": 0.05443246708280401
+     },
+     "late_moving": 0.052107616842749865,
+     "n_units_with_defined_recovery_fraction": 8,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12347319785637151,
+      "early_moving": 0.12820146076383748,
+      "early_to_late_recovery": -0.045570598984593924,
+      "late_moving": 0.15981393774535493,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.8661785369863761,
+      "shock": 0.04605923370598042,
+      "shock_increase_over_static": -0.025091796894068374
+     },
+     "recovery_fraction": -2.7641749689977186,
+     "shock": 0.033478585584332046,
+     "shock_increase_over_static": -0.02104253200735999,
+     "static_baseline": 0.054521117591692037
+    },
+    "static_anchor_minus_online": -8.028932541087456e-05
+   },
+   "block-04": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.05274159396758225,
+     "moving_world_pre_sensitivity": 0.04800056985725132,
+     "n_units_sensitivity_positive_after": 16,
+     "n_units_static_world_deteriorated": 16,
+     "static_world_error_change": 0.006033519124380098,
+     "static_world_post_sensitivity": 0.04509413138187937,
+     "static_world_pre_sensitivity": 0.04734988357448661
+    },
+    "anchor": {
+     "cumulative_moving": 0.04428768746553314,
+     "early_moving": 0.042219185234994044,
+     "early_to_late_recovery": -0.008601958990419153,
+     "excluding_post_reset": {
+      "early_moving": 0.04167775917521297,
+      "early_to_late_recovery": -0.00893239544347633,
+      "late_moving": 0.0506101546186893,
+      "recovery_fraction": -11.484049947617894,
+      "shock_increase_over_static": -0.02167719416330763,
+      "static": 0.05473218262679485
+     },
+     "late_moving": 0.050821144225413194,
+     "n_units_with_defined_recovery_fraction": 8,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12086775891895471,
+      "early_moving": 0.12552688720771132,
+      "early_to_late_recovery": -0.049843914966092674,
+      "late_moving": 0.163093656985176,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.9181344632758479,
+      "shock": 0.047512277612430764,
+      "shock_increase_over_static": -0.022844218577940112
+     },
+     "recovery_fraction": -12.048102241371742,
+     "shock": 0.033054988463487214,
+     "shock_increase_over_static": -0.0217515614151187,
+     "static_baseline": 0.054806549878605906
+    },
+    "cumulative_anchor_minus_online": -0.0017133469664999247,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 3,
+     "online_beats_anchor_late": 2,
+     "online_recovers_early_to_late": 6
+    },
+    "encoded_aperture_change_rate_moving": 0.09716796875,
+    "late_anchor_minus_online": -0.001761639517862273,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": 0.002937984671586748,
+    "n_units": 16,
+    "online": {
+     "cumulative_moving": 0.04600103443203306,
+     "early_moving": 0.04428025249464142,
+     "early_to_late_recovery": -0.008302531248634048,
+     "excluding_post_reset": {
+      "early_moving": 0.04366731772150781,
+      "early_to_late_recovery": -0.00876969855732612,
+      "late_moving": 0.05243701627883393,
+      "recovery_fraction": -2.163944792057454,
+      "shock_increase_over_static": -0.020978606606202363,
+      "static": 0.05469016581666737
+     },
+     "late_moving": 0.05258278374327546,
+     "n_units_with_defined_recovery_fraction": 8,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12148157048869968,
+      "early_moving": 0.1267780538622091,
+      "early_to_late_recovery": -0.04651842912223245,
+      "late_moving": 0.16015567231358924,
+      "n_early_total": 93,
+      "n_late_total": 110,
+      "recovery_fraction": -0.7751536241557646,
+      "shock": 0.04643066716981503,
+      "shock_increase_over_static": -0.025091899967802353
+     },
+     "recovery_fraction": -4.9159438920150285,
+     "shock": 0.03371155921046501,
+     "shock_increase_over_static": -0.021077000631226098,
+     "static_baseline": 0.054788559841691106
+    },
+    "static_anchor_minus_online": 1.7990036914810248e-05
+   }
+  },
+  "by_layout": {
+   "p3d_layout_002": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.044645317628997226,
+     "moving_world_pre_sensitivity": 0.04030128015774785,
+     "n_units_sensitivity_positive_after": 20,
+     "n_units_static_world_deteriorated": 20,
+     "static_world_error_change": 0.0058388845554305305,
+     "static_world_post_sensitivity": 0.03362216485084184,
+     "static_world_pre_sensitivity": 0.034617282152662784
+    },
+    "anchor": {
+     "cumulative_moving": 0.054550585072619326,
+     "early_moving": 0.05647325217585517,
+     "early_to_late_recovery": -0.00831929344960137,
+     "excluding_post_reset": {
+      "early_moving": 0.05602775244382478,
+      "early_to_late_recovery": -0.00904134636589677,
+      "late_moving": 0.06506909880972157,
+      "recovery_fraction": -10.070776669302035,
+      "shock_increase_over_static": -0.010044042102329356,
+      "static": 0.0632725948481291
+     },
+     "late_moving": 0.06479254562545655,
+     "n_units_with_defined_recovery_fraction": 14,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12761483797061832,
+      "early_moving": 0.11724311389077482,
+      "early_to_late_recovery": -0.21005755567393547,
+      "late_moving": 0.19551287340429768,
+      "n_early_total": 150,
+      "n_late_total": 260,
+      "recovery_fraction": -5.282549713199596,
+      "shock": NaN,
+      "shock_increase_over_static": NaN
+     },
+     "recovery_fraction": -37.98814680758902,
+     "shock": 0.05322855274579974,
+     "shock_increase_over_static": -0.010130297280687215,
+     "static_baseline": 0.06335885002648697
+    },
+    "cumulative_anchor_minus_online": -0.0020997749926912313,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 5,
+     "online_beats_anchor_late": 1,
+     "online_recovers_early_to_late": 10
+    },
+    "encoded_aperture_change_rate_moving": 0.1318359375,
+    "late_anchor_minus_online": -0.002125392864219731,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": 0.005758216729242344,
+    "n_units": 20,
+    "online": {
+     "cumulative_moving": 0.05665036006531056,
+     "early_moving": 0.059114713780555425,
+     "early_to_late_recovery": -0.007803224709120848,
+     "excluding_post_reset": {
+      "early_moving": 0.058618225675927595,
+      "early_to_late_recovery": -0.008545694243931645,
+      "late_moving": 0.06716391991985925,
+      "recovery_fraction": -1.9928119826319397,
+      "shock_increase_over_static": -0.012636012966417032,
+      "static": 0.06332764967392598
+     },
+     "late_moving": 0.06691793848967628,
+     "n_units_with_defined_recovery_fraction": 15,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12735979608176606,
+      "early_moving": 0.12025658532539021,
+      "early_to_late_recovery": -0.19453472649268705,
+      "late_moving": 0.18975465667505534,
+      "n_early_total": 150,
+      "n_late_total": 260,
+      "recovery_fraction": -4.4035427110897025,
+      "shock": NaN,
+      "shock_increase_over_static": NaN
+     },
+     "recovery_fraction": -2.079465418250965,
+     "shock": 0.050691636707508946,
+     "shock_increase_over_static": -0.012737751886147472,
+     "static_baseline": 0.06342938859365643
+    },
+    "static_anchor_minus_online": -7.053856716945812e-05
+   },
+   "p3d_layout_005": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.050300017461186584,
+     "moving_world_pre_sensitivity": 0.044661077678274916,
+     "n_units_sensitivity_positive_after": 20,
+     "n_units_static_world_deteriorated": 20,
+     "static_world_error_change": 0.0069310523108173094,
+     "static_world_post_sensitivity": 0.0282089081338067,
+     "static_world_pre_sensitivity": 0.028863286872599973
+    },
+    "anchor": {
+     "cumulative_moving": 0.04395164967168626,
+     "early_moving": 0.040533988474065384,
+     "early_to_late_recovery": -0.0010671629506491798,
+     "excluding_post_reset": {
+      "early_moving": 0.0395895320817826,
+      "early_to_late_recovery": -0.0015878978688643956,
+      "late_moving": 0.04117742995064698,
+      "recovery_fraction": NaN,
+      "shock_increase_over_static": -0.04487177848112597,
+      "static": 0.06751439613209394
+     },
+     "late_moving": 0.041601151424714565,
+     "n_units_with_defined_recovery_fraction": 0,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12277906414147699,
+      "early_moving": 0.12228277377597799,
+      "early_to_late_recovery": -0.04158610737642565,
+      "late_moving": 0.1638688811524036,
+      "n_early_total": 150,
+      "n_late_total": 65,
+      "recovery_fraction": -0.020937922252026397,
+      "shock": 0.046706077122366116,
+      "shock_increase_over_static": -0.023239031328413574
+     },
+     "recovery_fraction": NaN,
+     "shock": 0.022642617650967947,
+     "shock_increase_over_static": -0.04432961474840249,
+     "static_baseline": 0.06697223239937042
+    },
+    "cumulative_anchor_minus_online": -0.002014749924696911,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 0,
+     "online_beats_anchor_late": 0,
+     "online_recovers_early_to_late": 11
+    },
+    "encoded_aperture_change_rate_moving": 0.1005859375,
+    "late_anchor_minus_online": -0.0024310945024965704,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": -0.006116295251181856,
+    "n_units": 20,
+    "online": {
+     "cumulative_moving": 0.04596639959638316,
+     "early_moving": 0.042539812190159766,
+     "early_to_late_recovery": -0.0014924337370513785,
+     "excluding_post_reset": {
+      "early_moving": 0.04160963200409571,
+      "early_to_late_recovery": -0.002081955738938146,
+      "late_moving": 0.043691587743033854,
+      "recovery_fraction": NaN,
+      "shock_increase_over_static": -0.043427258813931204,
+      "static": 0.06804327762246981
+     },
+     "late_moving": 0.04403224592721113,
+     "n_units_with_defined_recovery_fraction": 0,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.12568748947547748,
+      "early_moving": 0.1246318225852205,
+      "early_to_late_recovery": -0.04535335381836499,
+      "late_moving": 0.16998517640358546,
+      "n_early_total": 150,
+      "n_late_total": 65,
+      "recovery_fraction": -0.027691445861739588,
+      "shock": 0.04639957497423027,
+      "shock_increase_over_static": -0.02489042439451724
+     },
+     "recovery_fraction": NaN,
+     "shock": 0.024616018808538604,
+     "shock_increase_over_static": -0.042885631464680704,
+     "static_baseline": 0.06750165027321932
+    },
+    "static_anchor_minus_online": -0.0005294178738488826
+   },
+   "p3d_layout_006": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.053123342188123535,
+     "moving_world_pre_sensitivity": 0.04782156210712624,
+     "n_units_sensitivity_positive_after": 20,
+     "n_units_static_world_deteriorated": 20,
+     "static_world_error_change": 0.007329700439759741,
+     "static_world_post_sensitivity": 0.047252015696685745,
+     "static_world_pre_sensitivity": 0.05207621089633403
+    },
+    "anchor": {
+     "cumulative_moving": 0.04345174400903386,
+     "early_moving": 0.03678587376389548,
+     "early_to_late_recovery": -0.016825243150062397,
+     "excluding_post_reset": {
+      "early_moving": 0.03609550658267067,
+      "early_to_late_recovery": -0.01699826215374976,
+      "late_moving": 0.053093768736420424,
+      "recovery_fraction": 1.6230530558858944,
+      "shock_increase_over_static": -0.041913149983271204,
+      "static": 0.06019726277755912
+     },
+     "late_moving": 0.05361111691395787,
+     "n_units_with_defined_recovery_fraction": 5,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.13648844294467025,
+      "early_moving": 0.16272036915753085,
+      "early_to_late_recovery": NaN,
+      "late_moving": 0.22742346914301642,
+      "n_early_total": 105,
+      "n_late_total": 60,
+      "recovery_fraction": NaN,
+      "shock": NaN,
+      "shock_increase_over_static": NaN
+     },
+     "recovery_fraction": 1.538038016383419,
+     "shock": 0.018284112794287915,
+     "shock_increase_over_static": -0.04129609695550828,
+     "static_baseline": 0.0595802097497962
+    },
+    "cumulative_anchor_minus_online": -0.001957825437524904,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 0,
+     "online_beats_anchor_late": 4,
+     "online_recovers_early_to_late": 5
+    },
+    "encoded_aperture_change_rate_moving": 0.095703125,
+    "late_anchor_minus_online": -0.0018417781395237466,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": 0.00455271431742324,
+    "n_units": 20,
+    "online": {
+     "cumulative_moving": 0.04540956944655876,
+     "early_moving": 0.03873511211484476,
+     "early_to_late_recovery": -0.016717782938636853,
+     "excluding_post_reset": {
+      "early_moving": 0.038027343278233185,
+      "early_to_late_recovery": -0.01699759529759609,
+      "late_moving": 0.055024938575829276,
+      "recovery_fraction": 1.4823459301936608,
+      "shock_increase_over_static": -0.03879297193497884,
+      "static": 0.059374093537324105
+     },
+     "late_moving": 0.05545289505348161,
+     "n_units_with_defined_recovery_fraction": 5,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.13667131564905963,
+      "early_moving": 0.16598967312507087,
+      "early_to_late_recovery": NaN,
+      "late_moving": 0.22287075482559318,
+      "n_early_total": 105,
+      "n_late_total": 60,
+      "recovery_fraction": NaN,
+      "shock": NaN,
+      "shock_increase_over_static": NaN
+     },
+     "recovery_fraction": 1.4187869961661064,
+     "shock": 0.020581121602345275,
+     "shock_increase_over_static": -0.03824935730779557,
+     "static_baseline": 0.05883047891014086
+    },
+    "static_anchor_minus_online": 0.0007497308396553527
+   },
+   "p3d_layout_008": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.06268796155103942,
+     "moving_world_pre_sensitivity": 0.060268783837568986,
+     "n_units_sensitivity_positive_after": 20,
+     "n_units_static_world_deteriorated": 20,
+     "static_world_error_change": 0.004327114134301802,
+     "static_world_post_sensitivity": 0.07213814803222315,
+     "static_world_pre_sensitivity": 0.07431302122382907
+    },
+    "anchor": {
+     "cumulative_moving": 0.03421947820370969,
+     "early_moving": 0.03491134999447702,
+     "early_to_late_recovery": -0.0061343421640711595,
+     "excluding_post_reset": {
+      "early_moving": 0.03474947242939096,
+      "early_to_late_recovery": -0.0061807216370857775,
+      "late_moving": 0.04093019406647674,
+      "recovery_fraction": -15.97113406266429,
+      "shock_increase_over_static": 0.011842549057935314,
+      "static": 0.0264558779577005
+     },
+     "late_moving": 0.04104569215854818,
+     "n_units_with_defined_recovery_fraction": 18,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.09868233440807153,
+      "early_moving": 0.10210347805543454,
+      "early_to_late_recovery": 0.0203171546071319,
+      "late_moving": 0.09994398760336448,
+      "n_early_total": 60,
+      "n_late_total": 165,
+      "recovery_fraction": 0.2957234188193159,
+      "shock": NaN,
+      "shock_increase_over_static": NaN
+     },
+     "recovery_fraction": -12.12837054859722,
+     "shock": 0.038298427015635815,
+     "shock_increase_over_static": 0.01046818887603633,
+     "static_baseline": 0.027830238139599485
+    },
+    "cumulative_anchor_minus_online": -0.0021165700455950853,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 6,
+     "online_beats_anchor_late": 0,
+     "online_recovers_early_to_late": 6
+    },
+    "encoded_aperture_change_rate_moving": 0.060546875,
+    "late_anchor_minus_online": -0.0017445771297082478,
+    "late_anchor_minus_online_reaching_the_encoded_aperture": -0.00045241430320590905,
+    "n_units": 20,
+    "online": {
+     "cumulative_moving": 0.036336048249304774,
+     "early_moving": 0.03693825343603592,
+     "early_to_late_recovery": -0.005852015852220503,
+     "excluding_post_reset": {
+      "early_moving": 0.03656111131987273,
+      "early_to_late_recovery": -0.006123465789431466,
+      "late_moving": 0.04268457710930419,
+      "recovery_fraction": -6.101628974772919,
+      "shock_increase_over_static": 0.0119241954438767,
+      "static": 0.02721393262626439
+     },
+     "late_moving": 0.04279026928825643,
+     "n_units_with_defined_recovery_fraction": 19,
+     "reaching_the_encoded_aperture": {
+      "cumulative_moving": 0.10161394590105725,
+      "early_moving": 0.10353488244565594,
+      "early_to_late_recovery": 0.021941832552120417,
+      "late_moving": 0.10039640190657037,
+      "n_early_total": 60,
+      "n_late_total": 165,
+      "recovery_fraction": 0.3315263097786051,
+      "shock": NaN,
+      "shock_increase_over_static": NaN
+     },
+     "recovery_fraction": -5.687256753097311,
+     "shock": 0.039138128070141096,
+     "shock_increase_over_static": 0.010558812676577779,
+     "static_baseline": 0.028579315393563322
+    },
+    "static_anchor_minus_online": -0.0007490772539638297
+   }
+  },
+  "evidence_conditions": {
+   "1_motion_produced_initial_surprise": {
+    "definition": "mean shock-window residual minus mean static-window residual",
+    "met": false,
+    "value": -0.020828481995511496
+   },
+   "2_online_residual_falls_early_to_late": {
+    "definition": "early-moving mean minus late-moving mean, f_online",
+    "met": false,
+    "value": -0.007966364309257398
+   },
+   "3_late_online_below_late_anchor": {
+    "definition": "late-moving f_anchor mean minus late-moving f_online mean",
+    "met": false,
+    "value": -0.0020357106589870737
+   },
+   "4_direction_reasonably_consistent": {
+    "checkpoints_beating_anchor": 0,
+    "checkpoints_recovering": 0,
+    "checkpoints_total": 5,
+    "definition": "a majority of checkpoints AND a majority of layouts show both recovery and a late advantage over the anchor",
+    "layouts_beating_anchor": 0,
+    "layouts_recovering": 0,
+    "layouts_total": 4,
+    "met": false,
+    "n_units": 80,
+    "units_beating_anchor": 5,
+    "units_recovering": 32
+   },
+   "5_action_sensitivity_survives": {
+    "definition": "shuffled-action error minus correct-action error, after accommodation, with learning disabled",
+    "met": true,
+    "n_units": 80,
+    "n_units_positive": 80,
+    "value": 0.052689159707336695
+   }
+  },
+  "measured_on": "pre-update residuals only",
+  "overall": {
+   "action_sensitivity": {
+    "moving_world_post_sensitivity": 0.052689159707336695,
+    "moving_world_pre_sensitivity": 0.048263175945179496,
+    "n_units_sensitivity_positive_after": 80,
+    "n_units_static_world_deteriorated": 80,
+    "static_world_error_change": 0.006106687860077345,
+    "static_world_post_sensitivity": 0.045305309178389354,
+    "static_world_pre_sensitivity": 0.047467450286356475
+   },
+   "anchor": {
+    "cumulative_moving": 0.044043364239262285,
+    "early_moving": 0.04217611610207326,
+    "early_to_late_recovery": -0.008086510428596027,
+    "excluding_post_reset": {
+     "early_moving": 0.04161556588441725,
+     "early_to_late_recovery": -0.008452057006399177,
+     "late_moving": 0.050067622890816434,
+     "recovery_fraction": -11.6375661230206,
+     "shock_increase_over_static": -0.02124660537719781,
+     "static": 0.054360032928870664
+    },
+    "late_moving": 0.0502626265306693,
+    "n_units_with_defined_recovery_fraction": 37,
+    "reaching_the_encoded_aperture": {
+     "cumulative_moving": 0.12139116986620926,
+     "early_moving": 0.1253265017311392,
+     "early_to_late_recovery": -0.047966810852196326,
+     "late_moving": 0.16084268879778338,
+     "n_early_total": 465,
+     "n_late_total": 550,
+     "recovery_fraction": -0.9465957440130033,
+     "shock": 0.046706077122366116,
+     "shock_increase_over_static": -0.023239031328413574
+    },
+    "recovery_fraction": -20.066338786461603,
+    "shock": 0.03311342755167286,
+    "shock_increase_over_static": -0.02132195502714041,
+    "static_baseline": 0.054435382578813266
+   },
+   "cumulative_anchor_minus_online": -0.002047230100127033,
+   "direction_counts": {
+    "motion_produced_initial_surprise": 11,
+    "online_beats_anchor_late": 5,
+    "online_recovers_early_to_late": 32
+   },
+   "encoded_aperture_change_rate_moving": 0.09716796875,
+   "late_anchor_minus_online": -0.0020357106589870737,
+   "late_anchor_minus_online_reaching_the_encoded_aperture": -0.00036318721901771613,
+   "n_units": 80,
+   "online": {
+    "cumulative_moving": 0.04609059433938932,
+    "early_moving": 0.044331972880398966,
+    "early_to_late_recovery": -0.007966364309257398,
+    "excluding_post_reset": {
+     "early_moving": 0.0437040780695323,
+     "early_to_late_recovery": -0.008437177767474336,
+     "late_moving": 0.05214125583700664,
+     "recovery_fraction": -3.6128257395992294,
+     "shock_increase_over_static": -0.020733012067862593,
+     "static": 0.05448973836499608
+    },
+    "late_moving": 0.052298337189656374,
+    "n_units_with_defined_recovery_fraction": 39,
+    "reaching_the_encoded_aperture": {
+     "cumulative_moving": 0.12283313677684009,
+     "early_moving": 0.12780895721331156,
+     "early_to_late_recovery": -0.047437782380272325,
+     "late_moving": 0.16120587601680111,
+     "n_early_total": 465,
+     "n_late_total": 550,
+     "recovery_fraction": -0.7591745966511944,
+     "shock": 0.04639957497423027,
+     "shock_increase_over_static": -0.02489042439451724
+    },
+    "recovery_fraction": -3.388613451327766,
+    "shock": 0.033756726297133485,
+    "shock_increase_over_static": -0.020828481995511496,
+    "static_baseline": 0.054585208292644974
+   },
+   "static_anchor_minus_online": -0.00014982571383170444
+  },
+  "recovery_to_static_baseline_required": false,
+  "recovery_to_zero_required": false,
+  "unmet_conditions": [
+   "1_motion_produced_initial_surprise",
+   "2_online_residual_falls_early_to_late",
+   "3_late_online_below_late_anchor",
+   "4_direction_reasonably_consistent"
+  ],
+  "windows": {
+   "cumulative_moving": [
+    64,
+    320
+   ],
+   "early_moving": [
+    64,
+    128
+   ],
+   "late_moving": [
+    256,
+    320
+   ],
+   "shock": [
+    64,
+    72
+   ],
+   "static": [
+    0,
+    64
+   ]
+  }
+ },
+ "update_order": [
+  "1. observe z_t",
+  "2. receive the actual action a_t",
+  "3. predict z_hat_t+1 with the CURRENT parameters (both models)",
+  "4. observe z_t+1",
+  "5. score the PRE-UPDATE prediction error of both models",
+  "6. update f_online exactly once from (z_t, a_t, z_t+1)",
+  "7. the updated parameters are used only from the NEXT transition onward"
+ ],
+ "wall_clock_seconds": 1837.0
+}

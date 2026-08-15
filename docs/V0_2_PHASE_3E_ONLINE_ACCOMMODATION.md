@@ -327,10 +327,47 @@ on moving-world data, positive in 80 of 80 units, with ADI 0.515 → 0.583. So t
 stopped knowing that its own action matters; it traded a little static-world accuracy for
 moving-world fit, on data it had trained on.
 
-The causal chain's **first broken link is `perceptual change`**, exactly where the guard said it
-would be: the object's motion changes the rendered strip in 100% of co-visible transitions, and
-reaches the encoded latent in only ~68% of those — which, multiplied by an 18.6% co-visibility
-rate, means roughly **9% of moving transitions carry any world change into the latent at all**.
+### 7.1 Restricted to the transitions where the change reached the encoder
+
+Only **9.72%** of moving transitions carry any world change into the encoded latent — 18.6%
+co-visibility times a ~52% aperture-hit rate, exactly as the guard predicted. Restricted to
+those transitions, the same windows read very differently:
+
+| Window | `f_online` | `f_anchor` |
+|---|---|---|
+| early moving | 0.12781 | 0.12533 |
+| late moving | 0.16121 | 0.16084 |
+| cumulative moving | 0.12283 | 0.12139 |
+| early → late recovery | −0.04744 | −0.04797 |
+| late `f_anchor` − `f_online` | **−0.00036** | — |
+
+Two things follow, and they point in opposite directions.
+
+**The prediction-surprise link does hold — it was diluted, not absent.** On the transitions
+where the world's change actually reached the model, the residual is **0.128–0.161 against a
+static baseline of 0.055** — two to three times higher. The agent is emphatically surprised by
+autonomous change when autonomous change is delivered to it. Ninety percent of the moving phase
+simply did not deliver any, which is why the unrestricted window means show nothing.
+
+**The accommodation link does not hold, and the stratification makes that cleaner rather than
+weaker.** On exactly those transitions, `f_online` after 320 online updates is
+indistinguishable from the frozen `f_anchor`: a difference of −0.00036 overall, positive in 24
+of 80 units, 2 of 5 checkpoints and 2 of 4 layouts — a coin flip. Both models get *worse* from
+early to late by the same amount (−0.047 vs −0.048), so that drift is a property of the
+exposure, not of learning. The dilution was not hiding an effect.
+
+The causal chain's declared first broken link is therefore `perceptual change`, and the honest
+summary of the whole chain is:
+
+```
+world change            ✅  the object moves, 0.6 world units per transition
+perceptual change       ⚠️  100% of the rendered strip, ~9.7% of the moving transitions'
+                            latents — the encoder's centre crop discards the rest
+prediction surprise     ✅  on the delivered subset: 0.128-0.161 vs a 0.055 static baseline
+                        ❌  in the unrestricted window means, where it is diluted away
+weight update           ✅  25,600 updates, mean L2 1.366, every anchor bit-identical
+future error reduction  ❌  even on the delivered subset, f_online = f_anchor to -0.0004
+```
 
 ## 8. Running it
 

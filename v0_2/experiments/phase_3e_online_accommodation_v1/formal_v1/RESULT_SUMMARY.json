@@ -1,0 +1,181 @@
+{
+ "all_conditions_met": false,
+ "by_checkpoint": {
+  "block-00": {
+   "anchor_late": 0.05013754844584355,
+   "late_anchor_minus_online": -0.00223826945945617,
+   "online_early": 0.044218865723199385,
+   "online_late": 0.052375817905299715,
+   "recovery_fraction": -4.714585407181052
+  },
+  "block-01": {
+   "anchor_late": 0.04995485115026416,
+   "late_anchor_minus_online": -0.0020529903952007087,
+   "online_early": 0.044356186730437466,
+   "online_late": 0.05200784154546487,
+   "recovery_fraction": -3.6786928201846574
+  },
+  "block-02": {
+   "anchor_late": 0.05052825220278241,
+   "late_anchor_minus_online": -0.0018893737087095062,
+   "online_early": 0.04443214429147337,
+   "online_late": 0.05241762591149192,
+   "recovery_fraction": -0.5098211278221724
+  },
+  "block-03": {
+   "anchor_late": 0.04987133662904315,
+   "late_anchor_minus_online": -0.0022362802137067114,
+   "online_early": 0.0443724151622432,
+   "online_late": 0.052107616842749865,
+   "recovery_fraction": -2.7641749689977186
+  },
+  "block-04": {
+   "anchor_late": 0.050821144225413194,
+   "late_anchor_minus_online": -0.001761639517862273,
+   "online_early": 0.04428025249464142,
+   "online_late": 0.05258278374327546,
+   "recovery_fraction": -4.9159438920150285
+  }
+ },
+ "by_layout": {
+  "p3d_layout_002": {
+   "anchor_late": 0.06479254562545655,
+   "late_anchor_minus_online": -0.002125392864219731,
+   "online_early": 0.059114713780555425,
+   "online_late": 0.06691793848967628,
+   "recovery_fraction": -2.079465418250965
+  },
+  "p3d_layout_005": {
+   "anchor_late": 0.041601151424714565,
+   "late_anchor_minus_online": -0.0024310945024965704,
+   "online_early": 0.042539812190159766,
+   "online_late": 0.04403224592721113,
+   "recovery_fraction": NaN
+  },
+  "p3d_layout_006": {
+   "anchor_late": 0.05361111691395787,
+   "late_anchor_minus_online": -0.0018417781395237466,
+   "online_early": 0.03873511211484476,
+   "online_late": 0.05545289505348161,
+   "recovery_fraction": 1.4187869961661064
+  },
+  "p3d_layout_008": {
+   "anchor_late": 0.04104569215854818,
+   "late_anchor_minus_online": -0.0017445771297082478,
+   "online_early": 0.03693825343603592,
+   "online_late": 0.04279026928825643,
+   "recovery_fraction": -5.687256753097311
+  }
+ },
+ "causal_chain": {
+  "first_broken_link": "perceptual change",
+  "links": {
+   "future error reduction": false,
+   "perceptual change": false,
+   "prediction surprise": false,
+   "weight update": true,
+   "world change": true
+  }
+ },
+ "configuration_status": "exploratory_candidate",
+ "evidence_conditions": {
+  "1_motion_produced_initial_surprise": {
+   "definition": "mean shock-window residual minus mean static-window residual",
+   "met": false,
+   "value": -0.020828481995511496
+  },
+  "2_online_residual_falls_early_to_late": {
+   "definition": "early-moving mean minus late-moving mean, f_online",
+   "met": false,
+   "value": -0.007966364309257398
+  },
+  "3_late_online_below_late_anchor": {
+   "definition": "late-moving f_anchor mean minus late-moving f_online mean",
+   "met": false,
+   "value": -0.0020357106589870737
+  },
+  "4_direction_reasonably_consistent": {
+   "checkpoints_beating_anchor": 0,
+   "checkpoints_recovering": 0,
+   "checkpoints_total": 5,
+   "definition": "a majority of checkpoints AND a majority of layouts show both recovery and a late advantage over the anchor",
+   "layouts_beating_anchor": 0,
+   "layouts_recovering": 0,
+   "layouts_total": 4,
+   "met": false,
+   "n_units": 80,
+   "units_beating_anchor": 5,
+   "units_recovering": 32
+  },
+  "5_action_sensitivity_survives": {
+   "definition": "shuffled-action error minus correct-action error, after accommodation, with learning disabled",
+   "met": true,
+   "n_units": 80,
+   "n_units_positive": 80,
+   "value": 0.052689159707336695
+  }
+ },
+ "experiment_id": "phase_3e_online_accommodation_v1",
+ "frozen_object_configuration": {
+  "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+  "guard_status": "PASS_AT_RECORDED_BOUND",
+  "object_radius": 1.702477183,
+  "object_speed_per_transition": 0.6,
+  "source": "the sensory-existence guard, frozen before any predictor was loaded"
+ },
+ "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+ "guard_status": "PASS_AT_RECORDED_BOUND",
+ "headline": {
+  "action_sensitivity_after": 0.052689159707336695,
+  "all_evidence_conditions_met": false,
+  "cumulative_moving_online": 0.04609059433938932,
+  "early_moving_online": 0.044331972880398966,
+  "early_to_late_recovery": -0.007966364309257398,
+  "first_broken_link": "perceptual change",
+  "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+  "late_anchor_minus_online": -0.0020357106589870737,
+  "late_moving_anchor": 0.0502626265306693,
+  "late_moving_online": 0.052298337189656374,
+  "moving_transitions_reaching_the_encoded_aperture": 0.09716796875,
+  "n_units_with_defined_recovery_fraction": 39,
+  "reaching_the_encoded_aperture": {
+   "early_moving_online": 0.12780895721331156,
+   "early_to_late_recovery": -0.047437782380272325,
+   "late_anchor_minus_online": -0.00036318721901771613,
+   "late_moving_anchor": 0.16084268879778338,
+   "late_moving_online": 0.16120587601680111
+  },
+  "recovery_fraction": -3.388613451327766,
+  "shock_increase_anchor": -0.02132195502714041,
+  "shock_increase_online": -0.020828481995511496,
+  "static_baseline_anchor": 0.054435382578813266,
+  "static_baseline_online": 0.054585208292644974,
+  "static_world_error_change": 0.006106687860077345,
+  "unmet_conditions": [
+   "1_motion_produced_initial_surprise",
+   "2_online_residual_falls_early_to_late",
+   "3_late_online_below_late_anchor",
+   "4_direction_reasonably_consistent"
+  ]
+ },
+ "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+ "manifest_sha256": "2bb09c5bc54b86be21dedcda379cfc5d6dda9cf7fd6ef6782840ecc5ac40f14f",
+ "mode": "formal",
+ "online_learning_rate": 0.0001,
+ "optimizer": "AdamW",
+ "phase": "exploratory online accommodation (NOT confirmation)",
+ "protocol_version": "swm-p3e-0.1-exploratory",
+ "run_shape": {
+  "identical_configuration_to_the_other_mode": true,
+  "mode": "formal",
+  "n_checkpoints": 5,
+  "n_discovery_layouts": 2,
+  "n_layouts": 4,
+  "n_streams": 16,
+  "n_units": 80,
+  "n_validation_layouts": 2,
+  "streams_per_layout": 4,
+  "transitions_per_stream": 320
+ },
+ "wall_clock_seconds": 1837.0
+}
