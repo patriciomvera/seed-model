@@ -116,6 +116,39 @@ shortfall as a number, names the structural cause, and marks the report
 because "the agent did not accommodate" and "the change never reached the agent" are different
 findings with different next steps.
 
+### 2.5 What the guard measured (2026-08-15)
+
+Seed reference distance: **2.774** (median finite ray range over 202,048 object-free rays).
+The ladder ran all 24 rungs; radius grew from 0.151 to 2.162 while speed clamped at 0.600 from
+rung 1 onward. Frozen result — `sensory_guard.json`, `guard_sha256 = eae63780fce15e45…`:
+
+| Quantity | Value | Target | Met |
+|---|---|---|---|
+| object radius | **1.702** (rung 15) | — | — |
+| object speed per transition | **0.600** (at `speed_max_hard`) | — | — |
+| median occupancy, both eyes | **13 rays** of 154 | ≥ 8 | ✅ |
+| median occupancy, left / right eye | 9 / 4 rays | — | — |
+| median world-caused displacement | **2.032 ray bins** | ≥ 2.0 | ✅ |
+| rendered-strip change rate | **100.0%** | ≥ 75% | ✅ |
+| encoded-latent change rate | **67.7%** | ≥ 75% | ❌ |
+| median rays whose reading changed | 14 | — | — |
+| median object distance when co-visible | 6.02 | — | — |
+| co-visible fraction of moving transitions | 18.6% | — | — |
+| jointly visible in both eyes | 33.7% of co-visible | — | — |
+| non-zero binocular disparity when jointly visible | **96.9%**, median 3.5 ray bins | — | — |
+
+Phase 3-D's median occupancy of four rays is more than tripled and the object now moves just
+over two ray bins per transition. The **latent** criterion is the one that does not pass, and
+the ladder cannot fix it: the rate rises to ~68% around rung 15 and then *falls* again, because
+a still larger object becomes visible from farther away and drifts back out of the two 30°
+encoded windows. Within the sampled transitions the encoded-aperture predictor agrees with the
+frozen encoder **96.9%** of the time, which is what identifies the aperture — not the object's
+size, speed, or the ray discretization — as the binding constraint.
+
+The guard therefore reports `PASS_AT_RECORDED_BOUND` with a shortfall of 0.073 (90.3% of
+target), names the centre crop as the cause, and the run proceeds with the `perceptual change`
+link explicitly marked as only partially established.
+
 ## 3. The exposure
 
 One continuous stream per `(layout, stream)`:
