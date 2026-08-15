@@ -1,0 +1,415 @@
+{
+ "causal_chain": {
+  "broken_links": [
+   "perceptual change",
+   "prediction surprise",
+   "future error reduction"
+  ],
+  "chain": [
+   "world change",
+   "perceptual change",
+   "prediction surprise",
+   "weight update",
+   "future error reduction"
+  ],
+  "complete": false,
+  "first_broken_link": "perceptual change",
+  "links": [
+   {
+    "evidence": {
+     "co_visible_moving_transitions": 190,
+     "median_displacement_ray_bins": 2.031913039,
+     "median_object_distance": 6.023726737
+    },
+    "holds": true,
+    "link": "world change"
+   },
+   {
+    "evidence": {
+     "latent_change_rate": 0.677083333,
+     "median_occupancy_rays": 13.0,
+     "rendered_change_rate": 1.0
+    },
+    "holds": false,
+    "link": "perceptual change"
+   },
+   {
+    "evidence": {
+     "cumulative_moving_excess": -0.01619719061418004,
+     "shock_increase_over_static": -0.02536884977808719,
+     "units_with_positive_shock": 0
+    },
+    "holds": false,
+    "link": "prediction surprise"
+   },
+   {
+    "evidence": {
+     "all_anchors_unchanged": true,
+     "all_online_models_changed": true,
+     "mean_l2_parameter_distance_from_initialisation": 1.299951397,
+     "updates_per_stream": 320
+    },
+    "holds": true,
+    "link": "weight update"
+   },
+   {
+    "evidence": {
+     "early_to_late_recovery": 0.02941331345435904,
+     "late_anchor_minus_online": -0.0016738757067030693,
+     "recovery_fraction": 3.547672680396799
+    },
+    "holds": false,
+    "link": "future error reduction"
+   }
+  ]
+ },
+ "causal_contract": {
+  "anchor_and_online_receive_identical_observations_actions_targets_and_world": true,
+  "both_models_initialised_from_the_same_formal_checkpoint_per_stream": true,
+  "encoder_frozen": true,
+  "f_anchor_frozen": true,
+  "future_transition_access": false,
+  "never_evaluates_a_sample_after_training_on_it": true,
+  "never_updates_before_scoring_the_current_transition": true,
+  "offline_batches": false,
+  "optimizer_state_reset_between_streams": true,
+  "plastic_from_the_first_transition": true,
+  "replay_from_later_in_the_stream": false,
+  "update_order": [
+   "1. observe z_t",
+   "2. receive the actual action a_t",
+   "3. predict z_hat_t+1 with the CURRENT parameters (both models)",
+   "4. observe z_t+1",
+   "5. score the PRE-UPDATE prediction error of both models",
+   "6. update f_online exactly once from (z_t, a_t, z_t+1)",
+   "7. the updated parameters are used only from the NEXT transition onward"
+  ],
+  "updates_forward_predictor_weights_not_an_auxiliary_score": true
+ },
+ "configuration_status": "exploratory_candidate",
+ "experiment_id": "phase_3e_online_accommodation_v1",
+ "frozen_object_configuration": {
+  "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+  "guard_status": "PASS_AT_RECORDED_BOUND",
+  "object_radius": 1.702477183,
+  "object_speed_per_transition": 0.6,
+  "source": "the sensory-existence guard, frozen before any predictor was loaded"
+ },
+ "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+ "guard_status": "PASS_AT_RECORDED_BOUND",
+ "headline": {
+  "action_sensitivity_after": 0.046570384858594605,
+  "all_evidence_conditions_met": false,
+  "cumulative_moving_online": 0.04954723326712995,
+  "early_moving_online": 0.07403529964808711,
+  "early_to_late_recovery": 0.02941331345435904,
+  "first_broken_link": "perceptual change",
+  "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+  "late_anchor_minus_online": -0.0016738757067030693,
+  "late_moving_anchor": 0.042948110487025,
+  "late_moving_online": 0.04462198619372807,
+  "n_units_with_defined_recovery_fraction": 1,
+  "recovery_fraction": 3.547672680396799,
+  "shock_increase_anchor": -0.0216681764686198,
+  "shock_increase_online": -0.02536884977808719,
+  "static_baseline_anchor": 0.06565032182354712,
+  "static_baseline_online": 0.06574442388131,
+  "static_world_error_change": 0.00721974258305251,
+  "unmet_conditions": [
+   "1_motion_produced_initial_surprise",
+   "3_late_online_below_late_anchor",
+   "4_direction_reasonably_consistent"
+  ]
+ },
+ "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+ "manifest_sha256": "4fffaf67f15a130fd115a6428724daef2df4f6fb4565ef08ef9337df3f56df8a",
+ "mode": "smoke",
+ "onset": [
+  {
+   "motion_onset_step": 64,
+   "n_collision_transitions": 120,
+   "n_moving_transitions": 256,
+   "n_post_reset_transitions": 7,
+   "n_static_transitions": 64,
+   "object_displacement_after_onset_median": 0.6,
+   "object_displacement_after_onset_min": 0.240649975,
+   "object_displacement_before_onset_max": 0.0,
+   "only_environmental_intervention": "motion onset"
+  }
+ ],
+ "phase": "exploratory online accommodation (NOT confirmation)",
+ "protocol_version": "swm-p3e-0.1-exploratory",
+ "run_shape": {
+  "identical_configuration_to_the_other_mode": true,
+  "mode": "smoke",
+  "n_checkpoints": 1,
+  "n_discovery_layouts": 1,
+  "n_layouts": 1,
+  "n_streams": 1,
+  "n_units": 1,
+  "n_validation_layouts": 0,
+  "streams_per_layout": 1,
+  "transitions_per_stream": 320
+ },
+ "schema": "phase3e_run_result",
+ "schema_version": "phase3e-run-result-1.0",
+ "summary": {
+  "aggregation": "unweighted means over (checkpoint, layout, stream) units; individual transitions are NOT independent replicates",
+  "all_conditions_met": false,
+  "by_checkpoint": {
+   "block-00": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.046570384858594605,
+     "moving_world_pre_sensitivity": 0.04351675955344953,
+     "n_units_sensitivity_positive_after": 1,
+     "n_units_static_world_deteriorated": 1,
+     "static_world_error_change": 0.00721974258305251,
+     "static_world_post_sensitivity": 0.04517465434730282,
+     "static_world_pre_sensitivity": 0.04274955180809066
+    },
+    "anchor": {
+     "cumulative_moving": 0.04748966614825091,
+     "early_moving": 0.07216965249695517,
+     "early_to_late_recovery": 0.02922154200993017,
+     "excluding_post_reset": {
+      "early_moving": 0.07170526976363834,
+      "early_to_late_recovery": 0.029455656560479875,
+      "late_moving": 0.04224961320315846,
+      "recovery_fraction": 5.096132882774033,
+      "shock_increase_over_static": -0.021943122741163064,
+      "static": 0.06592526809609038
+     },
+     "late_moving": 0.042948110487025,
+     "n_units_with_defined_recovery_fraction": 1,
+     "recovery_fraction": 4.482291737267297,
+     "shock": 0.04398214535492732,
+     "shock_increase_over_static": -0.0216681764686198,
+     "static_baseline": 0.06565032182354712
+    },
+    "cumulative_anchor_minus_online": -0.0020575671188790418,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 0,
+     "online_beats_anchor_late": 0,
+     "online_recovers_early_to_late": 1
+    },
+    "late_anchor_minus_online": -0.0016738757067030693,
+    "n_units": 1,
+    "online": {
+     "cumulative_moving": 0.04954723326712995,
+     "early_moving": 0.07403529964808711,
+     "early_to_late_recovery": 0.02941331345435904,
+     "excluding_post_reset": {
+      "early_moving": 0.07295475393242036,
+      "early_to_late_recovery": 0.02943715681368162,
+      "late_moving": 0.04351759711873874,
+      "recovery_fraction": 4.212443568102448,
+      "shock_increase_over_static": -0.025591037118732243,
+      "static": 0.06596661122195505
+     },
+     "late_moving": 0.04462198619372807,
+     "n_units_with_defined_recovery_fraction": 1,
+     "recovery_fraction": 3.547672680396799,
+     "shock": 0.0403755741032228,
+     "shock_increase_over_static": -0.02536884977808719,
+     "static_baseline": 0.06574442388131
+    },
+    "static_anchor_minus_online": -9.41020577628765e-05
+   }
+  },
+  "by_layout": {
+   "p3d_layout_002": {
+    "action_sensitivity": {
+     "moving_world_post_sensitivity": 0.046570384858594605,
+     "moving_world_pre_sensitivity": 0.04351675955344953,
+     "n_units_sensitivity_positive_after": 1,
+     "n_units_static_world_deteriorated": 1,
+     "static_world_error_change": 0.00721974258305251,
+     "static_world_post_sensitivity": 0.04517465434730282,
+     "static_world_pre_sensitivity": 0.04274955180809066
+    },
+    "anchor": {
+     "cumulative_moving": 0.04748966614825091,
+     "early_moving": 0.07216965249695517,
+     "early_to_late_recovery": 0.02922154200993017,
+     "excluding_post_reset": {
+      "early_moving": 0.07170526976363834,
+      "early_to_late_recovery": 0.029455656560479875,
+      "late_moving": 0.04224961320315846,
+      "recovery_fraction": 5.096132882774033,
+      "shock_increase_over_static": -0.021943122741163064,
+      "static": 0.06592526809609038
+     },
+     "late_moving": 0.042948110487025,
+     "n_units_with_defined_recovery_fraction": 1,
+     "recovery_fraction": 4.482291737267297,
+     "shock": 0.04398214535492732,
+     "shock_increase_over_static": -0.0216681764686198,
+     "static_baseline": 0.06565032182354712
+    },
+    "cumulative_anchor_minus_online": -0.0020575671188790418,
+    "direction_counts": {
+     "motion_produced_initial_surprise": 0,
+     "online_beats_anchor_late": 0,
+     "online_recovers_early_to_late": 1
+    },
+    "late_anchor_minus_online": -0.0016738757067030693,
+    "n_units": 1,
+    "online": {
+     "cumulative_moving": 0.04954723326712995,
+     "early_moving": 0.07403529964808711,
+     "early_to_late_recovery": 0.02941331345435904,
+     "excluding_post_reset": {
+      "early_moving": 0.07295475393242036,
+      "early_to_late_recovery": 0.02943715681368162,
+      "late_moving": 0.04351759711873874,
+      "recovery_fraction": 4.212443568102448,
+      "shock_increase_over_static": -0.025591037118732243,
+      "static": 0.06596661122195505
+     },
+     "late_moving": 0.04462198619372807,
+     "n_units_with_defined_recovery_fraction": 1,
+     "recovery_fraction": 3.547672680396799,
+     "shock": 0.0403755741032228,
+     "shock_increase_over_static": -0.02536884977808719,
+     "static_baseline": 0.06574442388131
+    },
+    "static_anchor_minus_online": -9.41020577628765e-05
+   }
+  },
+  "evidence_conditions": {
+   "1_motion_produced_initial_surprise": {
+    "definition": "mean shock-window residual minus mean static-window residual",
+    "met": false,
+    "value": -0.02536884977808719
+   },
+   "2_online_residual_falls_early_to_late": {
+    "definition": "early-moving mean minus late-moving mean, f_online",
+    "met": true,
+    "value": 0.02941331345435904
+   },
+   "3_late_online_below_late_anchor": {
+    "definition": "late-moving f_anchor mean minus late-moving f_online mean",
+    "met": false,
+    "value": -0.0016738757067030693
+   },
+   "4_direction_reasonably_consistent": {
+    "checkpoints_beating_anchor": 0,
+    "checkpoints_recovering": 1,
+    "checkpoints_total": 1,
+    "definition": "a majority of checkpoints AND a majority of layouts show both recovery and a late advantage over the anchor",
+    "layouts_beating_anchor": 0,
+    "layouts_recovering": 1,
+    "layouts_total": 1,
+    "met": false,
+    "n_units": 1,
+    "units_beating_anchor": 0,
+    "units_recovering": 1
+   },
+   "5_action_sensitivity_survives": {
+    "definition": "shuffled-action error minus correct-action error, after accommodation, with learning disabled",
+    "met": true,
+    "n_units": 1,
+    "n_units_positive": 1,
+    "value": 0.046570384858594605
+   }
+  },
+  "measured_on": "pre-update residuals only",
+  "overall": {
+   "action_sensitivity": {
+    "moving_world_post_sensitivity": 0.046570384858594605,
+    "moving_world_pre_sensitivity": 0.04351675955344953,
+    "n_units_sensitivity_positive_after": 1,
+    "n_units_static_world_deteriorated": 1,
+    "static_world_error_change": 0.00721974258305251,
+    "static_world_post_sensitivity": 0.04517465434730282,
+    "static_world_pre_sensitivity": 0.04274955180809066
+   },
+   "anchor": {
+    "cumulative_moving": 0.04748966614825091,
+    "early_moving": 0.07216965249695517,
+    "early_to_late_recovery": 0.02922154200993017,
+    "excluding_post_reset": {
+     "early_moving": 0.07170526976363834,
+     "early_to_late_recovery": 0.029455656560479875,
+     "late_moving": 0.04224961320315846,
+     "recovery_fraction": 5.096132882774033,
+     "shock_increase_over_static": -0.021943122741163064,
+     "static": 0.06592526809609038
+    },
+    "late_moving": 0.042948110487025,
+    "n_units_with_defined_recovery_fraction": 1,
+    "recovery_fraction": 4.482291737267297,
+    "shock": 0.04398214535492732,
+    "shock_increase_over_static": -0.0216681764686198,
+    "static_baseline": 0.06565032182354712
+   },
+   "cumulative_anchor_minus_online": -0.0020575671188790418,
+   "direction_counts": {
+    "motion_produced_initial_surprise": 0,
+    "online_beats_anchor_late": 0,
+    "online_recovers_early_to_late": 1
+   },
+   "late_anchor_minus_online": -0.0016738757067030693,
+   "n_units": 1,
+   "online": {
+    "cumulative_moving": 0.04954723326712995,
+    "early_moving": 0.07403529964808711,
+    "early_to_late_recovery": 0.02941331345435904,
+    "excluding_post_reset": {
+     "early_moving": 0.07295475393242036,
+     "early_to_late_recovery": 0.02943715681368162,
+     "late_moving": 0.04351759711873874,
+     "recovery_fraction": 4.212443568102448,
+     "shock_increase_over_static": -0.025591037118732243,
+     "static": 0.06596661122195505
+    },
+    "late_moving": 0.04462198619372807,
+    "n_units_with_defined_recovery_fraction": 1,
+    "recovery_fraction": 3.547672680396799,
+    "shock": 0.0403755741032228,
+    "shock_increase_over_static": -0.02536884977808719,
+    "static_baseline": 0.06574442388131
+   },
+   "static_anchor_minus_online": -9.41020577628765e-05
+  },
+  "recovery_to_static_baseline_required": false,
+  "recovery_to_zero_required": false,
+  "unmet_conditions": [
+   "1_motion_produced_initial_surprise",
+   "3_late_online_below_late_anchor",
+   "4_direction_reasonably_consistent"
+  ],
+  "windows": {
+   "cumulative_moving": [
+    64,
+    320
+   ],
+   "early_moving": [
+    64,
+    128
+   ],
+   "late_moving": [
+    256,
+    320
+   ],
+   "shock": [
+    64,
+    72
+   ],
+   "static": [
+    0,
+    64
+   ]
+  }
+ },
+ "update_order": [
+  "1. observe z_t",
+  "2. receive the actual action a_t",
+  "3. predict z_hat_t+1 with the CURRENT parameters (both models)",
+  "4. observe z_t+1",
+  "5. score the PRE-UPDATE prediction error of both models",
+  "6. update f_online exactly once from (z_t, a_t, z_t+1)",
+  "7. the updated parameters are used only from the NEXT transition onward"
+ ],
+ "wall_clock_seconds": 112.5
+}

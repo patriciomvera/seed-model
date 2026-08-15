@@ -1,0 +1,293 @@
+{
+ "mode": "smoke",
+ "n_units": 1,
+ "schema": "phase3e_unit_metrics",
+ "schema_version": "phase3e-stream-result-1.0",
+ "units": [
+  {
+   "action_sensitivity": {
+    "moving_world": {
+     "post": {
+      "ADI": 0.5265339309313665,
+      "E_correct": 0.04187668782334626,
+      "E_shuffled": 0.08844707268194087,
+      "action_sensitivity": 0.046570384858594605
+     },
+     "pre": {
+      "ADI": 0.46963526732568284,
+      "E_correct": 0.049143997806732946,
+      "E_shuffled": 0.09266075736018248,
+      "action_sensitivity": 0.04351675955344953
+     },
+     "sensitivity_change": 0.003053625305145073,
+     "sensitivity_positive_after": true,
+     "sensitivity_positive_before": true
+    },
+    "note": "'pre' is the online model at motion onset and 'post' is the same model at the end of the stream; both probes run with learning disabled on frozen snapshots whose state hash is verified unchanged",
+    "static_world": {
+     "post": {
+      "ADI": 0.4337496572951882,
+      "E_correct": 0.05897448695463306,
+      "E_shuffled": 0.10414914130193588,
+      "action_sensitivity": 0.04517465434730282
+     },
+     "pre": {
+      "ADI": 0.45235564451816423,
+      "E_correct": 0.05175474437158055,
+      "E_shuffled": 0.09450429617967121,
+      "action_sensitivity": 0.04274955180809066
+     },
+     "sensitivity_change": 0.0024251025392121595,
+     "sensitivity_positive_after": true,
+     "sensitivity_positive_before": true
+    },
+    "static_world_deteriorated": true,
+    "static_world_error_change": 0.00721974258305251
+   },
+   "anchor": {
+    "cumulative_moving": 0.04748966614825091,
+    "early_moving": 0.07216965249695517,
+    "early_to_late_recovery": 0.02922154200993017,
+    "excluding_post_reset": {
+     "cumulative_moving": 0.04684042952874892,
+     "early_moving": 0.07170526976363834,
+     "early_to_late_recovery": 0.029455656560479875,
+     "late_moving": 0.04224961320315846,
+     "recovery_fraction": 5.096132882774033,
+     "shock": 0.04398214535492732,
+     "shock_increase_over_static": -0.021943122741163064,
+     "static": 0.06592526809609038
+    },
+    "late_moving": 0.042948110487025,
+    "moving_excess_over_static": -0.018160655675296206,
+    "recovery_fraction": 4.482291737267297,
+    "shock": 0.04398214535492732,
+    "shock_increase_over_static": -0.0216681764686198,
+    "static_baseline": 0.06565032182354712
+   },
+   "block_id": "block-00",
+   "checkpoint_identity": {
+    "block_id": "block-00",
+    "block_index": 0,
+    "checkpoint_sha256": "fa87740f0ec984de65031182048f45cf6eb9c4ed6a0ebed508b05984d73aaa7b",
+    "formal_replicate": 0,
+    "loaded_fingerprint": "fa87740f0ec984de65031182048f45cf6eb9c4ed6a0ebed508b05984d73aaa7b",
+    "right_censored": false,
+    "selected_update": 975,
+    "source_experiment_id": "online_random_walk_bridge_v1"
+   },
+   "conditions": {
+    "motion_produced_initial_surprise": false,
+    "online_beats_anchor_late": false,
+    "online_recovers_early_to_late": true
+   },
+   "cumulative_anchor_minus_online": -0.0020575671188790418,
+   "integrity": {
+    "anchor": {
+     "fingerprint_covers": [
+      "parameters",
+      "buffers",
+      "mode",
+      "gradient state"
+     ],
+     "frozen": true,
+     "in_evaluation_mode": true,
+     "requires_grad_parameters": 0,
+     "state_sha256_final": "fa87740f0ec984de65031182048f45cf6eb9c4ed6a0ebed508b05984d73aaa7b",
+     "state_sha256_initial": "fa87740f0ec984de65031182048f45cf6eb9c4ed6a0ebed508b05984d73aaa7b",
+     "unchanged": true
+    },
+    "identical_experience": {
+     "note": "the two models read the same arrays in the same order; there is one encoded stream per (layout, stream) and both models index it identically",
+     "same_action": true,
+     "same_world_trajectory": true,
+     "same_z_t": true,
+     "same_z_t1": true
+    },
+    "online": {
+     "changed": true,
+     "distance_from_anchor": {
+      "changed": true,
+      "l2_distance": 1.299951397,
+      "max_abs_distance": 0.008361834,
+      "max_abs_per_tensor": {
+       "action_encoder.0.bias": 0.003289878,
+       "action_encoder.0.weight": 0.005345635,
+       "action_encoder.2.bias": 0.001118109,
+       "action_encoder.2.weight": 0.004817486,
+       "trunk.0.bias": 0.002706544,
+       "trunk.0.weight": 0.007141881,
+       "trunk.2.bias": 0.003864173,
+       "trunk.2.weight": 0.004367352,
+       "trunk.3.bias": 0.004027884,
+       "trunk.3.weight": 0.008361834,
+       "trunk.5.bias": 0.002686173,
+       "trunk.5.weight": 0.004474699,
+       "trunk.6.bias": 0.001679527,
+       "trunk.6.weight": 0.007403856
+      },
+      "n_tensors": 14,
+      "relative_l2": 0.027538293
+     },
+     "distance_from_initialisation": {
+      "changed": true,
+      "l2_distance": 1.299951397,
+      "max_abs_distance": 0.008361834,
+      "max_abs_per_tensor": {
+       "action_encoder.0.bias": 0.003289878,
+       "action_encoder.0.weight": 0.005345635,
+       "action_encoder.2.bias": 0.001118109,
+       "action_encoder.2.weight": 0.004817486,
+       "trunk.0.bias": 0.002706544,
+       "trunk.0.weight": 0.007141881,
+       "trunk.2.bias": 0.003864173,
+       "trunk.2.weight": 0.004367352,
+       "trunk.3.bias": 0.004027884,
+       "trunk.3.weight": 0.008361834,
+       "trunk.5.bias": 0.002686173,
+       "trunk.5.weight": 0.004474699,
+       "trunk.6.bias": 0.001679527,
+       "trunk.6.weight": 0.007403856
+      },
+      "n_tensors": 14,
+      "relative_l2": 0.027538293
+     },
+     "initialised_from_the_same_checkpoint": true,
+     "n_updates": 320,
+     "state_sha256_final": "f6cb4d3b354fa5aeb6c7f667d09b04e36c4638bf6df687911c2ffab49cfc493e",
+     "state_sha256_initial": "fa87740f0ec984de65031182048f45cf6eb9c4ed6a0ebed508b05984d73aaa7b"
+    },
+    "optimizer": {
+     "batch_size": 1,
+     "family": "AdamW",
+     "grad_clip_norm": 1.0,
+     "learning_rate": 0.0001,
+     "n_optimizer_state_entries": 14,
+     "scheduler": null,
+     "state_reset_for_this_stream": true,
+     "weight_decay": 0.0001
+    }
+   },
+   "late_anchor_minus_online": -0.0016738757067030693,
+   "layout_id": "p3d_layout_002",
+   "motion_onset_step": 64,
+   "n_post_reset_transitions": 7,
+   "n_transitions": 320,
+   "online": {
+    "cumulative_moving": 0.04954723326712995,
+    "early_moving": 0.07403529964808711,
+    "early_to_late_recovery": 0.02941331345435904,
+    "excluding_post_reset": {
+     "cumulative_moving": 0.048721895575106956,
+     "early_moving": 0.07295475393242036,
+     "early_to_late_recovery": 0.02943715681368162,
+     "late_moving": 0.04351759711873874,
+     "recovery_fraction": 4.212443568102448,
+     "shock": 0.0403755741032228,
+     "shock_increase_over_static": -0.025591037118732243,
+     "static": 0.06596661122195505
+    },
+    "late_moving": 0.04462198619372807,
+    "moving_excess_over_static": -0.01619719061418004,
+    "recovery_fraction": 3.547672680396799,
+    "shock": 0.0403755741032228,
+    "shock_increase_over_static": -0.02536884977808719,
+    "static_baseline": 0.06574442388131
+   },
+   "ordering": {
+    "n_consecutive_prediction_pairs": 319,
+    "n_consecutive_predictions_with_moved_parameters": 319,
+    "n_predictions": 320,
+    "n_updates": 320,
+    "one_update_per_transition": true,
+    "parameters_moved_between_every_consecutive_prediction": true,
+    "scored_prediction_is_the_pre_update_prediction": true,
+    "updates_at_prediction_head": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "updates_at_prediction_tail": [
+     312,
+     313,
+     314,
+     315,
+     316,
+     317,
+     318,
+     319
+    ],
+    "updates_before_each_prediction": "0, 1, ..., n-1 (verified elementwise)"
+   },
+   "probes": {
+    "definition": {
+     "learning_disabled_during_probe": true,
+     "post_accommodation": "the online model's parameters at the end of the stream",
+     "pre_accommodation": "the online model's parameters at the moment of motion onset - after the static phase, before any moving-phase update",
+     "probe_sets_are_this_stream's_own_transitions": true
+    },
+    "post_accommodation": {
+     "moving_world": {
+      "ADI": 0.5265339309313665,
+      "E_correct": 0.04187668782334626,
+      "E_shuffled": 0.08844707268194087,
+      "action_sensitivity": 0.046570384858594605,
+      "action_sensitivity_positive": true,
+      "learning_disabled": true,
+      "n_transitions": 256,
+      "permutation_block": "p3e-probe|0|moving_world",
+      "state_hash_unchanged": true,
+      "state_sha256": "f6cb4d3b354fa5aeb6c7f667d09b04e36c4638bf6df687911c2ffab49cfc493e"
+     },
+     "static_world": {
+      "ADI": 0.4337496572951882,
+      "E_correct": 0.05897448695463306,
+      "E_shuffled": 0.10414914130193588,
+      "action_sensitivity": 0.04517465434730282,
+      "action_sensitivity_positive": true,
+      "learning_disabled": true,
+      "n_transitions": 64,
+      "permutation_block": "p3e-probe|0|static_world",
+      "state_hash_unchanged": true,
+      "state_sha256": "f6cb4d3b354fa5aeb6c7f667d09b04e36c4638bf6df687911c2ffab49cfc493e"
+     }
+    },
+    "pre_accommodation": {
+     "moving_world": {
+      "ADI": 0.46963526732568284,
+      "E_correct": 0.049143997806732946,
+      "E_shuffled": 0.09266075736018248,
+      "action_sensitivity": 0.04351675955344953,
+      "action_sensitivity_positive": true,
+      "learning_disabled": true,
+      "n_transitions": 256,
+      "permutation_block": "p3e-probe|0|moving_world",
+      "state_hash_unchanged": true,
+      "state_sha256": "ca6ab7b032ce03260f84edeaad9974ccbc32d6b981c46e107de5e8a0c87fb1df"
+     },
+     "static_world": {
+      "ADI": 0.45235564451816423,
+      "E_correct": 0.05175474437158055,
+      "E_shuffled": 0.09450429617967121,
+      "action_sensitivity": 0.04274955180809066,
+      "action_sensitivity_positive": true,
+      "learning_disabled": true,
+      "n_transitions": 64,
+      "permutation_block": "p3e-probe|0|static_world",
+      "state_hash_unchanged": true,
+      "state_sha256": "ca6ab7b032ce03260f84edeaad9974ccbc32d6b981c46e107de5e8a0c87fb1df"
+     }
+    }
+   },
+   "split": "discovery",
+   "static_anchor_minus_online": -9.41020577628765e-05,
+   "stream_id": 0,
+   "unit_id": "block-00|p3d_layout_002|stream-0"
+  }
+ ]
+}

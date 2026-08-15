@@ -1,0 +1,238 @@
+{
+ "content": {
+  "checkpoints": {
+   "identities": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "manifest_sha256": "289eb4c9afa6b4f77c62e5fdd409c854bf81a49e055e3cefbe085612f6f14ca9",
+   "n_available": 5
+  },
+  "code_identity": {
+   "experiment_id": "phase_3e_online_accommodation_v1",
+   "git_commit": "87def40100b8492a5a565dc5b073db1df099711b",
+   "phase": "exploratory online accommodation (NOT confirmation)",
+   "protocol_version": "swm-p3e-0.1-exploratory"
+  },
+  "configuration": {
+   "approved": false,
+   "arm": "v02_binocular",
+   "causal_contract": {
+    "anchor_and_online_receive_identical_observations_actions_targets_and_world": true,
+    "both_models_initialised_from_the_same_formal_checkpoint_per_stream": true,
+    "encoder_frozen": true,
+    "f_anchor_frozen": true,
+    "future_transition_access": false,
+    "never_evaluates_a_sample_after_training_on_it": true,
+    "never_updates_before_scoring_the_current_transition": true,
+    "offline_batches": false,
+    "optimizer_state_reset_between_streams": true,
+    "plastic_from_the_first_transition": true,
+    "replay_from_later_in_the_stream": false,
+    "update_order": [
+     "1. observe z_t",
+     "2. receive the actual action a_t",
+     "3. predict z_hat_t+1 with the CURRENT parameters (both models)",
+     "4. observe z_t+1",
+     "5. score the PRE-UPDATE prediction error of both models",
+     "6. update f_online exactly once from (z_t, a_t, z_t+1)",
+     "7. the updated parameters are used only from the NEXT transition onward"
+    ],
+    "updates_forward_predictor_weights_not_an_auxiliary_score": true
+   },
+   "configuration_status": "exploratory_candidate",
+   "determinism": {
+    "note": "bit-identical reproduction is guaranteed only within a pinned software stack and device class",
+    "torch_num_threads": 1
+   },
+   "experiment_id": "phase_3e_online_accommodation_v1",
+   "exposure": {
+    "experimental_units": [
+     "checkpoint",
+     "layout",
+     "stream"
+    ],
+    "motion_onset_step": 64,
+    "moving_transitions": 256,
+    "n_checkpoints": 5,
+    "n_discovery_layouts": 2,
+    "n_validation_layouts": 2,
+    "one_continuous_stream": true,
+    "only_environmental_intervention": "motion onset",
+    "static_transitions": 64,
+    "streams_per_layout": 4,
+    "transitions_are_not_replicates": true,
+    "transitions_per_stream": 320
+   },
+   "frozen": false,
+   "inherited_unchanged": [
+    "frozen DINOv2-small encoder and its committed param_sha256",
+    "the a-priori primary binocular morphology",
+    "the Phase 3-D layout bank, its split assignment and its sealing",
+    "the four independent RNG domains and their derivation rule",
+    "the Stage B predictor architecture and its parameter count",
+    "the Stage B optimizer family, weight decay and gradient clipping",
+    "the five formally selected f_self checkpoints and their provenance"
+   ],
+   "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+   "object": {
+    "arena_inset": 1.0,
+    "motion_law": "constant_velocity_reflecting_after_onset",
+    "non_collidable": true,
+    "participates_in_raycasting": true,
+    "shape": "opaque_circle"
+   },
+   "online_predictor": {
+    "batch_size": 1,
+    "grad_clip_norm": 1.0,
+    "learning_rate_sweep": false,
+    "lr_scheduler": null,
+    "offline_base_learning_rate": 0.001,
+    "online_learning_rate": 0.0001,
+    "online_lr_scale": 0.1,
+    "optimizer": "AdamW",
+    "reported_residual": "per-transition equal-eye mean cosine distance [phase3d_factorial.per_transition_error]",
+    "training_loss": "equal-eye mean of (cosine + 0.10 * MSE)  [stage_b_model.binocular_loss]",
+    "weight_decay": 0.0001
+   },
+   "phase": "exploratory online accommodation (NOT confirmation)",
+   "protocol_version": "swm-p3e-0.1-exploratory",
+   "resets": {
+    "collision_semantics_changed": false,
+    "interval": 40,
+    "phase_3d_candidate_interval": 32,
+    "policy": "periodic",
+    "rationale": "Phase 3-D's candidate interval of 32 divides the motion-onset transition (64) exactly, so every onset would coincide with a reset teleport and the measured onset surprise would be a reset artifact. 40 divides neither the onset nor any reporting-window boundary, and spreads resets at the same density across the static, early-moving and late-moving windows. The reset policy, its RNG domain, its pose-validity rule and the collision semantics are unchanged."
+   },
+   "sensory_guard": {
+    "admissible_evidence": [
+     "world geometry",
+     "raycasting",
+     "rendered horizon strips",
+     "frozen encoder output"
+    ],
+    "forbidden_evidence": [
+     "predictor residuals",
+     "prediction error",
+     "Delta_world",
+     "any model output"
+    ],
+    "ladder": {
+     "displacement_base": 2.0,
+     "displacement_step": 0.5,
+     "max_rungs": 24,
+     "occupancy_base": 8.0,
+     "occupancy_step": 2.0,
+     "radius_and_speed_move_together": true
+    },
+    "speed_max_hard": 0.6,
+    "targets": {
+     "latent_change_rate": 0.75,
+     "median_displacement_ray_bins": 2.0,
+     "median_occupancy_rays": 8.0,
+     "rendered_change_rate": 0.75
+    }
+   },
+   "splits": {
+    "calibration_opened": false,
+    "openable": [
+     "discovery",
+     "validation"
+    ],
+    "sealed": [
+     "confirmatory_test"
+    ]
+   },
+   "windows": {
+    "early_moving": [
+     64,
+     128
+    ],
+    "late_moving": [
+     256,
+     320
+    ],
+    "measured_on": "pre-update residuals only",
+    "moving": [
+     64,
+     320
+    ],
+    "shock": [
+     64,
+     72
+    ],
+    "static": [
+     0,
+     64
+    ]
+   }
+  },
+  "confirmatory_split_opened": false,
+  "encoder": {
+   "class": "DINOv2Encoder",
+   "committed_encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+   "embedding_dim": 384,
+   "is_reference_geometry": true,
+   "note": "the frozen hash-verified DINOv2-small encoder",
+   "param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4"
+  },
+  "environment": {
+   "cpu_count": 8,
+   "cuda_available": false,
+   "device": "cpu",
+   "machine": "AMD64",
+   "numpy_version": "2.3.3",
+   "platform_release": "11",
+   "platform_system": "Windows",
+   "python_version": "3.13.0",
+   "torch_version": "2.12.0+cpu"
+  },
+  "frozen_object_configuration": {
+   "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+   "guard_status": "PASS_AT_RECORDED_BOUND",
+   "object_radius": 1.702477183,
+   "object_speed_per_transition": 0.6,
+   "source": "the sensory-existence guard, frozen before any predictor was loaded"
+  },
+  "layouts": {
+   "by_split": {
+    "discovery": [
+     "p3d_layout_002"
+    ]
+   },
+   "calibration_opened": false,
+   "confirmatory_opened": false,
+   "layout_ids": [
+    "p3d_layout_002"
+   ],
+   "openable_splits": [
+    "discovery",
+    "validation"
+   ],
+   "selection_rule": "the first N layouts of each role in bank order; the order is a property of the committed split assignment and of nothing this phase measured",
+   "splits": [
+    "discovery"
+   ]
+  },
+  "phase_3d_reopened": false,
+  "run_shape": {
+   "identical_configuration_to_the_other_mode": true,
+   "mode": "smoke",
+   "n_checkpoints": 1,
+   "n_discovery_layouts": 1,
+   "n_layouts": 1,
+   "n_streams": 1,
+   "n_units": 1,
+   "n_validation_layouts": 0,
+   "streams_per_layout": 1,
+   "transitions_per_stream": 320
+  },
+  "schema": "phase3e_manifest",
+  "schema_version": "phase3e-manifest-1.0",
+  "timestamp": "2026-08-15T17:30:36.695992+00:00"
+ },
+ "manifest_sha256": "4fffaf67f15a130fd115a6428724daef2df4f6fb4565ef08ef9337df3f56df8a"
+}

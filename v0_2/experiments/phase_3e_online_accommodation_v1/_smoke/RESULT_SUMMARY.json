@@ -1,0 +1,123 @@
+{
+ "all_conditions_met": false,
+ "by_checkpoint": {
+  "block-00": {
+   "anchor_late": 0.042948110487025,
+   "late_anchor_minus_online": -0.0016738757067030693,
+   "online_early": 0.07403529964808711,
+   "online_late": 0.04462198619372807,
+   "recovery_fraction": 3.547672680396799
+  }
+ },
+ "by_layout": {
+  "p3d_layout_002": {
+   "anchor_late": 0.042948110487025,
+   "late_anchor_minus_online": -0.0016738757067030693,
+   "online_early": 0.07403529964808711,
+   "online_late": 0.04462198619372807,
+   "recovery_fraction": 3.547672680396799
+  }
+ },
+ "causal_chain": {
+  "first_broken_link": "perceptual change",
+  "links": {
+   "future error reduction": false,
+   "perceptual change": false,
+   "prediction surprise": false,
+   "weight update": true,
+   "world change": true
+  }
+ },
+ "configuration_status": "exploratory_candidate",
+ "evidence_conditions": {
+  "1_motion_produced_initial_surprise": {
+   "definition": "mean shock-window residual minus mean static-window residual",
+   "met": false,
+   "value": -0.02536884977808719
+  },
+  "2_online_residual_falls_early_to_late": {
+   "definition": "early-moving mean minus late-moving mean, f_online",
+   "met": true,
+   "value": 0.02941331345435904
+  },
+  "3_late_online_below_late_anchor": {
+   "definition": "late-moving f_anchor mean minus late-moving f_online mean",
+   "met": false,
+   "value": -0.0016738757067030693
+  },
+  "4_direction_reasonably_consistent": {
+   "checkpoints_beating_anchor": 0,
+   "checkpoints_recovering": 1,
+   "checkpoints_total": 1,
+   "definition": "a majority of checkpoints AND a majority of layouts show both recovery and a late advantage over the anchor",
+   "layouts_beating_anchor": 0,
+   "layouts_recovering": 1,
+   "layouts_total": 1,
+   "met": false,
+   "n_units": 1,
+   "units_beating_anchor": 0,
+   "units_recovering": 1
+  },
+  "5_action_sensitivity_survives": {
+   "definition": "shuffled-action error minus correct-action error, after accommodation, with learning disabled",
+   "met": true,
+   "n_units": 1,
+   "n_units_positive": 1,
+   "value": 0.046570384858594605
+  }
+ },
+ "experiment_id": "phase_3e_online_accommodation_v1",
+ "frozen_object_configuration": {
+  "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+  "guard_status": "PASS_AT_RECORDED_BOUND",
+  "object_radius": 1.702477183,
+  "object_speed_per_transition": 0.6,
+  "source": "the sensory-existence guard, frozen before any predictor was loaded"
+ },
+ "guard_sha256": "eae63780fce15e458359e9d00095c0f72d5674a3849778f2a06e5e66eda71616",
+ "guard_status": "PASS_AT_RECORDED_BOUND",
+ "headline": {
+  "action_sensitivity_after": 0.046570384858594605,
+  "all_evidence_conditions_met": false,
+  "cumulative_moving_online": 0.04954723326712995,
+  "early_moving_online": 0.07403529964808711,
+  "early_to_late_recovery": 0.02941331345435904,
+  "first_broken_link": "perceptual change",
+  "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+  "late_anchor_minus_online": -0.0016738757067030693,
+  "late_moving_anchor": 0.042948110487025,
+  "late_moving_online": 0.04462198619372807,
+  "n_units_with_defined_recovery_fraction": 1,
+  "recovery_fraction": 3.547672680396799,
+  "shock_increase_anchor": -0.0216681764686198,
+  "shock_increase_online": -0.02536884977808719,
+  "static_baseline_anchor": 0.06565032182354712,
+  "static_baseline_online": 0.06574442388131,
+  "static_world_error_change": 0.00721974258305251,
+  "unmet_conditions": [
+   "1_motion_produced_initial_surprise",
+   "3_late_online_below_late_anchor",
+   "4_direction_reasonably_consistent"
+  ]
+ },
+ "interpretation_limit": "exploratory engineering result on one bounded configuration and one fixed online learning rate; it establishes nothing about self/world individuation, preregisters no direction, and confirms nothing",
+ "manifest_sha256": "4fffaf67f15a130fd115a6428724daef2df4f6fb4565ef08ef9337df3f56df8a",
+ "mode": "smoke",
+ "online_learning_rate": 0.0001,
+ "optimizer": "AdamW",
+ "phase": "exploratory online accommodation (NOT confirmation)",
+ "protocol_version": "swm-p3e-0.1-exploratory",
+ "run_shape": {
+  "identical_configuration_to_the_other_mode": true,
+  "mode": "smoke",
+  "n_checkpoints": 1,
+  "n_discovery_layouts": 1,
+  "n_layouts": 1,
+  "n_streams": 1,
+  "n_units": 1,
+  "n_validation_layouts": 0,
+  "streams_per_layout": 1,
+  "transitions_per_stream": 320
+ },
+ "wall_clock_seconds": 112.5
+}
