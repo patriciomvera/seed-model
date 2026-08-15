@@ -284,7 +284,55 @@ world change → perceptual change → prediction surprise → weight update →
 rather than the outcome, and no learning rate, world configuration, exposure length or
 architecture is tuned in response.
 
-## 7. Running it
+## 7. What the formal run found (2026-08-15)
+
+80 units — 5 checkpoints × 4 layouts × 4 streams, 320 transitions each, 25,600 online updates
+in total, on the real frozen encoder and the real formal weights. Pre-update residuals,
+unweighted means over units:
+
+| Window | `f_online` | `f_anchor` |
+|---|---|---|
+| static baseline | 0.054585 | 0.054435 |
+| onset shock | 0.033757 | 0.033113 |
+| shock − static | **−0.020828** | **−0.021322** |
+| early moving | 0.044332 | 0.042176 |
+| late moving | 0.052298 | 0.050263 |
+| cumulative moving | 0.046091 | 0.044043 |
+| early → late recovery | −0.007966 | — |
+| late `f_anchor` − `f_online` | **−0.002036** | — |
+
+Every one of the first four evidence conditions failed, and they failed in the same direction
+in **all** 5 checkpoints and **all** 4 layouts. Only 5 units of 80 ended below their anchor.
+
+Three things are worth separating.
+
+**Motion produced no surprise — it produced the opposite, and not because of learning.** The
+frozen anchor shows the *same* post-onset drop (−0.0213) as the plastic model (−0.0208), and
+its whole moving phase is easier than its static phase (−0.0104). A frozen predictor cannot
+learn, so this is a property of the exposure, not of accommodation. It is also consistent with
+Phase 3-D's null `Δ_world` on matched branches. The static window is the stream's first 64
+transitions, so "motion" and "later in the stream" are confounded in this design — but whatever
+the cause, it is not a learning effect, and there was no positive surprise to accommodate to.
+
+**The updates made the predictor slightly and uniformly worse.** After 320 online updates the
+weights had moved (mean L2 1.366, relative 2.9%), and the late-window pre-update residual of
+`f_online` sits 0.002 *above* `f_anchor`'s in every checkpoint and every layout. At `1e-4` on
+single transitions, plasticity cost a little and bought nothing measurable here.
+
+**Adaptation did shift the model, and it did cost static-world prediction.** With learning
+disabled, `f_online` improved on its stream's moving-world transitions (`E_correct` 0.0460 →
+0.0380) and degraded on its static-world transitions (0.0432 → 0.0493) — in **80 of 80 units**.
+Action sensitivity survived and strengthened: shuffled minus correct rose from 0.0483 to 0.0527
+on moving-world data, positive in 80 of 80 units, with ADI 0.515 → 0.583. So the agent never
+stopped knowing that its own action matters; it traded a little static-world accuracy for
+moving-world fit, on data it had trained on.
+
+The causal chain's **first broken link is `perceptual change`**, exactly where the guard said it
+would be: the object's motion changes the rendered strip in 100% of co-visible transitions, and
+reaches the encoded latent in only ~68% of those — which, multiplied by an 18.6% co-visibility
+rate, means roughly **9% of moving transitions carry any world change into the latent at all**.
+
+## 8. Running it
 
 ```bash
 cd v0_2
@@ -301,7 +349,7 @@ infrastructure-only rehearsal; nothing computed that way is a scientific result.
 No scientific parameter is a CLI flag. The object's radius and speed come from the guard and
 are frozen in `phase3e_manifest.json` before any predictor is loaded.
 
-## 8. Artifacts
+## 9. Artifacts
 
 | File | Contents |
 |---|---|
