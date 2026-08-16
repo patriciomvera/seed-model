@@ -305,7 +305,10 @@ def run_job(*, condition: str, seed: int, encoder, shape: RunShape, horizon: int
             recovery = IN.eye_recovery_probe(
                 np.stack(belief_samples), np.stack(left_samples), np.stack(right_samples))
 
-    train_summary = EP.summarize([t.outcome if hasattr(t, "outcome") else t
+    # A learned episode yields an EpisodeTrace wrapping its outcome; the random-walk
+    # baseline yields the outcome directly. ``EpisodeOutcome`` also carries a field named
+    # ``outcome`` (the string), so this dispatches on type, never on attribute presence.
+    train_summary = EP.summarize([t if isinstance(t, EP.EpisodeOutcome) else t.outcome
                                   for t in train_traces])
     eval_summary = EP.summarize(eval_outcomes)
 

@@ -192,7 +192,8 @@ def cmd_status(args) -> int:
     return 0
 
 
-def main(argv=None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """The whole CLI surface, exposed so a test can enumerate it rather than grep --help."""
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--encoder", choices=("real", "fixture"), default="real",
                         help="the frozen encoder, or a labelled infrastructure substitute")
@@ -232,8 +233,27 @@ def main(argv=None) -> int:
     p_camp.set_defaults(fn=cmd_campaign)
 
     sub.add_parser(cfg.MODE_STATUS, parents=[common]).set_defaults(fn=cmd_status)
+    return parser
 
-    args = parser.parse_args(argv)
+
+def option_strings() -> set:
+    """Every flag the CLI actually accepts, across every subcommand."""
+    parser = build_parser()
+    found = set()
+
+    def _walk(p):
+        for action in p._actions:                       # noqa: SLF001 - introspection is
+            found.update(action.option_strings)         # the point of this helper
+            if isinstance(action, argparse._SubParsersAction):   # noqa: SLF001
+                for sp in action.choices.values():
+                    _walk(sp)
+
+    _walk(parser)
+    return found
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
     return int(args.fn(args))
 
 
