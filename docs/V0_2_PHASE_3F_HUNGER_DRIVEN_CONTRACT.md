@@ -36,7 +36,9 @@ Phase 3-D or Phase 3-E. The single existing document it changes is
 documents, read for provenance only.
 
 **Splits.** Phase 3-F opens `discovery` and `validation` layouts. The `confirmatory_test`
-split stays sealed and is named here only so it can be refused.
+split stays sealed and is named here only so it can be refused. **Corrected 2026-08-16
+(§21.2):** the discovery split is further divided into `discovery-training` and
+`discovery-consolidation`, and `validation` is read-only final evaluation — see §7.0.
 
 ---
 
@@ -192,17 +194,34 @@ h_t ∈ [0, 1]
 with larger values representing greater unresolved need. `h_t` rises monotonically with
 elapsed transitions under a fixed manifested rule and falls only on need resolution.
 
-The **only** food-linked scalar teaching signal permitted is endogenous drive reduction:
+The **only** food-linked scalar teaching signal permitted is endogenous drive reduction,
+**rectified at zero**:
 
 ```
-r_drive_t = h_t − h_t+1
+r_drive_t = max(0, h_t − h_t+1)
 ```
+
+**Corrected 2026-08-16 (§21.1), before implementation.** The unrectified difference
+`h_t − h_t+1` is negative on every ordinary transition, because hunger rises monotonically
+between resolutions. That would pay out a *negative* food-linked signal for merely growing
+hungry — an ambient penalty on existing, unrelated to food, and one that a value learner would
+absorb as a constant offset while the resolution event competed against it. The rectified form
+is the operative definition everywhere in this contract, in the protocol, in the code, and in
+every test.
 
 Requirements:
 
-* ordinary transitions provide `r_drive_t = 0` (the monotone hunger increment is part of the
-  declared dynamics and is not paid out as a food-linked signal);
-* actual need resolution provides positive `r_drive_t`;
+* **ordinary hunger persistence or monotone hunger increase produces exactly zero food-linked
+  reinforcement.** `h_t+1 ≥ h_t` on every non-resolving transition, so `h_t − h_t+1 ≤ 0` and
+  the rectifier returns exactly `0`. A saturated agent (`h_t = h_t+1 = 1`) likewise receives
+  exactly `0`;
+* **actual hunger reduction produces a positive bounded teaching signal.** Resolution is the
+  only event that lowers `h`, so it is the only event with `r_drive_t > 0`, and `r_drive_t ∈
+  [0, 1]` because `h ∈ [0, 1]`;
+* **no negative payout is generated merely because hunger increased.** There is no negative
+  branch at all: the signal's range is `[0, 1]`, never `[−1, 1]`;
+* **proximity, bearing, visibility and food identity never enter `r_drive`.** Its two
+  arguments are the agent's own hunger before and after the transition, and nothing else;
 * **no** distance, bearing, food identity, visibility, occupancy, or source-progress term
   contributes to `r_drive_t`;
 * **no** reward shaping may depend on closeness to food, in any units, at any timescale;
@@ -280,11 +299,51 @@ bounded experimental horizon. The online bridge is the standing warning — with
 bounded random walk spent 81–83% of its transitions in contact with the boundary and realized
 about 48% of its intended distance ([`V0_2_ONLINE_BRIDGE_CLOSING.md`](V0_2_ONLINE_BRIDGE_CLOSING.md)).
 
+### 7.0 The role split — consolidation may not read the evaluation set
+
+**Corrected 2026-08-16 (§21.2), before implementation.** As first written, §12.2 evaluated
+consolidation accept/reject on *validation* layouts while §15 read the same layouts as
+"unseen". Those cannot both be true: a layout that gates which weight updates survive has
+selected the model, and a selection set is not an evaluation set. The correction is a strict
+four-role split, and it binds every later section of this contract.
+
+```
+discovery-training        plastic updates; the exposure guard; predictor training
+discovery-consolidation   accept/reject decisions ONLY
+validation-evaluation     read-only final exploratory evaluation
+confirmatory              sealed
+```
+
+The division follows the repository's existing split authority — a deterministic, fixed-seed
+role assignment over the Phase 3-D layout bank, depending on nothing an agent ever observes
+(`phase3d_layouts.assign_splits` idiom). The unit may be the layout, the seed, or a manifested
+episode bank; whichever is chosen is manifested and hashed before any run.
+
+Binding requirements:
+
+* **plastic updates use `discovery-training`** — predictor, integrator, drive-value, and
+  policy gradients see nothing else;
+* **accept/reject consolidation decisions use only `discovery-consolidation`** — a candidate
+  is retained or discarded on evidence from that role and no other;
+* **`validation` is read-only final exploratory evaluation.** It is opened once, at the end,
+  after every parameter is fixed;
+* **no validation observation, metric, or result may alter** weights, learning rates,
+  architecture, preprocessing, the exploration schedule, the consolidation cadence, or the
+  acceptance threshold. Reading validation and then changing any of them creates a new
+  configuration, and the previous one is reported as abandoned;
+* **confirmatory payloads remain sealed**, named only so they can be refused.
+
+Everything in §12.2, §15, and §19 is read under this split.
+
+### 7.1 What the guard must do
+
 Before training any hunger-driven learned policy, run an exposure-sufficiency guard.
 
 The guard must:
 
-* use **discovery layouts only**;
+* use **`discovery-training` layouts** for the registered criterion, and report
+  `discovery-consolidation` separately as a confirming measurement. It never opens validation
+  or confirmatory layouts;
 * use the **existing unchanged random-walk policy**, with no learned policy, no predictor, no
   residual, and no Phase 3-F result of any kind as evidence — built predictor-free by
   construction, in the idiom of `phase3e_sensory.assert_predictor_free()`;
@@ -298,7 +357,7 @@ The guard must:
 * record all calibration results and seeds in a hashed guard artifact;
 * never provide encounter probability, contact counts, or source information to the agent.
 
-### 7.1 The frozen exposure shape
+### 7.2 The exposure shape, and the ladder that resolves it
 
 Fixed **before** the guard runs, so the criterion below is a test and not a description:
 
@@ -307,31 +366,47 @@ Fixed **before** the guard runs, so the criterion below is a test and not a desc
 | world | 20 × 20, 3 central objects | `layouts.WORLD_W/H`, unchanged since v0.1 |
 | body | disc, `D = 1.0`, radius 0.5 | [`V0_2_BINOCULAR_CONTRACT.md`](V0_2_BINOCULAR_CONTRACT.md) §2 |
 | action support | turn ±20°, forward `[0.2, 0.6]` | `policy.py`, unchanged |
-| episode horizon `H` | **64 transitions** | Phase 3-E's window length; twice the Phase 3-D reset interval of 32 |
-| episode end | food contact **or** `H`, whichever first | — |
-| guard sample | 8 discovery layouts × 4 seeds × 16 episodes = **512 episodes** (≤ 32,768 transitions) | Phase 3-D layout bank; Phase 3-E unit discipline |
-| planned stage-1 training exposure, per learned condition | 8 discovery layouts × 4 seeds × 32 episodes = **1,024 episodes** (≤ 65,536 transitions) | ≈ 2.6 × the whole Phase 3-E formal run (25,600 transitions, ≈ 31 min CPU) |
-| evaluation exposure, per condition | 8 validation layouts × 4 seeds × 16 episodes = **512 episodes** | unseen layouts only |
+| episode end | food contact **or** the horizon, whichever first | — |
+| guard sample | 8 `discovery-training` layouts × 4 seeds × 64 episodes = **2,048 episodes** | Phase 3-D layout bank; Phase 3-E unit discipline |
+| planned stage-1 training exposure, per learned condition | 8 `discovery-training` layouts × 4 seeds × 32 episodes = **1,024 episodes** | the 200-resolution floor below |
+| consolidation exposure, per condition | 8 `discovery-consolidation` layouts × 4 seeds × 8 episodes = **256 episodes** | accept/reject evidence only |
+| evaluation exposure, per condition | 8 `validation` layouts × 4 seeds × 16 episodes = **512 episodes** | unseen layouts, read-only, opened once |
 
 Each episode draws its own start pose from the existing disc-valid pose sampler; the food
-position is drawn once per layout and is fixed for the whole phase.
+position is drawn once per layout, from a dedicated RNG domain, and is fixed for the phase.
 
-### 7.2 The numerical exposure-sufficiency criterion
+**The horizon and the food radius are resolved by a ladder, not typed.** §7.3 always permitted
+adjusting the bounded first-stage geometry or horizon before any learned-agent result. That
+adjustment is hereby **mechanized** rather than left to judgement, in the discipline of Phase
+3-E's ray-aligned ladder: one index, two quantities moving together, every rung recorded, no
+target ever lowered.
+
+```
+rung k:   horizon_k = 64 + 32k        radius_k = 1.00 + 0.20k        k = 0 … 6
+```
+
+Rung 0 is exactly the shape this contract first fixed (`H = 64`, `r = 1.0`). The guard climbs
+the ladder in order and selects the **first** rung that satisfies **all four** criteria of
+§7.2.1. If no rung does, the guard fails and §7.3 applies. The whole ladder table — every
+rung's rate, interval, median, and coverage — is recorded in the hashed guard artifact whether
+it passed or not.
+
+### 7.2.1 The numerical exposure-sufficiency criterion
 
 Let `p̂` be the observed per-episode accidental food-contact rate under the unchanged
-random-walk policy over the 512 guard episodes, and let `[p_lo, p_hi]` be its 95% Wilson
-interval. **All four conditions must hold.**
+random-walk policy over the guard episodes of the rung, and let `[p_lo, p_hi]` be its 95%
+Wilson interval. **All four conditions must hold.**
 
 1. **Sufficiency.** `p_lo ≥ 0.20`.
    At `p = 0.20` the planned 1,024-episode training exposure yields an expected
    `≥ 204` accidental resolutions, clearing the declared floor of **200 accidental
    resolutions**.
 2. **Non-triviality.** `p_hi ≤ 0.80`, **and** the median transitions-to-first-contact over
-   contacting episodes is `≥ 8` (one eighth of the horizon). A source found in the first few
-   steps of most episodes is a source the agent is effectively standing on.
-3. **Coverage.** Every discovery layout records `≥ 8` contacts across its 64 guard episodes,
-   **and** `≥ 90%` of the 32 `(layout, seed)` cells record `≥ 1`. This forbids a "sufficient"
-   aggregate produced by two lucky layouts.
+   contacting episodes is `≥ 8`. A source found in the first few steps of most episodes is a
+   source the agent is effectively standing on.
+3. **Coverage.** Every `discovery-training` layout records `≥ 8` contacts across its guard
+   episodes, **and** `≥ 90%` of the 32 `(layout, seed)` cells record `≥ 1`. This forbids a
+   "sufficient" aggregate produced by two lucky layouts.
 4. **Empirical reachability.** Condition 1 is the reachability test. A geometric reachability
    proof is not accepted as a substitute; a source the random walk never reaches is not
    reachable for the purposes of this experiment.
@@ -346,10 +421,11 @@ to retune this one.
 
 ### 7.3 On failure
 
-If the guard fails, adjust **only** the bounded first-stage exposure geometry or horizon —
-food radius, arena inset, food placement band, episode horizon `H`, number of episodes —
-**before any learned-agent result is observed**, and record every adjustment with its
-guard re-run. Do **not** add a direction signal, an approach reward, a proximity bonus, a
+If the ladder exhausts without a passing rung, adjust **only** the bounded first-stage
+exposure geometry or horizon — food radius, arena inset, food placement band, episode horizon
+`H`, number of episodes — **before any learned-agent result is observed**, and record every
+adjustment with its guard re-run. Do **not** add a direction signal, an approach reward, a
+proximity bonus, a
 visibility bonus, or any privileged cue.
 
 If the guard cannot be satisfied within the bounded first-stage geometry, Phase 3-F reports
@@ -575,7 +651,8 @@ built on the `f_anchor` / `f_online` pattern already implemented in `phase3e_onl
 the causal update ordering of `OnlineAccommodator` preserved: score the pre-update
 prediction, then update, and use updated parameters only from the next transition onward.
 
-A candidate change may be **consolidated** only when evidence shows that it:
+A candidate change may be **consolidated** only when evidence **drawn from
+`discovery-consolidation` and from nowhere else** (§7.0) shows that it:
 
 * improves future prediction and/or hunger-resolution behavior;
 * preserves positive action sensitivity;
@@ -677,8 +754,9 @@ this policy — never an isolated claim about binocularity, disparity, or separa
 
 ## 15. Completion criteria
 
-Phase 3-F succeeds if, **on unseen layouts** (the validation split; the confirmatory split
-stays sealed), the hunger-driven integrated agent demonstrates:
+Phase 3-F succeeds if, **on unseen layouts** — the `validation` role of §7.0, which trained
+nothing and gated no consolidation decision, opened once after every parameter is fixed; the
+confirmatory split stays sealed — the hunger-driven integrated agent demonstrates:
 
 * a higher hunger-resolution rate than random walk;
 * encounters that become **less accidental** across experience;
@@ -791,7 +869,7 @@ configuration, and the previous one is reported as abandoned.
 | 5 | **The single temporal credit-assignment mechanism** | One choice among TD(0), n-step return, or Monte-Carlo return propagation, selected on implementation simplicity and auditability alone. Recommended: **TD(0)** with one manifested discount and one learning rate | any learned-agent training |
 | 6 | **The drive-value representation** | `V_drive(b_t, h_t)` versus `Q_drive(b_t, h_t, a_t)`. Recommended: `V_drive`, scored through `Forward_phase3f(b_t, a)`, because it needs no discrete action head and keeps the action support unchanged | any learned-agent training |
 | 7 | **The exploration-to-learned-action transition** | A manifested schedule on episode index: pure random walk for the first `K` episodes, then a fixed exploration rate over the scored candidates. `K` is set from the guard's contact rate so the learned phase begins with a stated expected number of resolutions in the buffer — never from learned-agent performance | any learned-agent training |
-| 8 | **The slow consolidation rule** | The accept/reject criteria of §12.2, evaluated on validation layouts at a manifested episode cadence; cadence set by arithmetic on the exposure, not by observed gains | any learned-agent training |
+| 8 | **The slow consolidation rule** | The accept/reject criteria of §12.2, evaluated on **`discovery-consolidation`** layouts (never validation — §7.0) at a manifested episode cadence; cadence set by arithmetic on the exposure, not by observed gains | any learned-agent training |
 | 9 | **Capacity and coverage matching for controls** | Parameter counts computed by `stage_b_model.parameter_count`; encoded angular coverage computed from the selected pipeline manifest. Where exact matching is impossible, the residual difference is reported and carried into interpretation | the control runs |
 | 10 | **The exact full-strip preprocessing candidate** | One transformation, registered before Step Zero runs. Recommended: replace `resize(shortest_edge=256) + center_crop(224)` with a direct resize of the whole `64 × 224` strip to `224 × 224` and `do_center_crop = False`, leaving rescale, normalization, and RGB conversion bit-identical. Under it each eye's full 120° is encoded, bearing 0° falls inside both eyes, and the morphology's 60° binocular overlap survives into the latent — all three to be **verified by bearing sweep against the frozen encoder**, not assumed | Step Zero's comparison run |
 
@@ -808,3 +886,53 @@ configuration, and the previous one is reported as abandoned.
   in this document is a decision rule for Phase 3-D or Phase 3-E.
 
 The next step after this contract is a separate, explicitly authorized implementation plan.
+
+---
+
+## 21. Corrections
+
+### 2026-08-16 — Two ambiguities closed before implementation
+
+Applied **before** any Phase 3-F code, configuration, manifest, or measurement existed, so no
+result, threshold, or decision rule is rewritten by them. Both are corrections of internal
+inconsistency, not changes of scientific intent. The 2026-08-16 contract commit is not amended
+or rewritten; these entries are appended to it.
+
+#### 21.1 Endogenous drive arithmetic is rectified at zero
+
+**Was:** `r_drive_t = h_t − h_t+1` (§5).
+
+**Is:** `r_drive_t = max(0, h_t − h_t+1)`.
+
+**Why.** Hunger rises monotonically between resolutions, so the unrectified difference is
+**negative on every ordinary transition**. That is a food-linked negative payout for merely
+existing — an ambient penalty unrelated to food, which a value learner absorbs as an offset
+and which the resolution event then has to overcome. It also contradicted §5's own first
+requirement, which already stated that ordinary transitions provide exactly zero.
+
+**Consequences, applied throughout.** The signal's range is `[0, 1]`, never `[−1, 1]`.
+Ordinary hunger persistence or increase produces exactly zero food-linked reinforcement; only
+an actual reduction in `h` produces a positive bounded signal; no negative payout exists at
+all; and proximity, bearing, visibility, and food identity remain absent from both arguments.
+§5, §6, §15, and §19 read under the rectified definition, and the implementation and its tests
+assert the rectified arithmetic directly.
+
+#### 21.2 The consolidation/evaluation firewall
+
+**Was:** §12.2 evaluated consolidation accept/reject on validation layouts, while §15
+described the same layouts as unseen.
+
+**Is:** the four-role split of §7.0 — `discovery-training`, `discovery-consolidation`,
+`validation-evaluation`, `confirmatory` (sealed).
+
+**Why.** A layout that decides which weight updates survive has selected the model. Reporting
+the same layouts afterwards as an unseen evaluation would be exactly the discovery/confirmation
+leak the program forbids everywhere else, one firewall lower down. The two sentences could not
+both be honoured, so the stricter one wins.
+
+**Consequences, applied throughout.** Plastic updates and the exposure guard's registered
+criterion use `discovery-training`; accept/reject decisions use `discovery-consolidation` and
+nothing else; `validation` is read-only and opened once, after every parameter is fixed; no
+validation observation may alter weights, learning rates, architecture, preprocessing, the
+exploration schedule, the consolidation cadence, or the acceptance threshold; confirmatory
+payloads stay sealed. §1, §7.0, §7.1, §7.2, §12.2, §15, and §19 #8 read under this split.
