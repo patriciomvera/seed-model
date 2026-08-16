@@ -1,0 +1,400 @@
+{
+ "content": {
+  "arms": {
+   "full_strip_v1": {
+    "aperture": {
+     "bearing_zero_encoded": true,
+     "bearing_zero_encoded_by_both_eyes": true,
+     "binocular_overlap_survives_encoding": true,
+     "do_center_crop": false,
+     "encoded_fov_deg_per_eye": 120.0,
+     "encoded_fraction_of_panorama": 1.333333333,
+     "encoded_window_deg": {
+      "left": [
+       -30.0,
+       90.0
+      ],
+      "right": [
+       -90.0,
+       30.0
+      ]
+     },
+     "eyes_processed_identically": true,
+     "jointly_encoded_overlap_deg": [
+      -30.0,
+      30.0
+     ],
+     "note": "derived from the pipeline's own resize/crop constants and the renderer's strip width; the ray-to-column map is linear, so a width fraction is a field-of-view fraction",
+     "panorama_deg": [
+      -90.0,
+      90.0
+     ],
+     "pipeline": "full_strip_v1",
+     "resized_width": 224.0,
+     "retained_ray_indices": [
+      0,
+      76
+     ],
+     "retained_rays_per_eye": 77,
+     "retained_strip_columns": [
+      0,
+      224
+     ],
+     "retained_width_fraction": 1.0,
+     "strip_shape": [
+      64,
+      224
+     ],
+     "total_rays_per_eye": 77
+    },
+    "lineage_id": "1d361fcf999b729c44a449a6cdb13acf601edbc4e61fc1cc7ee3af63c5c57b49",
+    "perception_pipeline_sha256": "a1c137fad1c084a4bf4395812d9568bfe63aaaf7af7d41389f2314b92871d2ea",
+    "preprocessing": {
+     "crop_size": [
+      224,
+      224
+     ],
+     "do_center_crop": false,
+     "do_convert_rgb": true,
+     "do_normalize": true,
+     "do_rescale": true,
+     "do_resize": true,
+     "image_mean": [
+      0.485,
+      0.456,
+      0.406
+     ],
+     "image_std": [
+      0.229,
+      0.224,
+      0.225
+     ],
+     "processor_class": "BitImageProcessor",
+     "resample": 3,
+     "rescale_factor": 0.00392156862745098,
+     "resize_height": 224,
+     "resize_shortest_edge": null,
+     "resize_width": 224
+    },
+    "sweep": {
+     "bearing_zero_delivered": true,
+     "bearings_delivered": [
+      -75.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      75.0
+     ],
+     "bearings_discarded": [],
+     "pipeline": "full_strip_v1",
+     "probe": "compact near band, 6 degrees wide, at 3.0",
+     "reference": "flat 12.0 horizon",
+     "rows": [
+      {
+       "bearing_deg": -75.0,
+       "delivered": true,
+       "left_in_raw_fov": false,
+       "left_latent_shift": 0.0,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 28.030908585
+      },
+      {
+       "bearing_deg": -45.0,
+       "delivered": true,
+       "left_in_raw_fov": false,
+       "left_latent_shift": 0.0,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 29.070005417
+      },
+      {
+       "bearing_deg": -30.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 29.212806702,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 29.87134552
+      },
+      {
+       "bearing_deg": -15.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 28.030908585,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 28.382429123
+      },
+      {
+       "bearing_deg": 0.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 27.686786652,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 28.196182251
+      },
+      {
+       "bearing_deg": 15.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 29.070005417,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 26.825147629
+      },
+      {
+       "bearing_deg": 30.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 29.87134552,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 37.912090302
+      },
+      {
+       "bearing_deg": 45.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 28.382429123,
+       "right_in_raw_fov": false,
+       "right_latent_shift": 0.0
+      },
+      {
+       "bearing_deg": 75.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 26.825147629,
+       "right_in_raw_fov": false,
+       "right_latent_shift": 0.0
+      }
+     ]
+    },
+    "symmetry": {
+     "eyes_share_one_processor": true,
+     "max_abs_difference": 0.0,
+     "mirrored_input_changes_latent": true,
+     "per_eye_branch_exists": false,
+     "same_input_same_output": true
+    }
+   },
+   "legacy_centre_crop": {
+    "aperture": {
+     "bearing_zero_encoded": false,
+     "bearing_zero_encoded_by_both_eyes": false,
+     "binocular_overlap_survives_encoding": false,
+     "do_center_crop": true,
+     "encoded_fov_deg_per_eye": 30.0,
+     "encoded_fraction_of_panorama": 0.333333333,
+     "encoded_window_deg": {
+      "left": [
+       15.0,
+       45.0
+      ],
+      "right": [
+       -45.0,
+       -15.0
+      ]
+     },
+     "eyes_processed_identically": true,
+     "jointly_encoded_overlap_deg": null,
+     "note": "derived from the pipeline's own resize/crop constants and the renderer's strip width; the ray-to-column map is linear, so a width fraction is a field-of-view fraction",
+     "panorama_deg": [
+      -90.0,
+      90.0
+     ],
+     "pipeline": "legacy_centre_crop",
+     "resized_width": 896.0,
+     "retained_ray_indices": [
+      29,
+      47
+     ],
+     "retained_rays_per_eye": 19,
+     "retained_strip_columns": [
+      84,
+      140
+     ],
+     "retained_width_fraction": 0.25,
+     "strip_shape": [
+      64,
+      224
+     ],
+     "total_rays_per_eye": 77
+    },
+    "lineage_id": "2c9e1b12fc575936a08bc0448beca322df97cc5772d8e6167cde7a14d55ae03c",
+    "perception_pipeline_sha256": "650a06789debc615302d7d58dffdc6a603f11b731839d1fd999a4af41216ccc8",
+    "preprocessing": {
+     "crop_size": [
+      224,
+      224
+     ],
+     "do_center_crop": true,
+     "do_convert_rgb": true,
+     "do_normalize": true,
+     "do_rescale": true,
+     "do_resize": true,
+     "image_mean": [
+      0.485,
+      0.456,
+      0.406
+     ],
+     "image_std": [
+      0.229,
+      0.224,
+      0.225
+     ],
+     "processor_class": "BitImageProcessor",
+     "resample": 3,
+     "rescale_factor": 0.00392156862745098,
+     "resize_shortest_edge": 256
+    },
+    "sweep": {
+     "bearing_zero_delivered": false,
+     "bearings_delivered": [
+      -45.0,
+      -30.0,
+      -15.0,
+      15.0,
+      30.0,
+      45.0
+     ],
+     "bearings_discarded": [
+      -75.0,
+      0.0,
+      75.0
+     ],
+     "pipeline": "legacy_centre_crop",
+     "probe": "compact near band, 6 degrees wide, at 3.0",
+     "reference": "flat 12.0 horizon",
+     "rows": [
+      {
+       "bearing_deg": -75.0,
+       "delivered": false,
+       "left_in_raw_fov": false,
+       "left_latent_shift": 0.0,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 0.0
+      },
+      {
+       "bearing_deg": -45.0,
+       "delivered": true,
+       "left_in_raw_fov": false,
+       "left_latent_shift": 0.0,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 30.291978836
+      },
+      {
+       "bearing_deg": -30.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 0.0,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 33.907089233
+      },
+      {
+       "bearing_deg": -15.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 0.0,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 26.755226135
+      },
+      {
+       "bearing_deg": 0.0,
+       "delivered": false,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 0.0,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 0.0
+      },
+      {
+       "bearing_deg": 15.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 30.291978836,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 0.0
+      },
+      {
+       "bearing_deg": 30.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 33.907089233,
+       "right_in_raw_fov": true,
+       "right_latent_shift": 0.0
+      },
+      {
+       "bearing_deg": 45.0,
+       "delivered": true,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 26.755226135,
+       "right_in_raw_fov": false,
+       "right_latent_shift": 0.0
+      },
+      {
+       "bearing_deg": 75.0,
+       "delivered": false,
+       "left_in_raw_fov": true,
+       "left_latent_shift": 0.0,
+       "right_in_raw_fov": false,
+       "right_latent_shift": 0.0
+      }
+     ]
+    },
+    "symmetry": {
+     "eyes_share_one_processor": true,
+     "max_abs_difference": 0.0,
+     "mirrored_input_changes_latent": true,
+     "per_eye_branch_exists": false,
+     "same_input_same_output": true
+    }
+   }
+  },
+  "consequence": {
+   "frozen_weights_do_not_make_latents_comparable": true,
+   "legacy_checkpoints_reusable": false,
+   "new_predictors_required": true,
+   "old_pipeline_invalidated": false,
+   "raw_cross_lineage_residual_comparison_permitted": false
+  },
+  "encoder": {
+   "committed_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+   "frozen": true,
+   "kind": "real",
+   "model_id": "facebook/dinov2-small",
+   "observed_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4"
+  },
+  "experiment_id": "phase_3f_hunger_driven_v1",
+  "morphology": {
+   "eye_axis_offset_deg": 30.0,
+   "eye_fov_deg": 120.0,
+   "n_rays_per_eye": 77
+  },
+  "one_variable_moved": "do_center_crop / resize target",
+  "protocol_version": "swm-p3f-0.1-exploratory",
+  "schema": "phase3f_step_zero",
+  "schema_version": "phase3f-step-zero-1.0",
+  "selected_pipeline": "full_strip_v1",
+  "selection_rule": "use the uniformly processed full-strip pipeline if it includes the frontal field and passes the integrity checks (contract \u00a78)",
+  "sweep_is_a_performance_comparison": false,
+  "variables_held_identical": [
+   "frozen DINOv2 weights and param_sha256",
+   "the rendered strips",
+   "worlds, seeds and morphology",
+   "rescale, normalization and RGB conversion"
+  ],
+  "verdict": {
+   "checks": {
+    "bearing_zero_reaches_the_latent": true,
+    "both_eyes_processed_identically": true,
+    "coverage_not_worse_than_legacy": true,
+    "distinct_manifest_hash": true,
+    "full_strip_preserved": true,
+    "includes_the_frontal_field": true,
+    "left_right_symmetric": true
+   },
+   "failed_checks": [],
+   "passed": true,
+   "status": "PASS"
+  }
+ },
+ "manifest_sha256": "7bbed85d2ce9971b96b9f66796631736bf6b311c63a869636928133bde607b29"
+}

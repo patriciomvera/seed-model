@@ -1,0 +1,136 @@
+{
+ "content": {
+  "anything_claimable": false,
+  "by_origin": {
+   "artifact_or_debugging_intervention": [
+    "the encoded field of view and what reaches the latent",
+    "a forced resolution in the engineering smoke"
+   ],
+   "hard_coded_instinct": [
+    "hunger exists and creates internal pressure",
+    "unbiased random-walk locomotion"
+   ],
+   "hard_coded_world_physics": [
+    "actual food contact resolves hunger",
+    "the world is impenetrable and the body slides along surfaces"
+   ],
+   "learned_predictor_integrator_value_policy": [
+    "which perceptual histories correlate with resolution",
+    "food recognition",
+    "searching behaviour",
+    "route and obstacle behaviour"
+   ]
+  },
+  "entries": [
+   {
+    "behavior": "hunger exists and creates internal pressure",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "declared in the hunger manifest; a bounded scalar with fixed dynamics",
+    "note": "preinstalled by design; having a need is never claimed as emergent",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "actual food contact resolves hunger",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "the environment computes contact from privileged state; only the resulting hunger change crosses into the agent's path",
+    "note": "a hard-coded consequence, in the same place impenetrability lives",
+    "origin": "hard_coded_world_physics"
+   },
+   {
+    "behavior": "the world is impenetrable and the body slides along surfaces",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "the unchanged swept-disc collision core",
+    "note": "",
+    "origin": "hard_coded_world_physics"
+   },
+   {
+    "behavior": "unbiased random-walk locomotion",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "policy.random_walk_action, unchanged since v0.1, consumes only its own RNG",
+    "note": "the bootstrap mechanism and the baseline; never the final behaviour",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "which perceptual histories correlate with resolution",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "V_drive fitted by TD(0) on the agent's own r_drive alone",
+    "note": "",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "food recognition",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "no food identity, kind label or marker exists in the agent-facing payload",
+    "note": "claimable only because nothing preinstalled it",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "searching behaviour",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "no preinstalled search routine exists in instinct or policy",
+    "note": "'the agent searches' may be said only if it emerged from learned behaviour",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "route and obstacle behaviour",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "no hard-coded action rule; no 'if wall ahead, turn'; no route, waypoint or shortest-path information reaches the agent",
+    "note": "potentially learned unless the implementation proves otherwise",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "the encoded field of view and what reaches the latent",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "a property of the Step Zero preprocessing, measured and recorded",
+    "note": "a property of the measurement apparatus, not of the agent",
+    "origin": "artifact_or_debugging_intervention"
+   },
+   {
+    "behavior": "a forced resolution in the engineering smoke",
+    "claimable": false,
+    "claimable_reason": "smoke behaviour is never evidence of emergence",
+    "evidence": "the smoke's forced_resolution_step fixture, refused by every formal path",
+    "note": "exists so the learning path can be exercised deterministically; never a result",
+    "origin": "artifact_or_debugging_intervention"
+   }
+  ],
+  "experiment_id": "phase_3f_hunger_driven_v1",
+  "gate": "Gate C (INSTINCT.md, deferred discipline 1) \u2014 OPERATIVE from Phase 3-F",
+  "origins": [
+   "hard_coded_world_physics",
+   "hard_coded_instinct",
+   "learned_predictor_integrator_value_policy",
+   "artifact_or_debugging_intervention"
+  ],
+  "protocol_version": "swm-p3f-0.1-exploratory",
+  "record_kind": "non_scientific_smoke",
+  "rule": "if a behaviour cannot be classified into exactly one origin, it cannot be claimed",
+  "schema": "phase3f_emergence_ledger",
+  "schema_version": "phase3f-emergence-ledger-1.0",
+  "smoke_behaviour_is_never_evidence_of_emergence": true,
+  "structurally_empty_origins": {
+   "inter_agent_interaction": []
+  },
+  "structurally_empty_reason": "Phase 3-F has one agent; a second agent is v0.4",
+  "validation": {
+   "each_behavior_has_exactly_one_origin": true,
+   "n_entries": 10,
+   "origins_used": [
+    "artifact_or_debugging_intervention",
+    "hard_coded_instinct",
+    "hard_coded_world_physics",
+    "learned_predictor_integrator_value_policy"
+   ]
+  }
+ },
+ "manifest_sha256": "0431707cd6e1dcc8a978d4ec6c4b6b6299888ee61ec9098888fca05b0ad9b6c4"
+}

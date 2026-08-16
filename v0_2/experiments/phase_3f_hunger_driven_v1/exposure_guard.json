@@ -1,0 +1,2646 @@
+{
+ "content": {
+  "admissible_evidence": [
+   "world geometry",
+   "raycasting-free contact geometry",
+   "the unchanged random-walk policy",
+   "episode bookkeeping"
+  ],
+  "configuration_status": "exploratory_candidate",
+  "consolidation_confirmation": {
+   "cell_coverage": 0.90625,
+   "cells_with_contact": 29,
+   "contact_rate": {
+    "k": 76,
+    "lower": 0.244245215,
+    "n": 256,
+    "point": 0.296875,
+    "upper": 0.355510726
+   },
+   "contacts_per_layout": {
+    "p3d_layout_002": 13,
+    "p3d_layout_006": 8,
+    "p3d_layout_010": 7,
+    "p3d_layout_014": 9,
+    "p3d_layout_018": 14,
+    "p3d_layout_020": 10,
+    "p3d_layout_025": 3,
+    "p3d_layout_033": 12
+   },
+   "episode_summary": {
+    "collision_rate_per_transition": 0.757134625,
+    "mean_collisions": 118.0390625,
+    "mean_final_hunger": 0.703125,
+    "mean_path_length": 32.628750792,
+    "mean_path_length_when_resolved": 18.528802127,
+    "mean_transitions": 155.90234375,
+    "mean_transitions_when_resolved": 70.407894737,
+    "median_steps_to_contact": 54.5,
+    "n_episodes": 256,
+    "n_resolved": 76,
+    "resolution_rate": 0.296875
+   },
+   "episodes_per_cell": 8,
+   "food_geometry": [
+    {
+     "contact_disc_area_fraction": 0.041547563,
+     "contact_radius": 2.3,
+     "food_position": [
+      15.214910026,
+      2.478106256
+     ],
+     "food_radius": 1.8,
+     "layout_id": "p3d_layout_002",
+     "min_surface_clearance": 2.478106256,
+     "wall_gap": 2.478106256
+    },
+    {
+     "contact_disc_area_fraction": 0.041547563,
+     "contact_radius": 2.3,
+     "food_position": [
+      3.113723118,
+      7.278442896
+     ],
+     "food_radius": 1.8,
+     "layout_id": "p3d_layout_006",
+     "min_surface_clearance": 3.113723118,
+     "wall_gap": 3.113723118
+    },
+    {
+     "contact_disc_area_fraction": 0.041547563,
+     "contact_radius": 2.3,
+     "food_position": [
+      14.242587749,
+      17.103364061
+     ],
+     "food_radius": 1.8,
+     "layout_id": "p3d_layout_010",
+     "min_surface_clearance": 2.259890343,
+     "wall_gap": 2.896635939
+    },
+    {
+     "contact_disc_area_fraction": 0.041547563,
+     "contact_radius": 2.3,
+     "food_position": [
+      17.472926804,
+      3.268647033
+     ],
+     "food_radius": 1.8,
+     "layout_id": "p3d_layout_014",
+     "min_surface_clearance": 2.527073196,
+     "wall_gap": 2.527073196
+    },
+    {
+     "contact_disc_area_fraction": 0.041547563,
+     "contact_radius": 2.3,
+     "food_position": [
+      2.316195318,
+      3.298267471
+     ],
+     "food_radius": 1.8,
+     "layout_id": "p3d_layout_018",
+     "min_surface_clearance": 2.316195318,
+     "wall_gap": 2.316195318
+    },
+    {
+     "contact_disc_area_fraction": 0.041547563,
+     "contact_radius": 2.3,
+     "food_position": [
+      17.285562835,
+      5.703137799
+     ],
+     "food_radius": 1.8,
+     "layout_id": "p3d_layout_020",
+     "min_surface_clearance": 2.714437165,
+     "wall_gap": 2.714437165
+    },
+    {
+     "contact_disc_area_fraction": 0.041547563,
+     "contact_radius": 2.3,
+     "food_position": [
+      16.675893445,
+      14.73014549
+     ],
+     "food_radius": 1.8,
+     "layout_id": "p3d_layout_025",
+     "min_surface_clearance": 2.933056278,
+     "wall_gap": 3.324106555
+    },
+    {
+     "contact_disc_area_fraction": 0.041547563,
+     "contact_radius": 2.3,
+     "food_position": [
+      2.630230411,
+      4.686506103
+     ],
+     "food_radius": 1.8,
+     "layout_id": "p3d_layout_033",
+     "min_surface_clearance": 2.630230411,
+     "wall_gap": 2.630230411
+    }
+   ],
+   "food_radius": 1.8,
+   "horizon": 192,
+   "median_steps_to_contact": 54.5,
+   "min_contacts_per_layout": 3,
+   "n_cells": 32,
+   "n_contacts": 76,
+   "n_episodes": 256,
+   "n_layouts": 8,
+   "n_seeds": 4,
+   "role": "discovery_consolidation"
+  },
+  "contact_is_sidecar_only": true,
+  "encounter_probability_provided_to_agent": false,
+  "experiment_id": "phase_3f_hunger_driven_v1",
+  "food_manifest": {
+   "content": {
+    "contact_computed_by": "the environment, from privileged state (world physics)",
+    "contact_rule": "hypot(body_centre - source_centre) <= body_radius + food_radius",
+    "crosses_into_learning": "the resulting hunger change, and nothing else",
+    "experiment_id": "phase_3f_hunger_driven_v1",
+    "identity_in_agent_payload": false,
+    "n_vertices": 12,
+    "non_collidable": true,
+    "one_source_per_layout": true,
+    "participates_in_raycasting": true,
+    "placement_law": {
+     "band_is_a_property_of_the_world_not_a_cue": true,
+     "max_tries": 50000,
+     "rng_depends_on": [
+      "layout_id"
+     ],
+     "rng_domain": "food",
+     "surface_clearance": 0.25,
+     "wall_band": 2.0,
+     "wall_margin": 0.5
+    },
+    "placements": {
+     "p3d_layout_002": {
+      "food_polygon": [
+       [
+        17.014910026,
+        2.478106256
+       ],
+       [
+        16.773755753,
+        3.378106256
+       ],
+       [
+        16.114910026,
+        4.036951982
+       ],
+       [
+        15.214910026,
+        4.278106256
+       ],
+       [
+        14.314910026,
+        4.036951982
+       ],
+       [
+        13.656064299,
+        3.378106256
+       ],
+       [
+        13.414910026,
+        2.478106256
+       ],
+       [
+        13.656064299,
+        1.578106256
+       ],
+       [
+        14.314910026,
+        0.919260529
+       ],
+       [
+        15.214910026,
+        0.678106256
+       ],
+       [
+        16.114910026,
+        0.919260529
+       ],
+       [
+        16.773755753,
+        1.578106256
+       ]
+      ],
+      "food_position": [
+       15.214910026,
+       2.478106256
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_002"
+     },
+     "p3d_layout_005": {
+      "food_polygon": [
+       [
+        4.979787932,
+        6.560929234
+       ],
+       [
+        4.738633659,
+        7.460929234
+       ],
+       [
+        4.079787932,
+        8.119774961
+       ],
+       [
+        3.179787932,
+        8.360929234
+       ],
+       [
+        2.279787932,
+        8.119774961
+       ],
+       [
+        1.620942205,
+        7.460929234
+       ],
+       [
+        1.379787932,
+        6.560929234
+       ],
+       [
+        1.620942205,
+        5.660929234
+       ],
+       [
+        2.279787932,
+        5.002083508
+       ],
+       [
+        3.179787932,
+        4.760929234
+       ],
+       [
+        4.079787932,
+        5.002083508
+       ],
+       [
+        4.738633659,
+        5.660929234
+       ]
+      ],
+      "food_position": [
+       3.179787932,
+       6.560929234
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_005"
+     },
+     "p3d_layout_006": {
+      "food_polygon": [
+       [
+        4.913723118,
+        7.278442896
+       ],
+       [
+        4.672568844,
+        8.178442896
+       ],
+       [
+        4.013723118,
+        8.837288623
+       ],
+       [
+        3.113723118,
+        9.078442896
+       ],
+       [
+        2.213723118,
+        8.837288623
+       ],
+       [
+        1.554877391,
+        8.178442896
+       ],
+       [
+        1.313723118,
+        7.278442896
+       ],
+       [
+        1.554877391,
+        6.378442896
+       ],
+       [
+        2.213723118,
+        5.719597169
+       ],
+       [
+        3.113723118,
+        5.478442896
+       ],
+       [
+        4.013723118,
+        5.719597169
+       ],
+       [
+        4.672568844,
+        6.378442896
+       ]
+      ],
+      "food_position": [
+       3.113723118,
+       7.278442896
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_006"
+     },
+     "p3d_layout_008": {
+      "food_polygon": [
+       [
+        16.763042037,
+        3.239742041
+       ],
+       [
+        16.521887764,
+        4.139742041
+       ],
+       [
+        15.863042037,
+        4.798587768
+       ],
+       [
+        14.963042037,
+        5.039742041
+       ],
+       [
+        14.063042037,
+        4.798587768
+       ],
+       [
+        13.40419631,
+        4.139742041
+       ],
+       [
+        13.163042037,
+        3.239742041
+       ],
+       [
+        13.40419631,
+        2.339742041
+       ],
+       [
+        14.063042037,
+        1.680896314
+       ],
+       [
+        14.963042037,
+        1.439742041
+       ],
+       [
+        15.863042037,
+        1.680896314
+       ],
+       [
+        16.521887764,
+        2.339742041
+       ]
+      ],
+      "food_position": [
+       14.963042037,
+       3.239742041
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_008"
+     },
+     "p3d_layout_010": {
+      "food_polygon": [
+       [
+        16.042587749,
+        17.103364061
+       ],
+       [
+        15.801433476,
+        18.003364061
+       ],
+       [
+        15.142587749,
+        18.662209788
+       ],
+       [
+        14.242587749,
+        18.903364061
+       ],
+       [
+        13.342587749,
+        18.662209788
+       ],
+       [
+        12.683742023,
+        18.003364061
+       ],
+       [
+        12.442587749,
+        17.103364061
+       ],
+       [
+        12.683742023,
+        16.203364061
+       ],
+       [
+        13.342587749,
+        15.544518334
+       ],
+       [
+        14.242587749,
+        15.303364061
+       ],
+       [
+        15.142587749,
+        15.544518334
+       ],
+       [
+        15.801433476,
+        16.203364061
+       ]
+      ],
+      "food_position": [
+       14.242587749,
+       17.103364061
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_010"
+     },
+     "p3d_layout_012": {
+      "food_polygon": [
+       [
+        12.468797473,
+        3.698724261
+       ],
+       [
+        12.2276432,
+        4.598724261
+       ],
+       [
+        11.568797473,
+        5.257569987
+       ],
+       [
+        10.668797473,
+        5.498724261
+       ],
+       [
+        9.768797473,
+        5.257569987
+       ],
+       [
+        9.109951746,
+        4.598724261
+       ],
+       [
+        8.868797473,
+        3.698724261
+       ],
+       [
+        9.109951746,
+        2.798724261
+       ],
+       [
+        9.768797473,
+        2.139878534
+       ],
+       [
+        10.668797473,
+        1.898724261
+       ],
+       [
+        11.568797473,
+        2.139878534
+       ],
+       [
+        12.2276432,
+        2.798724261
+       ]
+      ],
+      "food_position": [
+       10.668797473,
+       3.698724261
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_012"
+     },
+     "p3d_layout_014": {
+      "food_polygon": [
+       [
+        19.272926804,
+        3.268647033
+       ],
+       [
+        19.031772531,
+        4.168647033
+       ],
+       [
+        18.372926804,
+        4.82749276
+       ],
+       [
+        17.472926804,
+        5.068647033
+       ],
+       [
+        16.572926804,
+        4.82749276
+       ],
+       [
+        15.914081077,
+        4.168647033
+       ],
+       [
+        15.672926804,
+        3.268647033
+       ],
+       [
+        15.914081077,
+        2.368647033
+       ],
+       [
+        16.572926804,
+        1.709801306
+       ],
+       [
+        17.472926804,
+        1.468647033
+       ],
+       [
+        18.372926804,
+        1.709801306
+       ],
+       [
+        19.031772531,
+        2.368647033
+       ]
+      ],
+      "food_position": [
+       17.472926804,
+       3.268647033
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_014"
+     },
+     "p3d_layout_018": {
+      "food_polygon": [
+       [
+        4.116195318,
+        3.298267471
+       ],
+       [
+        3.875041045,
+        4.198267471
+       ],
+       [
+        3.216195318,
+        4.857113198
+       ],
+       [
+        2.316195318,
+        5.098267471
+       ],
+       [
+        1.416195318,
+        4.857113198
+       ],
+       [
+        0.757349591,
+        4.198267471
+       ],
+       [
+        0.516195318,
+        3.298267471
+       ],
+       [
+        0.757349591,
+        2.398267471
+       ],
+       [
+        1.416195318,
+        1.739421744
+       ],
+       [
+        2.316195318,
+        1.498267471
+       ],
+       [
+        3.216195318,
+        1.739421744
+       ],
+       [
+        3.875041045,
+        2.398267471
+       ]
+      ],
+      "food_position": [
+       2.316195318,
+       3.298267471
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_018"
+     },
+     "p3d_layout_020": {
+      "food_polygon": [
+       [
+        19.085562835,
+        5.703137799
+       ],
+       [
+        18.844408562,
+        6.603137799
+       ],
+       [
+        18.185562835,
+        7.261983526
+       ],
+       [
+        17.285562835,
+        7.503137799
+       ],
+       [
+        16.385562835,
+        7.261983526
+       ],
+       [
+        15.726717109,
+        6.603137799
+       ],
+       [
+        15.485562835,
+        5.703137799
+       ],
+       [
+        15.726717109,
+        4.803137799
+       ],
+       [
+        16.385562835,
+        4.144292072
+       ],
+       [
+        17.285562835,
+        3.903137799
+       ],
+       [
+        18.185562835,
+        4.144292072
+       ],
+       [
+        18.844408562,
+        4.803137799
+       ]
+      ],
+      "food_position": [
+       17.285562835,
+       5.703137799
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_020"
+     },
+     "p3d_layout_022": {
+      "food_polygon": [
+       [
+        15.825178172,
+        3.05467266
+       ],
+       [
+        15.584023899,
+        3.95467266
+       ],
+       [
+        14.925178172,
+        4.613518387
+       ],
+       [
+        14.025178172,
+        4.85467266
+       ],
+       [
+        13.125178172,
+        4.613518387
+       ],
+       [
+        12.466332445,
+        3.95467266
+       ],
+       [
+        12.225178172,
+        3.05467266
+       ],
+       [
+        12.466332445,
+        2.15467266
+       ],
+       [
+        13.125178172,
+        1.495826933
+       ],
+       [
+        14.025178172,
+        1.25467266
+       ],
+       [
+        14.925178172,
+        1.495826933
+       ],
+       [
+        15.584023899,
+        2.15467266
+       ]
+      ],
+      "food_position": [
+       14.025178172,
+       3.05467266
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_022"
+     },
+     "p3d_layout_025": {
+      "food_polygon": [
+       [
+        18.475893445,
+        14.73014549
+       ],
+       [
+        18.234739171,
+        15.63014549
+       ],
+       [
+        17.575893445,
+        16.288991216
+       ],
+       [
+        16.675893445,
+        16.53014549
+       ],
+       [
+        15.775893445,
+        16.288991216
+       ],
+       [
+        15.117047718,
+        15.63014549
+       ],
+       [
+        14.875893445,
+        14.73014549
+       ],
+       [
+        15.117047718,
+        13.83014549
+       ],
+       [
+        15.775893445,
+        13.171299763
+       ],
+       [
+        16.675893445,
+        12.93014549
+       ],
+       [
+        17.575893445,
+        13.171299763
+       ],
+       [
+        18.234739171,
+        13.83014549
+       ]
+      ],
+      "food_position": [
+       16.675893445,
+       14.73014549
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_025"
+     },
+     "p3d_layout_028": {
+      "food_polygon": [
+       [
+        12.104828214,
+        16.272929779
+       ],
+       [
+        11.863673941,
+        17.172929779
+       ],
+       [
+        11.204828214,
+        17.831775506
+       ],
+       [
+        10.304828214,
+        18.072929779
+       ],
+       [
+        9.404828214,
+        17.831775506
+       ],
+       [
+        8.745982487,
+        17.172929779
+       ],
+       [
+        8.504828214,
+        16.272929779
+       ],
+       [
+        8.745982487,
+        15.372929779
+       ],
+       [
+        9.404828214,
+        14.714084053
+       ],
+       [
+        10.304828214,
+        14.472929779
+       ],
+       [
+        11.204828214,
+        14.714084053
+       ],
+       [
+        11.863673941,
+        15.372929779
+       ]
+      ],
+      "food_position": [
+       10.304828214,
+       16.272929779
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_028"
+     },
+     "p3d_layout_030": {
+      "food_polygon": [
+       [
+        4.632258074,
+        5.195527859
+       ],
+       [
+        4.391103801,
+        6.095527859
+       ],
+       [
+        3.732258074,
+        6.754373586
+       ],
+       [
+        2.832258074,
+        6.995527859
+       ],
+       [
+        1.932258074,
+        6.754373586
+       ],
+       [
+        1.273412348,
+        6.095527859
+       ],
+       [
+        1.032258074,
+        5.195527859
+       ],
+       [
+        1.273412348,
+        4.295527859
+       ],
+       [
+        1.932258074,
+        3.636682133
+       ],
+       [
+        2.832258074,
+        3.395527859
+       ],
+       [
+        3.732258074,
+        3.636682133
+       ],
+       [
+        4.391103801,
+        4.295527859
+       ]
+      ],
+      "food_position": [
+       2.832258074,
+       5.195527859
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_030"
+     },
+     "p3d_layout_031": {
+      "food_polygon": [
+       [
+        18.482950842,
+        16.880419307
+       ],
+       [
+        18.241796569,
+        17.780419307
+       ],
+       [
+        17.582950842,
+        18.439265034
+       ],
+       [
+        16.682950842,
+        18.680419307
+       ],
+       [
+        15.782950842,
+        18.439265034
+       ],
+       [
+        15.124105115,
+        17.780419307
+       ],
+       [
+        14.882950842,
+        16.880419307
+       ],
+       [
+        15.124105115,
+        15.980419307
+       ],
+       [
+        15.782950842,
+        15.321573581
+       ],
+       [
+        16.682950842,
+        15.080419307
+       ],
+       [
+        17.582950842,
+        15.321573581
+       ],
+       [
+        18.241796569,
+        15.980419307
+       ]
+      ],
+      "food_position": [
+       16.682950842,
+       16.880419307
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_031"
+     },
+     "p3d_layout_033": {
+      "food_polygon": [
+       [
+        4.430230411,
+        4.686506103
+       ],
+       [
+        4.189076138,
+        5.586506103
+       ],
+       [
+        3.530230411,
+        6.24535183
+       ],
+       [
+        2.630230411,
+        6.486506103
+       ],
+       [
+        1.730230411,
+        6.24535183
+       ],
+       [
+        1.071384684,
+        5.586506103
+       ],
+       [
+        0.830230411,
+        4.686506103
+       ],
+       [
+        1.071384684,
+        3.786506103
+       ],
+       [
+        1.730230411,
+        3.127660377
+       ],
+       [
+        2.630230411,
+        2.886506103
+       ],
+       [
+        3.530230411,
+        3.127660377
+       ],
+       [
+        4.189076138,
+        3.786506103
+       ]
+      ],
+      "food_position": [
+       2.630230411,
+       4.686506103
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_033"
+     },
+     "p3d_layout_037": {
+      "food_polygon": [
+       [
+        10.340578592,
+        17.555197117
+       ],
+       [
+        10.099424319,
+        18.455197117
+       ],
+       [
+        9.440578592,
+        19.114042844
+       ],
+       [
+        8.540578592,
+        19.355197117
+       ],
+       [
+        7.640578592,
+        19.114042844
+       ],
+       [
+        6.981732865,
+        18.455197117
+       ],
+       [
+        6.740578592,
+        17.555197117
+       ],
+       [
+        6.981732865,
+        16.655197117
+       ],
+       [
+        7.640578592,
+        15.99635139
+       ],
+       [
+        8.540578592,
+        15.755197117
+       ],
+       [
+        9.440578592,
+        15.99635139
+       ],
+       [
+        10.099424319,
+        16.655197117
+       ]
+      ],
+      "food_position": [
+       8.540578592,
+       17.555197117
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_037"
+     },
+     "p3d_layout_038": {
+      "food_polygon": [
+       [
+        19.175456866,
+        7.800293981
+       ],
+       [
+        18.934302593,
+        8.700293981
+       ],
+       [
+        18.275456866,
+        9.359139708
+       ],
+       [
+        17.375456866,
+        9.600293981
+       ],
+       [
+        16.475456866,
+        9.359139708
+       ],
+       [
+        15.816611139,
+        8.700293981
+       ],
+       [
+        15.575456866,
+        7.800293981
+       ],
+       [
+        15.816611139,
+        6.900293981
+       ],
+       [
+        16.475456866,
+        6.241448254
+       ],
+       [
+        17.375456866,
+        6.000293981
+       ],
+       [
+        18.275456866,
+        6.241448254
+       ],
+       [
+        18.934302593,
+        6.900293981
+       ]
+      ],
+      "food_position": [
+       17.375456866,
+       7.800293981
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_038"
+     },
+     "p3d_layout_039": {
+      "food_polygon": [
+       [
+        7.192273973,
+        17.082399705
+       ],
+       [
+        6.9511197,
+        17.982399705
+       ],
+       [
+        6.292273973,
+        18.641245432
+       ],
+       [
+        5.392273973,
+        18.882399705
+       ],
+       [
+        4.492273973,
+        18.641245432
+       ],
+       [
+        3.833428247,
+        17.982399705
+       ],
+       [
+        3.592273973,
+        17.082399705
+       ],
+       [
+        3.833428247,
+        16.182399705
+       ],
+       [
+        4.492273973,
+        15.523553978
+       ],
+       [
+        5.392273973,
+        15.282399705
+       ],
+       [
+        6.292273973,
+        15.523553978
+       ],
+       [
+        6.9511197,
+        16.182399705
+       ]
+      ],
+      "food_position": [
+       5.392273973,
+       17.082399705
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_039"
+     },
+     "p3d_layout_040": {
+      "food_polygon": [
+       [
+        4.96327564,
+        7.519551295
+       ],
+       [
+        4.722121367,
+        8.419551295
+       ],
+       [
+        4.06327564,
+        9.078397022
+       ],
+       [
+        3.16327564,
+        9.319551295
+       ],
+       [
+        2.26327564,
+        9.078397022
+       ],
+       [
+        1.604429914,
+        8.419551295
+       ],
+       [
+        1.36327564,
+        7.519551295
+       ],
+       [
+        1.604429914,
+        6.619551295
+       ],
+       [
+        2.26327564,
+        5.960705568
+       ],
+       [
+        3.16327564,
+        5.719551295
+       ],
+       [
+        4.06327564,
+        5.960705568
+       ],
+       [
+        4.722121367,
+        6.619551295
+       ]
+      ],
+      "food_position": [
+       3.16327564,
+       7.519551295
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_040"
+     },
+     "p3d_layout_041": {
+      "food_polygon": [
+       [
+        18.261636334,
+        8.974640864
+       ],
+       [
+        18.020482061,
+        9.874640864
+       ],
+       [
+        17.361636334,
+        10.533486591
+       ],
+       [
+        16.461636334,
+        10.774640864
+       ],
+       [
+        15.561636334,
+        10.533486591
+       ],
+       [
+        14.902790607,
+        9.874640864
+       ],
+       [
+        14.661636334,
+        8.974640864
+       ],
+       [
+        14.902790607,
+        8.074640864
+       ],
+       [
+        15.561636334,
+        7.415795137
+       ],
+       [
+        16.461636334,
+        7.174640864
+       ],
+       [
+        17.361636334,
+        7.415795137
+       ],
+       [
+        18.020482061,
+        8.074640864
+       ]
+      ],
+      "food_position": [
+       16.461636334,
+       8.974640864
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_041"
+     },
+     "p3d_layout_042": {
+      "food_polygon": [
+       [
+        17.457510495,
+        16.701152381
+       ],
+       [
+        17.216356222,
+        17.601152381
+       ],
+       [
+        16.557510495,
+        18.259998107
+       ],
+       [
+        15.657510495,
+        18.501152381
+       ],
+       [
+        14.757510495,
+        18.259998107
+       ],
+       [
+        14.098664768,
+        17.601152381
+       ],
+       [
+        13.857510495,
+        16.701152381
+       ],
+       [
+        14.098664768,
+        15.801152381
+       ],
+       [
+        14.757510495,
+        15.142306654
+       ],
+       [
+        15.657510495,
+        14.901152381
+       ],
+       [
+        16.557510495,
+        15.142306654
+       ],
+       [
+        17.216356222,
+        15.801152381
+       ]
+      ],
+      "food_position": [
+       15.657510495,
+       16.701152381
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_042"
+     },
+     "p3d_layout_045": {
+      "food_polygon": [
+       [
+        19.182948621,
+        7.045375592
+       ],
+       [
+        18.941794348,
+        7.945375592
+       ],
+       [
+        18.282948621,
+        8.604221319
+       ],
+       [
+        17.382948621,
+        8.845375592
+       ],
+       [
+        16.482948621,
+        8.604221319
+       ],
+       [
+        15.824102894,
+        7.945375592
+       ],
+       [
+        15.582948621,
+        7.045375592
+       ],
+       [
+        15.824102894,
+        6.145375592
+       ],
+       [
+        16.482948621,
+        5.486529865
+       ],
+       [
+        17.382948621,
+        5.245375592
+       ],
+       [
+        18.282948621,
+        5.486529865
+       ],
+       [
+        18.941794348,
+        6.145375592
+       ]
+      ],
+      "food_position": [
+       17.382948621,
+       7.045375592
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_045"
+     },
+     "p3d_layout_046": {
+      "food_polygon": [
+       [
+        5.432753068,
+        15.324026589
+       ],
+       [
+        5.191598795,
+        16.224026589
+       ],
+       [
+        4.532753068,
+        16.882872316
+       ],
+       [
+        3.632753068,
+        17.124026589
+       ],
+       [
+        2.732753068,
+        16.882872316
+       ],
+       [
+        2.073907341,
+        16.224026589
+       ],
+       [
+        1.832753068,
+        15.324026589
+       ],
+       [
+        2.073907341,
+        14.424026589
+       ],
+       [
+        2.732753068,
+        13.765180862
+       ],
+       [
+        3.632753068,
+        13.524026589
+       ],
+       [
+        4.532753068,
+        13.765180862
+       ],
+       [
+        5.191598795,
+        14.424026589
+       ]
+      ],
+      "food_position": [
+       3.632753068,
+       15.324026589
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_046"
+     },
+     "p3d_layout_047": {
+      "food_polygon": [
+       [
+        12.715968309,
+        3.286919948
+       ],
+       [
+        12.474814036,
+        4.186919948
+       ],
+       [
+        11.815968309,
+        4.845765674
+       ],
+       [
+        10.915968309,
+        5.086919948
+       ],
+       [
+        10.015968309,
+        4.845765674
+       ],
+       [
+        9.357122582,
+        4.186919948
+       ],
+       [
+        9.115968309,
+        3.286919948
+       ],
+       [
+        9.357122582,
+        2.386919948
+       ],
+       [
+        10.015968309,
+        1.728074221
+       ],
+       [
+        10.915968309,
+        1.486919948
+       ],
+       [
+        11.815968309,
+        1.728074221
+       ],
+       [
+        12.474814036,
+        2.386919948
+       ]
+      ],
+      "food_position": [
+       10.915968309,
+       3.286919948
+      ],
+      "food_radius": 1.8,
+      "layout_id": "p3d_layout_047"
+     }
+    },
+    "polygon_kind": "polygon",
+    "protocol_version": "swm-p3f-0.1-exploratory",
+    "radius": 1.8,
+    "schema": "phase3f_food_manifest",
+    "schema_version": "phase3f-food-manifest-1.0",
+    "shape": "regular polygon standing in for a disc"
+   },
+   "manifest_sha256": "7f37b99a9e01408ce452fbae1718c438f3c20ea921f0f669b1be867152070790"
+  },
+  "forbidden_evidence": [
+   "predictor residuals",
+   "prediction error",
+   "drive value",
+   "learned policy",
+   "any model output",
+   "any Phase 3-F learned-agent result"
+  ],
+  "ladder": {
+   "rule": "the first rung satisfying all criteria wins",
+   "rungs_run": 5,
+   "table": [
+    {
+     "food_radius": 1.0,
+     "horizon": 64,
+     "rung": 0
+    },
+    {
+     "food_radius": 1.2,
+     "horizon": 96,
+     "rung": 1
+    },
+    {
+     "food_radius": 1.4,
+     "horizon": 128,
+     "rung": 2
+    },
+    {
+     "food_radius": 1.6,
+     "horizon": 160,
+     "rung": 3
+    },
+    {
+     "food_radius": 1.8,
+     "horizon": 192,
+     "rung": 4
+    },
+    {
+     "food_radius": 2.0,
+     "horizon": 224,
+     "rung": 5
+    },
+    {
+     "food_radius": 2.2,
+     "horizon": 256,
+     "rung": 6
+    }
+   ],
+   "targets_lowered": false
+  },
+  "on_failure": "adjust only the bounded first-stage exposure geometry or horizon before any learned-agent result is observed; never add a direction signal, an approach reward, a proximity bonus or a privileged cue",
+  "policy": {
+   "consumes": "the agent's own RNG only",
+   "max_forward": 0.6,
+   "max_turn_deg": 20.0,
+   "min_forward": 0.2,
+   "reads_percept_or_pose_or_hunger": false,
+   "source": "policy.random_walk_action",
+   "unchanged": true
+  },
+  "predictor_free": {
+   "checked": "parsed source (identifiers, attributes, imports)",
+   "forbidden_symbols": [
+    "torch",
+    "predictor",
+    "phase3f_predictor",
+    "phase3f_value",
+    "phase3f_integrator",
+    "phase3f_policy",
+    "stage_b_model",
+    "phase3d_checkpoints",
+    "phase3e_online",
+    "residual",
+    "checkpoint",
+    "V_drive",
+    "Q_drive",
+    "state_dict",
+    "forward_model"
+   ],
+   "module": "seed_world.phase3f_guard",
+   "referenced": false
+  },
+  "protocol_version": "swm-p3f-0.1-exploratory",
+  "role_used_for_criterion": "discovery_training",
+  "roles_never_opened": [
+   "validation_evaluation",
+   "confirmatory"
+  ],
+  "rungs": [
+   {
+    "food_radius": 1.0,
+    "horizon": 64,
+    "measurement": {
+     "cell_coverage": 1.0,
+     "cells_with_contact": 32,
+     "contact_rate": {
+      "k": 186,
+      "lower": 0.079129326,
+      "n": 2048,
+      "point": 0.090820312,
+      "upper": 0.104043432
+     },
+     "contacts_per_layout": {
+      "p3d_layout_012": 26,
+      "p3d_layout_022": 21,
+      "p3d_layout_030": 12,
+      "p3d_layout_031": 23,
+      "p3d_layout_038": 38,
+      "p3d_layout_042": 23,
+      "p3d_layout_046": 19,
+      "p3d_layout_047": 24
+     },
+     "episode_summary": {
+      "collision_rate_per_transition": 0.60132663,
+      "mean_collisions": 36.031738281,
+      "mean_final_hunger": 0.909179688,
+      "mean_path_length": 15.71649745,
+      "mean_path_length_when_resolved": 6.776911155,
+      "mean_transitions": 59.920410156,
+      "mean_transitions_when_resolved": 19.080645161,
+      "median_steps_to_contact": 12.0,
+      "n_episodes": 2048,
+      "n_resolved": 186,
+      "resolution_rate": 0.090820312
+     },
+     "episodes_per_cell": 64,
+     "food_geometry": [
+      {
+       "contact_disc_area_fraction": 0.017671459,
+       "contact_radius": 1.5,
+       "food_position": [
+        2.553892765,
+        14.320913466
+       ],
+       "food_radius": 1.0,
+       "layout_id": "p3d_layout_012",
+       "min_surface_clearance": 2.553892765,
+       "wall_gap": 2.553892765
+      },
+      {
+       "contact_disc_area_fraction": 0.017671459,
+       "contact_radius": 1.5,
+       "food_position": [
+        14.443378502,
+        2.333080209
+       ],
+       "food_radius": 1.0,
+       "layout_id": "p3d_layout_022",
+       "min_surface_clearance": 2.333080209,
+       "wall_gap": 2.333080209
+      },
+      {
+       "contact_disc_area_fraction": 0.017671459,
+       "contact_radius": 1.5,
+       "food_position": [
+        2.087557615,
+        4.696361923
+       ],
+       "food_radius": 1.0,
+       "layout_id": "p3d_layout_030",
+       "min_surface_clearance": 2.087557615,
+       "wall_gap": 2.087557615
+      },
+      {
+       "contact_disc_area_fraction": 0.017671459,
+       "contact_radius": 1.5,
+       "food_position": [
+        17.377283397,
+        17.595268067
+       ],
+       "food_radius": 1.0,
+       "layout_id": "p3d_layout_031",
+       "min_surface_clearance": 2.404731933,
+       "wall_gap": 2.404731933
+      },
+      {
+       "contact_disc_area_fraction": 0.017671459,
+       "contact_radius": 1.5,
+       "food_position": [
+        18.141738099,
+        7.571753096
+       ],
+       "food_radius": 1.0,
+       "layout_id": "p3d_layout_038",
+       "min_surface_clearance": 1.858261901,
+       "wall_gap": 1.858261901
+      },
+      {
+       "contact_disc_area_fraction": 0.017671459,
+       "contact_radius": 1.5,
+       "food_position": [
+        16.245303793,
+        17.397376005
+       ],
+       "food_radius": 1.0,
+       "layout_id": "p3d_layout_042",
+       "min_surface_clearance": 2.602623995,
+       "wall_gap": 2.602623995
+      },
+      {
+       "contact_disc_area_fraction": 0.017671459,
+       "contact_radius": 1.5,
+       "food_position": [
+        2.971220919,
+        15.877172209
+       ],
+       "food_radius": 1.0,
+       "layout_id": "p3d_layout_046",
+       "min_surface_clearance": 2.971220919,
+       "wall_gap": 2.971220919
+      },
+      {
+       "contact_disc_area_fraction": 0.017671459,
+       "contact_radius": 1.5,
+       "food_position": [
+        11.011133847,
+        2.589457085
+       ],
+       "food_radius": 1.0,
+       "layout_id": "p3d_layout_047",
+       "min_surface_clearance": 2.589457085,
+       "wall_gap": 2.589457085
+      }
+     ],
+     "food_radius": 1.0,
+     "horizon": 64,
+     "median_steps_to_contact": 12.0,
+     "min_contacts_per_layout": 12,
+     "n_cells": 32,
+     "n_contacts": 186,
+     "n_episodes": 2048,
+     "n_layouts": 8,
+     "n_seeds": 4,
+     "role": "discovery_training"
+    },
+    "rung": 0,
+    "verdict": {
+     "checks": {
+      "coverage_cells": true,
+      "coverage_contacts_per_layout": true,
+      "expected_resolutions_ge_floor": false,
+      "non_triviality_median_steps_ge_min": true,
+      "non_triviality_wilson_upper_le_max": true,
+      "sufficiency_wilson_lower_ge_min": false
+     },
+     "empirical_reachability": true,
+     "expected_resolutions_in_training_exposure": 81.028429824,
+     "failed_checks": [
+      "expected_resolutions_ge_floor",
+      "sufficiency_wilson_lower_ge_min"
+     ],
+     "passed": false,
+     "thresholds": {
+      "cell_coverage_min": 0.9,
+      "contacts_per_layout_min": 8,
+      "expected_resolutions_floor": 200,
+      "median_steps_min": 8.0,
+      "wilson_lower_min": 0.2,
+      "wilson_upper_max": 0.8
+     },
+     "thresholds_lowered": false,
+     "train_episodes": 1024
+    }
+   },
+   {
+    "food_radius": 1.2,
+    "horizon": 96,
+    "measurement": {
+     "cell_coverage": 1.0,
+     "cells_with_contact": 32,
+     "contact_rate": {
+      "k": 249,
+      "lower": 0.108132375,
+      "n": 2048,
+      "point": 0.121582031,
+      "upper": 0.136448636
+     },
+     "contacts_per_layout": {
+      "p3d_layout_012": 33,
+      "p3d_layout_022": 30,
+      "p3d_layout_030": 20,
+      "p3d_layout_031": 31,
+      "p3d_layout_038": 52,
+      "p3d_layout_042": 29,
+      "p3d_layout_046": 25,
+      "p3d_layout_047": 29
+     },
+     "episode_summary": {
+      "collision_rate_per_transition": 0.68512219,
+      "mean_collisions": 59.889648438,
+      "mean_final_hunger": 0.878417969,
+      "mean_path_length": 20.631435274,
+      "mean_path_length_when_resolved": 8.523955279,
+      "mean_transitions": 87.414550781,
+      "mean_transitions_when_resolved": 25.385542169,
+      "median_steps_to_contact": 15.0,
+      "n_episodes": 2048,
+      "n_resolved": 249,
+      "resolution_rate": 0.121582031
+     },
+     "episodes_per_cell": 64,
+     "food_geometry": [
+      {
+       "contact_disc_area_fraction": 0.022698007,
+       "contact_radius": 1.7,
+       "food_position": [
+        2.729095288,
+        14.219244914
+       ],
+       "food_radius": 1.2,
+       "layout_id": "p3d_layout_012",
+       "min_surface_clearance": 2.729095288,
+       "wall_gap": 2.729095288
+      },
+      {
+       "contact_disc_area_fraction": 0.022698007,
+       "contact_radius": 1.7,
+       "food_position": [
+        14.338828419,
+        2.513478322
+       ],
+       "food_radius": 1.2,
+       "layout_id": "p3d_layout_022",
+       "min_surface_clearance": 2.513478322,
+       "wall_gap": 2.513478322
+      },
+      {
+       "contact_disc_area_fraction": 0.022698007,
+       "contact_radius": 1.7,
+       "food_position": [
+        2.27373273,
+        4.821153407
+       ],
+       "food_radius": 1.2,
+       "layout_id": "p3d_layout_030",
+       "min_surface_clearance": 2.27373273,
+       "wall_gap": 2.27373273
+      },
+      {
+       "contact_disc_area_fraction": 0.022698007,
+       "contact_radius": 1.7,
+       "food_position": [
+        17.203700259,
+        17.416555877
+       ],
+       "food_radius": 1.2,
+       "layout_id": "p3d_layout_031",
+       "min_surface_clearance": 2.583444123,
+       "wall_gap": 2.583444123
+      },
+      {
+       "contact_disc_area_fraction": 0.022698007,
+       "contact_radius": 1.7,
+       "food_position": [
+        17.95016779,
+        7.628888317
+       ],
+       "food_radius": 1.2,
+       "layout_id": "p3d_layout_038",
+       "min_surface_clearance": 2.04983221,
+       "wall_gap": 2.04983221
+      },
+      {
+       "contact_disc_area_fraction": 0.022698007,
+       "contact_radius": 1.7,
+       "food_position": [
+        16.098355468,
+        17.223320099
+       ],
+       "food_radius": 1.2,
+       "layout_id": "p3d_layout_042",
+       "min_surface_clearance": 2.776679901,
+       "wall_gap": 2.776679901
+      },
+      {
+       "contact_disc_area_fraction": 0.022698007,
+       "contact_radius": 1.7,
+       "food_position": [
+        3.136603956,
+        15.738885804
+       ],
+       "food_radius": 1.2,
+       "layout_id": "p3d_layout_046",
+       "min_surface_clearance": 3.136603956,
+       "wall_gap": 3.136603956
+      },
+      {
+       "contact_disc_area_fraction": 0.022698007,
+       "contact_radius": 1.7,
+       "food_position": [
+        10.987342463,
+        2.763822801
+       ],
+       "food_radius": 1.2,
+       "layout_id": "p3d_layout_047",
+       "min_surface_clearance": 2.763822801,
+       "wall_gap": 2.763822801
+      }
+     ],
+     "food_radius": 1.2,
+     "horizon": 96,
+     "median_steps_to_contact": 15.0,
+     "min_contacts_per_layout": 20,
+     "n_cells": 32,
+     "n_contacts": 249,
+     "n_episodes": 2048,
+     "n_layouts": 8,
+     "n_seeds": 4,
+     "role": "discovery_training"
+    },
+    "rung": 1,
+    "verdict": {
+     "checks": {
+      "coverage_cells": true,
+      "coverage_contacts_per_layout": true,
+      "expected_resolutions_ge_floor": false,
+      "non_triviality_median_steps_ge_min": true,
+      "non_triviality_wilson_upper_le_max": true,
+      "sufficiency_wilson_lower_ge_min": false
+     },
+     "empirical_reachability": true,
+     "expected_resolutions_in_training_exposure": 110.727552,
+     "failed_checks": [
+      "expected_resolutions_ge_floor",
+      "sufficiency_wilson_lower_ge_min"
+     ],
+     "passed": false,
+     "thresholds": {
+      "cell_coverage_min": 0.9,
+      "contacts_per_layout_min": 8,
+      "expected_resolutions_floor": 200,
+      "median_steps_min": 8.0,
+      "wilson_lower_min": 0.2,
+      "wilson_upper_max": 0.8
+     },
+     "thresholds_lowered": false,
+     "train_episodes": 1024
+    }
+   },
+   {
+    "food_radius": 1.4,
+    "horizon": 128,
+    "measurement": {
+     "cell_coverage": 1.0,
+     "cells_with_contact": 32,
+     "contact_rate": {
+      "k": 332,
+      "lower": 0.146782618,
+      "n": 2048,
+      "point": 0.162109375,
+      "upper": 0.17870133
+     },
+     "contacts_per_layout": {
+      "p3d_layout_012": 43,
+      "p3d_layout_022": 44,
+      "p3d_layout_030": 30,
+      "p3d_layout_031": 41,
+      "p3d_layout_038": 66,
+      "p3d_layout_042": 35,
+      "p3d_layout_046": 35,
+      "p3d_layout_047": 38
+     },
+     "episode_summary": {
+      "collision_rate_per_transition": 0.726041986,
+      "mean_collisions": 82.224609375,
+      "mean_final_hunger": 0.837890625,
+      "mean_path_length": 25.353626667,
+      "mean_path_length_when_resolved": 11.481617709,
+      "mean_transitions": 113.250488281,
+      "mean_transitions_when_resolved": 37.015060241,
+      "median_steps_to_contact": 21.5,
+      "n_episodes": 2048,
+      "n_resolved": 332,
+      "resolution_rate": 0.162109375
+     },
+     "episodes_per_cell": 64,
+     "food_geometry": [
+      {
+       "contact_disc_area_fraction": 0.028352874,
+       "contact_radius": 1.9,
+       "food_position": [
+        10.703540199,
+        3.371385261
+       ],
+       "food_radius": 1.4,
+       "layout_id": "p3d_layout_012",
+       "min_surface_clearance": 2.821589698,
+       "wall_gap": 3.371385261
+      },
+      {
+       "contact_disc_area_fraction": 0.028352874,
+       "contact_radius": 1.9,
+       "food_position": [
+        14.234278337,
+        2.693876435
+       ],
+       "food_radius": 1.4,
+       "layout_id": "p3d_layout_022",
+       "min_surface_clearance": 2.693876435,
+       "wall_gap": 2.693876435
+      },
+      {
+       "contact_disc_area_fraction": 0.028352874,
+       "contact_radius": 1.9,
+       "food_position": [
+        2.459907845,
+        4.945944891
+       ],
+       "food_radius": 1.4,
+       "layout_id": "p3d_layout_030",
+       "min_surface_clearance": 2.459907845,
+       "wall_gap": 2.459907845
+      },
+      {
+       "contact_disc_area_fraction": 0.028352874,
+       "contact_radius": 1.9,
+       "food_position": [
+        17.03011712,
+        17.237843687
+       ],
+       "food_radius": 1.4,
+       "layout_id": "p3d_layout_031",
+       "min_surface_clearance": 2.762156313,
+       "wall_gap": 2.762156313
+      },
+      {
+       "contact_disc_area_fraction": 0.028352874,
+       "contact_radius": 1.9,
+       "food_position": [
+        17.758597482,
+        7.686023538
+       ],
+       "food_radius": 1.4,
+       "layout_id": "p3d_layout_038",
+       "min_surface_clearance": 2.241402518,
+       "wall_gap": 2.241402518
+      },
+      {
+       "contact_disc_area_fraction": 0.028352874,
+       "contact_radius": 1.9,
+       "food_position": [
+        15.951407144,
+        17.049264193
+       ],
+       "food_radius": 1.4,
+       "layout_id": "p3d_layout_042",
+       "min_surface_clearance": 2.950735807,
+       "wall_gap": 2.950735807
+      },
+      {
+       "contact_disc_area_fraction": 0.028352874,
+       "contact_radius": 1.9,
+       "food_position": [
+        3.301986993,
+        15.600599399
+       ],
+       "food_radius": 1.4,
+       "layout_id": "p3d_layout_046",
+       "min_surface_clearance": 3.301986993,
+       "wall_gap": 3.301986993
+      },
+      {
+       "contact_disc_area_fraction": 0.028352874,
+       "contact_radius": 1.9,
+       "food_position": [
+        10.963551078,
+        2.938188516
+       ],
+       "food_radius": 1.4,
+       "layout_id": "p3d_layout_047",
+       "min_surface_clearance": 2.938188516,
+       "wall_gap": 2.938188516
+      }
+     ],
+     "food_radius": 1.4,
+     "horizon": 128,
+     "median_steps_to_contact": 21.5,
+     "min_contacts_per_layout": 30,
+     "n_cells": 32,
+     "n_contacts": 332,
+     "n_episodes": 2048,
+     "n_layouts": 8,
+     "n_seeds": 4,
+     "role": "discovery_training"
+    },
+    "rung": 2,
+    "verdict": {
+     "checks": {
+      "coverage_cells": true,
+      "coverage_contacts_per_layout": true,
+      "expected_resolutions_ge_floor": false,
+      "non_triviality_median_steps_ge_min": true,
+      "non_triviality_wilson_upper_le_max": true,
+      "sufficiency_wilson_lower_ge_min": false
+     },
+     "empirical_reachability": true,
+     "expected_resolutions_in_training_exposure": 150.305400832,
+     "failed_checks": [
+      "expected_resolutions_ge_floor",
+      "sufficiency_wilson_lower_ge_min"
+     ],
+     "passed": false,
+     "thresholds": {
+      "cell_coverage_min": 0.9,
+      "contacts_per_layout_min": 8,
+      "expected_resolutions_floor": 200,
+      "median_steps_min": 8.0,
+      "wilson_lower_min": 0.2,
+      "wilson_upper_max": 0.8
+     },
+     "thresholds_lowered": false,
+     "train_episodes": 1024
+    }
+   },
+   {
+    "food_radius": 1.6,
+    "horizon": 160,
+    "measurement": {
+     "cell_coverage": 1.0,
+     "cells_with_contact": 32,
+     "contact_rate": {
+      "k": 408,
+      "lower": 0.182490532,
+      "n": 2048,
+      "point": 0.19921875,
+      "upper": 0.217073214
+     },
+     "contacts_per_layout": {
+      "p3d_layout_012": 49,
+      "p3d_layout_022": 53,
+      "p3d_layout_030": 38,
+      "p3d_layout_031": 51,
+      "p3d_layout_038": 79,
+      "p3d_layout_042": 48,
+      "p3d_layout_046": 43,
+      "p3d_layout_047": 47
+     },
+     "episode_summary": {
+      "collision_rate_per_transition": 0.750670089,
+      "mean_collisions": 103.24609375,
+      "mean_final_hunger": 0.80078125,
+      "mean_path_length": 29.725044162,
+      "mean_path_length_when_resolved": 13.721382337,
+      "mean_transitions": 137.538574219,
+      "mean_transitions_when_resolved": 47.25245098,
+      "median_steps_to_contact": 26.0,
+      "n_episodes": 2048,
+      "n_resolved": 408,
+      "resolution_rate": 0.19921875
+     },
+     "episodes_per_cell": 64,
+     "food_geometry": [
+      {
+       "contact_disc_area_fraction": 0.034636059,
+       "contact_radius": 2.1,
+       "food_position": [
+        10.686168836,
+        3.535054761
+       ],
+       "food_radius": 1.6,
+       "layout_id": "p3d_layout_012",
+       "min_surface_clearance": 2.694766332,
+       "wall_gap": 3.535054761
+      },
+      {
+       "contact_disc_area_fraction": 0.034636059,
+       "contact_radius": 2.1,
+       "food_position": [
+        14.129728255,
+        2.874274548
+       ],
+       "food_radius": 1.6,
+       "layout_id": "p3d_layout_022",
+       "min_surface_clearance": 2.874274548,
+       "wall_gap": 2.874274548
+      },
+      {
+       "contact_disc_area_fraction": 0.034636059,
+       "contact_radius": 2.1,
+       "food_position": [
+        2.64608296,
+        5.070736375
+       ],
+       "food_radius": 1.6,
+       "layout_id": "p3d_layout_030",
+       "min_surface_clearance": 2.64608296,
+       "wall_gap": 2.64608296
+      },
+      {
+       "contact_disc_area_fraction": 0.034636059,
+       "contact_radius": 2.1,
+       "food_position": [
+        16.856533981,
+        17.059131497
+       ],
+       "food_radius": 1.6,
+       "layout_id": "p3d_layout_031",
+       "min_surface_clearance": 2.940868503,
+       "wall_gap": 2.940868503
+      },
+      {
+       "contact_disc_area_fraction": 0.034636059,
+       "contact_radius": 2.1,
+       "food_position": [
+        17.567027174,
+        7.74315876
+       ],
+       "food_radius": 1.6,
+       "layout_id": "p3d_layout_038",
+       "min_surface_clearance": 2.432972826,
+       "wall_gap": 2.432972826
+      },
+      {
+       "contact_disc_area_fraction": 0.034636059,
+       "contact_radius": 2.1,
+       "food_position": [
+        15.804458819,
+        16.875208287
+       ],
+       "food_radius": 1.6,
+       "layout_id": "p3d_layout_042",
+       "min_surface_clearance": 3.124791713,
+       "wall_gap": 3.124791713
+      },
+      {
+       "contact_disc_area_fraction": 0.034636059,
+       "contact_radius": 2.1,
+       "food_position": [
+        3.467370031,
+        15.462312994
+       ],
+       "food_radius": 1.6,
+       "layout_id": "p3d_layout_046",
+       "min_surface_clearance": 3.467370031,
+       "wall_gap": 3.467370031
+      },
+      {
+       "contact_disc_area_fraction": 0.034636059,
+       "contact_radius": 2.1,
+       "food_position": [
+        10.939759693,
+        3.112554232
+       ],
+       "food_radius": 1.6,
+       "layout_id": "p3d_layout_047",
+       "min_surface_clearance": 3.112554232,
+       "wall_gap": 3.112554232
+      }
+     ],
+     "food_radius": 1.6,
+     "horizon": 160,
+     "median_steps_to_contact": 26.0,
+     "min_contacts_per_layout": 38,
+     "n_cells": 32,
+     "n_contacts": 408,
+     "n_episodes": 2048,
+     "n_layouts": 8,
+     "n_seeds": 4,
+     "role": "discovery_training"
+    },
+    "rung": 3,
+    "verdict": {
+     "checks": {
+      "coverage_cells": true,
+      "coverage_contacts_per_layout": true,
+      "expected_resolutions_ge_floor": false,
+      "non_triviality_median_steps_ge_min": true,
+      "non_triviality_wilson_upper_le_max": true,
+      "sufficiency_wilson_lower_ge_min": false
+     },
+     "empirical_reachability": true,
+     "expected_resolutions_in_training_exposure": 186.870304768,
+     "failed_checks": [
+      "expected_resolutions_ge_floor",
+      "sufficiency_wilson_lower_ge_min"
+     ],
+     "passed": false,
+     "thresholds": {
+      "cell_coverage_min": 0.9,
+      "contacts_per_layout_min": 8,
+      "expected_resolutions_floor": 200,
+      "median_steps_min": 8.0,
+      "wilson_lower_min": 0.2,
+      "wilson_upper_max": 0.8
+     },
+     "thresholds_lowered": false,
+     "train_episodes": 1024
+    }
+   },
+   {
+    "food_radius": 1.8,
+    "horizon": 192,
+    "measurement": {
+     "cell_coverage": 1.0,
+     "cells_with_contact": 32,
+     "contact_rate": {
+      "k": 490,
+      "lower": 0.221279678,
+      "n": 2048,
+      "point": 0.239257812,
+      "upper": 0.258212271
+     },
+     "contacts_per_layout": {
+      "p3d_layout_012": 61,
+      "p3d_layout_022": 60,
+      "p3d_layout_030": 48,
+      "p3d_layout_031": 61,
+      "p3d_layout_038": 94,
+      "p3d_layout_042": 60,
+      "p3d_layout_046": 52,
+      "p3d_layout_047": 54
+     },
+     "episode_summary": {
+      "collision_rate_per_transition": 0.768598678,
+      "mean_collisions": 122.811035156,
+      "mean_final_hunger": 0.760742188,
+      "mean_path_length": 33.615373023,
+      "mean_path_length_when_resolved": 15.779114047,
+      "mean_transitions": 159.785644531,
+      "mean_transitions_when_resolved": 57.357142857,
+      "median_steps_to_contact": 31.0,
+      "n_episodes": 2048,
+      "n_resolved": 490,
+      "resolution_rate": 0.239257812
+     },
+     "episodes_per_cell": 64,
+     "food_geometry": [
+      {
+       "contact_disc_area_fraction": 0.041547563,
+       "contact_radius": 2.3,
+       "food_position": [
+        10.668797473,
+        3.698724261
+       ],
+       "food_radius": 1.8,
+       "layout_id": "p3d_layout_012",
+       "min_surface_clearance": 2.567942966,
+       "wall_gap": 3.698724261
+      },
+      {
+       "contact_disc_area_fraction": 0.041547563,
+       "contact_radius": 2.3,
+       "food_position": [
+        14.025178172,
+        3.05467266
+       ],
+       "food_radius": 1.8,
+       "layout_id": "p3d_layout_022",
+       "min_surface_clearance": 3.05467266,
+       "wall_gap": 3.05467266
+      },
+      {
+       "contact_disc_area_fraction": 0.041547563,
+       "contact_radius": 2.3,
+       "food_position": [
+        2.832258074,
+        5.195527859
+       ],
+       "food_radius": 1.8,
+       "layout_id": "p3d_layout_030",
+       "min_surface_clearance": 2.832258074,
+       "wall_gap": 2.832258074
+      },
+      {
+       "contact_disc_area_fraction": 0.041547563,
+       "contact_radius": 2.3,
+       "food_position": [
+        16.682950842,
+        16.880419307
+       ],
+       "food_radius": 1.8,
+       "layout_id": "p3d_layout_031",
+       "min_surface_clearance": 3.119580693,
+       "wall_gap": 3.119580693
+      },
+      {
+       "contact_disc_area_fraction": 0.041547563,
+       "contact_radius": 2.3,
+       "food_position": [
+        17.375456866,
+        7.800293981
+       ],
+       "food_radius": 1.8,
+       "layout_id": "p3d_layout_038",
+       "min_surface_clearance": 2.624543134,
+       "wall_gap": 2.624543134
+      },
+      {
+       "contact_disc_area_fraction": 0.041547563,
+       "contact_radius": 2.3,
+       "food_position": [
+        15.657510495,
+        16.701152381
+       ],
+       "food_radius": 1.8,
+       "layout_id": "p3d_layout_042",
+       "min_surface_clearance": 2.973848904,
+       "wall_gap": 3.298847619
+      },
+      {
+       "contact_disc_area_fraction": 0.041547563,
+       "contact_radius": 2.3,
+       "food_position": [
+        3.632753068,
+        15.324026589
+       ],
+       "food_radius": 1.8,
+       "layout_id": "p3d_layout_046",
+       "min_surface_clearance": 3.632753068,
+       "wall_gap": 3.632753068
+      },
+      {
+       "contact_disc_area_fraction": 0.041547563,
+       "contact_radius": 2.3,
+       "food_position": [
+        10.915968309,
+        3.286919948
+       ],
+       "food_radius": 1.8,
+       "layout_id": "p3d_layout_047",
+       "min_surface_clearance": 3.286919948,
+       "wall_gap": 3.286919948
+      }
+     ],
+     "food_radius": 1.8,
+     "horizon": 192,
+     "median_steps_to_contact": 31.0,
+     "min_contacts_per_layout": 48,
+     "n_cells": 32,
+     "n_contacts": 490,
+     "n_episodes": 2048,
+     "n_layouts": 8,
+     "n_seeds": 4,
+     "role": "discovery_training"
+    },
+    "rung": 4,
+    "verdict": {
+     "checks": {
+      "coverage_cells": true,
+      "coverage_contacts_per_layout": true,
+      "expected_resolutions_ge_floor": true,
+      "non_triviality_median_steps_ge_min": true,
+      "non_triviality_wilson_upper_le_max": true,
+      "sufficiency_wilson_lower_ge_min": true
+     },
+     "empirical_reachability": true,
+     "expected_resolutions_in_training_exposure": 226.590390272,
+     "failed_checks": [],
+     "passed": true,
+     "thresholds": {
+      "cell_coverage_min": 0.9,
+      "contacts_per_layout_min": 8,
+      "expected_resolutions_floor": 200,
+      "median_steps_min": 8.0,
+      "wilson_lower_min": 0.2,
+      "wilson_upper_max": 0.8
+     },
+     "thresholds_lowered": false,
+     "train_episodes": 1024
+    }
+   }
+  ],
+  "sample": {
+   "episodes": 2048,
+   "episodes_per_cell": 64,
+   "layouts": 8,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "schema": "phase3f_exposure_guard",
+  "schema_version": "phase3f-exposure-guard-1.0",
+  "seed_rule": {
+   "absent_component_encoding": "empty string",
+   "algorithm": "int(SHA256(protocol_version|domain|role|layout_id|seed_index|episode|condition|extra)[:16], 16) -> unsigned 64-bit, passed to numpy.random.default_rng",
+   "condition_independent_domains": [
+    "food",
+    "episode",
+    "policy"
+   ],
+   "consequences": [
+    "the food source sits in the same place for every role, seed, episode and condition, so no condition is handed an easier world",
+    "no agent behaviour, random or learned, can move its own food",
+    "the random-walk baseline and every learned condition start each episode from bit-identical poses"
+   ],
+   "domains": {
+    "episode": {
+     "depends_on": [
+      "role",
+      "layout_id",
+      "seed_index",
+      "episode"
+     ],
+     "independent_of": [
+      "condition"
+     ]
+    },
+    "explore": {
+     "depends_on": [
+      "role",
+      "layout_id",
+      "seed_index",
+      "episode",
+      "condition"
+     ],
+     "independent_of": []
+    },
+    "food": {
+     "depends_on": [
+      "layout_id"
+     ],
+     "independent_of": [
+      "condition",
+      "episode",
+      "role",
+      "seed_index"
+     ]
+    },
+    "init": {
+     "depends_on": [
+      "condition",
+      "seed_index"
+     ],
+     "independent_of": [
+      "episode",
+      "layout_id",
+      "role"
+     ]
+    },
+    "policy": {
+     "depends_on": [
+      "role",
+      "layout_id",
+      "seed_index",
+      "episode"
+     ],
+     "independent_of": [
+      "condition"
+     ]
+    }
+   },
+   "food_depends_only_on_layout": true,
+   "protocol_version": "swm-p3f-0.1-exploratory",
+   "python_hash_prohibited": true
+  },
+  "selected": {
+   "contact_rate": {
+    "k": 490,
+    "lower": 0.221279678,
+    "n": 2048,
+    "point": 0.239257812,
+    "upper": 0.258212271
+   },
+   "expected_resolutions_in_training_exposure": 226.590390272,
+   "food_radius": 1.8,
+   "horizon": 192,
+   "median_steps_to_contact": 31.0,
+   "rung": 4
+  },
+  "status": "PASS"
+ },
+ "manifest_sha256": "8039523878da64c5268582194ebddd3ddaf6ac1bd0694b9e5018d432bd5d9ca4"
+}
