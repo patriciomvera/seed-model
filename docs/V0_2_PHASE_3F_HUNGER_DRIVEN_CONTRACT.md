@@ -936,3 +936,50 @@ nothing else; `validation` is read-only and opened once, after every parameter i
 validation observation may alter weights, learning rates, architecture, preprocessing, the
 exploration schedule, the consolidation cadence, or the acceptance threshold; confirmatory
 payloads stay sealed. §1, §7.0, §7.1, §7.2, §12.2, §15, and §19 #8 read under this split.
+
+### 2026-08-17 — §21.3 The fourth condition is capacity-matched
+
+Applied **before** any formal Phase 3-F job existed, so no formal scientific artifact is
+rewritten. The engineering smoke produced under the previous definition is retained beside
+the corrected one rather than relabelled.
+
+**Was** (§14, fourth control): *"two-eye agent without learned temporal integration, using
+the simplest ordered representation"* — implemented as the raw ordered concatenation, with
+**zero** integrator parameters.
+
+**Is:** `hunger_two_eye_stateless_capacity_matched` — learned instantaneous two-eye fusion,
+`Linear(772, 768) → GELU → Linear(768, 256)`, **790,528** parameters against the recurrent
+cell's **791,040**.
+
+**Why.** "The simplest ordered representation" made the fourth condition differ from the
+condition under test in **two** variables at once: temporal persistence *and* roughly 791,000
+parameters. Any advantage of the recurrent integrator over it would have been explained
+equally well by capacity, which is precisely the confound §14 already forbids one paragraph
+earlier — *"two-eye superiority may not be attributed to integration when parameter count or
+encoded coverage explains it."* The contract contradicted itself, and the stricter half wins.
+
+**What the comparison now isolates:**
+
+```
+capacity-matched instantaneous two-eye fusion
+versus
+capacity-matched recurrent two-eye integration
+```
+
+Both conditions receive the same current-transition inputs, emit the same 256-wide belief,
+feed the same forward model, value head and action-selection machinery, and agree on
+parameter count to **0.065%**. The single remaining difference is temporal persistence, and
+the stateless control satisfies *same current inputs → same output* mechanically, verified
+against divergent walked histories rather than asserted.
+
+**What it does not isolate.** Not stereo disparity, not encoded angular coverage, not
+parameter count. It isolates temporal persistence under the registered two-eye pipeline, and
+no stronger reading is licensed.
+
+**Consequences.** §14's fourth row and §19 #9 read under this definition; the protocol
+revision advances to `swm-p3f-0.2-exploratory` and the campaign identity is recomputed; the
+retired identity `hunger_two_eye_non_integrated` is refused by name wherever it appears, so a
+stale artifact is rejected rather than silently reinterpreted. Nothing else in this contract
+changes — the drive signal, hunger dynamics, food geometry, Step Zero, the perception
+lineage, the exposure guard and its selected rung, the credit-assignment rule, the split
+roles and the sealed reserve are all untouched.

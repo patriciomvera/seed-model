@@ -11,10 +11,11 @@
 | Item | Value |
 |---|---|
 | Experiment id | `phase_3f_hunger_driven_v1` |
-| Protocol version | `swm-p3f-0.1-exploratory` |
+| Protocol version | `swm-p3f-0.2-exploratory` (supersedes `swm-p3f-0.1-exploratory`) |
+| Data namespace | `swm-p3f-0.1-exploratory` — frozen; seeds every RNG domain and names the perceptual lineage |
 | Contract | [`V0_2_PHASE_3F_HUNGER_DRIVEN_CONTRACT.md`](V0_2_PHASE_3F_HUNGER_DRIVEN_CONTRACT.md) |
 | Arm | `v02_binocular` |
-| Date | 2026-08-16 |
+| Date | 2026-08-16 · amended 2026-08-17 (§17) |
 | Configuration module | `v0_2/seed_world/phase3f_config.py` |
 | Entry point | `v0_2/tools/run_phase_3f.py` |
 
@@ -55,7 +56,7 @@ metric enters it.
 latents comparable when preprocessing changes; `param_sha256` certifies the weights, not the
 pixels fed to them. Phase 3-F therefore opens a **new manifested perceptual lineage**:
 
-* `lineage_id = SHA256(protocol_version | pipeline | perception_pipeline_sha256 | encoder_param_sha256)`;
+* `lineage_id = SHA256(data_namespace | pipeline | perception_pipeline_sha256 | encoder_param_sha256)` — namespaced by the frozen **data** identity, not the protocol revision, so a scientific amendment cannot renumber the lineage of latents it did not touch;
 * no legacy `f_self` checkpoint may be fed full-strip latents — `assert_no_legacy_reuse` and
   `assert_checkpoint_usable` refuse it by name, along with a new checkpoint under the legacy
   manifest and any checkpoint carrying no lineage at all;
@@ -195,11 +196,11 @@ b_t = Integrator(z_left_t, z_right_t, hunger_t, b_t-1, action_t-1, prediction_er
 
 One bounded recurrent integrator, one width, **no sweep**:
 
-| Condition | Module | Input | Hidden | Integrator params |
+| Condition | Module | Input | Belief | Integrator params |
 |---|---|---|---|---|
 | `hunger_two_eye_integrated` | `nn.GRUCell` | 772 = 768 + 4 | 256 | **791,040** |
 | `hunger_single_eye_integrated` | `nn.GRUCell` | 388 = 384 + 4 | **354** | **790,128** |
-| `hunger_two_eye_non_integrated` | ordered concatenation | 772 | — | **0** |
+| `hunger_two_eye_stateless_capacity_matched` | `Linear(772,768) → GELU → Linear(768,256)` | 772 | **256** | **790,528** |
 
 The interoceptive 4-vector is `[hunger, prev_turn, prev_forward, prev_error]`. The integrator
 receives **no** hand-authored correspondence, disparity channel, interocular distance, angle
@@ -345,7 +346,7 @@ reused prediction makes one too small. The scored tensor and the trained-on tens
 | `hunger_two_eye_integrated` | the condition under test |
 | `random_walk_baseline` | the existing unchanged policy, same worlds, seeds, episodes, horizon |
 | `hunger_single_eye_integrated` | one eye; capacity-matched, coverage deliberately not |
-| `hunger_two_eye_non_integrated` | the simplest ordered representation; no recurrence |
+| `hunger_two_eye_stateless_capacity_matched` | temporal persistence, and nothing else |
 
 Single-eye capacity match: **791,040 vs 790,128** integrator parameters — a difference of
 **912 (0.115%)**, achieved by widening the hidden state from 256 to 354 because a 388-wide
@@ -417,6 +418,7 @@ behaviour → potentially learned, claimable only because nothing preinstalled t
 | Contract §19 | Resolution |
 |---|---|
 | 1 integrator | `nn.GRUCell`, hidden 256; width set by capacity arithmetic against the controls |
+| — stateless control (amended 2026-08-17) | `Linear(772,768) → GELU → Linear(768,256)`, 790,528 parameters; hidden width set by capacity arithmetic |
 | 2 food geometry | 12-gon, radius **1.8**, boundary band, non-collidable — resolved by the guard ladder |
 | 3 hunger init/scaling | `h_0 = 0.25`, `+1/64` per transition, `0.0` on resolution — arithmetic on the rung-0 horizon |
 | 4 exposure threshold | already fixed by the contract; applied exactly, never lowered |
@@ -440,8 +442,123 @@ python tools/run_phase_3f.py smoke            # bounded engineering shape, real 
 python tools/run_phase_3f.py campaign --dry-run
 python tools/run_phase_3f.py formal-job --job <id> --token <TOKEN>
 python tools/run_phase_3f.py campaign --token <TOKEN>
+python tools/run_phase_3f.py workload         # registered counts, read-only
 python tools/run_phase_3f.py status
 ```
 
 `--encoder fixture` runs an infrastructure-only rehearsal; nothing computed that way is a
 scientific result.
+
+---
+
+## 17. Amendment — 2026-08-17: the fourth condition is capacity-matched
+
+**Applied before any formal job existed.** No formal scientific artifact is rewritten. The
+engineering smoke produced under the previous definition is retained beside the corrected one,
+in its own campaign-keyed directory, rather than relabelled.
+
+### 17.1 What changed, and why
+
+The fourth condition was `hunger_two_eye_non_integrated`: the raw ordered concatenation,
+**zero** integrator parameters. That made it differ from the condition under test in **two**
+variables at once — temporal persistence *and* roughly 791,000 parameters — so any advantage
+of the recurrent integrator over it would have been explained equally well by capacity. That
+is exactly the confound §12 already forbids.
+
+It is replaced by `hunger_two_eye_stateless_capacity_matched`:
+
+```
+Linear(772, 768) -> GELU -> Linear(768, 256)
+593,664 + 196,864 = 790,528 parameters
+```
+
+against the recurrent cell's 791,040 — a difference of **512 (0.065%)**, inside the registered
+0.1% tolerance for that pair. The hidden width 768 is *set by that arithmetic*, not chosen from
+alternatives, and GELU is the repository's established activation (the v0.1 predictor, the
+Stage B action encoder and trunk, the Phase 3-F forward model and the drive-value head all use
+it). No activation and no width was compared.
+
+### 17.2 What the comparison isolates
+
+```
+capacity-matched instantaneous two-eye fusion
+versus
+capacity-matched recurrent two-eye integration
+```
+
+Both conditions are two-eye, ordered left/right, full-strip, hunger-conditioned,
+action-conditioned and error-conditioned; both emit a 256-wide belief; both feed the same
+forward model, the same value head and the same action-selection machinery. The stateless
+control satisfies **same current inputs → same output** mechanically: `b_prev` is accepted and
+never read, and `assert_stateless` feeds the module eleven histories — including one produced
+by actually walking a divergent five-step prefix — and requires a maximum output deviation of
+exactly `0.0`. The recurrent condition deviates by ~2.8 × 10³ on the same probe, because its
+hidden state contains prior experience.
+
+**This does not isolate stereo disparity.** It isolates temporal persistence under the
+registered two-eye pipeline, and no stronger reading is licensed.
+
+### 17.3 Identity handling
+
+| | before | after |
+|---|---|---|
+| protocol version | `swm-p3f-0.1-exploratory` | **`swm-p3f-0.2-exploratory`** |
+| protocol SHA-256 | `9ba74038ceb93673…` | recomputed on this file |
+| campaign SHA-256 | `4b2a3eb31ae7596c…` | **`692bd5d08b3f282f…`** |
+| data namespace | `swm-p3f-0.1-exploratory` | **unchanged, frozen** |
+
+The **data namespace** is deliberately separated from the protocol revision. It seeds every
+RNG domain and names the perceptual lineage — that is, it identifies *the world the agent
+faces and the pixels it sees*, which this amendment did not touch. Folding the scientific
+revision into it would have moved every food source and invalidated the committed exposure
+guard: an integrity conflict manufactured by bookkeeping. Keeping the two identities separate
+is what lets a revision be honest about what it changed and what it did not.
+
+`gate_carry_forward()` proves that rather than asserting it: it re-checks the selected
+pipeline, the perception manifest, the lineage id, the encoder checksum, the RNG namespace,
+the ladder table, the criterion thresholds and the training exposure against the committed
+Step Zero and exposure-guard records. All eight checks pass, so both gates are **carried
+forward unchanged, with their recorded hashes intact**, and neither was regenerated.
+
+| Artifact | Status |
+|---|---|
+| `step_zero.json` `7bbed85d2ce9971b…` | unchanged, carried forward |
+| `exposure_guard.json` `80395238 78da64c5…` | unchanged, carried forward |
+| perception manifests `a1c137fa…` / `650a0678…` | unchanged |
+| `lineage_id` `1d361fcf999b729c…` | unchanged |
+| selected rung 4 — horizon 192, radius 1.8 | unchanged |
+
+The retired identity `hunger_two_eye_non_integrated` is refused by name in `belief_dim`,
+`build_integrator`, `make_identity` and `assert_checkpoint_usable`, so a stale artifact is
+rejected rather than silently reinterpreted. **No artifact may claim compatibility with both
+campaign hashes.**
+
+### 17.4 Checkpoint identity
+
+`CheckpointIdentity` now additionally binds the **integrator family**, the **stateless flag**,
+the **integrator input width**, the **integrator parameter count**, the **protocol hash** and
+the **campaign hash**. This is load-bearing rather than decorative: since the amendment the
+recurrent and stateless two-eye conditions share a belief width of 256 and agree on parameter
+count to 0.065%, so shape alone can no longer tell them apart. `assert_checkpoint_usable`
+refuses a recurrent checkpoint under the stateless condition and the reverse, a retired
+zero-parameter artifact, a checkpoint carrying a superseded protocol version, and any
+cross-condition reuse.
+
+### 17.5 Registered workload
+
+A deterministic, configuration-derived workload record is exposed through
+`run_phase_3f.py workload` and through `verify`. It reports counts only — conditions, seeds,
+jobs, episodes, transitions, eye-encoder calls, candidate evaluations, which conditions train
+parameters, and the durable artifact categories. **It estimates no wall-clock time**, because
+the repository has no measured throughput to estimate from; a GPU smoke supplies the rate and
+combines it with these counts outside the repository. It is operational metadata and may never
+be consulted to choose a design value.
+
+### 17.6 What did not change
+
+`r_drive`, hunger dynamics, food geometry and placement, Step Zero preprocessing, the
+perception-pipeline manifest, encoder weights and hash, the exposure-guard ladder, the selected
+rung, the episode horizon, the TD rule, the discount, the exploration schedule, the candidate
+actions, the consolidation cadence, the split roles, the validation firewall, the confirmatory
+sealing, the single-eye control, the random-walk baseline, the seeds, the number of conditions
+and the number of formal jobs. The campaign remains **4 conditions × 4 seeds = 16 jobs**.
