@@ -211,9 +211,14 @@ def lineage_id(pipeline: str = SELECTED_PIPELINE, *, renderer=None) -> str:
 
     It binds the pipeline name, its manifest hash, and the frozen encoder's committed weight
     checksum together, so a checkpoint can never be silently paired with the wrong pixels.
+
+    Namespaced by ``cfg.DATA_NAMESPACE`` rather than the protocol revision, on purpose: a
+    perceptual lineage is defined by the pixels and the weights, not by which scientific
+    revision happens to be current. A protocol amendment that changes a condition must not
+    renumber the lineage of latents it did not touch.
     """
     manifest = build_pipeline_manifest(pipeline, renderer=renderer)
-    return sha256_of({"protocol_version": cfg.PROTOCOL_VERSION,
+    return sha256_of({"protocol_version": cfg.DATA_NAMESPACE,
                       "pipeline": check_pipeline(pipeline),
                       "perception_pipeline_sha256": manifest["manifest_sha256"],
                       "encoder_param_sha256": COMMITTED_ENCODER_PARAM_SHA256})

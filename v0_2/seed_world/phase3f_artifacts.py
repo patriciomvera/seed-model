@@ -39,6 +39,7 @@ LEDGER_FILE: str = "emergence_ledger.json"
 RESULT_FILE: str = "run_result.json"
 SUMMARY_FILE: str = "RESULT_SUMMARY.json"
 CAMPAIGN_FILE: str = "campaign.json"
+WORKLOAD_FILE: str = "workload.json"
 
 #: Patterns that must never be committed. Checked by a test, not by good intentions.
 GIT_EXCLUDED_PATTERNS: tuple = ("*.pt", "*.pth", "*.bin", "*.safetensors", "*.npz", "*.npy")
@@ -77,15 +78,21 @@ def read(path: str, *, verify: bool = True) -> Dict[str, Any]:
     return record
 
 
-def out_dir(mode: str, base: Optional[str] = None) -> str:
+def out_dir(mode: str, base: Optional[str] = None,
+            identity: Optional[str] = None) -> str:
     """The output directory for one execution mode.
 
     Smoke output is written to a conspicuously separate ``_smoke`` tree so nothing computed
     there can be mistaken for, or aggregated into, a formal record.
+
+    ``identity`` further keys the smoke tree by the campaign hash it was produced under, so a
+    protocol revision cannot overwrite or silently relabel an earlier revision's smoke. Two
+    smokes from two designs are two directories, and the directory name says which is which.
     """
     root = base or DEFAULT_OUT_DIR
     if mode == cfg.MODE_SMOKE:
-        return os.path.join(root, "_smoke")
+        return (os.path.join(root, "_smoke", f"campaign_{identity[:12]}") if identity
+                else os.path.join(root, "_smoke"))
     return os.path.join(root, "formal_v1")
 
 
@@ -148,7 +155,7 @@ def assert_not_in_formal_index(records: Iterable[Dict[str, Any]]) -> None:
 __all__ = [
     "DEFAULT_OUT_DIR", "STEP_ZERO_FILE", "GUARD_FILE", "ROLE_FILE", "FOOD_FILE",
     "HUNGER_FILE", "MANIFEST_FILE", "LEDGER_FILE", "RESULT_FILE", "SUMMARY_FILE",
-    "CAMPAIGN_FILE", "GIT_EXCLUDED_PATTERNS", "ArtifactError", "envelope", "write", "read",
+    "CAMPAIGN_FILE", "WORKLOAD_FILE", "GIT_EXCLUDED_PATTERNS", "ArtifactError", "envelope", "write", "read",
     "out_dir", "attempt_dir", "next_attempt", "job_is_complete", "is_smoke",
     "assert_not_in_formal_index",
 ]

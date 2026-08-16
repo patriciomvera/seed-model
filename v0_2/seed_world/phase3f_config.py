@@ -46,7 +46,29 @@ from seed_world import stage_b_config as sbcfg
 # ---------------------------------------------------------------------------
 
 EXPERIMENT_ID: str = "phase_3f_hunger_driven_v1"
-PROTOCOL_VERSION: str = "swm-p3f-0.1-exploratory"
+
+#: The **scientific** revision. It advances whenever the registered content of a condition,
+#: a metric, or a decision rule changes, so no result can be attributed to the wrong design.
+#: ``0.2`` supersedes ``0.1``: the 2026-08-17 capacity-control amendment replaced the
+#: zero-parameter non-integrated control with a capacity-matched stateless fusion control.
+PROTOCOL_VERSION: str = "swm-p3f-0.2-exploratory"
+#: Every revision this identity supersedes, newest last. Recorded so a stale artifact can be
+#: recognised by name rather than by absence.
+SUPERSEDED_PROTOCOL_VERSIONS: Tuple[str, ...] = ("swm-p3f-0.1-exploratory",)
+
+#: The **data** namespace, deliberately frozen and deliberately NOT the protocol revision.
+#:
+#: It seeds every RNG domain and names the perceptual lineage. Those identify *the world the
+#: agent faces and the pixels it sees*, which the capacity amendment did not touch: the same
+#: layouts, the same food placements, the same start poses, the same command stream, the same
+#: full-strip pipeline. Folding the scientific revision into this namespace would silently
+#: move every food source and invalidate the committed exposure guard — a real integrity
+#: conflict manufactured by a bookkeeping change. Keeping the two identities separate is what
+#: lets a protocol revision be honest about what it changed and what it did not.
+#:
+#: It advances only when the world or the perception path itself changes.
+DATA_NAMESPACE: str = "swm-p3f-0.1-exploratory"
+
 PROTOCOL_PATH: str = "docs/V0_2_PHASE_3F_HUNGER_DRIVEN_PROTOCOL.md"
 CONTRACT_PATH: str = "docs/V0_2_PHASE_3F_HUNGER_DRIVEN_CONTRACT.md"
 PHASE: str = "exploratory hunger-driven agent (NOT confirmation)"
@@ -228,10 +250,28 @@ INTEGRATOR_HIDDEN: int = 256
 #: two-eye integrator's as closely as an integer allows (see ``phase3f_integrator``).
 SINGLE_EYE_INPUT_DIM: int = LATENT_DIM_PER_EYE + INTEROCEPTIVE_DIM          # 388
 SINGLE_EYE_HIDDEN: int = 354
-#: The non-integrated control carries the ordered representation itself: no recurrence, no
-#: temporal persistence, zero integrator parameters. The capacity difference is reported, not
-#: hidden — the contract asks for "the simplest ordered representation".
-NON_INTEGRATED_BELIEF_DIM: int = INTEGRATOR_INPUT_DIM                       # 772
+
+# The stateless control (2026-08-17 capacity amendment). It performs learned INSTANTANEOUS
+# two-eye fusion over the same 772-wide input and emits the same 256-wide belief; the only
+# thing it lacks is temporal persistence. Its predecessor was the raw ordered concatenation
+# with zero parameters, which left temporal integration confounded with ~791k parameters.
+#:
+#: ``Linear(772, 768) -> GELU -> Linear(768, 256)``
+#:   593,664 + 196,864 = 790,528 parameters, 512 fewer than the GRU cell (0.065%).
+STATELESS_FUSION_HIDDEN: int = 768
+STATELESS_BELIEF_DIM: int = INTEGRATOR_HIDDEN                               # 256
+#: GELU is the repository's established activation, used by the v0.1 predictor, the Stage B
+#: action encoder and trunk, the Phase 3-F forward model and the drive-value head. One fixed
+#: parameter-free activation; no alternative is implemented and none is compared.
+STATELESS_ACTIVATION: str = "GELU"
+#: Registered capacity tolerance between the two TWO-EYE conditions. That pair is the
+#: isolated contrast, so it is held to the tighter bound; a wider gap is a defect, not a
+#: finding.
+MAX_CAPACITY_MISMATCH: float = 0.001                                        # 0.1%
+#: The single-eye control's tolerance, unchanged by the 2026-08-17 amendment. It is looser
+#: because an integer hidden width cannot land closer against a 388-wide input, and because
+#: that control already carries a declared, larger coverage difference that dominates it.
+SINGLE_EYE_CAPACITY_TOLERANCE: float = 0.005                                # 0.5%
 
 #: The recurrent state is zeroed at explicit episode boundaries and nowhere else.
 BELIEF_RESET_RULE: str = "zeros at episode start; never mid-episode; never across episodes"
@@ -313,12 +353,35 @@ ACCEPT_REQUIRES_IMPROVEMENT: bool = True        # residual and/or resolution mus
 CONDITION_HUNGER_TWO_EYE: str = "hunger_two_eye_integrated"
 CONDITION_RANDOM_WALK: str = "random_walk_baseline"
 CONDITION_SINGLE_EYE: str = "hunger_single_eye_integrated"
-CONDITION_NON_INTEGRATED: str = "hunger_two_eye_non_integrated"
+#: The stateless control. The name says what it *is* — a capacity-matched two-eye fusion that
+#: does not persist — rather than what it lacks. "Non-integrated" was wrong twice over: this
+#: condition does perform learned instantaneous fusion, and the thing it is missing is
+#: temporal persistence, not integration.
+CONDITION_STATELESS_TWO_EYE: str = "hunger_two_eye_stateless_capacity_matched"
+#: The retired identity, kept so a stale artifact is refused by name rather than silently
+#: reinterpreted. It is never a member of :data:`CONDITIONS`.
+RETIRED_CONDITIONS: Dict[str, str] = {
+    "hunger_two_eye_non_integrated": CONDITION_STATELESS_TWO_EYE,
+}
+
 CONDITIONS: Tuple[str, str, str, str] = (
     CONDITION_HUNGER_TWO_EYE, CONDITION_RANDOM_WALK, CONDITION_SINGLE_EYE,
-    CONDITION_NON_INTEGRATED)
+    CONDITION_STATELESS_TWO_EYE)
 LEARNED_CONDITIONS: Tuple[str, str, str] = (
-    CONDITION_HUNGER_TWO_EYE, CONDITION_SINGLE_EYE, CONDITION_NON_INTEGRATED)
+    CONDITION_HUNGER_TWO_EYE, CONDITION_SINGLE_EYE, CONDITION_STATELESS_TWO_EYE)
+
+#: Which conditions carry a persistent hidden state across transitions. This is the single
+#: variable the two two-eye conditions differ in.
+STATEFUL_CONDITIONS: Tuple[str, str] = (CONDITION_HUNGER_TWO_EYE, CONDITION_SINGLE_EYE)
+STATELESS_CONDITIONS: Tuple[str] = (CONDITION_STATELESS_TWO_EYE,)
+
+#: The integrator family of each learned condition, so a checkpoint cannot be moved between
+#: them even when the belief widths happen to agree.
+INTEGRATOR_FAMILY: Dict[str, str] = {
+    CONDITION_HUNGER_TWO_EYE: "recurrent_gru",
+    CONDITION_SINGLE_EYE: "recurrent_gru",
+    CONDITION_STATELESS_TWO_EYE: "stateless_mlp",
+}
 
 # ---------------------------------------------------------------------------
 # Execution modes, guards and authorization (contract §20; task §12).
@@ -330,9 +393,10 @@ MODE_EXPOSURE_GUARD: str = "exposure-guard"
 MODE_SMOKE: str = "smoke"
 MODE_FORMAL_JOB: str = "formal-job"
 MODE_CAMPAIGN: str = "campaign"
+MODE_WORKLOAD: str = "workload"
 MODE_STATUS: str = "status"
 MODES: Tuple[str, ...] = (MODE_VERIFY, MODE_STEP_ZERO, MODE_EXPOSURE_GUARD, MODE_SMOKE,
-                          MODE_FORMAL_JOB, MODE_CAMPAIGN, MODE_STATUS)
+                          MODE_FORMAL_JOB, MODE_CAMPAIGN, MODE_WORKLOAD, MODE_STATUS)
 
 #: A formal job additionally requires this exact token, a matching protocol hash, a passing
 #: Step Zero record and a passing exposure guard. No default, test or ordinary tool path
@@ -445,13 +509,22 @@ def candidate_actions() -> Tuple[Tuple[float, float], ...]:
 
 def belief_dim(condition: str) -> int:
     """The belief width each condition presents to the predictor and the value head."""
-    if condition in (CONDITION_HUNGER_TWO_EYE,):
+    if condition == CONDITION_HUNGER_TWO_EYE:
         return INTEGRATOR_HIDDEN
     if condition == CONDITION_SINGLE_EYE:
         return SINGLE_EYE_HIDDEN
-    if condition == CONDITION_NON_INTEGRATED:
-        return NON_INTEGRATED_BELIEF_DIM
+    if condition == CONDITION_STATELESS_TWO_EYE:
+        return STATELESS_BELIEF_DIM
+    if condition in RETIRED_CONDITIONS:
+        raise ValueError(
+            f"{condition!r} was retired by the 2026-08-17 capacity amendment; it is "
+            f"superseded by {RETIRED_CONDITIONS[condition]!r} and may not be rebuilt")
     raise ValueError(f"{condition!r} has no belief (it learns nothing)")
+
+
+def is_stateless(condition: str) -> bool:
+    """True when the condition carries no hidden state across transitions."""
+    return condition in STATELESS_CONDITIONS
 
 
 def registered_settings() -> Dict[str, Any]:
@@ -459,6 +532,12 @@ def registered_settings() -> Dict[str, Any]:
     return {
         "experiment_id": EXPERIMENT_ID,
         "protocol_version": PROTOCOL_VERSION,
+        "superseded_protocol_versions": list(SUPERSEDED_PROTOCOL_VERSIONS),
+        "data_namespace": DATA_NAMESPACE,
+        "data_namespace_note": (
+            "the RNG and perceptual-lineage namespace, frozen independently of the protocol "
+            "revision: the capacity amendment changed a condition, not the world the agent "
+            "faces or the pixels it sees"),
         "protocol_path": PROTOCOL_PATH,
         "contract_path": CONTRACT_PATH,
         "phase": PHASE,
@@ -534,10 +613,24 @@ def registered_settings() -> Dict[str, Any]:
                        "hidden": INTEGRATOR_HIDDEN,
                        "single_eye_input_dim": SINGLE_EYE_INPUT_DIM,
                        "single_eye_hidden": SINGLE_EYE_HIDDEN,
-                       "non_integrated_belief_dim": NON_INTEGRATED_BELIEF_DIM,
+                       "stateless_fusion_hidden": STATELESS_FUSION_HIDDEN,
+                       "stateless_belief_dim": STATELESS_BELIEF_DIM,
+                       "stateless_activation": STATELESS_ACTIVATION,
+                       "family": dict(INTEGRATOR_FAMILY),
+                       "stateful_conditions": list(STATEFUL_CONDITIONS),
+                       "stateless_conditions": list(STATELESS_CONDITIONS),
+                       "max_capacity_mismatch": MAX_CAPACITY_MISMATCH,
+                       "single_eye_capacity_tolerance": SINGLE_EYE_CAPACITY_TOLERANCE,
                        "reset_rule": BELIEF_RESET_RULE,
                        "hand_authored_disparity_or_angles": False,
                        "sweep": False},
+        "isolated_variable": (
+            "capacity-matched instantaneous two-eye fusion versus capacity-matched "
+            "recurrent two-eye integration; both receive the same current transition "
+            "inputs and emit the same belief width, so the contrast is temporal "
+            "persistence and nothing else"),
+        "does_not_isolate": ["stereo disparity", "encoded angular coverage",
+                             "parameter count"],
         "predictor": {"topology": "Stage B BinocularResidualActionForwardModel, belief-conditioned",
                       "output_convention": PREDICTOR_OUTPUT_CONVENTION,
                       "training_loss": TRAINING_LOSS,
@@ -619,13 +712,33 @@ def _validate() -> None:
          "over the planned training exposure")
     assert set(LEARNED_CONDITIONS).issubset(CONDITIONS)
     assert CONDITION_RANDOM_WALK not in LEARNED_CONDITIONS
+    assert len(CONDITIONS) == 4 and len(set(CONDITIONS)) == 4
+    assert set(STATEFUL_CONDITIONS).isdisjoint(STATELESS_CONDITIONS)
+    assert set(STATEFUL_CONDITIONS) | set(STATELESS_CONDITIONS) == set(LEARNED_CONDITIONS)
+    assert set(INTEGRATOR_FAMILY) == set(LEARNED_CONDITIONS)
+    assert set(RETIRED_CONDITIONS).isdisjoint(CONDITIONS),         "a retired condition identity may never re-enter the registry"
+    assert all(v in CONDITIONS for v in RETIRED_CONDITIONS.values())
+    assert PROTOCOL_VERSION not in SUPERSEDED_PROTOCOL_VERSIONS
+    assert DATA_NAMESPACE in SUPERSEDED_PROTOCOL_VERSIONS or DATA_NAMESPACE == PROTOCOL_VERSION,         ("the data namespace must be a real, recorded revision — either the current one or a "
+         "superseded one it was frozen at")
+    # The two two-eye conditions must emit the same belief width, or the contrast would
+    # change the downstream predictor and value head as well as the temporal variable.
+    assert belief_dim(CONDITION_HUNGER_TWO_EYE) == belief_dim(CONDITION_STATELESS_TWO_EYE)         == INTEGRATOR_HIDDEN
+    # The registered stateless parameter count, computed here rather than trusted.
+    _stateless = (INTEGRATOR_INPUT_DIM * STATELESS_FUSION_HIDDEN + STATELESS_FUSION_HIDDEN
+                  + STATELESS_FUSION_HIDDEN * STATELESS_BELIEF_DIM + STATELESS_BELIEF_DIM)
+    _recurrent = 3 * INTEGRATOR_HIDDEN * (INTEGRATOR_INPUT_DIM + INTEGRATOR_HIDDEN + 2)
+    assert _stateless == 790_528, _stateless
+    assert _recurrent == 791_040, _recurrent
+    assert abs(_recurrent - _stateless) / _recurrent <= MAX_CAPACITY_MISMATCH
 
 
 _validate()
 
 
 __all__ = [
-    "EXPERIMENT_ID", "PROTOCOL_VERSION", "PROTOCOL_PATH", "CONTRACT_PATH", "PHASE",
+    "EXPERIMENT_ID", "PROTOCOL_VERSION", "SUPERSEDED_PROTOCOL_VERSIONS",
+    "DATA_NAMESPACE", "PROTOCOL_PATH", "CONTRACT_PATH", "PHASE",
     "CONFIGURATION_STATUS", "ARM", "INTERPRETATION_LIMIT",
     "ROLE_TRAINING", "ROLE_CONSOLIDATION", "ROLE_EVALUATION", "ROLE_SEALED", "ROLES",
     "OPENABLE_ROLES", "SEALED_ROLES", "PLASTIC_ROLES", "CONSOLIDATION_ROLES",
@@ -649,7 +762,9 @@ __all__ = [
     "CANDIDATE_TURNS_DEG", "CANDIDATE_FORWARDS", "N_CANDIDATE_ACTIONS", "candidate_actions",
     "LATENT_DIM_PER_EYE", "BINOCULAR_LATENT_DIM", "INTEROCEPTIVE_DIM",
     "INTEGRATOR_INPUT_DIM", "INTEGRATOR_KIND", "INTEGRATOR_HIDDEN",
-    "SINGLE_EYE_INPUT_DIM", "SINGLE_EYE_HIDDEN", "NON_INTEGRATED_BELIEF_DIM",
+    "SINGLE_EYE_INPUT_DIM", "SINGLE_EYE_HIDDEN", "STATELESS_FUSION_HIDDEN",
+    "STATELESS_BELIEF_DIM", "STATELESS_ACTIVATION", "MAX_CAPACITY_MISMATCH",
+    "SINGLE_EYE_CAPACITY_TOLERANCE",
     "BELIEF_RESET_RULE", "belief_dim",
     "ACTION_DIM", "ACTION_ENCODER_HIDDEN", "TRUNK_HIDDEN", "PREDICTOR_OUTPUT_CONVENTION",
     "TRAINING_LOSS", "REPORTED_RESIDUAL", "LOSS_MSE_WEIGHT", "OPTIMIZER", "WEIGHT_DECAY",
@@ -662,9 +777,11 @@ __all__ = [
     "CONSOLIDATION_INTERVAL_EPISODES", "ACCEPT_MIN_ACTION_SENSITIVITY",
     "ACCEPT_MAX_SELF_PREDICTION_LOSS", "ACCEPT_REQUIRES_IMPROVEMENT",
     "CONDITION_HUNGER_TWO_EYE", "CONDITION_RANDOM_WALK", "CONDITION_SINGLE_EYE",
-    "CONDITION_NON_INTEGRATED", "CONDITIONS", "LEARNED_CONDITIONS",
+    "CONDITION_STATELESS_TWO_EYE", "RETIRED_CONDITIONS", "CONDITIONS",
+    "LEARNED_CONDITIONS", "STATEFUL_CONDITIONS", "STATELESS_CONDITIONS",
+    "INTEGRATOR_FAMILY", "is_stateless",
     "MODE_VERIFY", "MODE_STEP_ZERO", "MODE_EXPOSURE_GUARD", "MODE_SMOKE", "MODE_FORMAL_JOB",
-    "MODE_CAMPAIGN", "MODE_STATUS", "MODES", "FORMAL_CONFIRMATION_TOKEN", "SMOKE_MARKER",
+    "MODE_CAMPAIGN", "MODE_WORKLOAD", "MODE_STATUS", "MODES", "FORMAL_CONFIRMATION_TOKEN", "SMOKE_MARKER",
     "SMOKE_RECORD_KIND", "FORMAL_RECORD_KIND", "SMOKE_N_LAYOUTS", "SMOKE_SEEDS",
     "SMOKE_TRAIN_EPISODES_PER_CELL", "SMOKE_CONSOLIDATION_EPISODES_PER_CELL",
     "SMOKE_EVALUATION_EPISODES_PER_CELL", "SMOKE_HORIZON",

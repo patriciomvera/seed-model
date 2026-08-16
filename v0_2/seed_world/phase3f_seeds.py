@@ -1,11 +1,12 @@
 """Five independent randomness domains for Phase 3-F, with auditable derivation.
 
-The rule is the ``phase3d_seeds`` rule, re-namespaced to the Phase 3-F protocol version so no
+The rule is the ``phase3d_seeds`` rule, re-namespaced to the Phase 3-F **data namespace**
+(``cfg.DATA_NAMESPACE``, frozen independently of the protocol revision) so no
 Phase 3-F stream can collide with a Phase 3-D or online-bridge stream (Python's ``hash()``
 stays prohibited — it is randomized per process)::
 
     seed(domain, role, layout_id, seed_index, episode, condition, extra)
-        = int( SHA256("swm-p3f-0.1-exploratory|" + domain + "|" + role + "|" + layout_id
+        = int( SHA256(DATA_NAMESPACE + "|" + domain + "|" + role + "|" + layout_id
                       + "|" + seed_index + "|" + episode + "|" + condition + "|"
                       + extra)[:16], 16 )
 
@@ -96,7 +97,7 @@ def seed_key(domain: str, *, role: Optional[str] = None, layout_id: Optional[str
                 "decision, not an accident at a call site.")
     if extra is not None and "extra" not in allowed:
         raise SeedDomainError(f"the {domain!r} domain may not carry an 'extra' component")
-    return "|".join([cfg.PROTOCOL_VERSION, domain, _part(role), _part(layout_id),
+    return "|".join([cfg.DATA_NAMESPACE, domain, _part(role), _part(layout_id),
                      _part(seed_index), _part(episode), _part(condition), _part(extra)])
 
 
@@ -114,10 +115,12 @@ def rng(domain: str, **kw) -> np.random.Generator:
 def derivation_rule() -> Dict[str, Any]:
     """Machine-readable statement of the rule and the domain dependency table."""
     return {
-        "algorithm": ("int(SHA256(protocol_version|domain|role|layout_id|seed_index|episode|"
+        "algorithm": ("int(SHA256(data_namespace|domain|role|layout_id|seed_index|episode|"
                       "condition|extra)[:16], 16) -> unsigned 64-bit, passed to "
                       "numpy.random.default_rng"),
+        "data_namespace": cfg.DATA_NAMESPACE,
         "protocol_version": cfg.PROTOCOL_VERSION,
+        "namespace_is_frozen_across_protocol_revisions": True,
         "absent_component_encoding": "empty string",
         "python_hash_prohibited": True,
         "domains": {d: {"depends_on": list(DOMAIN_DEPENDENCIES[d]),

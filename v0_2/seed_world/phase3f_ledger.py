@@ -120,6 +120,16 @@ PRE_REGISTERED: tuple = (
         claimable=True,
         note="potentially learned unless the implementation proves otherwise"),
     LedgerEntry(
+        behavior="any advantage of temporal integration over instantaneous fusion",
+        origin=ORIGIN_LEARNED,
+        evidence="the stateless control performs learned two-eye fusion over the same "
+                 "inputs at the same belief width and within 0.065% of the same parameter "
+                 "count, so the contrast is temporal persistence and not capacity",
+        claimable=True,
+        note="claimable only since the 2026-08-17 capacity amendment; under the retired "
+             "zero-parameter control the same advantage was explained equally well by "
+             "~791k extra parameters"),
+    LedgerEntry(
         behavior="the encoded field of view and what reaches the latent",
         origin=ORIGIN_ARTIFACT,
         evidence="a property of the Step Zero preprocessing, measured and recorded",

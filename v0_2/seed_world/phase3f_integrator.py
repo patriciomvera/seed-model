@@ -17,10 +17,18 @@ Three conditions share this interface, so the ablations differ in exactly one th
     912 parameters (0.115%). What it cannot match is *encoded angular coverage*: one eye sees
     120 degrees of the 180-degree panorama, so this control carries a real coverage
     disadvantage which is reported with every reading of it rather than argued away.
-``NonIntegratedBelief``
-    the simplest ordered representation, exactly as the contract asks: the concatenation
-    itself, no recurrence, no temporal persistence, **zero** integrator parameters. That is a
-    genuine capacity difference and it is reported as one.
+``StatelessFusion``
+    **capacity-matched instantaneous two-eye fusion.** Same 772-wide input, same 256-wide
+    belief, same downstream predictor and value head — and no hidden state at all. It is what
+    the recurrent condition would be if you deleted its memory and nothing else.
+
+    *This replaced a zero-parameter control on 2026-08-17.* The original non-integrated arm
+    passed the raw concatenation straight through, which meant the two-eye contrast bundled
+    temporal persistence with roughly 791,000 parameters. An advantage over it would have
+    been unattributable: capacity explains it just as well as memory does. The corrected
+    control differs from the recurrent one in **one** variable, and the name says what it is
+    rather than what it lacks — it does perform learned fusion; what it does not do is
+    persist.
 
 What no integrator receives: a hand-authored correspondence, a disparity channel, an
 interocular distance, an angle, or a geometric label. It receives two latents in a fixed
@@ -118,24 +126,43 @@ class SingleEyeIntegrator(BeliefModule):
         return self.cell(torch.cat([z, intero], dim=-1), b_prev)
 
 
-class NonIntegratedBelief(BeliefModule):
-    """The simplest ordered representation: the concatenation itself.
+class StatelessFusion(BeliefModule):
+    """Capacity-matched instantaneous two-eye fusion, with no memory.
 
-    No recurrence, no temporal persistence, no learned integration, zero parameters. ``b_prev``
-    is accepted and ignored — deliberately, so the call site is identical across conditions
-    and the ablation cannot accidentally differ in a second way.
+    ``Linear(772, 768) -> GELU -> Linear(768, 256)``: 790,528 parameters against the GRU
+    cell's 791,040, a difference of 512 (0.065%). GELU is the repository's established
+    activation — the v0.1 predictor, the Stage B action encoder and trunk, the Phase 3-F
+    forward model and the drive-value head all use it — so no activation is chosen here and
+    none is compared.
+
+    ``b_prev`` is accepted and **ignored**. That is the whole ablation, and it is structural:
+    the parameter exists only so the call site is identical across conditions, and
+    :meth:`step` never reads it. The output is therefore a pure function of the current
+    transition's inputs, which :func:`assert_stateless` verifies by construction rather than
+    by inspection.
     """
 
-    condition = cfg.CONDITION_NON_INTEGRATED
+    condition = cfg.CONDITION_STATELESS_TWO_EYE
     recurrent = False
 
-    def __init__(self):
+    def __init__(self, hidden: int = cfg.STATELESS_FUSION_HIDDEN,
+                 belief_dim: int = cfg.STATELESS_BELIEF_DIM):
         super().__init__()
-        self.belief_dim = cfg.NON_INTEGRATED_BELIEF_DIM
+        self.belief_dim = int(belief_dim)
+        self.fuse = nn.Sequential(
+            nn.Linear(cfg.INTEGRATOR_INPUT_DIM, int(hidden)),
+            nn.GELU(),
+            nn.Linear(int(hidden), int(belief_dim)),
+        )
 
     def step(self, z_lr: torch.Tensor, intero: torch.Tensor,
              b_prev: torch.Tensor) -> torch.Tensor:
-        return torch.cat([z_lr, intero], dim=-1)
+        if z_lr.shape[-1] != cfg.BINOCULAR_LATENT_DIM:
+            raise IntegratorError(
+                f"expected an ordered [z_L; z_R] pair of width "
+                f"{cfg.BINOCULAR_LATENT_DIM}, got {z_lr.shape[-1]}")
+        # b_prev is deliberately unused: this control has no temporal persistence.
+        return self.fuse(torch.cat([z_lr, intero], dim=-1))
 
 
 def build_integrator(condition: str) -> BeliefModule:
@@ -144,10 +171,50 @@ def build_integrator(condition: str) -> BeliefModule:
         return TwoEyeIntegrator()
     if condition == cfg.CONDITION_SINGLE_EYE:
         return SingleEyeIntegrator()
-    if condition == cfg.CONDITION_NON_INTEGRATED:
-        return NonIntegratedBelief()
+    if condition == cfg.CONDITION_STATELESS_TWO_EYE:
+        return StatelessFusion()
+    if condition in cfg.RETIRED_CONDITIONS:
+        raise IntegratorError(
+            f"{condition!r} was retired by the 2026-08-17 capacity amendment (it left "
+            f"temporal integration confounded with ~791k parameters); it is superseded by "
+            f"{cfg.RETIRED_CONDITIONS[condition]!r} and may not be rebuilt")
     raise IntegratorError(
         f"{condition!r} has no integrator; the random-walk baseline learns nothing")
+
+
+def assert_stateless(module: BeliefModule, *, trials: int = 8) -> Dict[str, Any]:
+    """Prove a module's output cannot depend on history, by feeding it every history.
+
+    Same current inputs, wildly different ``b_prev`` — including states produced by long,
+    divergent episode prefixes. If a single output bit moves, the control is not stateless
+    and the two-eye contrast is not about temporal persistence.
+    """
+    torch.manual_seed(0)
+    z = torch.randn((1, cfg.BINOCULAR_LATENT_DIM))
+    intero = pack_interoceptive(0.37, (0.05, 0.45), 0.013)
+    reference = module.step(z, intero, module.initial(1))
+
+    histories = [module.initial(1), torch.zeros((1, module.belief_dim))]
+    for k in range(int(trials)):
+        histories.append(torch.randn((1, module.belief_dim)) * float(10 ** (k % 4)))
+    # A state produced by actually walking a divergent prefix, not just a random tensor.
+    walked = module.initial(1)
+    for _ in range(5):
+        walked = module.step(torch.randn((1, cfg.BINOCULAR_LATENT_DIM)),
+                             pack_interoceptive(0.9, (-0.3, 0.2), 0.5), walked)
+    histories.append(walked)
+
+    max_dev = 0.0
+    for h in histories:
+        out = module.step(z, intero, h)
+        max_dev = max(max_dev, float((out - reference).abs().max().item()))
+
+    stateless = max_dev == 0.0
+    return {"condition": module.condition, "stateless": stateless,
+            "max_output_deviation_over_histories": round_field(max_dev),
+            "n_histories_tried": len(histories),
+            "includes_a_walked_divergent_prefix": True,
+            "has_recurrent_hidden_state": bool(module.recurrent)}
 
 
 # ---------------------------------------------------------------------------
@@ -165,34 +232,56 @@ def capacity_report() -> Dict[str, Any]:
     for condition in cfg.LEARNED_CONDITIONS:
         module = build_integrator(condition)
         rows[condition] = {
+            "family": cfg.INTEGRATOR_FAMILY[condition],
             "belief_dim": module.belief_dim,
             "recurrent": module.recurrent,
+            "stateless": cfg.is_stateless(condition),
             "integrator_parameters": module.parameter_count(),
         }
     two = rows[cfg.CONDITION_HUNGER_TWO_EYE]["integrator_parameters"]
     one = rows[cfg.CONDITION_SINGLE_EYE]["integrator_parameters"]
+    flat = rows[cfg.CONDITION_STATELESS_TWO_EYE]["integrator_parameters"]
+
+    def _match(other: int, tolerance: float, how: str) -> Dict[str, Any]:
+        rel = abs(two - other) / max(1, two)
+        return {"two_eye_parameters": two, "this_condition_parameters": other,
+                "absolute_difference": abs(two - other),
+                "relative_difference": round_field(rel),
+                "tolerance": tolerance,
+                "matched": bool(rel <= tolerance),
+                "how": how}
+
     return {
         "conditions": rows,
-        "single_eye_capacity_match": {
-            "two_eye_parameters": two,
-            "single_eye_parameters": one,
-            "absolute_difference": abs(two - one),
-            "relative_difference": round_field(abs(two - one) / max(1, two)),
-            "matched": bool(abs(two - one) / max(1, two) < 0.005),
-            "how": ("the single-eye hidden width is widened from 256 to 354 because a "
-                    "388-wide input needs a wider state to reach the same parameter count"),
-        },
+        "single_eye_capacity_match": _match(
+            one, cfg.SINGLE_EYE_CAPACITY_TOLERANCE, "the single-eye hidden width is widened from 256 to 354 because a 388-wide "
+                 "input needs a wider state to reach the same parameter count"),
+        "stateless_capacity_match": _match(
+            flat, cfg.MAX_CAPACITY_MISMATCH, "Linear(772, 768) -> GELU -> Linear(768, 256) reaches 790,528 against the "
+                  "GRU cell's 791,040; the hidden width 768 is set by that arithmetic, not "
+                  "chosen from alternatives"),
+        "isolated_variable": (
+            "temporal persistence: the two two-eye conditions share input width, belief "
+            "width, encoded coverage, downstream predictor and value head, and agree on "
+            "parameter count to within the registered tolerance"),
+        "does_not_isolate": ["stereo disparity", "encoded angular coverage",
+                             "parameter count"],
         "unmatched_differences": [
             {"condition": cfg.CONDITION_SINGLE_EYE,
              "quantity": "encoded angular coverage",
              "two_eye": "180 degrees of panorama, 77 rays x 2 eyes",
              "this_condition": "120 degrees, 77 rays x 1 eye",
              "reported_with_every_reading": True},
-            {"condition": cfg.CONDITION_NON_INTEGRATED,
-             "quantity": "integrator parameters and temporal persistence",
-             "two_eye": two, "this_condition": 0,
-             "note": ("the contract asks for the simplest ordered representation, so this "
-                      "capacity difference is intended and is reported, not hidden")},
+        ],
+        "previously_unmatched_now_corrected": [
+            {"condition": cfg.CONDITION_STATELESS_TWO_EYE,
+             "retired_identity": "hunger_two_eye_non_integrated",
+             "quantity": "integrator parameters",
+             "was": 0, "now": flat, "recurrent_reference": two,
+             "why": ("a zero-parameter control left temporal integration confounded with "
+                     "~791k parameters, so an advantage over it would have been explained "
+                     "equally well by capacity"),
+             "amended": "2026-08-17"},
         ],
     }
 
@@ -256,6 +345,19 @@ def build_integrator_manifest() -> Dict[str, Any]:
         "interface": ("b_t = Integrator(z_left_t, z_right_t, hunger_t, b_t-1, action_t-1, "
                       "error_t-1)"),
         "kind": cfg.INTEGRATOR_KIND,
+        "families": dict(cfg.INTEGRATOR_FAMILY),
+        "stateful_conditions": list(cfg.STATEFUL_CONDITIONS),
+        "stateless_conditions": list(cfg.STATELESS_CONDITIONS),
+        "stateless_architecture": (
+            f"Linear({cfg.INTEGRATOR_INPUT_DIM}, {cfg.STATELESS_FUSION_HIDDEN}) -> "
+            f"{cfg.STATELESS_ACTIVATION} -> "
+            f"Linear({cfg.STATELESS_FUSION_HIDDEN}, {cfg.STATELESS_BELIEF_DIM})"),
+        "stateless_activation": cfg.STATELESS_ACTIVATION,
+        "activation_convention": (
+            "GELU, inherited from the v0.1 predictor, the Stage B action encoder and trunk, "
+            "the Phase 3-F forward model and the drive-value head; no alternative is "
+            "implemented and none is compared"),
+        "statelessness_is_verified_not_asserted": True,
         "sweep": False,
         "ordered_eye_identity": ["left", "right"],
         "order_is_structural_never_inferred": True,
@@ -274,6 +376,7 @@ def build_integrator_manifest() -> Dict[str, Any]:
 
 __all__ = [
     "IntegratorError", "pack_interoceptive", "BeliefModule", "TwoEyeIntegrator",
-    "SingleEyeIntegrator", "NonIntegratedBelief", "build_integrator", "capacity_report",
+    "SingleEyeIntegrator", "StatelessFusion", "build_integrator", "assert_stateless",
+    "capacity_report",
     "eye_recovery_probe", "build_integrator_manifest",
 ]

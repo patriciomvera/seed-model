@@ -40,6 +40,7 @@ from seed_world import phase3f_predictor as PR
 from seed_world import phase3f_roles as RL
 from seed_world import phase3f_seeds as S
 from seed_world import phase3f_value as VL
+from seed_world import phase3f_workload as WL
 from seed_world.pipeline import renderer_for_world
 from seed_world.provenance import round_field, sha256_of
 
@@ -142,6 +143,69 @@ def load_gate_records(*, step_zero_path: Optional[str] = None,
         raise RunError("the exposure guard did not pass; a learned agent may not be trained "
                        "against an exposure never shown to contain resolutions")
     return step_zero, guard
+
+
+def gate_carry_forward(step_zero: Optional[Dict[str, Any]],
+                       guard: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Verify the committed gate artifacts still describe the current world and pixels.
+
+    Both gates were produced under protocol ``swm-p3f-0.1-exploratory``. The 2026-08-17
+    capacity amendment changed a *condition*, not the world the agent faces or the pixels it
+    sees — so those records are carried forward **unchanged**, with their recorded hashes
+    intact, rather than regenerated.
+
+    That carry-forward is checked rather than asserted. The comparison is against the
+    content-bearing inputs a gate actually depends on: the selected pipeline, its perception
+    manifest, the encoder checksum, the RNG namespace that places every food source, the
+    ladder, and the thresholds. If any of those had moved, the gate would genuinely be stale
+    and would have to be re-run.
+    """
+    out: Dict[str, Any] = {
+        "gates_regenerated": False,
+        "produced_under": None,
+        "current_protocol_version": cfg.PROTOCOL_VERSION,
+        "data_namespace": cfg.DATA_NAMESPACE,
+        "rationale": ("the capacity amendment changed a condition definition; it did not "
+                      "touch the layouts, the food placements, the start poses, the command "
+                      "stream or the perception pipeline"),
+    }
+    checks: Dict[str, bool] = {}
+
+    if step_zero is not None:
+        c = step_zero["content"]
+        out["produced_under"] = c.get("protocol_version")
+        checks["step_zero_selected_pipeline_unchanged"] = (
+            c["selected_pipeline"] == PX.SELECTED_PIPELINE)
+        checks["step_zero_perception_manifest_unchanged"] = (
+            c["arms"][PX.SELECTED_PIPELINE]["perception_pipeline_sha256"]
+            == PX.build_pipeline_manifest()["manifest_sha256"])
+        checks["step_zero_lineage_unchanged"] = (
+            c["arms"][PX.SELECTED_PIPELINE]["lineage_id"] == PX.lineage_id())
+        checks["step_zero_encoder_checksum_unchanged"] = (
+            c["encoder"]["committed_param_sha256"]
+            == PX.COMMITTED_ENCODER_PARAM_SHA256)
+
+    if guard is not None:
+        c = guard["content"]
+        checks["guard_rng_namespace_unchanged"] = (
+            c["seed_rule"].get("data_namespace", c["seed_rule"].get("protocol_version"))
+            == cfg.DATA_NAMESPACE)
+        checks["guard_ladder_unchanged"] = (
+            c["ladder"]["table"] == [dict(r) for r in cfg.ladder_table()])
+        crit = c["rungs"][0]["verdict"]["thresholds"] if c.get("rungs") else {}
+        checks["guard_thresholds_unchanged"] = (
+            crit.get("wilson_lower_min") == cfg.MIN_CONTACT_RATE_LOWER
+            and crit.get("wilson_upper_max") == cfg.MAX_CONTACT_RATE_UPPER
+            and crit.get("median_steps_min") == cfg.MIN_MEDIAN_STEPS_TO_CONTACT
+            and crit.get("expected_resolutions_floor") == cfg.MIN_EXPECTED_RESOLUTIONS)
+        checks["guard_training_exposure_unchanged"] = (
+            c["rungs"][0]["verdict"]["train_episodes"] == cfg.TRAIN_EPISODES
+            if c.get("rungs") else False)
+
+    out["checks"] = checks
+    out["valid"] = all(checks.values()) if checks else False
+    out["failed_checks"] = sorted(k for k, v in checks.items() if not v)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -347,9 +411,12 @@ def run_job(*, condition: str, seed: int, encoder, shape: RunShape, horizon: int
                          "final_stable": final.state_hashes() if learned else None},
         "checkpoint_identity": (PR.make_identity(
             final.forward_model, condition=condition, seed=seed,
-            training_role=cfg.ROLE_TRAINING,
+            training_role=cfg.ROLE_TRAINING, integrator=final.integrator,
+            protocol_sha256=protocol_hash(),
+            campaign_sha256=campaign_record().get("manifest_sha256"),
             n_updates=sum(len(t.residuals) for t in train_traces
                           if hasattr(t, "residuals"))).as_record() if learned else None),
+        "statelessness": (IN.assert_stateless(final.integrator) if learned else None),
         "ordering_proofs": [t.ordering for t in train_traces if hasattr(t, "ordering")][:5],
         "value_summary": (agent.value_learner.summary() if learned else None),
         "forced_resolution_fixture": (None if forced_resolution_step is None else
@@ -460,6 +527,15 @@ def verify(*, step_zero_path: Optional[str] = None, guard_path: Optional[str] = 
         "capacity": IN.capacity_report(),
         "campaign": campaign_record()["content"]["n_jobs"],
         "campaign_sha256": campaign_record()["manifest_sha256"],
+        "superseded_protocol_versions": list(cfg.SUPERSEDED_PROTOCOL_VERSIONS),
+        "data_namespace": cfg.DATA_NAMESPACE,
+        "gate_carry_forward": gate_carry_forward(step_zero, guard),
+        "workload": (WL.workload(
+            horizon=(guard["content"]["selected"]["horizon"] if guard
+                     and guard["content"].get("selected") else None),
+            guard_contact_rate=(guard["content"]["selected"]["contact_rate"]["point"]
+                                if guard and guard["content"].get("selected") else None)
+        )["content"] if guard else None),
         "run_shapes": {m: shape_for(m).record()
                        for m in (cfg.MODE_SMOKE, cfg.MODE_FORMAL_JOB)},
         "formal_requires_token": True,

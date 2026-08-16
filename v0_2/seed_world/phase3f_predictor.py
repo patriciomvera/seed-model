@@ -100,11 +100,21 @@ class CheckpointIdentity:
     """Everything a checkpoint must carry to be usable at all.
 
     Recorded together, on purpose: the pipeline, the perception manifest, the encoder
-    checksum and the training identity are one fact, and separating them is exactly how a
-    checkpoint gets paired with the wrong pixels.
+    checksum, the integrator family and the training identity are one fact, and separating
+    them is exactly how a checkpoint gets paired with the wrong pixels or the wrong control.
+
+    **Belief width alone is not identity.** Since the 2026-08-17 capacity amendment the
+    recurrent two-eye condition and the stateless two-eye control both emit a 256-wide
+    belief and agree on parameter count to 0.065% — which is the point of the amendment, and
+    which is exactly why the *family* and the *stateless* flag are bound here. Two
+    checkpoints that look interchangeable by shape are not interchangeable by design.
     """
 
     condition: str
+    integrator_family: str
+    stateless: bool
+    integrator_input_dim: int
+    integrator_parameters: int
     pipeline: str
     lineage_id: str
     perception_pipeline_sha256: str
@@ -114,15 +124,24 @@ class CheckpointIdentity:
     init_seed: int
     training_role: str
     n_updates: int
+    campaign_sha256: Optional[str] = None
     experiment_id: str = cfg.EXPERIMENT_ID
     protocol_version: str = cfg.PROTOCOL_VERSION
+    protocol_sha256: Optional[str] = None
 
     def as_record(self) -> Dict[str, Any]:
         return {"schema": "phase3f_checkpoint_identity",
                 "schema_version": cfg.SCHEMA_CHECKPOINT,
                 "experiment_id": self.experiment_id,
                 "protocol_version": self.protocol_version,
+                "protocol_sha256": self.protocol_sha256,
+                "campaign_sha256": self.campaign_sha256,
+                "superseded_protocol_versions": list(cfg.SUPERSEDED_PROTOCOL_VERSIONS),
                 "condition": self.condition,
+                "integrator_family": self.integrator_family,
+                "stateless": bool(self.stateless),
+                "integrator_input_dim": int(self.integrator_input_dim),
+                "integrator_parameters": int(self.integrator_parameters),
                 "pipeline": self.pipeline,
                 "lineage_id": self.lineage_id,
                 "perception_pipeline_sha256": self.perception_pipeline_sha256,
@@ -138,40 +157,113 @@ class CheckpointIdentity:
 
 
 def make_identity(module: nn.Module, *, condition: str, seed: int, training_role: str,
-                  n_updates: int, pipeline: str = PX.SELECTED_PIPELINE,
-                  encoder_param_sha256: str = COMMITTED_ENCODER_PARAM_SHA256
-                  ) -> CheckpointIdentity:
-    """Bind a live module to its lineage."""
+                  n_updates: int, integrator=None, pipeline: str = PX.SELECTED_PIPELINE,
+                  encoder_param_sha256: str = COMMITTED_ENCODER_PARAM_SHA256,
+                  protocol_sha256: Optional[str] = None,
+                  campaign_sha256: Optional[str] = None) -> CheckpointIdentity:
+    """Bind a live module to its lineage, its condition and its integrator family."""
+    if condition in cfg.RETIRED_CONDITIONS:
+        raise PredictorError(
+            f"{condition!r} was retired by the 2026-08-17 capacity amendment; no checkpoint "
+            f"may be minted under it (superseded by {cfg.RETIRED_CONDITIONS[condition]!r})")
+    family = cfg.INTEGRATOR_FAMILY.get(condition)
+    if family is None:
+        raise PredictorError(f"{condition!r} has no registered integrator family")
+    input_dim = (cfg.SINGLE_EYE_INPUT_DIM if condition == cfg.CONDITION_SINGLE_EYE
+                 else cfg.INTEGRATOR_INPUT_DIM)
     return CheckpointIdentity(
-        condition=condition, pipeline=PX.check_pipeline(pipeline),
+        condition=condition,
+        integrator_family=family,
+        stateless=cfg.is_stateless(condition),
+        integrator_input_dim=input_dim,
+        integrator_parameters=(0 if integrator is None
+                               else int(integrator.parameter_count())),
+        pipeline=PX.check_pipeline(pipeline),
         lineage_id=PX.lineage_id(pipeline),
         perception_pipeline_sha256=PX.build_pipeline_manifest(pipeline)["manifest_sha256"],
         encoder_param_sha256=encoder_param_sha256,
         belief_dim=int(getattr(module, "belief_dim", 0)),
         state_sha256=state_hash(module), init_seed=int(seed),
-        training_role=training_role, n_updates=int(n_updates))
+        training_role=training_role, n_updates=int(n_updates),
+        protocol_sha256=protocol_sha256, campaign_sha256=campaign_sha256)
 
 
 def assert_checkpoint_usable(identity: Dict[str, Any], *,
                              pipeline: str = PX.SELECTED_PIPELINE,
-                             belief_dim: Optional[int] = None) -> Dict[str, Any]:
+                             belief_dim: Optional[int] = None,
+                             condition: Optional[str] = None,
+                             protocol_sha256: Optional[str] = None,
+                             campaign_sha256: Optional[str] = None) -> Dict[str, Any]:
     """Refuse an unusable checkpoint by name, before it can produce a number.
 
-    Three failures the contract calls out explicitly, each rejected here:
+    The failures rejected here, each one a way a number could look like a result and not be:
 
-    * a **legacy checkpoint** paired with the new perception manifest;
-    * a **new checkpoint** paired with the legacy manifest;
-    * a checkpoint whose belief width does not match the condition it is being used for.
+    * a **legacy checkpoint** paired with the new perception manifest, or the reverse;
+    * a checkpoint whose belief width does not match the condition it is used for;
+    * a **recurrent checkpoint under the stateless condition**, or the reverse — the case
+      belief width alone cannot catch since the 2026-08-17 amendment made both widths 256;
+    * an **old zero-parameter-control artifact** under the corrected condition;
+    * a checkpoint carrying no protocol or campaign identity, or carrying a superseded one.
     """
     record = PX.assert_lineage_compatible(identity, pipeline=pipeline, what="checkpoint")
     if identity.get("inherits_legacy_weights"):
         raise PX.LineageError(
             "this checkpoint declares inherited legacy weights; Phase 3-F reuses the Stage B "
             "architecture and its loss discipline, never its trained weights (contract §9)")
+
+    got_condition = identity.get("condition")
+    if got_condition in cfg.RETIRED_CONDITIONS:
+        raise PredictorError(
+            f"checkpoint carries the retired condition {got_condition!r}, which was a "
+            "zero-parameter control; it is superseded by "
+            f"{cfg.RETIRED_CONDITIONS[got_condition]!r} and is not a valid artifact of the "
+            "corrected campaign")
+    if condition is not None and got_condition != condition:
+        raise PredictorError(
+            f"checkpoint condition {got_condition!r} does not match {condition!r}; "
+            "cross-condition checkpoint reuse is never valid")
+
+    want_family = cfg.INTEGRATOR_FAMILY.get(condition) if condition else None
+    got_family = identity.get("integrator_family")
+    if want_family is not None:
+        if got_family is None:
+            raise PredictorError(
+                "checkpoint carries no integrator family. Since the capacity amendment the "
+                "recurrent and stateless two-eye conditions share a belief width, so family "
+                "is load-bearing identity and its absence is refused rather than assumed.")
+        if got_family != want_family:
+            raise PredictorError(
+                f"integrator family {got_family!r} cannot be used under a {want_family!r} "
+                "condition; the two families differ in temporal persistence, which is the "
+                "one variable the two-eye contrast isolates")
+    if condition is not None and identity.get("stateless") is not None:
+        if bool(identity["stateless"]) != cfg.is_stateless(condition):
+            raise PredictorError(
+                f"checkpoint stateless={identity['stateless']} does not match condition "
+                f"{condition!r}; a stateful checkpoint under the stateless control (or the "
+                "reverse) would silently reintroduce the variable being ablated")
+
     if belief_dim is not None and int(identity.get("belief_dim", -1)) != int(belief_dim):
         raise PredictorError(
             f"checkpoint belief width {identity.get('belief_dim')} does not match the "
             f"condition's {belief_dim}; a predictor cannot be moved between conditions")
+
+    got_protocol = identity.get("protocol_version")
+    if got_protocol in cfg.SUPERSEDED_PROTOCOL_VERSIONS:
+        raise PredictorError(
+            f"checkpoint was produced under superseded protocol {got_protocol!r}; the "
+            f"current revision is {cfg.PROTOCOL_VERSION!r} and its condition definitions "
+            "differ")
+    if protocol_sha256 is not None:
+        if identity.get("protocol_sha256") != protocol_sha256:
+            raise PredictorError(
+                f"checkpoint protocol hash {identity.get('protocol_sha256')} does not match "
+                f"{protocol_sha256}")
+    if campaign_sha256 is not None:
+        if identity.get("campaign_sha256") != campaign_sha256:
+            raise PredictorError(
+                f"checkpoint campaign hash {identity.get('campaign_sha256')} does not match "
+                f"{campaign_sha256}; no artifact may claim compatibility with two campaigns")
     return record
 
 

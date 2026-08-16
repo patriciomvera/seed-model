@@ -7,6 +7,7 @@
     python tools/run_phase_3f.py smoke            # bounded engineering shape, real encoder
     python tools/run_phase_3f.py formal-job --job <id> --token <TOKEN>
     python tools/run_phase_3f.py campaign --token <TOKEN>
+    python tools/run_phase_3f.py workload         # registered counts (read-only)
     python tools/run_phase_3f.py status           # revalidate durable artifacts
 
 ``smoke`` and ``formal-job`` run **the same code with the same configuration** and differ only
@@ -37,6 +38,7 @@ from seed_world import phase3f_guard as GD           # noqa: E402
 from seed_world import phase3f_ledger as LG          # noqa: E402
 from seed_world import phase3f_roles as RL           # noqa: E402
 from seed_world import phase3f_run as R              # noqa: E402
+from seed_world import phase3f_workload as WL        # noqa: E402
 
 
 def _encoder(kind: str):
@@ -107,7 +109,11 @@ def _run_one(args, *, record_kind: str, condition: str, seed: int, forced: int =
     torch.set_num_threads(cfg.TORCH_NUM_THREADS)
     mode = cfg.MODE_SMOKE if record_kind == cfg.SMOKE_RECORD_KIND else cfg.MODE_FORMAL_JOB
     shape = R.shape_for(mode)
-    root = ART.out_dir(mode, args.out_dir)
+    # A smoke tree is keyed by the campaign identity it was produced under, so a protocol
+    # revision writes beside its predecessor rather than over it.
+    root = ART.out_dir(mode, args.out_dir,
+                       identity=R.campaign_record()["manifest_sha256"]
+                       if mode == cfg.MODE_SMOKE else None)
 
     _, guard = R.load_gate_records()
     resolved = GD.resolved_shape(guard)
@@ -143,8 +149,12 @@ def _run_one(args, *, record_kind: str, condition: str, seed: int, forced: int =
 
 def cmd_smoke(args) -> int:
     _say(cfg.SMOKE_MARKER)
+    campaign = R.campaign_record()
     ART.write(os.path.join(ART.DEFAULT_OUT_DIR, ART.ROLE_FILE), RL.build_role_manifest())
-    ART.write(os.path.join(ART.DEFAULT_OUT_DIR, ART.CAMPAIGN_FILE), R.campaign_record())
+    ART.write(os.path.join(ART.DEFAULT_OUT_DIR, ART.CAMPAIGN_FILE), campaign)
+    _say(f"[3f] protocol {cfg.PROTOCOL_VERSION} · campaign "
+         f"{campaign['manifest_sha256'][:12]} (supersedes "
+         f"{', '.join(cfg.SUPERSEDED_PROTOCOL_VERSIONS)})")
     for condition in cfg.CONDITIONS:
         rc = _run_one(args, record_kind=cfg.SMOKE_RECORD_KIND, condition=condition,
                       seed=cfg.SMOKE_SEEDS[0],
@@ -184,6 +194,25 @@ def cmd_campaign(args) -> int:
         if rc != 0:
             _say(f"[3f] STOPPING at first failure: {job['job_id']}")
             return rc
+    return 0
+
+
+def cmd_workload(args) -> int:
+    """The registered workload: counts only, never an invented rate."""
+    guard = None
+    try:
+        guard = ART.read(os.path.join(ART.DEFAULT_OUT_DIR, ART.GUARD_FILE))
+    except ART.ArtifactError:
+        pass
+    sel = guard["content"].get("selected") if guard else None
+    record = WL.workload(
+        horizon=(sel["horizon"] if sel else None),
+        guard_contact_rate=(sel["contact_rate"]["point"] if sel else None))
+    agreement = WL.assert_matches_campaign(R.campaign_record(), record)
+    ART.write(os.path.join(ART.DEFAULT_OUT_DIR, ART.WORKLOAD_FILE), record)
+    print(json.dumps({"workload": record["content"], "agreement": agreement,
+                      "workload_sha256": record["manifest_sha256"]},
+                     indent=1, sort_keys=True))
     return 0
 
 
@@ -232,6 +261,7 @@ def build_parser() -> argparse.ArgumentParser:
                         help="print the derived matrix without running anything")
     p_camp.set_defaults(fn=cmd_campaign)
 
+    sub.add_parser(cfg.MODE_WORKLOAD, parents=[common]).set_defaults(fn=cmd_workload)
     sub.add_parser(cfg.MODE_STATUS, parents=[common]).set_defaults(fn=cmd_status)
     return parser
 
