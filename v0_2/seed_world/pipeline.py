@@ -115,7 +115,9 @@ def build_perception_pipeline_manifest(
         *, renderer: Optional[HorizonRenderer] = None,
         render_range_rule: str = "world_diagonal",
         latent_storage_dtype: str = "float32",
-        encoder_revision: Optional[str] = None) -> Dict[str, Any]:
+        encoder_revision: Optional[str] = None,
+        preprocessing: Optional[Dict[str, Any]] = None,
+        pipeline_id: Optional[str] = None) -> Dict[str, Any]:
     """The hashed perception-pipeline manifest (contract §8).
 
     Records the complete distances -> strip -> preprocessing -> latent path: rasterization
@@ -124,6 +126,12 @@ def build_perception_pipeline_manifest(
     dimension/dtype, and the deterministic-execution settings. ``render_range`` is per-world
     (the world-diagonal rule), so the rule is recorded rather than a single value; the
     renderer's fixed constants are recorded when a renderer is given.
+
+    ``preprocessing`` and ``pipeline_id`` are ADDITIVE (Phase 3-F, contract §8): passing a
+    different preprocessing constant set produces a manifest with a different
+    ``manifest_sha256``, which is exactly the point — a new preprocessing is a new perceptual
+    lineage, not a variant of the old one. Both default to the inherited legacy values, so an
+    existing call site produces a byte-identical manifest and an unchanged hash.
     """
     r = renderer if renderer is not None else HorizonRenderer()
     content = {
@@ -153,7 +161,8 @@ def build_perception_pipeline_manifest(
             "render_range_rule": render_range_rule,
             "nearness_mapping": r.mapping,
         },
-        "encoder_preprocessing": DINOV2_PREPROCESSING,
+        "encoder_preprocessing": (DINOV2_PREPROCESSING if preprocessing is None
+                                  else dict(preprocessing)),
         "encoder": {
             "model_id": MODEL_ID,
             "revision": encoder_revision,
@@ -176,6 +185,8 @@ def build_perception_pipeline_manifest(
                     "provenance sidecar); cross-device identity is not claimed.",
         },
     }
+    if pipeline_id is not None:
+        content["pipeline_id"] = str(pipeline_id)
     return {"content": content, "manifest_sha256": sha256_of(content)}
 
 
@@ -203,6 +214,14 @@ def verify_processor(processor, manifest: Optional[Dict[str, Any]] = None) -> No
         "do_resize": _get("do_resize"),
         "resize_shortest_edge": shortest,
         "resample": _get("resample"),
+        # Additive (Phase 3-F): a pipeline that resizes to an explicit height x width instead
+        # of a shortest edge declares these two keys. A legacy manifest declares neither, and
+        # the loop below skips any key the expected constants do not carry, so the legacy
+        # check is byte-for-byte what it always was.
+        "resize_height": (size.get("height") if hasattr(size, "get")
+                          else getattr(size, "height", None)),
+        "resize_width": (size.get("width") if hasattr(size, "get")
+                         else getattr(size, "width", None)),
         "do_center_crop": _get("do_center_crop"),
         "crop_size": [crop_h, crop_w],
         "do_rescale": _get("do_rescale"),
@@ -213,7 +232,12 @@ def verify_processor(processor, manifest: Optional[Dict[str, Any]] = None) -> No
         "do_convert_rgb": _get("do_convert_rgb"),
     }
     for key, live in checks.items():
+        if key not in expected:
+            continue
         want = expected[key]
+        if want is None:
+            assert live is None, f"processor drift: {key} = {live!r}, expected None"
+            continue
         if isinstance(want, float):
             assert abs(float(live) - want) < 1e-12, \
                 f"processor drift: {key} = {live!r}, expected {want!r}"
