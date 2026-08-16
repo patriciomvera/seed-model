@@ -559,15 +559,30 @@ def status(root: Optional[str] = None) -> Dict[str, Any]:
             out["artifacts"][name] = {"sha256": record["manifest_sha256"], "valid": True}
         except ART.ArtifactError as exc:
             out["artifacts"][name] = {"valid": False, "error": str(exc)}
+    # Smoke trees are keyed by the campaign identity they were produced under, so this walks
+    # one level deeper for them: every revision's smoke is revalidated separately and none is
+    # silently folded into another's.
+    roots: List[Tuple[str, str]] = []
     for mode_dir in ("formal_v1", "_smoke"):
-        jobs_root = os.path.join(base, mode_dir)
-        if not os.path.isdir(os.path.join(jobs_root, "jobs")):
+        candidate = os.path.join(base, mode_dir)
+        if not os.path.isdir(candidate):
             continue
+        if os.path.isdir(os.path.join(candidate, "jobs")):
+            roots.append((mode_dir, candidate))
+        for child in sorted(os.listdir(candidate)):
+            nested = os.path.join(candidate, child)
+            if os.path.isdir(os.path.join(nested, "jobs")):
+                roots.append((f"{mode_dir}/{child}", nested))
+
+    for label, jobs_root in roots:
         found: Dict[str, Any] = {}
         for jid in sorted(os.listdir(os.path.join(jobs_root, "jobs"))):
             done = ART.job_is_complete(jobs_root, jid)
             found[jid] = {"complete": done is not None, "attempt": done}
-        out["jobs"][mode_dir] = found
+        out["jobs"][label] = found
+    out["current_campaign_sha256"] = campaign_record()["manifest_sha256"]
+    out["current_protocol_version"] = cfg.PROTOCOL_VERSION
+    out["superseded_protocol_versions"] = list(cfg.SUPERSEDED_PROTOCOL_VERSIONS)
     return out
 
 

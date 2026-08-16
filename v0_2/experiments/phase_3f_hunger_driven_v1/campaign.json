@@ -5,7 +5,7 @@
    "hunger_two_eye_integrated",
    "random_walk_baseline",
    "hunger_single_eye_integrated",
-   "hunger_two_eye_non_integrated"
+   "hunger_two_eye_stateless_capacity_matched"
   ],
   "configuration_status": "exploratory_candidate",
   "confirmatory_payloads": "sealed; never enumerated, opened or seeded",
@@ -85,32 +85,32 @@
     "seed": 3
    },
    {
-    "condition": "hunger_two_eye_non_integrated",
-    "job_id": "hunger_two_eye_non_integrated__seed00",
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed00",
     "learned": true,
     "seed": 0
    },
    {
-    "condition": "hunger_two_eye_non_integrated",
-    "job_id": "hunger_two_eye_non_integrated__seed01",
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed01",
     "learned": true,
     "seed": 1
    },
    {
-    "condition": "hunger_two_eye_non_integrated",
-    "job_id": "hunger_two_eye_non_integrated__seed02",
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed02",
     "learned": true,
     "seed": 2
    },
    {
-    "condition": "hunger_two_eye_non_integrated",
-    "job_id": "hunger_two_eye_non_integrated__seed03",
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed03",
     "learned": true,
     "seed": 3
    }
   ],
   "n_jobs": 16,
-  "protocol_version": "swm-p3f-0.1-exploratory",
+  "protocol_version": "swm-p3f-0.2-exploratory",
   "retry_semantics": "a failed or partial job is never resumed in place; a retry creates a new attempt directory and reruns from the same registered seed",
   "schema": "phase3f_campaign",
   "schema_version": "phase3f-campaign-1.0",
@@ -131,5 +131,5 @@
   },
   "stop_at_first_failure": true
  },
- "manifest_sha256": "4b2a3eb31ae7596cb70794167393f437df02fe2b516d5ab9bb7a62e136c58e1d"
+ "manifest_sha256": "692bd5d08b3f282f88e03c4abbe03cf22c21ddd25a795bf693e99caac44eb17e"
 }

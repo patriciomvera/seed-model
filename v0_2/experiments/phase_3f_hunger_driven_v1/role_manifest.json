@@ -36,7 +36,7 @@
     "confirmatory"
    ]
   },
-  "protocol_version": "swm-p3f-0.1-exploratory",
+  "protocol_version": "swm-p3f-0.2-exploratory",
   "role_split_seed": 3160816,
   "roles": {
    "discovery_consolidation": [
@@ -86,5 +86,5 @@
    }
   }
  },
- "manifest_sha256": "2748d9bc7db59730978682e020a0af740bb15ce7329d66f6ae67571e2e325dcb"
+ "manifest_sha256": "18842b7443b990beefdc749ad46b890347a9209dd28b8d6c87f1d6000dcd15f1"
 }

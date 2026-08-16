@@ -1,0 +1,488 @@
+{
+ "content": {
+  "action_sensitivity": {
+   "E_correct": 0.086157663,
+   "E_shuffled": 0.086170079,
+   "adi": 0.000144086,
+   "learning_disabled": true,
+   "n_transitions": 24,
+   "positive": true,
+   "sensitivity": 1.2416e-05,
+   "snapshot_unchanged": true
+  },
+  "capacity": {
+   "conditions": {
+    "hunger_single_eye_integrated": {
+     "belief_dim": 354,
+     "family": "recurrent_gru",
+     "integrator_parameters": 790128,
+     "recurrent": true,
+     "stateless": false
+    },
+    "hunger_two_eye_integrated": {
+     "belief_dim": 256,
+     "family": "recurrent_gru",
+     "integrator_parameters": 791040,
+     "recurrent": true,
+     "stateless": false
+    },
+    "hunger_two_eye_stateless_capacity_matched": {
+     "belief_dim": 256,
+     "family": "stateless_mlp",
+     "integrator_parameters": 790528,
+     "recurrent": false,
+     "stateless": true
+    }
+   },
+   "does_not_isolate": [
+    "stereo disparity",
+    "encoded angular coverage",
+    "parameter count"
+   ],
+   "isolated_variable": "temporal persistence: the two two-eye conditions share input width, belief width, encoded coverage, downstream predictor and value head, and agree on parameter count to within the registered tolerance",
+   "previously_unmatched_now_corrected": [
+    {
+     "amended": "2026-08-17",
+     "condition": "hunger_two_eye_stateless_capacity_matched",
+     "now": 790528,
+     "quantity": "integrator parameters",
+     "recurrent_reference": 791040,
+     "retired_identity": "hunger_two_eye_non_integrated",
+     "was": 0,
+     "why": "a zero-parameter control left temporal integration confounded with ~791k parameters, so an advantage over it would have been explained equally well by capacity"
+    }
+   ],
+   "single_eye_capacity_match": {
+    "absolute_difference": 912,
+    "how": "the single-eye hidden width is widened from 256 to 354 because a 388-wide input needs a wider state to reach the same parameter count",
+    "matched": true,
+    "relative_difference": 0.001152913,
+    "this_condition_parameters": 790128,
+    "tolerance": 0.005,
+    "two_eye_parameters": 791040
+   },
+   "stateless_capacity_match": {
+    "absolute_difference": 512,
+    "how": "Linear(772, 768) -> GELU -> Linear(768, 256) reaches 790,528 against the GRU cell's 791,040; the hidden width 768 is set by that arithmetic, not chosen from alternatives",
+    "matched": true,
+    "relative_difference": 0.000647249,
+    "this_condition_parameters": 790528,
+    "tolerance": 0.001,
+    "two_eye_parameters": 791040
+   },
+   "unmatched_differences": [
+    {
+     "condition": "hunger_single_eye_integrated",
+     "quantity": "encoded angular coverage",
+     "reported_with_every_reading": true,
+     "this_condition": "120 degrees, 77 rays x 1 eye",
+     "two_eye": "180 degrees of panorama, 77 rays x 2 eyes"
+    }
+   ]
+  },
+  "checkpoint_identity": {
+   "belief_dim": 354,
+   "campaign_sha256": "692bd5d08b3f282f88e03c4abbe03cf22c21ddd25a795bf693e99caac44eb17e",
+   "condition": "hunger_single_eye_integrated",
+   "encoder_param_sha256": "00d67c46744d443a117fb5fd8ddbd2fef3b9430862a1b6ddb4f65bb5952409a4",
+   "experiment_id": "phase_3f_hunger_driven_v1",
+   "inherits": [
+    "Stage B architecture",
+    "action-conditioning contract",
+    "loss discipline",
+    "causal predict/score/update ordering"
+   ],
+   "inherits_legacy_weights": false,
+   "init_seed": 0,
+   "integrator_family": "recurrent_gru",
+   "integrator_input_dim": 388,
+   "integrator_parameters": 790128,
+   "lineage_id": "1d361fcf999b729c44a449a6cdb13acf601edbc4e61fc1cc7ee3af63c5c57b49",
+   "n_updates": 44,
+   "perception_pipeline_sha256": "a1c137fad1c084a4bf4395812d9568bfe63aaaf7af7d41389f2314b92871d2ea",
+   "pipeline": "full_strip_v1",
+   "protocol_sha256": "db712099911d115026c6c6771f21ae4f16f957a29d42002890f099114fc25307",
+   "protocol_version": "swm-p3f-0.2-exploratory",
+   "schema": "phase3f_checkpoint_identity",
+   "schema_version": "phase3f-checkpoint-identity-1.0",
+   "state_sha256": "775085c08b558c521cff387b9afa6c08e912e53528195e842ae47a11177028d9",
+   "stateless": false,
+   "superseded_protocol_versions": [
+    "swm-p3f-0.1-exploratory"
+   ],
+   "training_role": "discovery_training"
+  },
+  "condition": "hunger_single_eye_integrated",
+  "configuration_status": "exploratory_candidate",
+  "consolidation": {
+   "acceptance_rule": {
+    "max_self_prediction_loss": 0.1,
+    "min_action_sensitivity": 0.0,
+    "must_hold_across_more_than_one_episode": true,
+    "requires_improvement": true
+   },
+   "decisions": [
+    {
+     "checks": {
+      "does_not_destroy_self_prediction": true,
+      "holds_across_more_than_one_episode": true,
+      "improves_prediction_or_resolution": true,
+      "preserves_positive_action_sensitivity": true
+     },
+     "decision": "accepted",
+     "evidence_role": "discovery_consolidation",
+     "hashes_after": {
+      "forward_model": "775085c08b558c521cff387b9afa6c08e912e53528195e842ae47a11177028d9",
+      "integrator": "0b3b2ab90642d3b53836c91c86a2f2b5d56bb5a68311b5736ddbb0119b85d1ff",
+      "value": "9c6b154e9d2298e1bfd7c4fdfcc2d36e7126c52d96c35a788f51e71e8273561f"
+     },
+     "hashes_before": {
+      "forward_model": "775085c08b558c521cff387b9afa6c08e912e53528195e842ae47a11177028d9",
+      "integrator": "0b3b2ab90642d3b53836c91c86a2f2b5d56bb5a68311b5736ddbb0119b85d1ff",
+      "value": "9c6b154e9d2298e1bfd7c4fdfcc2d36e7126c52d96c35a788f51e71e8273561f"
+     },
+     "index": 0,
+     "parameter_distance": {
+      "forward_model": 0.744926969,
+      "integrator": 0.631492443,
+      "total": 1.000038727,
+      "value": 0.215356824
+     },
+     "plastic": {
+      "action_sensitivity": 5.897e-06,
+      "mean_residual": 0.181964554,
+      "n_episodes": 2,
+      "resolution_rate": 0.0
+     },
+     "role": "discovery_consolidation",
+     "stable": {
+      "action_sensitivity": 1.3401e-05,
+      "mean_residual": 0.224551106,
+      "n_episodes": 2,
+      "resolution_rate": 0.0
+     },
+     "validation_read": false
+    }
+   ],
+   "evidence_role": "discovery_consolidation",
+   "experiment_id": "phase_3f_hunger_driven_v1",
+   "interval_episodes": 8,
+   "n_accepted": 1,
+   "n_proposals": 1,
+   "n_rejected": 0,
+   "protocol_version": "swm-p3f-0.2-exploratory",
+   "recovery_path": "on reject, the plastic model is restored from the stable reference and the restoration is hash-verified",
+   "schema": "phase3f_consolidation_record",
+   "schema_version": "phase3f-manifest-1.0",
+   "stable_state_hashes": {
+    "forward_model": "775085c08b558c521cff387b9afa6c08e912e53528195e842ae47a11177028d9",
+    "integrator": "0b3b2ab90642d3b53836c91c86a2f2b5d56bb5a68311b5736ddbb0119b85d1ff",
+    "value": "9c6b154e9d2298e1bfd7c4fdfcc2d36e7126c52d96c35a788f51e71e8273561f"
+   },
+   "validation_ever_read": false,
+   "weight_movement_is_not_improvement": true
+  },
+  "emergence_ledger": {
+   "anything_claimable": false,
+   "by_origin": {
+    "artifact_or_debugging_intervention": [
+     "the encoded field of view and what reaches the latent",
+     "a forced resolution in the engineering smoke"
+    ],
+    "hard_coded_instinct": [
+     "hunger exists and creates internal pressure",
+     "unbiased random-walk locomotion"
+    ],
+    "hard_coded_world_physics": [
+     "actual food contact resolves hunger",
+     "the world is impenetrable and the body slides along surfaces"
+    ],
+    "learned_predictor_integrator_value_policy": [
+     "which perceptual histories correlate with resolution",
+     "food recognition",
+     "searching behaviour",
+     "route and obstacle behaviour",
+     "any advantage of temporal integration over instantaneous fusion"
+    ]
+   },
+   "entries": [
+    {
+     "behavior": "hunger exists and creates internal pressure",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "declared in the hunger manifest; a bounded scalar with fixed dynamics",
+     "note": "preinstalled by design; having a need is never claimed as emergent",
+     "origin": "hard_coded_instinct"
+    },
+    {
+     "behavior": "actual food contact resolves hunger",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "the environment computes contact from privileged state; only the resulting hunger change crosses into the agent's path",
+     "note": "a hard-coded consequence, in the same place impenetrability lives",
+     "origin": "hard_coded_world_physics"
+    },
+    {
+     "behavior": "the world is impenetrable and the body slides along surfaces",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "the unchanged swept-disc collision core",
+     "note": "",
+     "origin": "hard_coded_world_physics"
+    },
+    {
+     "behavior": "unbiased random-walk locomotion",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "policy.random_walk_action, unchanged since v0.1, consumes only its own RNG",
+     "note": "the bootstrap mechanism and the baseline; never the final behaviour",
+     "origin": "hard_coded_instinct"
+    },
+    {
+     "behavior": "which perceptual histories correlate with resolution",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "V_drive fitted by TD(0) on the agent's own r_drive alone",
+     "note": "",
+     "origin": "learned_predictor_integrator_value_policy"
+    },
+    {
+     "behavior": "food recognition",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "no food identity, kind label or marker exists in the agent-facing payload",
+     "note": "claimable only because nothing preinstalled it",
+     "origin": "learned_predictor_integrator_value_policy"
+    },
+    {
+     "behavior": "searching behaviour",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "no preinstalled search routine exists in instinct or policy",
+     "note": "'the agent searches' may be said only if it emerged from learned behaviour",
+     "origin": "learned_predictor_integrator_value_policy"
+    },
+    {
+     "behavior": "route and obstacle behaviour",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "no hard-coded action rule; no 'if wall ahead, turn'; no route, waypoint or shortest-path information reaches the agent",
+     "note": "potentially learned unless the implementation proves otherwise",
+     "origin": "learned_predictor_integrator_value_policy"
+    },
+    {
+     "behavior": "any advantage of temporal integration over instantaneous fusion",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "the stateless control performs learned two-eye fusion over the same inputs at the same belief width and within 0.065% of the same parameter count, so the contrast is temporal persistence and not capacity",
+     "note": "claimable only since the 2026-08-17 capacity amendment; under the retired zero-parameter control the same advantage was explained equally well by ~791k extra parameters",
+     "origin": "learned_predictor_integrator_value_policy"
+    },
+    {
+     "behavior": "the encoded field of view and what reaches the latent",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "a property of the Step Zero preprocessing, measured and recorded",
+     "note": "a property of the measurement apparatus, not of the agent",
+     "origin": "artifact_or_debugging_intervention"
+    },
+    {
+     "behavior": "a forced resolution in the engineering smoke",
+     "claimable": false,
+     "claimable_reason": "smoke behaviour is never evidence of emergence",
+     "evidence": "the smoke's forced_resolution_step fixture, refused by every formal path",
+     "note": "exists so the learning path can be exercised deterministically; never a result",
+     "origin": "artifact_or_debugging_intervention"
+    }
+   ],
+   "experiment_id": "phase_3f_hunger_driven_v1",
+   "gate": "Gate C (INSTINCT.md, deferred discipline 1) \u2014 OPERATIVE from Phase 3-F",
+   "origins": [
+    "hard_coded_world_physics",
+    "hard_coded_instinct",
+    "learned_predictor_integrator_value_policy",
+    "artifact_or_debugging_intervention"
+   ],
+   "protocol_version": "swm-p3f-0.2-exploratory",
+   "record_kind": "non_scientific_smoke",
+   "rule": "if a behaviour cannot be classified into exactly one origin, it cannot be claimed",
+   "schema": "phase3f_emergence_ledger",
+   "schema_version": "phase3f-emergence-ledger-1.0",
+   "smoke_behaviour_is_never_evidence_of_emergence": true,
+   "structurally_empty_origins": {
+    "inter_agent_interaction": []
+   },
+   "structurally_empty_reason": "Phase 3-F has one agent; a second agent is v0.4",
+   "validation": {
+    "each_behavior_has_exactly_one_origin": true,
+    "n_entries": 11,
+    "origins_used": [
+     "artifact_or_debugging_intervention",
+     "hard_coded_instinct",
+     "hard_coded_world_physics",
+     "learned_predictor_integrator_value_policy"
+    ]
+   }
+  },
+  "environment": {
+   "platform": "Windows-11-10.0.26200-SP0",
+   "python": "3.13.0"
+  },
+  "evaluation": {
+   "collision_rate_per_transition": 0.0,
+   "mean_collisions": 0.0,
+   "mean_final_hunger": 0.4375,
+   "mean_path_length": 2.6,
+   "mean_path_length_when_resolved": null,
+   "mean_transitions": 12.0,
+   "mean_transitions_when_resolved": null,
+   "median_steps_to_contact": null,
+   "n_episodes": 2,
+   "n_resolved": 0,
+   "resolution_rate": 0.0
+  },
+  "evaluation_mean_residual": 0.11531493,
+  "experiment_id": "phase_3f_hunger_driven_v1",
+  "food_radius": 1.8,
+  "forced_resolution_fixture": {
+   "non_scientific": true,
+   "smoke_only": true,
+   "step": 10
+  },
+  "horizon": 12,
+  "job_id": "hunger_single_eye_integrated__seed00",
+  "learned": true,
+  "lineage": {
+   "legacy_weights_reused": false,
+   "lineage_id": "1d361fcf999b729c44a449a6cdb13acf601edbc4e61fc1cc7ee3af63c5c57b49",
+   "perception_pipeline_sha256": "a1c137fad1c084a4bf4395812d9568bfe63aaaf7af7d41389f2314b92871d2ea",
+   "pipeline": "full_strip_v1"
+  },
+  "marker": "NON-SCIENTIFIC ENGINEERING SMOKE TEST \u2014 BOUNDED SHAPE, FORCED RESOLUTION FIXTURE \u2014 DO NOT AGGREGATE OR INTERPRET",
+  "ordering_proofs": [
+   {
+    "learning_enabled": true,
+    "n_predictions": 11,
+    "n_updates": 11,
+    "scored_and_trained_tensor_identical": true,
+    "updates_at_prediction_is_0_to_n_minus_1": true
+   },
+   {
+    "learning_enabled": true,
+    "n_predictions": 11,
+    "n_updates": 11,
+    "scored_and_trained_tensor_identical": true,
+    "updates_at_prediction_is_0_to_n_minus_1": true
+   },
+   {
+    "learning_enabled": true,
+    "n_predictions": 11,
+    "n_updates": 11,
+    "scored_and_trained_tensor_identical": true,
+    "updates_at_prediction_is_0_to_n_minus_1": true
+   },
+   {
+    "learning_enabled": true,
+    "n_predictions": 11,
+    "n_updates": 11,
+    "scored_and_trained_tensor_identical": true,
+    "updates_at_prediction_is_0_to_n_minus_1": true
+   }
+  ],
+  "parameter_counts": {
+   "forward_model": 857984,
+   "integrator": 790128,
+   "total": 1710321,
+   "value": 62209
+  },
+  "per_eye_recoverability": {
+   "asymmetry": 0.027290941,
+   "belief_dim": 354,
+   "both_eyes_recoverable": true,
+   "defined": true,
+   "is_an_agent_input": false,
+   "left_r2": 0.993626092,
+   "min_eye_r2": 0.966335151,
+   "n_samples": 44,
+   "probe_kind": "ridge fit evaluated in-sample; a capacity probe, not a generalization claim",
+   "right_r2": 0.966335151
+  },
+  "protocol_version": "swm-p3f-0.2-exploratory",
+  "record_kind": "non_scientific_smoke",
+  "roles": {
+   "confirmatory_opened": false,
+   "consolidation": [
+    "p3d_layout_002"
+   ],
+   "evaluation": [
+    "p3d_layout_005"
+   ],
+   "training": [
+    "p3d_layout_012"
+   ],
+   "validation_used_for_consolidation": false,
+   "validation_used_for_training": false
+  },
+  "run_status": "complete",
+  "schema": "phase3f_job_result",
+  "schema_version": "phase3f-job-result-1.0",
+  "seed": 0,
+  "shape": {
+   "bootstrap_episodes_per_cell": 1,
+   "consolidation_episodes_per_cell": 2,
+   "evaluation_episodes_per_cell": 2,
+   "horizon_override": 12,
+   "mode": "smoke",
+   "n_layouts": 1,
+   "seeds": [
+    0
+   ],
+   "train_episodes_per_cell": 4
+  },
+  "state_hashes": {
+   "final_stable": {
+    "forward_model": "775085c08b558c521cff387b9afa6c08e912e53528195e842ae47a11177028d9",
+    "integrator": "0b3b2ab90642d3b53836c91c86a2f2b5d56bb5a68311b5736ddbb0119b85d1ff",
+    "value": "9c6b154e9d2298e1bfd7c4fdfcc2d36e7126c52d96c35a788f51e71e8273561f"
+   },
+   "start": {
+    "forward_model": "277588b03beb11936176361439767fd59b604616ecbad2314941bfd1c160cfeb",
+    "integrator": "cbd52bddaeba528672f02e21c77380fba280a4424d5e4b1874f74b442b982e10",
+    "value": "024db30bb48227d4cf52a0891f1386f67282d6204d06868f1f9ddf8de3220580"
+   }
+  },
+  "statelessness": {
+   "condition": "hunger_single_eye_integrated",
+   "has_recurrent_hidden_state": true,
+   "includes_a_walked_divergent_prefix": true,
+   "max_output_deviation_over_histories": 2826.557128906,
+   "n_histories_tried": 11,
+   "stateless": false
+  },
+  "training": {
+   "collision_rate_per_transition": 0.0,
+   "mean_collisions": 0.0,
+   "mean_final_hunger": 0.0,
+   "mean_path_length": 2.744887178,
+   "mean_path_length_when_resolved": 2.744887178,
+   "mean_transitions": 11.0,
+   "mean_transitions_when_resolved": 11.0,
+   "median_steps_to_contact": 10.0,
+   "n_episodes": 4,
+   "n_resolved": 4,
+   "resolution_rate": 1.0
+  },
+  "value_summary": {
+   "all_r_drive_non_negative": true,
+   "max_r_drive": 0.40625,
+   "mean_abs_td_error": 0.033229639,
+   "mean_value": 0.11157017,
+   "n_rewarded_updates": 4,
+   "n_updates": 44,
+   "n_zero_reward_updates": 40,
+   "reward_only_on_terminal_resolution": true
+  },
+  "wall_seconds": 69.090175629
+ },
+ "manifest_sha256": "710a47aace9d2844abee6b2867cefe210640733984c59684500e581c485cdf9c"
+}

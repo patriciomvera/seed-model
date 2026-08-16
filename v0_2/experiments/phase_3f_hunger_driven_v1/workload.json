@@ -1,0 +1,109 @@
+{
+ "content": {
+  "candidate_actions": {
+   "costs_encoder_calls": false,
+   "note": "each candidate costs one forward-model, one integrator and one value pass; anticipation reuses latents the agent already holds",
+   "per_learned_job": 12902400,
+   "per_learned_transition": 15,
+   "total_campaign": 154828800
+  },
+  "conditions": {
+   "integrator_family": {
+    "hunger_single_eye_integrated": "recurrent_gru",
+    "hunger_two_eye_integrated": "recurrent_gru",
+    "hunger_two_eye_stateless_capacity_matched": "stateless_mlp"
+   },
+   "learned": [
+    "hunger_two_eye_integrated",
+    "hunger_single_eye_integrated",
+    "hunger_two_eye_stateless_capacity_matched"
+   ],
+   "n": 4,
+   "n_learned": 3,
+   "names": [
+    "hunger_two_eye_integrated",
+    "random_walk_baseline",
+    "hunger_single_eye_integrated",
+    "hunger_two_eye_stateless_capacity_matched"
+   ],
+   "random_walk_baseline": "random_walk_baseline",
+   "trains_parameters": {
+    "hunger_single_eye_integrated": true,
+    "hunger_two_eye_integrated": true,
+    "hunger_two_eye_stateless_capacity_matched": true,
+    "random_walk_baseline": false
+   }
+  },
+  "derived_from": "frozen configuration and the guard's resolved horizon",
+  "durable_artifact_categories": [
+   "step_zero.json",
+   "exposure_guard.json",
+   "role_manifest.json",
+   "campaign.json",
+   "workload.json",
+   "per-job run_result.json",
+   "per-job emergence_ledger.json",
+   "per-job EMERGENCE_LEDGER.txt"
+  ],
+  "encoding": {
+   "baseline_encodes": 0,
+   "baseline_note": "the random-walk baseline needs no latents, so it makes no encoder calls at all",
+   "both_eyes_share_one_frozen_encoder": true,
+   "eye_images_per_episode_upper_bound": 386,
+   "eye_images_per_learned_job": 1729280,
+   "eye_images_total_campaign": 20751360,
+   "eyes_per_observation": 2,
+   "observations_per_episode": "n_transitions + 1"
+  },
+  "episodes_per_job": {
+   "baseline_total": 384,
+   "consolidation": 4096,
+   "consolidation_proposals": 32,
+   "evaluation": 128,
+   "note": "consolidation measures both the stable reference and the plastic candidate at every proposal, which is why it dominates the budget",
+   "total": 4480,
+   "train": 256
+  },
+  "experiment_id": "phase_3f_hunger_driven_v1",
+  "guard_measured_contact_rate": 0.239257812,
+  "horizon": 192,
+  "jobs": {
+   "baseline": 4,
+   "learned": 12,
+   "total": 16,
+   "unit": "one (condition, seed) pair"
+  },
+  "kept_out_of_version_control": [
+   "encoder weights",
+   "checkpoint binaries",
+   "latent arrays",
+   "caches",
+   "full per-transition trajectories at formal scale"
+  ],
+  "kind": "operational metadata, not a scientific parameter",
+  "protocol_version": "swm-p3f-0.2-exploratory",
+  "realized_transitions_note": "the guard measured this per-episode resolution rate under the unchanged random walk; a resolving episode stops early, so the realized totals sit below the registered bounds by an amount no registry can predict",
+  "schema": "phase3f_workload",
+  "schema_version": "phase3f-workload-1.0",
+  "seeds": {
+   "n": 4,
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "transitions": {
+   "note": "an episode ends at the horizon OR at the first resolution, so realized transitions are strictly fewer than these bounds",
+   "per_baseline_job": 73728,
+   "per_learned_condition": 3440640,
+   "per_learned_job": 860160,
+   "registered_upper_bound": true,
+   "total_registered": 10616832
+  },
+  "wall_clock_estimated_here": false,
+  "wall_clock_note": "the repository registers counts, never rates; a measured GPU throughput is combined with these counts outside it"
+ },
+ "manifest_sha256": "2d2c8d2ee992b06871c62c5359bafe64444e5ce262a9ad7eacf6cb9ff2641059"
+}
