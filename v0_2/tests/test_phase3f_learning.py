@@ -151,18 +151,134 @@ def test_belief_resets_only_at_episode_boundaries():
         assert b0.shape == (1, integrator.belief_dim)
 
 
-def test_recurrent_conditions_carry_state_and_the_control_does_not():
+def test_recurrent_conditions_carry_state_and_the_stateless_control_does_not():
     z = torch.randn((1, cfg.BINOCULAR_LATENT_DIM))
     intero = IN.pack_interoceptive(0.5, (0.1, 0.4), 0.02)
     two = IN.build_integrator(cfg.CONDITION_HUNGER_TWO_EYE)
-    flat = IN.build_integrator(cfg.CONDITION_NON_INTEGRATED)
+    flat = IN.build_integrator(cfg.CONDITION_STATELESS_TWO_EYE)
     b_a = two.step(z, intero, two.initial(1))
     b_b = two.step(z, intero, b_a)
     assert not torch.allclose(b_a, b_b), "the recurrent state must carry temporal context"
     f_a = flat.step(z, intero, flat.initial(1))
     f_b = flat.step(z, intero, f_a)
-    assert torch.allclose(f_a, f_b), "the non-integrated control has no temporal persistence"
-    assert flat.parameter_count() == 0
+    assert torch.equal(f_a, f_b), "the stateless control has no temporal persistence"
+
+
+# ---------------------------------------------------------------------------
+# The 2026-08-17 capacity amendment: temporal persistence, isolated.
+# ---------------------------------------------------------------------------
+
+def test_stateless_parameter_count_is_exactly_the_registered_value():
+    flat = IN.build_integrator(cfg.CONDITION_STATELESS_TWO_EYE)
+    assert flat.parameter_count() == 790_528
+    expected = (cfg.INTEGRATOR_INPUT_DIM * cfg.STATELESS_FUSION_HIDDEN
+                + cfg.STATELESS_FUSION_HIDDEN
+                + cfg.STATELESS_FUSION_HIDDEN * cfg.STATELESS_BELIEF_DIM
+                + cfg.STATELESS_BELIEF_DIM)
+    assert flat.parameter_count() == expected
+
+
+def test_capacity_difference_from_the_gru_is_within_tolerance():
+    two = IN.build_integrator(cfg.CONDITION_HUNGER_TWO_EYE).parameter_count()
+    flat = IN.build_integrator(cfg.CONDITION_STATELESS_TWO_EYE).parameter_count()
+    assert two == 791_040
+    assert abs(two - flat) == 512
+    assert abs(two - flat) / two <= cfg.MAX_CAPACITY_MISMATCH
+    match = IN.capacity_report()["stateless_capacity_match"]
+    assert match["matched"] is True
+    assert match["absolute_difference"] == 512
+
+
+def test_both_two_eye_conditions_emit_the_same_belief_width():
+    for condition in (cfg.CONDITION_HUNGER_TWO_EYE, cfg.CONDITION_STATELESS_TWO_EYE):
+        assert IN.build_integrator(condition).belief_dim == 256
+        assert cfg.belief_dim(condition) == 256
+
+
+def test_both_two_eye_conditions_receive_identical_current_inputs():
+    """Same call signature, same widths, same ordered pair - one variable apart."""
+    z = torch.randn((1, cfg.BINOCULAR_LATENT_DIM))
+    intero = IN.pack_interoceptive(0.4, (0.05, 0.35), 0.01)
+    for condition in (cfg.CONDITION_HUNGER_TWO_EYE, cfg.CONDITION_STATELESS_TWO_EYE):
+        module = IN.build_integrator(condition)
+        out = module.step(z, intero, module.initial(1))
+        assert out.shape == (1, 256)
+        with pytest.raises(IN.IntegratorError):
+            module.step(torch.zeros((1, cfg.LATENT_DIM_PER_EYE)), intero, module.initial(1))
+
+
+def test_the_stateless_output_cannot_depend_on_any_earlier_history():
+    report = IN.assert_stateless(IN.build_integrator(cfg.CONDITION_STATELESS_TWO_EYE))
+    assert report["stateless"] is True
+    assert report["max_output_deviation_over_histories"] == 0.0
+    assert report["includes_a_walked_divergent_prefix"] is True
+    assert report["has_recurrent_hidden_state"] is False
+
+
+def test_the_recurrent_output_does_depend_on_earlier_history():
+    report = IN.assert_stateless(IN.build_integrator(cfg.CONDITION_HUNGER_TWO_EYE))
+    assert report["stateless"] is False
+    assert report["max_output_deviation_over_histories"] > 0.0
+    assert report["has_recurrent_hidden_state"] is True
+
+
+def test_the_stateless_control_preserves_ordered_eye_identity():
+    """Swapping the two halves must change the belief, or eye order is not carried."""
+    flat = IN.build_integrator(cfg.CONDITION_STATELESS_TWO_EYE)
+    intero = IN.pack_interoceptive(0.3, (0.0, 0.4), 0.0)
+    d = cfg.LATENT_DIM_PER_EYE
+    torch.manual_seed(3)
+    left, right = torch.randn((1, d)), torch.randn((1, d))
+    normal = flat.step(torch.cat([left, right], dim=-1), intero, flat.initial(1))
+    swapped = flat.step(torch.cat([right, left], dim=-1), intero, flat.initial(1))
+    assert not torch.allclose(normal, swapped)
+
+
+def test_both_two_eye_conditions_connect_to_identical_downstream_interfaces():
+    shapes = {}
+    for condition in (cfg.CONDITION_HUNGER_TWO_EYE, cfg.CONDITION_STATELESS_TWO_EYE):
+        agent = AG.build_agent(condition, seed=0)
+        counts = agent.parameter_counts()
+        shapes[condition] = (counts["forward_model"], counts["value"])
+        assert agent.forward_model.belief_dim == 256
+        assert agent.value.belief_dim == 256
+    assert len(set(shapes.values())) == 1, (
+        "the two two-eye conditions must present identical downstream predictor and value "
+        "heads, or the contrast would change more than temporal persistence")
+
+
+def test_the_stateless_control_receives_no_privileged_information():
+    """Its inputs are the ordered pair plus the agent's own 4-vector, and nothing else."""
+    import inspect
+    src = inspect.getsource(IN.StatelessFusion).lower()
+    for leak in ("food", "distance", "bearing", "pose", "layout", "contact"):
+        assert leak not in src
+    assert cfg.INTEGRATOR_INPUT_DIM == cfg.BINOCULAR_LATENT_DIM + cfg.INTEROCEPTIVE_DIM
+
+
+def test_the_retired_condition_cannot_be_rebuilt_or_minted():
+    retired = "hunger_two_eye_non_integrated"
+    assert retired in cfg.RETIRED_CONDITIONS
+    assert retired not in cfg.CONDITIONS
+    with pytest.raises(IN.IntegratorError):
+        IN.build_integrator(retired)
+    with pytest.raises(ValueError):
+        cfg.belief_dim(retired)
+    agent = AG.build_agent(cfg.CONDITION_STATELESS_TWO_EYE, seed=0)
+    with pytest.raises(PR.PredictorError):
+        PR.make_identity(agent.forward_model, condition=retired, seed=0,
+                         training_role=cfg.ROLE_TRAINING, n_updates=1)
+
+
+def test_no_capacity_or_coverage_mismatch_is_silently_omitted():
+    report = IN.capacity_report()
+    assert report["stateless_capacity_match"]["matched"] is True
+    assert report["single_eye_capacity_match"]["matched"] is True
+    unmatched = {row["quantity"] for row in report["unmatched_differences"]}
+    assert unmatched == {"encoded angular coverage"}
+    corrected = report["previously_unmatched_now_corrected"]
+    assert corrected[0]["was"] == 0 and corrected[0]["now"] == 790_528
+    assert "stereo disparity" in report["does_not_isolate"]
 
 
 def test_left_right_ordering_is_structural():
@@ -189,12 +305,11 @@ def test_capacity_arithmetic_for_the_controls():
     report = IN.capacity_report()
     match = report["single_eye_capacity_match"]
     assert match["two_eye_parameters"] == 791040
-    assert match["single_eye_parameters"] == 790128
+    assert match["this_condition_parameters"] == 790128
     assert match["absolute_difference"] == 912
     assert match["matched"] is True
     unmatched = {row["quantity"] for row in report["unmatched_differences"]}
     assert "encoded angular coverage" in unmatched
-    assert "integrator parameters and temporal persistence" in unmatched
 
 
 def test_per_eye_recoverability_probe_detects_a_discarded_eye():
@@ -217,11 +332,64 @@ def test_per_eye_recoverability_probe_detects_a_discarded_eye():
 def test_predictor_identity_records_the_full_lineage():
     agent = _tiny_agent()
     ident = PR.make_identity(agent.forward_model, condition=agent.condition, seed=0,
-                             training_role=cfg.ROLE_TRAINING, n_updates=5).as_record()
+                             training_role=cfg.ROLE_TRAINING, n_updates=5,
+                             integrator=agent.integrator).as_record()
     assert ident["inherits_legacy_weights"] is False
     assert ident["pipeline"] == "full_strip_v1"
     assert ident["belief_dim"] == cfg.INTEGRATOR_HIDDEN
-    PR.assert_checkpoint_usable(ident, belief_dim=cfg.INTEGRATOR_HIDDEN)
+    assert ident["integrator_family"] == "recurrent_gru"
+    assert ident["stateless"] is False
+    assert ident["integrator_parameters"] == 791_040
+    PR.assert_checkpoint_usable(ident, belief_dim=cfg.INTEGRATOR_HIDDEN,
+                                condition=cfg.CONDITION_HUNGER_TWO_EYE)
+
+
+def test_the_two_two_eye_checkpoints_cannot_be_interchanged():
+    """Belief width cannot separate them any more, so family and statelessness must."""
+    recurrent = AG.build_agent(cfg.CONDITION_HUNGER_TWO_EYE, seed=0)
+    stateless = AG.build_agent(cfg.CONDITION_STATELESS_TWO_EYE, seed=0)
+    r_id = PR.make_identity(recurrent.forward_model, condition=recurrent.condition, seed=0,
+                            training_role=cfg.ROLE_TRAINING, n_updates=1,
+                            integrator=recurrent.integrator).as_record()
+    s_id = PR.make_identity(stateless.forward_model, condition=stateless.condition, seed=0,
+                            training_role=cfg.ROLE_TRAINING, n_updates=1,
+                            integrator=stateless.integrator).as_record()
+    assert r_id["belief_dim"] == s_id["belief_dim"] == 256
+    with pytest.raises(PR.PredictorError):
+        PR.assert_checkpoint_usable(r_id, condition=cfg.CONDITION_STATELESS_TWO_EYE)
+    with pytest.raises(PR.PredictorError):
+        PR.assert_checkpoint_usable(s_id, condition=cfg.CONDITION_HUNGER_TWO_EYE)
+    PR.assert_checkpoint_usable(r_id, condition=cfg.CONDITION_HUNGER_TWO_EYE)
+    PR.assert_checkpoint_usable(s_id, condition=cfg.CONDITION_STATELESS_TWO_EYE)
+
+
+def test_a_checkpoint_without_the_new_identity_is_refused():
+    agent = AG.build_agent(cfg.CONDITION_STATELESS_TWO_EYE, seed=0)
+    ident = PR.make_identity(agent.forward_model, condition=agent.condition, seed=0,
+                             training_role=cfg.ROLE_TRAINING, n_updates=1,
+                             integrator=agent.integrator).as_record()
+    stripped = dict(ident)
+    stripped.pop("integrator_family")
+    with pytest.raises(PR.PredictorError):
+        PR.assert_checkpoint_usable(stripped, condition=cfg.CONDITION_STATELESS_TWO_EYE)
+    superseded = dict(ident)
+    superseded["protocol_version"] = cfg.SUPERSEDED_PROTOCOL_VERSIONS[0]
+    with pytest.raises(PR.PredictorError):
+        PR.assert_checkpoint_usable(superseded, condition=cfg.CONDITION_STATELESS_TWO_EYE)
+    with pytest.raises(PR.PredictorError):
+        PR.assert_checkpoint_usable(ident, condition=cfg.CONDITION_STATELESS_TWO_EYE,
+                                    campaign_sha256="0" * 64)
+
+
+def test_a_retired_zero_parameter_artifact_is_refused():
+    agent = AG.build_agent(cfg.CONDITION_STATELESS_TWO_EYE, seed=0)
+    ident = PR.make_identity(agent.forward_model, condition=agent.condition, seed=0,
+                             training_role=cfg.ROLE_TRAINING, n_updates=1,
+                             integrator=agent.integrator).as_record()
+    stale = dict(ident)
+    stale["condition"] = "hunger_two_eye_non_integrated"
+    with pytest.raises(PR.PredictorError):
+        PR.assert_checkpoint_usable(stale)
 
 
 def test_value_updates_consume_only_agent_facing_transitions():
@@ -471,3 +639,102 @@ def test_no_scientific_value_is_a_cli_flag():
                    "--gamma", "--episodes"):
         assert banned not in options, f"{banned} must not be a CLI flag"
     assert {"--encoder", "--out-dir", "--token", "--job"} <= options
+
+
+# ---------------------------------------------------------------------------
+# Identity handling across the 2026-08-17 revision.
+# ---------------------------------------------------------------------------
+
+def test_the_protocol_revision_advanced_and_names_what_it_supersedes():
+    assert cfg.PROTOCOL_VERSION == "swm-p3f-0.2-exploratory"
+    assert "swm-p3f-0.1-exploratory" in cfg.SUPERSEDED_PROTOCOL_VERSIONS
+    assert cfg.PROTOCOL_VERSION not in cfg.SUPERSEDED_PROTOCOL_VERSIONS
+
+
+def test_the_data_namespace_is_frozen_so_the_world_did_not_move():
+    """A scientific revision must not silently relocate every food source."""
+    from seed_world import phase3f_seeds as S
+    from seed_world import phase3f_perception as PX
+    assert cfg.DATA_NAMESPACE == "swm-p3f-0.1-exploratory"
+    assert cfg.DATA_NAMESPACE != cfg.PROTOCOL_VERSION
+    assert S.seed_key(S.DOMAIN_FOOD, layout_id="p3d_layout_012").startswith(
+        cfg.DATA_NAMESPACE)
+    # The perceptual lineage is namespaced by the data identity too.
+    assert PX.lineage_id() == (
+        "1d361fcf999b729c44a449a6cdb13acf601edbc4e61fc1cc7ee3af63c5c57b49")
+
+
+def test_step_zero_and_guard_artifacts_remain_valid_under_the_new_revision():
+    step_zero = ART.read(os.path.join(ART.DEFAULT_OUT_DIR, ART.STEP_ZERO_FILE))
+    guard = ART.read(os.path.join(ART.DEFAULT_OUT_DIR, ART.GUARD_FILE))
+    assert step_zero["manifest_sha256"] == (
+        "7bbed85d2ce9971b96b9f66796631736bf6b311c63a869636928133bde607b29")
+    assert guard["manifest_sha256"] == (
+        "8039523878da64c5268582194ebddd3ddaf6ac1bd0694b9e5018d432bd5d9ca4")
+    carry = RUN.gate_carry_forward(step_zero, guard)
+    assert carry["valid"] is True, carry["failed_checks"]
+    assert carry["gates_regenerated"] is False
+    assert carry["produced_under"] in cfg.SUPERSEDED_PROTOCOL_VERSIONS
+    assert guard["content"]["selected"]["horizon"] == 192
+    assert guard["content"]["selected"]["food_radius"] == 1.8
+
+
+def test_the_campaign_is_still_four_conditions_and_sixteen_unique_jobs():
+    record = RUN.campaign_record()
+    jobs = record["content"]["jobs"]
+    assert len(cfg.CONDITIONS) == 4
+    assert len(jobs) == 16
+    assert len({j["job_id"] for j in jobs}) == 16
+    assert cfg.CONDITION_STATELESS_TWO_EYE in {j["condition"] for j in jobs}
+    assert "hunger_two_eye_non_integrated" not in {j["condition"] for j in jobs}
+
+
+def test_the_campaign_hash_moved_with_the_condition_definition():
+    """No artifact may claim compatibility with both campaigns."""
+    record = RUN.campaign_record()
+    assert record["manifest_sha256"] != (
+        "4b2a3eb31ae7596cb70794167393f437df02fe2b516d5ab9bb7a62e136c58e1d")
+    assert record["content"]["protocol_version"] == cfg.PROTOCOL_VERSION
+
+
+# ---------------------------------------------------------------------------
+# The registered workload.
+# ---------------------------------------------------------------------------
+
+def test_workload_arithmetic_matches_the_campaign_registry():
+    from seed_world import phase3f_workload as WL
+    record = WL.workload(horizon=192)
+    agreement = WL.assert_matches_campaign(RUN.campaign_record(), record)
+    assert agreement["agrees_with_campaign"] is True
+    assert agreement["n_jobs"] == 16
+    assert agreement["n_learned_jobs"] == 12
+
+
+def test_workload_reports_counts_and_never_invents_a_wall_clock():
+    from seed_world import phase3f_workload as WL
+    c = WL.workload(horizon=192)["content"]
+    assert c["wall_clock_estimated_here"] is False
+    assert c["kind"].startswith("operational metadata")
+    assert c["jobs"] == {"total": 16, "learned": 12, "baseline": 4,
+                         "unit": "one (condition, seed) pair"}
+    assert c["horizon"] == 192
+    assert c["encoding"]["eye_images_per_episode_upper_bound"] == 2 * (192 + 1)
+    assert c["encoding"]["baseline_encodes"] == 0
+    assert c["candidate_actions"]["per_learned_transition"] == cfg.N_CANDIDATE_ACTIONS
+    assert c["candidate_actions"]["costs_encoder_calls"] is False
+    assert c["conditions"]["random_walk_baseline"] == cfg.CONDITION_RANDOM_WALK
+    assert c["conditions"]["trains_parameters"][cfg.CONDITION_RANDOM_WALK] is False
+    assert c["conditions"]["trains_parameters"][cfg.CONDITION_STATELESS_TWO_EYE] is True
+    assert "step_zero.json" in c["durable_artifact_categories"]
+    assert "encoder weights" in c["kept_out_of_version_control"]
+
+
+def test_workload_transition_totals_are_internally_consistent():
+    from seed_world import phase3f_workload as WL
+    c = WL.workload(horizon=192)["content"]
+    eps = c["episodes_per_job"]
+    assert eps["total"] == eps["train"] + eps["evaluation"] + eps["consolidation"]
+    assert c["transitions"]["per_learned_job"] == eps["total"] * c["horizon"]
+    assert c["transitions"]["per_learned_condition"] == (
+        c["transitions"]["per_learned_job"] * cfg.N_SEEDS)
+    assert c["transitions"]["registered_upper_bound"] is True
