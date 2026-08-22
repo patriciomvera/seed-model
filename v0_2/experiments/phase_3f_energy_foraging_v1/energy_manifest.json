@@ -1,0 +1,77 @@
+{
+ "content": {
+  "declares": "living consumes an internal bodily resource, and exhausting it ends the foraging bout",
+  "embodiment": {
+   "action_support_unchanged": true,
+   "idle_action_exists": false,
+   "reference": 0.75,
+   "rotation_is_scaled": false,
+   "scale_at_episode_start": 1.0,
+   "scales_network_capacity_or_learning_rate": false,
+   "scales_rendering_or_latents": false,
+   "translation_scale": "clip(E_t / E_0, 0, 1)"
+  },
+  "emergence_ledger_origin": "hard-coded instinct",
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "gate_1_defence": "a self-supervised predictor has no body to run down; an energetic bound cannot be bootstrapped from prediction error, so admitting it forfeits the right to call HAVING a need emergent and buys the right to ask whether RESOLVING it is learned",
+  "gate_2_defence": "interoceptive: energy and its deficit are properties of the agent's own body, not readings of the world; this module imports no world, no geometry, no food and no perception",
+  "never_declares": [
+   "what restores the resource",
+   "what food looks like",
+   "where food is",
+   "which direction to move",
+   "which action is correct",
+   "whether an action makes progress"
+  ],
+  "protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "reward": {
+   "grows_with_waiting": false,
+   "note": "the pulse is constant, so reaching food later is never worth more; with a fixed discount, earlier feeding always returns strictly more",
+   "ordinary_transition": 0.0
+  },
+  "schema": "phase3f_energy_manifest",
+  "schema_version": "phase3f-energy-manifest-1.0",
+  "state": {
+   "action_dependent_metabolism": false,
+   "energy": {
+    "initial": 0.75,
+    "interoceptive": true,
+    "range": [
+     0.0,
+     1.0
+    ],
+    "symbol": "E_t"
+   },
+   "energy_at_horizon": 0.0,
+   "energy_one_step_before_horizon": 0.00390625,
+   "hunger": {
+    "definition": "h_t = 1 - E_t",
+    "independent_state": false,
+    "initial": 0.25,
+    "symbol": "h_t"
+   },
+   "hunger_at_horizon": 1.0,
+   "max_transitions": 192,
+   "metabolic_decrement": 0.00390625,
+   "reaches_endpoint_exactly": true,
+   "saturates_before_horizon": false
+  },
+  "terminal_events": {
+   "FED": {
+    "condition": "physical food contact before energy exhaustion",
+    "energy_in_terminal_record": 1.0,
+    "hunger_in_terminal_record": 0.0,
+    "pulse_lasts_n_transitions": 1,
+    "teaching_pulse": 1.0
+   },
+   "STARVED": {
+    "condition": "energy reaches zero without food contact",
+    "terminal_target": 0.0
+   },
+   "contact_on_final_transition_counts_as_FED": true,
+   "contact_tested_before_depletion": true,
+   "neutral_timeout_exists": false
+  }
+ },
+ "manifest_sha256": "1470f3822fb9ff3132ee82cdcef2b631ad1e7912d1a86ec1a028bfa2b12a1412"
+}

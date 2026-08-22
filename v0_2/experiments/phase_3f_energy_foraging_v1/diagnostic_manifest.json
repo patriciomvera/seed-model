@@ -1,0 +1,32 @@
+{
+ "content": {
+  "acceptance_threshold_defined": false,
+  "belief_held_fixed": true,
+  "beliefs_from_causal_lived_trajectories": true,
+  "blocks_formal_authorization": true,
+  "both_inside_trained_support": true,
+  "candidate_set_held_fixed": true,
+  "candidates_labelled_by_food_coordinates": false,
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "hunger_high": 0.75,
+  "hunger_low": 0.25,
+  "marker": "EXPLORATORY_DIAGNOSTIC_ONLY",
+  "open_decision": "O8",
+  "open_decision_detail": "the causal hunger probe is implemented as a diagnostic; its acceptance threshold is deliberately undefined",
+  "protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "reports": [
+   "candidate values",
+   "selected action",
+   "action-value margin",
+   "value ranking",
+   "fallback invocation"
+  ],
+  "schema": "phase3f_energy_diagnostic_manifest",
+  "schema_version": "phase3f-energy-hunger-diagnostic-1.0",
+  "trained_support": [
+   0.25,
+   1.0
+  ]
+ },
+ "manifest_sha256": "07b2f036579cde30fdd1d4c46d86cb3966018a5cc708cfd157f94108d093b973"
+}

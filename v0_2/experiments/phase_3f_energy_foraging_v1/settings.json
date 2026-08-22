@@ -1,0 +1,240 @@
+{
+ "content": {
+  "approved": false,
+  "arm": "v02_binocular",
+  "authorization": {
+   "formal_campaign_authorizable": false,
+   "formal_token_exists": false,
+   "reason": "open decisions O7 and O8 hold the formal gate shut; no token can bypass the unresolved-decision gate"
+  },
+  "bootstrap": {
+   "cap_without_minimum": "job INVALID, never reinterpreted as failed learning",
+   "forced_resolution_permitted": false,
+   "hard_cap_episodes": 128,
+   "learns_from_lived_trajectory": true,
+   "min_natural_fed": 16,
+   "policy": "policy.random_walk_action (unchanged, continuous, non-directional)"
+  },
+  "conditions": {
+   "all": [
+    "hunger_two_eye_integrated",
+    "random_walk_baseline",
+    "hunger_single_eye_integrated",
+    "hunger_two_eye_stateless_capacity_matched"
+   ],
+   "learned": [
+    "hunger_two_eye_integrated",
+    "hunger_single_eye_integrated",
+    "hunger_two_eye_stateless_capacity_matched"
+   ]
+  },
+  "configuration_status": "exploratory_candidate",
+  "credit": {
+   "backward_passes_per_episode": 1,
+   "external_consolidation_dataset": null,
+   "grad_clip_norm": 1.0,
+   "multi_pass_replay": false,
+   "optimizer": "AdamW",
+   "optimizer_lineage_unchanged": true,
+   "rule": "full_episode_monte_carlo",
+   "target": "zero-based transition index t in [0, T-1]; on FED  G_t = gamma**(T-1-t) * R_FOOD, so the contacting transition T-1 receives exactly R_FOOD; on STARVED  G_t = R_STARVED = 0",
+   "value_learning_rate": 0.0001,
+   "weight_decay": 0.0001
+  },
+  "data_namespace": "swm-p3f-0.3-energy-foraging-exploratory",
+  "embodiment": {
+   "candidate_prediction_uses_effective_action": true,
+   "collision_consumes_transition_and_energy": true,
+   "idle_action_exists": false,
+   "nominal_and_effective_recorded_separately": true,
+   "rotation_is_scaled": false,
+   "translation_scale": "clip(E_t / E_0, 0, 1)",
+   "translation_scale_reference": 0.75
+  },
+  "energy": {
+   "E_0": 0.75,
+   "action_dependent_metabolism": false,
+   "energy_at_horizon": 0.0,
+   "energy_on_feed": 1.0,
+   "h_0": 0.25,
+   "hunger_is_energy_deficit": "h_t = 1 - E_t",
+   "max_transitions": 192,
+   "metabolic_decrement": 0.00390625,
+   "saturates_before_horizon": false
+  },
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "exploration": {
+   "annealed": false,
+   "evaluation_epsilon": 0.0,
+   "fallback_is_immobility": false,
+   "fallback_on_tie_or_non_finite": true,
+   "fallback_policy": "policy.random_walk_action (unchanged, continuous, non-directional)",
+   "learned_epsilon": 0.2,
+   "value_tie_epsilon": 1e-09
+  },
+  "firewall": {
+   "agent_visible_fields": [
+    "z_left_t",
+    "z_right_t",
+    "energy_t",
+    "hunger_t",
+    "action_prev",
+    "prediction_error_prev",
+    "belief_prev",
+    "action_t",
+    "z_left_t1",
+    "z_right_t1",
+    "energy_t1",
+    "hunger_t1",
+    "r_food_t",
+    "terminal"
+   ],
+   "forbidden_agent_inputs": [
+    "distance to the food source or any monotone function of it",
+    "bearing, angle, heading hint or vector to the source",
+    "any getting-warmer or approach gradient",
+    "god's-eye position or coordinates",
+    "layout identity",
+    "food identity or kind labels",
+    "target pose",
+    "route, waypoint or shortest-path information",
+    "a privileged flag saying a candidate action makes progress toward food",
+    "a chemical field, scent gradient or scent sensor",
+    "a label identifying which pixels belong to food",
+    "closest-point geometry to the source",
+    "god's-eye agent state"
+   ],
+   "sidecar_only_fields": [
+    "pose_t",
+    "pose_t1",
+    "heading_t",
+    "heading_t1",
+    "object_id",
+    "object_position_t",
+    "object_position_t1",
+    "object_velocity",
+    "object_visible_t",
+    "object_visible_t1",
+    "collision",
+    "sliding",
+    "layout_id",
+    "split",
+    "branch",
+    "pair_id",
+    "reset_step",
+    "reset_index",
+    "episode_index",
+    "regime_label",
+    "checkpoint_block",
+    "formal_replicate",
+    "selected_update",
+    "food_position",
+    "food_radius",
+    "food_polygon",
+    "food_contact",
+    "agent_food_distance",
+    "agent_food_bearing",
+    "agent_food_visible",
+    "steps_to_first_contact",
+    "episode_outcome",
+    "food_placement_seed",
+    "distance_to_food_at_start",
+    "food_reachable",
+    "food_episode_index",
+    "food_resample_count",
+    "food_schedule_key"
+   ]
+  },
+  "food": {
+   "n_vertices": 12,
+   "non_collidable": true,
+   "placement_uses_visibility": false,
+   "radius": 1.8,
+   "start_separation_margin": 0.5,
+   "varies_per_episode": true
+  },
+  "frozen": false,
+  "historical": {
+   "campaign_sha256": "692bd5d08b3f282f88e03c4abbe03cf22c21ddd25a795bf693e99caac44eb17e",
+   "protocol_path": "docs/V0_2_PHASE_3F_HUNGER_DRIVEN_PROTOCOL.md",
+   "protocol_sha256": "db712099911d115026c6c6771f21ae4f16f957a29d42002890f099114fc25307",
+   "status": "historically valid; unauthorized for formal execution"
+  },
+  "interpretation_limit": "exploratory pre-formal engineering result on one bounded configuration; it preregisters no direction, confirms nothing, authorizes no campaign, and licenses no statement about semantics, understanding or self/world individuation",
+  "namespace_note": "the RNG namespace advanced because food placement now varies per episode; the perceptual-lineage namespace is frozen because the pipeline, its manifest and the frozen encoder checksum are untouched",
+  "open_decisions": {
+   "blocking_formal": [
+    "O7",
+    "O8"
+   ],
+   "detail": {
+    "O7": "formal success thresholds for every test of amendment \u00a73.3 are not preregistered",
+    "O8": "the causal hunger probe is implemented as a diagnostic; its acceptance threshold is deliberately undefined"
+   },
+   "resolved": {
+    "O1": "minimal hunger-conditioned search: always attempt a locomotor action; non-directional patrol fallback; translation_scale(E) = clip(E/E_0, 0, 1); rotation unscaled",
+    "O10": "evaluation epsilon_external = 0.0; weights frozen; fallback invocation rate reported",
+    "O11": "workload regenerated from executable configuration; consolidation episodes = 0",
+    "O2": "full-episode Monte Carlo credit over the lived trajectory, one backward pass",
+    "O3": "bootstrap minimum natural FED events = 16",
+    "O4": "bootstrap hard cap = 128 episodes",
+    "O5": "new data namespace 'swm-p3f-0.3-energy-foraging-exploratory'; placement key = (data_namespace, role, world_seed, layout_id, episode)",
+    "O6": "existing geometry and legality rules reused; no initial overlap or contact; deterministic bounded resampling; resample count recorded; no visibility rule",
+    "O9": "256 learned episodes AFTER bootstrap; checkpoints at (64, 128, 192, 256); evaluation 128"
+   }
+  },
+  "perception_lineage_namespace": "swm-p3f-0.1-exploratory",
+  "phases": {
+   "bootstrap_consumes_learned_episodes": false,
+   "checkpoint_learned_episodes": [
+    64,
+    128,
+    192,
+    256
+   ],
+   "checkpoints_are_passive": true,
+   "checkpoints_may_select_weights": false,
+   "consolidation_enabled": false,
+   "consolidation_episodes_per_job": 0,
+   "evaluation_episodes_per_job": 128,
+   "learned_episodes_per_job": 256,
+   "learned_episodes_per_training_layout": 32
+  },
+  "protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "roles": {
+   "opened": [
+    "discovery_training",
+    "validation_evaluation"
+   ],
+   "refused": [
+    "discovery_consolidation",
+    "confirmatory"
+   ]
+  },
+  "schema": "phase3f_energy_settings",
+  "schema_version": "phase3f-energy-settings-1.0",
+  "seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "superseded_protocol_versions": [
+   "swm-p3f-0.1-exploratory",
+   "swm-p3f-0.2-exploratory"
+  ],
+  "terminal": {
+   "gamma": 0.95,
+   "neutral_timeout_exists": false,
+   "outcomes": [
+    "FED",
+    "STARVED"
+   ],
+   "pulse_lasts_n_transitions": 1,
+   "r_food": 1.0,
+   "r_ordinary": 0.0,
+   "r_starved": 0.0
+  }
+ },
+ "manifest_sha256": "5c4275b15f591d77843f4d7cd385e592d85c9c3a61e7ca995fafdf0ce9177c97"
+}
