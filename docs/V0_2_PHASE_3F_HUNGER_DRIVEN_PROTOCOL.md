@@ -1,5 +1,16 @@
 # V0.2 — Phase 3-F: Hunger-Driven Agent Implementation Protocol
 
+> **SUPERSEDED FOR FORMAL EXECUTION — 2026-08-22.** This protocol is preserved as the
+> historical record of the hunger-reward design and remains valid as such. It **no longer
+> authorizes a Phase 3-F formal run**: the episode's terminal structure, the teaching signal,
+> the credit-assignment rule, the food-placement law and the consolidation cadence resolved
+> below are superseded by
+> [`V0_2_PHASE_3F_ENERGY_FORAGING_AMENDMENT.md`](V0_2_PHASE_3F_ENERGY_FORAGING_AMENDMENT.md),
+> which reframes Phase 3-F as an energy-bounded foraging experiment. That amendment is itself
+> exploratory and pre-implementation and authorizes no run; new executable protocol, campaign
+> and checkpoint identities must be created before any formal Phase 3-F job. Read the
+> amendment first.
+
 ## 1. Status and identity
 
 > **Exploratory. Not frozen, not preregistered, not a confirmation.** Every scientific value
