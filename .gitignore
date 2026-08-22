@@ -35,3 +35,9 @@ v0_2/experiments/phase_3d_discovery_v1/_coverage_audit/
 # each and are reproducible from the campaign export archives via
 # `seed_world/phase3d_import.py`; the manifest that records both of their hashes IS tracked.
 v0_2/experiments/phase_3d_discovery_v1/_local_artifacts/
+
+# Phase 3-F revised path (energy-bounded foraging): local NON-SCIENTIFIC engineering output.
+# Checkpoint binaries are regenerable byproducts; the identity and the state hashes that prove
+# what they contain ARE tracked, in the committed smoke and probe records.
+v0_2/experiments/phase_3f_energy_foraging_v1/_smoke/*/checkpoints/
+v0_2/experiments/phase_3f_energy_foraging_v1/_local_probe/*/checkpoints/

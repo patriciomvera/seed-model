@@ -1,6 +1,14 @@
 # V0.2 — Phase 3-F Amendment: Energy-Bounded Foraging
 
-**Status:** `EXPLORATORY SCIENTIFIC AMENDMENT — pre-implementation. Authorizes no run.`
+**Status:** `EXPLORATORY SCIENTIFIC AMENDMENT — authorizes no formal run.`
+
+> **2026-08-22, appended:** the minimal implementation of this design was separately
+> authorized and now exists as `swm-p3f-0.3-energy-foraging-exploratory`
+> ([`V0_2_PHASE_3F_ENERGY_FORAGING_PROTOCOL.md`](V0_2_PHASE_3F_ENERGY_FORAGING_PROTOCOL.md)).
+> Nine open decisions were resolved there and are recorded in §15.2; **O7** and the
+> acceptance-threshold half of **O8** remain open (§15.3), and while they do, formal
+> authorization is mechanically impossible. The body of this amendment below is unchanged
+> except for the register in §15 and the pointers into it.
 
 **Date:** 2026-08-22 · **Phase id:** `phase_3f_hunger_driven_v1` (retained) ·
 **Arm:** `v02_binocular`
@@ -21,7 +29,7 @@ these labels, explicitly or by the section it sits in.
 |---|---|
 | **INHERITED FACT** | A property of the repository as it stands at commit `37086c6`, read out of the code or a committed artifact and reproduced here without change. Verified, not asserted. |
 | **FROZEN** | A design decision this amendment fixes. A later implementation may not reopen it without a further amendment. |
-| **DEFERRED / OPEN** | A decision this amendment deliberately does **not** make. Listed in §15.2. It requires Pato's explicit approval before implementation. |
+| **DEFERRED / OPEN** | A decision this amendment deliberately does **not** make. Registered in §15. Nine were resolved under explicit authorization on 2026-08-22 (§15.2); the two that remain (§15.3) require Pato's approval before any formal interpretation. |
 | **INTERPRETATION** | A reading, a rationale, or a biological analogy. It is never evidence and never authorizes a mechanism. |
 
 This document contains **no implementation code, no pseudocode, no test, no manifest and no
@@ -526,7 +534,7 @@ frozen** by this amendment. Its parameters — persistence length, reorientation
 how hunger modulates either, and how the law interacts with the learned value estimate — are
 **not invented here**.
 
-Recorded as **open-decision item O1** in §15.2. Claude Code may present bounded alternatives
+Recorded as **open-decision item O1**; resolved 2026-08-22 (§15.2). Claude Code may present bounded alternatives
 with their trade-offs; it may not select one.
 
 ---
@@ -576,7 +584,7 @@ feeding event is consumed once and then gone. The organism ate and did not remem
 | **Eligibility trace (TD(λ))** | Continuous interpolation between TD(0) and Monte Carlo; propagates credit along the route without storing it explicitly | Introduces `λ`; the trace is stateful and harder to prove causally ordered than an explicit backward pass over a stored list |
 
 All three satisfy §8.2's constraints. They differ in variance, in how many new registered
-values they introduce, and in auditability. Recorded as **open-decision item O2** in §15.2. The
+values they introduce, and in auditability. Recorded as **open-decision item O2**; resolved 2026-08-22 (§15.2). The
 choice requires explicit authorization; this document deliberately does not make it.
 
 ---
@@ -637,7 +645,7 @@ horizon. These numbers are arithmetic on a **superseded** configuration and are 
 indicate the order of magnitude at issue.
 
 **FROZEN.** The exact minimum and the exact hard cap are **not selected here** — open-decision
-items **O3** and **O4** in §15.2.
+items **O3** and **O4**; resolved 2026-08-22 (§15.2).
 
 **FROZEN.** The later implementation **must rerun the exposure guard** under the new
 episode-varying food schedule and the revised episode dynamics (§1.5) before those values are
@@ -696,7 +704,7 @@ be 8 remembered positions.
 **DEFERRED / OPEN.** The exact manifest key structure — which of `(layout, role, seed, episode)`
 participate, and in what order — and the exact placement constraints (band, clearance, minimum
 separation from the start pose, minimum inter-episode displacement) are **not fixed here**.
-Open-decision items **O5** and **O6** in §15.2. They interact with the exposure-guard rerun
+Open-decision items **O5** and **O6**; resolved 2026-08-22 (§15.2). They interact with the exposure-guard rerun
 (§9.4) and should be settled together with it.
 
 ---
@@ -811,7 +819,7 @@ individual transitions**, as the inherited contract requires.
   privileged geometry.
 
 **DEFERRED / OPEN.** The exact probe construction and its acceptance criterion are **not
-defined here** — open-decision item **O8** in §15.2. They must be fixed **before
+defined here** — open-decision item **O8**, whose construction was resolved on 2026-08-22 and whose **acceptance threshold remains open** (§15.3). They must be fixed **before
 implementation**, and before any learned-agent outcome metric is inspected.
 
 **INTERPRETATION.** This probe is the only test in §3.3 that addresses the
@@ -950,24 +958,36 @@ natural feeding exposure
 | F36 | The four registered conditions, the full-strip lineage and the capacity-matched stateless correction are carried forward unmodified | §13 |
 | F37 | The prohibited-claim list, and the single strongest allowed successful claim | §14 |
 
-### 15.2 Still open — requires Pato's approval
+### 15.2 Resolved 2026-08-22 by the minimal implementation
 
-**None of the following may be selected silently.** Claude Code may analyze them and present
-bounded alternatives with trade-offs; it may not choose.
+Nine of the eleven open decisions were resolved under explicit authorization by the
+implementation task of 2026-08-22, and are recorded here rather than left to be recovered from
+code. The executable form of each is
+[`V0_2_PHASE_3F_ENERGY_FORAGING_PROTOCOL.md`](V0_2_PHASE_3F_ENERGY_FORAGING_PROTOCOL.md)
+(`swm-p3f-0.3-energy-foraging-exploratory`).
+
+| # | Resolution | Where |
+|---|---|---|
+| O1 | **Minimal search, not a run-and-tumble controller.** A registered locomotor action is attempted on every non-terminal transition; there is no idle or no-op action and none may be added. A collision may realize zero displacement but still consumes the transition and its energy. Before learned values exist, and on a numerically tied or non-finite candidate value, the agent falls back to the registered non-directional patrol — never to immobility. Learned phase keeps `ε = 0.20`; the selector scores the existing 15 candidates through the forward path, the belief and `V_food(b_t, h_t)`. Hunger is supplied to the value system and **no desperation curve is hard-coded**. One bodily weakness rule: `translation_scale(E) = clip(E/E_0, 0, 1)`, applied to translation only — rotation, rendering, latents, integration, capacity and learning rate are untouched. Candidate prediction uses the **effective** action; nominal and effective are recorded separately. | protocol §3 |
+| O2 | **Full-episode Monte Carlo.** One bounded backward pass over the lived bout, after the terminal event. Zero-based indexing: `G_t = γ^(T-1-t)·R_FOOD` on `FED` (so the contacting transition receives exactly `R_FOOD`), `G_t = 0` on `STARVED`. The registered value optimizer and learning rate are unchanged — only the target changed. No multi-pass replay, no external consolidation dataset. | protocol §4 |
+| O3 | Bootstrap **minimum natural `FED` events = 16**. | protocol §5 |
+| O4 | Bootstrap **hard cap = 128 episodes**; reaching it without the minimum marks the job `INVALID`, never "failed learning", and neither number may be adjusted in response. | protocol §5 |
+| O5 | **New data namespace `swm-p3f-0.3-energy-foraging-exploratory`**, distinct from the superseded `swm-p3f-0.1-exploratory`. Placement key = `(data_namespace, role, world_seed, layout_id, episode)`; condition, model seed, weights, learned metrics, FOV state, candidate action and policy output are all excluded, and a forbidden component **raises** rather than producing a different number. The perceptual-lineage namespace stays frozen at the historical value, so `lineage_id` is byte-identical and Step Zero is not re-run. | protocol §1.2, §6.1 |
+| O6 | **Existing geometry and legality rules reused verbatim** — one non-collidable 12-gon, radius 1.8, existing band and clearance. Added minimums only: no food–body overlap and no initial contact at `t = 0`, legal free space, deterministic bounded resampling with the count recorded, and a 32-bearing reachability check that **stops the pipeline** rather than resampling into something friendlier. No visibility or FOV criterion exists, and its absence is checked by test. | protocol §6.2 |
+| O9 | Bootstrap runs **before** the learned phase and consumes none of it; **exactly 256 learned episodes** follow; passive checkpoints at learned episodes **64/128/192/256**; final evaluation **128** episodes. | protocol §7 |
+| O10 | **`epsilon_external = 0.0`** at evaluation, weights frozen, zero parameter updates. The patrol fallback may still fire on a tie or non-finite value, drawing from a manifest-fixed evaluation stream, and its invocation rate is reported — a policy depending almost entirely on fallback has not demonstrated learned foraging. | protocol §8 |
+| O11 | Workload regenerated from executable configuration, reporting bootstrap maximum and expectation, 256 learned, 128 evaluation, `FED`/`STARVED` Monte Carlo updates, forward-model updates, encoder calls by condition, candidate evaluations, checkpoint operations, and the smoke, probe and full-campaign shapes. **Consolidation is an explicit zero.** The record states in its own body that it authorizes nothing. | protocol §11 |
+
+### 15.3 Still open — requires Pato's approval
+
+**Neither of the following may be selected silently.** Claude Code may analyze them and present
+bounded alternatives with trade-offs; it may not choose. While they are open,
+`authorize_formal` raises for every input before it examines a token, and no token is minted.
 
 | # | Open decision | Why it is open | Section |
 |---|---|---|---|
-| O1 | The exact hunger-conditioned patrol / persistence / reorientation law, and all its parameters | It sets the behavioral prior of the whole experiment; inventing it here would preinstall the searching behavior Phase 3-F intends to test as learned | §7.3 |
-| O2 | The exact successful-trajectory credit mechanism — full-episode Monte Carlo, fixed n-step, or an eligibility trace | Each takes a different bias/variance position and introduces a different number of new registered scientific values | §8.3 |
-| O3 | The bootstrap **minimum** number of natural `FED` events | Must be set from the rerun exposure guard, not from the superseded rate | §9.3, §9.4 |
-| O4 | The bootstrap **hard cap** on episodes | Trades exposure sufficiency against workload; both terms change under the rerun guard | §9.3, §9.4 |
-| O5 | The exact deterministic food-placement manifest key structure | Determines which factors the placement is paired across; interacts with the role firewall | §10.3 |
-| O6 | The exact placement clearance constraints (band, clearance, start-pose separation, inter-episode displacement) | Directly sets the contact rate the rerun guard will measure | §10.3 |
 | O7 | Formal success thresholds for every test in §3.3 | Must be preregistered before any learned-agent outcome metric is inspected | §3.3, §12 |
-| O8 | The causal hunger-probe construction and its acceptance threshold | The probe defines what "hunger causes search" means operationally | §12.2 |
-| O9 | Whether the learned phase contains exactly **256 episodes after** bootstrap, or **includes** bootstrap within the 256 | Changes the meaning of checkpoint episodes 64/128/192/256 and the workload | §11.4 |
-| O10 | The final evaluation exploration setting — frozen greedy policy, or a registered residual exploration rate | Determines whether the evaluation measures the learned policy or the learned policy plus noise | §12.1 |
-| O11 | The revised workload estimate under the new design | Cannot be computed until O2, O3, O4 and O9 are fixed | §11.3 |
+| O8 | The causal hunger-probe **acceptance threshold**. Its *construction* was resolved on 2026-08-22 and implemented as an `EXPLORATORY_DIAGNOSTIC_ONLY` artifact that returns `verdict: null`; the threshold that would turn it into a claim is untouched | The probe defines what "hunger causes search" means operationally, and a threshold chosen after seeing a result would define it to be true | §12.2, protocol §9 |
 
 ---
 
@@ -985,4 +1005,6 @@ bounded alternatives with trade-offs; it may not choose.
   stable/plastic mechanism remain in the repository as the record of what was designed and why.
 
 The next step after this amendment is a separate, explicitly authorized implementation plan
-that resolves §15.2 and creates the new executable identities of §1.3.
+that resolves the two decisions still open in §15.3. The executable identities of §1.3 were created on 2026-08-22 as
+`swm-p3f-0.3-energy-foraging-exploratory` — see
+[`V0_2_PHASE_3F_ENERGY_FORAGING_PROTOCOL.md`](V0_2_PHASE_3F_ENERGY_FORAGING_PROTOCOL.md).
