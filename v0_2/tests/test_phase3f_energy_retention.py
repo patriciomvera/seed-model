@@ -779,7 +779,9 @@ def test_the_acceptance_gate_passes_the_original_against_itself():
     assert "committed original" in gate["expected_recovered_from"]
 
 
-def test_the_acceptance_gate_catches_every_class_of_drift():
+
+def test_the_acceptance_gate_catches_every_class_of_configuration_drift():
+    """What must not drift is the configuration, and each class of it is checked."""
     original = ART.read(os.path.join(RUN.original_probe_dir(), RUN.RESULT_FILE))
     two_eye = cfg.CONDITION_TWO_EYE
 
@@ -795,17 +797,49 @@ def test_the_acceptance_gate_catches_every_class_of_drift():
 
     assert "food_schedule_sha256" in _drift(
         lambda c: c.__setitem__("food_schedule_sha256", "0" * 64))
-    assert f"{two_eye}.state_hashes" in _drift(
-        lambda c: c["conditions"][two_eye]["state_hashes"].__setitem__(
-            "end", {"value": "0" * 64}))
-    assert f"{two_eye}.credit_summary" in _drift(
-        lambda c: c["conditions"][two_eye]["credit_summary"].__setitem__("n_updates", 7085))
-    assert f"{two_eye}.bootstrap" in _drift(
-        lambda c: c["conditions"][two_eye]["bootstrap"].__setitem__("n_fed", 3))
-    assert f"{two_eye}.evaluation" in _drift(
-        lambda c: c["conditions"][two_eye]["evaluation"].__setitem__("n_fed", 6))
-    assert f"{two_eye}.learned_phase_blocks" in _drift(
-        lambda c: c["conditions"][two_eye]["learned_phase_blocks"].pop())
+    assert "settings_sha256" in _drift(
+        lambda c: c.__setitem__("settings_sha256", "0" * 64))
+    assert "shape" in _drift(
+        lambda c: c["shape"].__setitem__("learned_episodes", 31))
+    assert "consolidation_calls" in _drift(
+        lambda c: c.__setitem__("consolidation_calls", 1))
+    assert "conditions" in _drift(
+        lambda c: c["conditions"].pop(cfg.CONDITION_RANDOM_WALK))
+    assert f"{two_eye}.parameter_counts" in _drift(
+        lambda c: c["conditions"][two_eye]["parameter_counts"].__setitem__("value", 1))
+
+
+def test_the_gate_accepts_a_different_realized_organism():
+    """A different draw under an identical configuration is not a gate failure.
+
+    Since the integrator is seeded from the registered model_seed rather than ambient RNG,
+    this run is a different organism from the historical probe. Requiring it to reproduce
+    that probe's weights or its feeding count would be requiring a draw that no longer
+    exists, so the gate must not look at them.
+    """
+    import copy as _copy
+    original = ART.read(os.path.join(RUN.original_probe_dir(), RUN.RESULT_FILE))
+    two_eye = cfg.CONDITION_TWO_EYE
+
+    other = _copy.deepcopy(original)
+    entry = other["content"]["conditions"][two_eye]
+    entry["state_hashes"] = {"start": {"integrator": "1" * 64, "forward_model": "2" * 64,
+                                       "value": "3" * 64},
+                             "end": {"integrator": "4" * 64, "forward_model": "5" * 64,
+                                     "value": "6" * 64}}
+    entry["credit_summary"] = dict(entry["credit_summary"], n_updates=6000,
+                                   n_fed_passes=9, n_starved_passes=30)
+    entry["bootstrap"] = dict(entry["bootstrap"], n_fed=5, n_episodes=19)
+    entry["learned_phase"] = dict(entry["learned_phase"], n_fed=6)
+    entry["evaluation"] = dict(entry["evaluation"], n_fed=3)
+
+    gate = RUN.acceptance_gate(other, original)
+    assert gate["reproduces_original"] is True, gate["mismatches"]
+    assert gate["marker"] is None
+    for field in ("model state hashes", "FED count", "learned behaviour",
+                  "evaluation outcome"):
+        assert field in gate["not_compared"]
+    assert "configuration" in gate["compared"]
 
 
 def test_the_gate_recovers_full_hashes_from_the_artifact_not_from_prose():
@@ -819,9 +853,35 @@ def test_the_gate_recovers_full_hashes_from_the_artifact_not_from_prose():
     assert hashes["start"] != hashes["end"], "the original run did change weights"
 
 
-def test_the_expected_population_matches_the_credit_audit():
-    """The counts tomorrow must reproduce are exactly the audited ones."""
 
+def test_the_population_is_described_not_required():
+    """A different natural feeding count is accepted and analysed, never refused."""
+
+    class Obs:
+        episodes = ([{"phase": "bootstrap", "fed": True, "trajectory_length": n,
+                      "n_optimizer_steps": n} for n in (7, 51)]
+                    + [{"phase": "bootstrap", "fed": False, "trajectory_length": 192,
+                        "n_optimizer_steps": 192} for _ in range(9)]
+                    + [{"phase": "learned", "fed": True, "trajectory_length": n,
+                        "n_optimizer_steps": n} for n in (12, 66, 30)]
+                    + [{"phase": "learned", "fed": False, "trajectory_length": 192,
+                        "n_optimizer_steps": 192} for _ in range(29)])
+
+    report = RUN.assert_expected_population(Obs(), strict=True)
+    assert report["internally_consistent"] is True
+    assert report["actual"]["n_fed"] == 5
+    assert report["actual"]["n_starved"] == 38
+    assert report["actual"]["n_training_episodes"] == 43
+    assert report["actual"]["bootstrap_contact_times"] == [7, 51]
+    assert report["actual"]["learned_contact_times"] == [12, 66, 30]
+    # The historical figures travel as context, explicitly not as a requirement.
+    assert report["matches_historical"] is False
+    assert report["historical_match_is_required"] is False
+    assert report["historical_for_context"]["n_fed"] == 13
+    assert report["historical_for_context"]["n_value_updates"] == 7086
+
+
+def test_the_historical_population_still_passes_as_one_possible_outcome():
     class Obs:
         episodes = ([{"phase": "bootstrap", "fed": True, "trajectory_length": n,
                       "n_optimizer_steps": n} for n in (5, 34, 184, 25)]
@@ -834,26 +894,33 @@ def test_the_expected_population_matches_the_credit_audit():
                         "n_optimizer_steps": 192} for _ in range(23)])
 
     report = RUN.assert_expected_population(Obs(), strict=True)
-    assert report["reproduced"] is True
-    assert report["expected"]["n_training_episodes"] == 47
-    assert report["expected"]["n_fed"] == 13
-    assert report["expected"]["n_starved"] == 34
-    assert report["expected"]["n_value_updates"] == 7086
-    assert report["expected"]["bootstrap_contact_times"] == [5, 34, 184, 25]
-    assert report["expected"]["learned_block_3_contact_time"] == 42
-    # 4 bootstrap FED + 11 x 192, plus 9 learned FED + 23 x 192, is the audited 7,086.
+    assert report["internally_consistent"] is True
+    assert report["matches_historical"] is True
     assert report["actual"]["n_value_updates"] == 7086
 
 
-def test_a_short_population_is_refused_rather_than_reported():
-    class Obs:
+
+def test_an_internally_inconsistent_population_is_refused():
+    """One optimizer step per lived transition is structural, and is still enforced."""
+
+    class Broken:
+        episodes = [{"phase": "learned", "fed": True, "trajectory_length": 5,
+                     "n_optimizer_steps": 4}]
+
+    with pytest.raises(RUN.RunError, match="internally inconsistent"):
+        RUN.assert_expected_population(Broken(), strict=True)
+    assert RUN.assert_expected_population(
+        Broken(), strict=False)["internally_consistent"] is False
+
+
+def test_a_small_but_consistent_population_is_accepted():
+    class Small:
         episodes = [{"phase": "learned", "fed": True, "trajectory_length": 5,
                      "n_optimizer_steps": 5}]
 
-    with pytest.raises(RUN.RunError, match=RT.INVALID_MARKER):
-        RUN.assert_expected_population(Obs(), strict=True)
-    lenient = RUN.assert_expected_population(Obs(), strict=False)
-    assert lenient["reproduced"] is False
+    report = RUN.assert_expected_population(Small(), strict=True)
+    assert report["internally_consistent"] is True
+    assert report["actual"]["n_fed"] == 1
 
 
 def test_the_retention_probe_refuses_to_overwrite_an_existing_trace(tmp_path):
@@ -902,32 +969,42 @@ def test_a_tampered_trace_fails_revalidation(tmp_path, observed_job):
 # A pre-existing divergence must never be blamed on the observer.
 # ---------------------------------------------------------------------------
 
-def test_the_integrator_initialisation_is_ambient_rng_dependent():
-    """The defect this instrument found, pinned so it cannot be rediscovered by surprise.
 
-    ``build_agent`` constructs the integrator before any ``torch.manual_seed`` call, so the
-    GRU cell is drawn from ambient global torch RNG. The predictor and value head seed
-    explicitly and are ambient-independent. This is a property of the organism, not of the
-    observer, and it predates every line of instrumentation.
+def test_the_integrator_initialisation_is_no_longer_ambient_rng_dependent():
+    """The regression guard for the defect this instrument found.
+
+    ``build_agent`` used to construct the integrator before any ``torch.manual_seed`` call,
+    so the GRU cell drew from ambient global torch RNG and the agent's birth depended on how
+    much RNG the process had already consumed. It is now seeded from the registered
+    ``model_seed`` inside a scoped fork. Full coverage lives in
+    ``test_phase3f_agent_birth.py``; this is the retention gate's own stake in it.
     """
     torch.manual_seed(1)
     a = AG.build_agent(cfg.CONDITION_TWO_EYE, 0).state_hashes()
     torch.manual_seed(2)
     b = AG.build_agent(cfg.CONDITION_TWO_EYE, 0).state_hashes()
-    assert a["integrator"] != b["integrator"], "the integrator became seed-controlled"
-    assert a["forward_model"] == b["forward_model"]
-    assert a["value"] == b["value"]
+    assert a == b, "the integrator reads ambient global RNG again"
 
 
-def test_the_original_probe_initialisation_is_reported_honestly():
+
+def test_the_birth_gate_reports_reproducibility_honestly():
     report = RUN.assert_reproducible_initialization(strict=False)
     assert report["introduced_by_the_observer"] is False
-    assert set(report["reproduced_modules"]) | set(report["mismatched_modules"]) == \
-        {"integrator", "forward_model", "value"}
-    if not report["reproducible"]:
-        assert report["preexisting"] is True
-        assert report["marker"] == RT.INVALID_INITIALISATION_MARKER
-        assert "torch.manual_seed" in report["cause"]
+    assert report["reproducible"] is True
+    assert report["repeated_construction_agrees"] is True
+    assert report["ambient_rng_independent"] is True
+    assert report["caller_rng_state_preserved"] is True
+    assert report["marker"] is None
+    assert set(report["initial_state_hashes"]) == {"integrator", "forward_model", "value"}
+    # The historical probe travels for transparency, never as a requirement.
+    assert report["historical_match_is_required"] is False
+    assert report["matches_historical_probe"] is False
+    assert "not reconstructed" in report["historical_note"]
+    # The two already-deterministic modules were not disturbed by the correction.
+    historical = report["historical_probe_initial_state_hashes"]
+    assert report["initial_state_hashes"]["forward_model"] == historical["forward_model"]
+    assert report["initial_state_hashes"]["value"] == historical["value"]
+    assert report["initial_state_hashes"]["integrator"] != historical["integrator"]
 
 
 def test_a_preexisting_divergence_is_not_labelled_an_instrument_failure():
@@ -946,18 +1023,29 @@ def test_a_preexisting_divergence_is_not_labelled_an_instrument_failure():
     assert RT.INVALID_MARKER != RT.INVALID_INITIALISATION_MARKER
 
 
+
 def test_the_preflight_refuses_an_unreproducible_initialisation(monkeypatch):
-    """A run that could not be compared to the original must not consume an hour first."""
-    monkeypatch.setattr(RUN, "_git",
-                        lambda *a: ("" if a[0] == "status" else "0" * 40))
-    report = RUN.assert_reproducible_initialization(strict=False)
-    if report["reproducible"]:
-        pytest.skip("initialisation reproduces here; the refusal path has nothing to catch")
+    """A run that could not be rebuilt must not consume an hour first."""
+    monkeypatch.setattr(RUN, "_git", lambda *a: ("" if a[0] == "status" else "0" * 40))
+
+    def _unreproducible(*, strict=True):
+        if strict:
+            raise RUN.RunError(
+                "the agent's birth is not reproducible: two constructions with the same "
+                "model_seed disagree. This is " + RT.INVALID_INITIALISATION_MARKER)
+        return {"reproducible": False, "marker": RT.INVALID_INITIALISATION_MARKER}
+
+    monkeypatch.setattr(RUN, "assert_reproducible_initialization", _unreproducible)
     with pytest.raises(RUN.RunError, match=RT.INVALID_INITIALISATION_MARKER):
         RUN.retention_preflight(require_clean=True)
-    # And the reason names the organism, not the instrument.
-    with pytest.raises(RUN.RunError, match="not the instrument"):
-        RUN.assert_reproducible_initialization(strict=True)
+
+
+def test_the_preflight_passes_now_that_birth_is_deterministic(monkeypatch):
+    monkeypatch.setattr(RUN, "_git", lambda *a: ("" if a[0] == "status" else "0" * 40))
+    checks = RUN.retention_preflight(require_clean=True)
+    assert checks["initialisation_reproducible"]["reproducible"] is True
+    assert checks["working_tree_clean"] is True
+    assert checks["authorizes_formal_campaign"] is False
 
 
 def test_the_spec_records_that_causes_are_never_conflated():
