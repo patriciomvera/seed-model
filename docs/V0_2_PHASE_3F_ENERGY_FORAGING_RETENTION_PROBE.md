@@ -2,8 +2,8 @@
 
 **Date:** 2026-08-23 · **Identity:** `swm-p3f-0.3-energy-foraging-retention-probe-v1`
 **Diagnostic specification SHA-256:**
-`ded0a8bdbaa6161a0faeadad26fac1a076fb0c8c18fb277eed9ecffab250008d`
-(amendment A1, §11 — supersedes `e12e7c2c…`; **no measurement changed**)
+`d190a9879a193b67d0e0939243db46a125e15cd6563f8eb8fb1fb75edbd30c90`
+(amendment A2, §11 — supersedes `ded0a8bd…`; **no measurement changed**)
 **Parent protocol:** `swm-p3f-0.3-energy-foraging-exploratory`
 
 > **`EXPLORATORY_DIAGNOSTIC_ONLY`.** This is a passive observational instrument, not a new
@@ -142,10 +142,10 @@ whether those might eventually be needed. It does not implement them.
 
 Everything in this section is fixed **before** the instrumentation exists. The machine-readable
 form is `RETENTION_SPEC` in `v0_2/seed_world/phase3f_energy_retention.py`, whose canonical
-hash is `ded0a8bdbaa6161a0faeadad26fac1a076fb0c8c18fb277eed9ecffab250008d` — the value in
+hash is `d190a9879a193b67d0e0939243db46a125e15cd6563f8eb8fb1fb75edbd30c90` — the value in
 this document's header. A test asserts the two agree, so the measurements cannot drift after
-a result is seen. That test is what caught amendment A1 (§11) rather than letting it pass
-silently.
+a result is seen. That test is what caught amendments A1 and A2 (§11) rather than letting
+either pass silently.
 
 **Observed population.** Every naturally `FED` two-eye (`hunger_two_eye_integrated`) *training*
 trajectory — bootstrap and learned alike, since `run_local_probe` passes `learning=True` to
@@ -321,59 +321,62 @@ Also required, exactly:
 | Fallback substitution caused by observation | none |
 | Additional encoder calls attributable to retention | **0** |
 
-### 8.1 A blocking finding: the gate cannot currently pass
+### 8.1 The birth defect, and what the gate requires instead
 
-**This was discovered while building the instrument, and it is not caused by the instrument.**
+**Found while building the instrument; fixed 2026-08-23; not caused by the instrument.**
 
-`build_agent` constructs the integrator **before** any `torch.manual_seed` call:
+`build_agent` constructed the integrator **before** any `torch.manual_seed` call, so the GRU
+cell was drawn from whatever ambient global torch RNG state existed, while the predictor and
+value head seeded explicitly. Two identical calls in one process produced two different
+organisms, and a fresh process produced a third. At the **unmodified** parent commit
+`7c9d1e7`, repeated engineering-smoke runs in one process gave value-head hashes `af7a7f7f…`,
+then `3c0b9171…`, then `3c0b9171…`.
 
-```python
-integrator    = IN.build_integrator(condition)              # no seed: ambient global RNG
-forward_model = PR.build_predictor(belief_dim, seed=...)    # torch.manual_seed(seed)
-value         = VL.build_value(belief_dim, seed=...)        # torch.manual_seed(seed + 104729)
-```
+**The correction.** `build_integrator(condition, seed=...)` now takes its draw inside
+`torch.random.fork_rng`, seeded from the registered `model_seed` by a fixed offset, so the
+birth is a pure function of that seed and the caller's stream is byte-identical on the way
+out. The architecture, the initialization distribution and every `reset_parameters` call are
+the module's own and are untouched — only *which* draw is taken changed, and only from
+"whatever was there" to "the registered seed". The predictor and value head keep their
+established seeding, verified against the committed original probe's own recorded start
+hashes:
 
-So the GRU cell's weights are drawn from whatever global torch RNG state happens to exist at
-that moment, while the predictor and value head seed explicitly and are ambient-independent.
-Measured against the committed original probe, at the same seed, in a fresh process:
+| Module | Initial hash | Against the historical probe |
+|---|---|---|
+| `forward_model` | `af10d9980a7bc093e62a2a8474a583ccadabb91784a890335df382b653df8da1` | **identical** |
+| `value` | `543448857138d798786b6e2901f7283f0bf22e9441386b597dfdfc9277ae68e0` | **identical** |
+| `integrator` | `7dd79f0a5a93e81d572fed9ef2b89983df5d9cf4340245768357742b0baa3834` | different, and reproducible |
 
-| Module | Reproduces the original probe's initialisation? |
-|---|---|
-| `forward_model` | **yes** — `af10d998…` |
-| `value` | **yes** — `54344885…` |
-| `integrator` | **no** — original `4a92cc6f…`, fresh build `b4863f1b…` |
+**The historical probe is not reconstructed.** It remains valid as a one-off exploratory
+organism drawn from ambient state. No seed was searched for that would reproduce it; doing so
+would be fitting the initialization to a result.
 
-Because the integrator shapes every belief, and every belief feeds both the forward model's
-prediction error and `V_food`, a divergent integrator makes all three *final* hashes diverge
-too. The same non-determinism is directly observable in the engineering smoke: at the
-**unmodified** parent commit `7c9d1e7`, repeated runs in one process produced value-head
-hashes `af7a7f7f…`, then `3c0b9171…`, then `3c0b9171…`.
+### 8.1.1 What the gate requires now
 
-Consequences, stated plainly:
+**Required — deterministic birth**, checked before the frozen encoder loads:
 
-* Tomorrow's run **cannot** reproduce the original probe's final hashes, and its acceptance
-  gate as written above **will not pass**.
-* That failure would say nothing about the observer. Its cause predates every line of
-  instrumentation, and the deterministic A/B (§7, and the test suite) shows the observer
-  changes nothing *within* a process.
-* Reporting it as `INVALID_INSTRUMENTATION_NOT_PASSIVE` would be a false accusation against
-  the instrument and a false clearance for the real defect.
+* two fresh constructions with the same `model_seed` produce identical integrator hashes;
+* construction after unrelated PyTorch RNG consumption produces the same integrator hash;
+* construction does not alter the caller's RNG state;
+* instrumented and uninstrumented miniature runs remain bit-identical.
 
-**How the gate handles it.** Two markers exist and are never conflated:
+**Required — configuration identity:** the same food schedule hash, settings hash, protocol
+version, data namespace, run shape, condition set, parameter counts and zero consolidation
+calls; the same episode counts; natural outcomes only; passive instrumentation; no additional
+encoder calls attributable to retention measurement; `EXPLORATORY_DIAGNOSTIC_ONLY`;
+`verdict: null`.
+
+**No longer required:** that the run reproduce the historical probe's initial or final model
+hashes, its `FED` count, or its learned behaviour. It is a different realized organism under
+an identical configuration. If it produces fewer or more than thirteen natural feeding
+events, that is the result, and every naturally `FED` trajectory it does produce is analysed.
+
+**The markers remain, and are never conflated:**
 
 | Marker | Meaning |
 |---|---|
-| `INVALID_INSTRUMENTATION_NOT_PASSIVE` | the initialisation reproduced, and the run still diverged — the observer is at fault |
-| `INVALID_PREEXISTING_INITIALISATION_NONDETERMINISM` | the run diverged from a start that already differed, before a single episode ran |
-
-`assert_reproducible_initialization` runs inside the preflight, **before** the frozen encoder
-loads, and **refuses to start the run** rather than spending 56 minutes producing an artifact
-that could not be compared to the original.
-
-**What this preregistration does not do about it.** Seeding the integrator would change how
-the organism is initialised. That is a scientific decision about the experiment, not a
-property of the instrument, and it is explicitly outside the scope of an observational
-diagnostic. It is recorded here for the decision to be taken deliberately.
+| `INVALID_INSTRUMENTATION_NOT_PASSIVE` | birth reproduced, configuration drifted, or the observer moved something |
+| `INVALID_PREEXISTING_INITIALISATION_NONDETERMINISM` | the agent's birth is not reproducible — a regression in the organism, not in the observer |
 
 ### 8.2 On any invalidation, under either marker
 
@@ -438,3 +441,22 @@ amendment is about how a *failure* is labelled, not about what is measured.
 **How it was caught.** By the test asserting that the live specification hash equals the value
 this document records. It fired on the first run after the change, which is the behaviour the
 test exists for.
+
+### A2 — 2026-08-23, `ded0a8bd…` → `d190a987…`
+
+**What changed.** One section added to `RETENTION_SPEC`: `deterministic_birth`, recording the
+seeding rule, the four checks the gate now performs, and — explicitly — that reproducing the
+historical probe's model hashes, feeding count and learned behaviour is **not** required. The
+`INVALID_PREEXISTING_INITIALISATION_NONDETERMINISM` comment was rewritten from "this is the
+standing state" to "this is the regression guard", because the defect it described is fixed.
+
+**Why.** The integrator birth defect recorded in §8.1 was corrected, so the gate that refused
+to run had to be re-pointed from "reproduce the historical organism" — impossible, and
+undesirable to chase — to "prove the organism can be rebuilt from its registered seed".
+
+**What did not change.** No measurement, population definition, cadence, landmark rule,
+numerical rule, undefined-denominator rule or output restriction. §5.0 through §5.4 are
+byte-identical to the first commit. The amendment is about what the *gate* requires, not about
+what is measured.
+
+**How it was caught.** By the same specification-hash test that caught A1.

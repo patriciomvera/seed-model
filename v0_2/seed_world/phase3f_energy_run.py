@@ -36,6 +36,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+import torch
 
 from seed_world import phase3f_artifacts as ART
 from seed_world import phase3f_energy_agent as AG
@@ -778,60 +779,87 @@ def retention_preflight(*, require_clean: bool = True) -> Dict[str, Any]:
 
 
 def assert_reproducible_initialization(*, strict: bool = True) -> Dict[str, Any]:
-    """Can a fresh process rebuild the agent the original probe actually trained?
+    """Is the agent's birth a function of its registered seed alone?
 
-    Checked **before** the probe runs, because the answer decides whether the run can be
-    compared to the original at all, and because a 56-minute run that cannot be compared is
-    a wasted hour rather than a result.
+    Checked **before** the probe runs, because an organism that cannot be rebuilt cannot be
+    re-examined, and a 56-minute run nobody can reconstruct is an anecdote rather than a
+    measurement.
 
-    ``build_agent`` constructs the integrator before any ``torch.manual_seed`` call, so the
-    GRU cell is drawn from ambient global torch RNG while the predictor and value head seed
-    explicitly. A fresh process therefore reproduces two of the three modules and not the
-    third. This is a property of the organism, not of the observer, and the report says so
-    in its own body so the two can never be conflated.
+    Three independent ways the old defect could return are checked: two constructions in a
+    row must agree; a construction after unrelated RNG consumption must agree with them; and
+    building an agent must leave the caller's stream byte-identical, so nothing downstream
+    can be shifted by an agent having been built.
+
+    It deliberately does **not** require the historical local probe's hashes. That organism
+    was a one-off draw from ambient state, it is not reconstructible, and searching for a
+    seed that reproduced it would be fitting the initialisation to a result. The recorded
+    starting hashes are reported alongside for transparency, never as a requirement.
     """
     from seed_world import phase3f_energy_retention as RT
 
-    original = ART.read(os.path.join(original_probe_dir(), RESULT_FILE))
-    shape = shape_for(cfg.MODE_PROBE)
     condition = cfg.CONDITION_TWO_EYE
-    recorded = original["content"]["conditions"][condition]["state_hashes"]["start"]
-    fresh = AG.build_agent(condition, shape.world_seed).state_hashes()
-    mismatched = sorted(k for k in recorded if recorded[k] != fresh.get(k))
+    seed = shape_for(cfg.MODE_PROBE).world_seed
+
+    first = AG.build_agent(condition, seed).state_hashes()
+    second = AG.build_agent(condition, seed).state_hashes()
+    torch.manual_seed(0x5EED)
+    _ = torch.randn(4096)
+    after_noise = AG.build_agent(condition, seed).state_hashes()
+
+    before_state = torch.get_rng_state().clone()
+    AG.build_agent(condition, seed)
+    stream_preserved = bool(torch.equal(torch.get_rng_state(), before_state))
+
+    repeatable = first == second
+    ambient_independent = first == after_noise
+    reproducible = bool(repeatable and ambient_independent and stream_preserved)
+
+    historical = ART.read(os.path.join(original_probe_dir(), RESULT_FILE))
+    recorded = historical["content"]["conditions"][condition]["state_hashes"]["start"]
+
     report = {
-        "reproducible": not mismatched,
-        "mismatched_modules": mismatched,
-        "reproduced_modules": sorted(k for k in recorded if recorded[k] == fresh.get(k)),
-        "cause": (None if not mismatched else
-                  "build_agent constructs the integrator before any torch.manual_seed "
-                  "call, so its weights come from ambient global torch RNG; the predictor "
-                  "and value head seed explicitly and do reproduce"),
-        "preexisting": bool(mismatched),
+        "reproducible": reproducible,
+        "repeated_construction_agrees": bool(repeatable),
+        "ambient_rng_independent": bool(ambient_independent),
+        "caller_rng_state_preserved": stream_preserved,
+        "initial_state_hashes": first,
+        "historical_probe_initial_state_hashes": recorded,
+        "matches_historical_probe": first == recorded,
+        "historical_match_is_required": False,
+        "historical_note": (
+            "the historical local probe remains valid as a one-off exploratory organism "
+            "drawn from ambient RNG; it is not reconstructed, and no seed was searched for "
+            "that would reproduce it"),
         "introduced_by_the_observer": False,
-        "marker": (None if not mismatched else RT.INVALID_INITIALISATION_MARKER),
+        "marker": (None if reproducible else RT.INVALID_INITIALISATION_MARKER),
     }
-    if strict and mismatched:
+    if strict and not reproducible:
+        broken = [name for name, ok in (
+            ("two constructions with the same model_seed disagree", repeatable),
+            ("construction depends on ambient RNG", ambient_independent),
+            ("construction alters the caller's RNG state", stream_preserved)) if not ok]
         raise RunError(
-            "the original probe's initialisation is not reproducible in a fresh process: "
-            + ", ".join(mismatched) + " differ before a single episode runs. "
-            + str(report["cause"]) + ". This is "
-            + RT.INVALID_INITIALISATION_MARKER + " -- a property of the organism at this "
-            "commit, present before any instrumentation existed. The retention run would "
-            "train a different agent from the one the original probe trained, so its "
-            "acceptance gate cannot pass and its numbers could not be compared to the "
-            "original. Resolving it changes how the organism is initialised, which is a "
-            "scientific decision and is not the instrument's to make.")
+            "the agent's birth is not reproducible: " + "; ".join(broken) + ". This is "
+            + RT.INVALID_INITIALISATION_MARKER + " -- a property of the organism, not of "
+            "the observer. An organism that cannot be rebuilt cannot be re-examined, so the "
+            "run is refused before the frozen encoder loads rather than after 56 minutes.")
     return report
 
 
 def acceptance_gate(record: Dict[str, Any],
                     original: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """Assert a retention run reproduced the original local probe exactly.
+    """Assert a retention run ran the original local probe's **configuration** exactly.
 
     Every expected value is recovered from the committed original artifact, never from an
-    abbreviated hash in prose. A single mismatch marks the run
+    abbreviated hash in prose. A mismatch marks the run
     ``INVALID_INSTRUMENTATION_NOT_PASSIVE``: the attempt is preserved append-only, retention
     is not interpreted, and nothing is rerun with adjusted parameters.
+
+    The realized organism is **not** compared. Since 2026-08-23 the integrator is seeded from
+    the registered ``model_seed`` instead of ambient global RNG, so this is a different draw
+    under an identical configuration. Requiring it to reproduce the historical probe's model
+    hashes, feeding count or learned behaviour would be requiring a draw that no longer
+    exists, and searching for one would be curating rather than measuring.
     """
     from seed_world import phase3f_energy_retention as RT
 
@@ -845,57 +873,80 @@ def acceptance_gate(record: Dict[str, Any],
         if a != b:
             mismatches.append({"field": label, "original": a, "observed": b})
 
+    # Same world, same perception, same food schedule, same energy contract, same learning
+    # rule, same counts. This is what must not drift.
     for field in ("food_schedule_sha256", "settings_sha256", "protocol_version",
                   "parent_protocol_version", "data_namespace", "consolidation_calls",
                   "shape"):
         _cmp(field, want.get(field), got.get(field))
 
+    if sorted(want["conditions"]) != sorted(got["conditions"]):
+        mismatches.append({"field": "conditions", "original": sorted(want["conditions"]),
+                           "observed": sorted(got["conditions"])})
+
+    # Capacity is configuration, so it is compared; weights are the realized draw, so they
+    # are not.
     for condition, ref in want["conditions"].items():
         cur = got["conditions"].get(condition)
-        if cur is None:
-            mismatches.append({"field": condition, "original": "present",
-                               "observed": "absent"})
-            continue
-        for field in ("bootstrap", "learned_phase", "learned_phase_blocks", "evaluation",
-                      "credit_summary", "state_hashes", "checkpoints", "parameter_counts",
-                      "weights_changed", "frozen_for_evaluation", "hunger_diagnostic"):
-            if field in ref:
-                _cmp(condition + "." + field, ref[field], cur.get(field))
+        if cur is not None and "parameter_counts" in ref:
+            _cmp(condition + ".parameter_counts", ref["parameter_counts"],
+                 cur.get("parameter_counts"))
 
     return {"reproduces_original": not mismatches,
             "n_mismatches": len(mismatches),
             "mismatches": mismatches[:32],
+            "compared": ["configuration", "shape", "food schedule", "condition set",
+                         "parameter counts"],
+            "not_compared": ["model state hashes", "FED count", "learned behaviour",
+                             "evaluation outcome"],
+            "not_compared_because": (
+                "the integrator is now seeded from the registered model_seed instead of "
+                "ambient RNG, so this is a different realized organism under an identical "
+                "configuration"),
             "marker": (None if not mismatches else RT.INVALID_MARKER),
             "expected_recovered_from": "the committed original run_result.json content"}
 
 
 def assert_expected_population(observer, strict: bool = True) -> Dict[str, Any]:
-    """The exact counts tomorrow's run must reproduce, recovered from the credit audit."""
-    from seed_world import phase3f_energy_retention as RT
+    """Describe the population this run produced, beside the historical one for context.
 
-    expected = {"n_training_episodes": 47, "n_fed": 13, "n_starved": 34,
-                "n_value_updates": 7086,
-                "bootstrap_contact_times": [5, 34, 184, 25],
-                "learned_block_3_contact_time": 42}
+    The historical counts are **not** a requirement. This organism is born from its
+    registered seed rather than from ambient RNG, so how many natural feeding events the
+    world hands it is a result to be accepted, not a target to be hit. Accepting a different
+    number is the whole difference between measuring and curating.
+
+    What is enforced is internal consistency: one optimizer step per lived transition, and
+    every episode terminal in exactly one of ``FED`` or ``STARVED``.
+    """
     fed = [e for e in observer.episodes if e["fed"]]
     actual = {
         "n_training_episodes": len(observer.episodes),
         "n_fed": len(fed),
         "n_starved": len(observer.episodes) - len(fed),
         "n_value_updates": sum(int(e["n_optimizer_steps"]) for e in observer.episodes),
+        "n_transitions": sum(int(e["trajectory_length"]) for e in observer.episodes),
         "bootstrap_contact_times": [int(e["trajectory_length"]) for e in fed
                                     if e["phase"] == "bootstrap"],
+        "learned_contact_times": [int(e["trajectory_length"]) for e in fed
+                                  if e["phase"] == "learned"],
     }
-    scalar_ok = all(actual[k] == expected[k] for k in
-                    ("n_training_episodes", "n_fed", "n_starved", "n_value_updates"))
-    ok = scalar_ok and actual["bootstrap_contact_times"] == expected[
-        "bootstrap_contact_times"]
-    if strict and not ok:
+    historical = {"n_training_episodes": 47, "n_fed": 13, "n_starved": 34,
+                  "n_value_updates": 7086,
+                  "bootstrap_contact_times": [5, 34, 184, 25],
+                  "learned_block_3_contact_time": 42}
+    consistent = bool(
+        actual["n_value_updates"] == actual["n_transitions"]
+        and actual["n_fed"] + actual["n_starved"] == actual["n_training_episodes"])
+    if strict and not consistent:
         raise RunError(
-            "the observed population " + repr(actual) + " does not reproduce the original "
-            + repr(expected) + "; this run is " + RT.INVALID_MARKER + " and must not be "
-            "interpreted")
-    return {"expected": expected, "actual": actual, "reproduced": bool(ok)}
+            "the observed population is internally inconsistent: " + repr(actual)
+            + "; one optimizer step per lived transition is a structural invariant")
+    return {"actual": actual, "historical_for_context": historical,
+            "internally_consistent": consistent,
+            "matches_historical": actual["n_fed"] == historical["n_fed"],
+            "historical_match_is_required": False,
+            "note": ("the natural feeding count is a result of this run, not a target; a "
+                     "different number is accepted and analysed as it stands")}
 
 
 def _divergence_marker(gate: Dict[str, Any],
@@ -942,8 +993,7 @@ def run_retention_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
     gate = acceptance_gate(record)
 
     observer = observers[cfg.CONDITION_TWO_EYE]
-    population = assert_expected_population(
-        observer, strict=bool(enforce_population) and gate["reproduces_original"])
+    population = assert_expected_population(observer, strict=bool(enforce_population))
     untrained = observer.assert_banks_untrained(observer.learner())
 
     fed_contacts = [{"phase": e["phase"], "episode_index": e["episode_index"],

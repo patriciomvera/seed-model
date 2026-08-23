@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-23 · **Identity:** `swm-p3f-0.3-energy-foraging-retention-probe-v1`
 **Diagnostic specification SHA-256:**
-`ded0a8bdbaa6161a0faeadad26fac1a076fb0c8c18fb277eed9ecffab250008d`
+`d190a9879a193b67d0e0939243db46a125e15cd6563f8eb8fb1fb75edbd30c90`
 **Preregistration:**
 [`V0_2_PHASE_3F_ENERGY_FORAGING_RETENTION_PROBE.md`](V0_2_PHASE_3F_ENERGY_FORAGING_RETENTION_PROBE.md)
 
@@ -12,9 +12,9 @@
 > encoder was never loaded. Every number below is either measured on the labelled fixture
 > encoder, recomputed from a committed artifact, or an explicitly labelled projection.
 
-> **Read §6 before scheduling the run.** The instrument is complete and its passivity is
-> proven, but a **pre-existing** defect in the organism means the command will deliberately
-> refuse to start. That is the instrument working correctly, not failing.
+> **Updated 2026-08-23.** The birth defect that blocked the run is fixed: the integrator is
+> now seeded from the registered `model_seed` inside a scoped RNG fork. The preflight passes
+> and the probe is cleared to run. §6 records what the gate requires now.
 
 ---
 
@@ -27,6 +27,10 @@
 | `v0_2/seed_world/phase3f_energy_agent.py` | one optional landmark hook in the lived loop |
 | `v0_2/seed_world/phase3f_energy_run.py` | `run_retention_probe`, `retention_preflight`, `acceptance_gate`, `assert_expected_population`, `assert_reproducible_initialization` |
 | `v0_2/seed_world/phase3f_energy_config.py` | `MODE_RETENTION_PROBE` only |
+| `v0_2/seed_world/phase3f_integrator.py` | `build_integrator(condition, seed=...)` — a scoped RNG fork; architecture untouched |
+| `v0_2/seed_world/phase3f_energy_agent.py` | passes the registered `model_seed` to the integrator |
+| `v0_2/seed_world/phase3f_agent.py` | the superseded path inherits the same correction |
+| `v0_2/tests/test_phase3f_agent_birth.py` | **new** — 23 tests pinning deterministic birth |
 | `v0_2/tools/run_phase_3f_energy.py` | the `retention-probe` subcommand |
 | `v0_2/tests/test_phase3f_energy_retention.py` | **new** — 51 focused tests |
 
@@ -109,9 +113,10 @@ Undefined denominators (`< 1e-12`) are reported as `null`. Never zero, never one
 
 | Suite | Result |
 |---|---|
-| Focused retention tests | **51 passed** |
-| Complete v0.2 suite | **819 passed** (768 pre-existing + 51 new) |
-| v0.1 | not run — no shared code changed; `git status -- experiment/` is empty |
+| Focused retention tests | **55 passed** |
+| Focused agent-birth tests | **23 passed** |
+| Complete v0.2 suite | **846 passed** |
+| v0.1 | not run — nothing under `experiment/` changed |
 
 No historical test was weakened, deleted or scoped down.
 
@@ -173,61 +178,68 @@ is projected at well under 2 MB, scalars only.
 
 ## 6. Stop and invalidation conditions
 
-### 6.1 The preflight will currently refuse — and it should
+### 6.1 The birth defect is fixed, and the preflight now passes
 
-`assert_reproducible_initialization` compares a fresh build at the probe seed against the
-original probe's recorded starting hashes:
+`build_agent` used to construct the integrator before any `torch.manual_seed` call, so the GRU
+cell drew from ambient global torch RNG. `build_integrator(condition, seed=...)` now takes its
+draw inside `torch.random.fork_rng`, seeded from the registered `model_seed`.
 
-| Module | Reproduces? |
-|---|---|
-| `forward_model` | **yes** — `af10d998…` |
-| `value` | **yes** — `54344885…` |
-| `integrator` | **no** — original `4a92cc6f…`, fresh `b4863f1b…` |
+| Module | Initial hash at the probe seed | vs the historical probe |
+|---|---|---|
+| `forward_model` | `af10d9980a7bc093e62a2a8474a583ccadabb91784a890335df382b653df8da1` | **identical** |
+| `value` | `543448857138d798786b6e2901f7283f0bf22e9441386b597dfdfc9277ae68e0` | **identical** |
+| `integrator` | `7dd79f0a5a93e81d572fed9ef2b89983df5d9cf4340245768357742b0baa3834` | different, reproducible |
 
-`build_agent` constructs the integrator **before** any `torch.manual_seed` call, so the GRU
-cell is drawn from ambient global torch RNG. Because the integrator shapes every belief, all
-three *final* hashes diverge, and the acceptance gate cannot pass. This is a property of the
-organism at `7c9d1e7`; the same non-determinism is visible in repeated engineering-smoke runs
-at the **unmodified** parent commit. It is not caused by the instrument, and §4.1 shows the
-observer changes nothing within a process.
+`assert_reproducible_initialization` runs inside the preflight, before the frozen encoder
+loads, and checks all four required properties: repeated construction agrees, construction
+after unrelated RNG consumption agrees, the caller's RNG state is preserved, and the
+instrumented/uninstrumented miniature runs stay bit-identical (§4.1). All pass.
 
-The preflight therefore **refuses to start**, before the frozen encoder loads, rather than
-spending 56 minutes producing an artifact that could not be compared to the original.
-Preregistration §8.1 records the finding; the decision of what to do about it is scientific and
-is not the instrument's to make.
+The historical probe is **not** reconstructed and no seed was searched for that would
+reproduce it. It stands as a one-off exploratory organism; this run is a different realized
+organism under an identical configuration.
 
-### 6.2 Markers, which are never conflated
+### 6.2 What the run must still satisfy
+
+The same food schedule hash, settings hash, protocol version, data namespace, run shape,
+condition set, parameter counts and zero consolidation calls; the same episode counts; natural
+outcomes only; passive instrumentation throughout; no additional encoder calls attributable to
+retention measurement; `EXPLORATORY_DIAGNOSTIC_ONLY`; `verdict: null`.
+
+**Not required:** reproducing the historical probe's initial or final model hashes, its `FED`
+count, or its learned behaviour. If the organism produces fewer or more than thirteen natural
+feeding events, that is the result, and every naturally `FED` trajectory it produces is
+analysed.
+
+### 6.3 Markers, which are never conflated
 
 | Marker | Meaning |
 |---|---|
-| `EXPLORATORY_DIAGNOSTIC_ONLY` | the run reproduced the original and the trace may be read |
-| `INVALID_INSTRUMENTATION_NOT_PASSIVE` | the start reproduced and the run still diverged — the observer is at fault |
-| `INVALID_PREEXISTING_INITIALISATION_NONDETERMINISM` | the run diverged from a start that already differed |
+| `EXPLORATORY_DIAGNOSTIC_ONLY` | configuration held and the trace may be read |
+| `INVALID_INSTRUMENTATION_NOT_PASSIVE` | configuration drifted, or the observer moved something |
+| `INVALID_PREEXISTING_INITIALISATION_NONDETERMINISM` | the agent's birth stopped being reproducible — a regression in the organism |
 
-### 6.3 On any invalidation
+### 6.4 On any invalidation
 
 Preserve the failed attempt append-only. Do **not** interpret retention. Do **not** rerun with
 adjusted parameters. Report the discrepancy.
 
-### 6.4 Other refusals, all before the encoder loads
+### 6.5 Other refusals, all before the encoder loads
 
 A changed `run_result.json`, `food_schedule.json`, `credit_audit.json` or live settings hash; a
 dirty source tree; a stateful forward operation in an observed module; an existing
 `retention_trace.json` at the target path.
 
----
-
-## 7. Tomorrow's run
+## 7. The run
 
 ```bash
 cd v0_2
 python tools/run_phase_3f_energy.py retention-probe --encoder real
 ```
 
-**Expected Git SHA:** the tip of `feat/phase-3f-hunger-driven-agent` after the four commits of
-2026-08-23, ending with `docs(v0.2): record retention-probe readiness`. Confirm with
-`git rev-parse HEAD`; the preflight refuses a dirty tree and records the live SHA into the
-artifact as `source_git_sha`.
+**Expected Git SHA:** the tip of `feat/phase-3f-hunger-driven-agent` after the deterministic
+birth correction is committed. Confirm with `git rev-parse HEAD`; the preflight refuses a dirty
+tree and records the live SHA into the artifact as `source_git_sha`.
 
 **Expected output location:**
 
@@ -250,7 +262,7 @@ preflight refusal.
 
 ---
 
-## 8. What tomorrow's run may and may not say
+## 8. What the run may and may not say
 
 Even on a clean run, the diagnostic can describe an internal causal mechanism **within that
 single deterministic run**. It establishes no population-level claim, no foraging competence,

@@ -74,14 +74,13 @@ RETENTION_MARKER: str = cfg.DIAGNOSTIC_MARKER
 #: Marker a future run must carry if its passivity gate fails.
 INVALID_MARKER: str = "INVALID_INSTRUMENTATION_NOT_PASSIVE"
 
-#: Marker for a divergence that is **not** the observer's fault. ``build_agent`` constructs
-#: the integrator *before* any ``torch.manual_seed`` call, so the GRU cell is drawn from
-#: whatever ambient global torch RNG state exists; the predictor and value head then seed
-#: explicitly and are ambient-independent. A fresh process therefore cannot reproduce the
-#: original probe's integrator initialisation, and since the integrator shapes every belief,
-#: all three final hashes diverge. This is a property of the organism at commit ``7c9d1e7``,
-#: present before any instrumentation existed, and attributing it to the observer would be a
-#: false accusation against the instrument and a false clearance for the defect.
+#: Marker for a divergence that is **not** the observer's fault: the agent's birth was not
+#: reproducible, so the run could not be compared to anything. Until 2026-08-23 this was the
+#: standing state of the organism -- ``build_agent`` constructed the integrator before any
+#: ``torch.manual_seed`` call, so the GRU cell drew from ambient global torch RNG. That is
+#: now fixed (``build_integrator(condition, seed=...)`` takes a scoped draw inside
+#: ``torch.random.fork_rng``), and the marker remains as the gate that would catch a
+#: regression, so a birth defect can never again be reported as an instrument failure.
 INVALID_INITIALISATION_MARKER: str = "INVALID_PREEXISTING_INITIALISATION_NONDETERMINISM"
 
 #: Number of deterministic lived-state landmarks per banked trajectory.
@@ -243,6 +242,24 @@ RETENTION_SPEC: Dict[str, Any] = {
         "artifact": RETENTION_TRACE_FILE,
         "append_only": True,
         "overwrite_refused": True,
+    },
+    "deterministic_birth": {
+        "required": True,
+        "rule": ("the integrator is seeded from the registered model_seed inside a scoped "
+                 "torch.random.fork_rng; the predictor and value head keep their established "
+                 "seeding"),
+        "checks": ["two fresh constructions with the same model_seed agree",
+                   "construction after unrelated RNG consumption agrees",
+                   "construction does not alter the caller's RNG state",
+                   "instrumented and uninstrumented miniature runs stay bit-identical"],
+        "reproduces_historical_probe_model_hashes": False,
+        "reproduces_historical_fed_count": False,
+        "reproduces_historical_learned_behaviour": False,
+        "rationale": ("the historical local probe remains valid as a one-off exploratory "
+                      "organism drawn from ambient RNG; it is not reconstructed, and no seed "
+                      "was searched for that would reproduce it. This run is a different "
+                      "realized organism under the same world, perception, food, energy and "
+                      "learning configuration"),
     },
     "scientific_configuration_unchanged": {
         "source": "shape_for('local-probe')",
