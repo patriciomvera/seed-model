@@ -312,7 +312,7 @@ def verify() -> Dict[str, Any]:
         "campaign_draft_sha256": campaign_draft()["manifest_sha256"],
         "workload_sha256": WL.workload()["manifest_sha256"],
         "runnable_modes": [cfg.MODE_VERIFY, cfg.MODE_WORKLOAD, cfg.MODE_SMOKE,
-                           cfg.MODE_PROBE, cfg.MODE_STATUS],
+                           cfg.MODE_PROBE, cfg.MODE_RETENTION_PROBE, cfg.MODE_STATUS],
         "blocked_modes": [cfg.MODE_FORMAL_JOB, cfg.MODE_CAMPAIGN],
     }
 
@@ -492,7 +492,9 @@ def run_smoke(*, encoder, out_dir: Optional[str] = None, bank=None,
 # ---------------------------------------------------------------------------
 
 def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
-                    progress: Say = None) -> Dict[str, Any]:
+                    progress: Say = None,
+                    observer_factory: Optional[Callable[[str], Any]] = None
+                    ) -> Dict[str, Any]:
     """One bounded, NON-SCIENTIFIC natural probe under its own reduced identity.
 
     Real placement, real frozen encoder for the learned condition, no forced contact. Its
@@ -502,6 +504,13 @@ def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
     The acceptable conclusions from this probe are exactly four: the organism can execute the
     complete lifecycle locally; natural food contacts do or do not occur; the learning
     plumbing changes weights causally; and a larger campaign may or may not be warranted.
+
+    ``observer_factory`` optionally supplies a strictly passive reader
+    (:mod:`seed_world.phase3f_energy_retention`) for each learned condition. While it is
+    ``None`` -- which is every historical call site, including the ``local-probe`` command --
+    the executed path is byte-for-byte the registered one. The retention diagnostic runs
+    *this* function rather than a copy of it, so the observed configuration cannot drift away
+    from the configuration it claims to observe.
     """
     shape = shape_for(cfg.MODE_PROBE)
     root = out_dir or os.path.join(DEFAULT_OUT_DIR, "_local_probe",
@@ -533,17 +542,26 @@ def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
         learned = condition in cfg.LEARNED_CONDITIONS
         agent = AG.build_agent(condition, shape.world_seed) if learned else None
         hashes_start = agent.state_hashes() if learned else None
+        observer = (observer_factory(condition)
+                    if (learned and observer_factory is not None) else None)
+        if observer is not None:
+            observer.attach(agent)
         env_by_layout = {e.layout_id: e for e in train_envs}
         samples: List[Dict[str, Any]] = []
 
         def _bootstrap_episode(layout_id: str, episode: int) -> EP.EpisodeOutcome:
             env = env_by_layout[layout_id]
             if learned:
+                if observer is not None:
+                    observer.begin_episode(phase="bootstrap", index=int(episode))
                 trace = AG.run_foraging_episode(
                     agent, env, encoder=encoder, renderer_for=renderer_for,
                     role=cfg.ROLE_TRAINING, episode=episode, learning=True, bootstrap=True,
                     keep_belief_samples=len(samples) < 8,
-                    record_kind=cfg.PROBE_RECORD_KIND)
+                    record_kind=cfg.PROBE_RECORD_KIND, observer=observer)
+                if observer is not None:
+                    observer.after_episode(outcome=trace.outcome.outcome,
+                                           phase="bootstrap", index=int(episode))
                 if trace.beliefs and len(samples) < 8:
                     import torch
                     idx = len(trace.beliefs) // 2
@@ -571,11 +589,16 @@ def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
             layout = train_envs[i % len(train_envs)]
             episode = base + i
             if learned:
+                if observer is not None:
+                    observer.begin_episode(phase="learned", index=int(i))
                 trace = AG.run_foraging_episode(
                     agent, layout, encoder=encoder, renderer_for=renderer_for,
                     role=cfg.ROLE_TRAINING, episode=episode, learning=True, bootstrap=False,
                     epsilon=cfg.EXPLORATION_EPSILON, keep_belief_samples=len(samples) < 8,
-                    record_kind=cfg.PROBE_RECORD_KIND)
+                    record_kind=cfg.PROBE_RECORD_KIND, observer=observer)
+                if observer is not None:
+                    observer.after_episode(outcome=trace.outcome.outcome,
+                                           phase="learned", index=int(i))
                 if trace.beliefs and len(samples) < 8:
                     import torch
                     idx = len(trace.beliefs) // 2
@@ -597,6 +620,10 @@ def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
                 progress(f"[3f-energy] probe {condition}: learned {i + 1}/"
                          f"{shape.learned_episodes}")
 
+        if observer is not None:
+            # The last reading, once learned training has ended and before the frozen
+            # evaluation begins. Evaluation takes no backward pass and is never observed.
+            observer.finalize()
         frozen = AG.freeze(agent) if learned else None
         eval_outcomes: List[EP.EpisodeOutcome] = []
         for i in range(shape.evaluation_episodes):
@@ -670,6 +697,227 @@ def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
     record = {"content": content, "manifest_sha256": sha256_of(content)}
     ART.write(os.path.join(root, RESULT_FILE), record)
     return record
+
+
+# ---------------------------------------------------------------------------
+# The passive food-memory retention diagnostic.
+# ---------------------------------------------------------------------------
+
+def _git(*args: str) -> str:
+    """Read-only git, from the repository this package lives in."""
+    import subprocess
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    out = subprocess.run(("git", "-C", root) + tuple(args), capture_output=True, text=True)
+    if out.returncode != 0:
+        raise RunError("git " + " ".join(args) + " failed: " + out.stderr.strip())
+    return out.stdout.strip()
+
+
+def original_probe_dir() -> str:
+    """Where the observed local probe's committed artifacts live."""
+    return os.path.join(DEFAULT_OUT_DIR, "_local_probe", cfg.PROBE_PROTOCOL_VERSION)
+
+
+def retention_preflight(*, require_clean: bool = True) -> Dict[str, Any]:
+    """Every premise the diagnostic stands on, recomputed before any encoder is loaded.
+
+    Refuses to run if a parent artifact hash differs, if the live configuration has moved,
+    or if the source tree is dirty. The check is deliberately cheap and deliberately first:
+    loading the frozen encoder takes real time, and a run that cannot be attributed to an
+    exact source revision is not worth starting.
+    """
+    from seed_world import phase3f_energy_retention as RT
+
+    parent = RT.RETENTION_SPEC["parent"]
+    checks: Dict[str, Any] = {}
+
+    live_settings = cfg.settings_sha256()
+    if live_settings != parent["settings_sha256"]:
+        raise RunError(
+            "the live configuration hashes to " + live_settings + ", not the observed "
+            "probe's " + parent["settings_sha256"] + "; the diagnostic would not be "
+            "observing the run it claims to observe")
+    checks["settings_sha256"] = live_settings
+
+    for name, expected in (("run_result.json", parent["local_probe_result_sha256"]),
+                           ("food_schedule.json", parent["food_schedule_sha256"])):
+        record = ART.read(os.path.join(original_probe_dir(), name))
+        actual = sha256_of(record["content"])
+        if actual != expected:
+            raise RunError(
+                name + " hashes to " + actual + ", not the recorded " + expected + "; the "
+                "parent artifact changed and this diagnostic may not reinterpret it")
+        checks[name] = actual
+
+    audit_hash = sha256_of(
+        ART.read(os.path.join(DEFAULT_OUT_DIR, "credit_audit.json"))["content"])
+    if audit_hash != parent["credit_audit_sha256"]:
+        raise RunError("credit_audit.json hashes to " + audit_hash + ", not the recorded "
+                       + parent["credit_audit_sha256"])
+    checks["credit_audit.json"] = audit_hash
+
+    dirty = _git("status", "--porcelain")
+    if require_clean and dirty:
+        raise RunError(
+            "the source tree is dirty; a diagnostic that cannot be attributed to an exact "
+            "committed revision is not interpretable. Uncommitted: " + dirty)
+    checks["working_tree_clean"] = not dirty
+    checks["source_git_sha"] = _git("rev-parse", "HEAD")
+    checks["diagnostic_specification_sha256"] = RT.retention_spec_sha256()
+    checks["identity"] = RT.RETENTION_IDENTITY
+
+    # Structural passivity, proved on a throwaway agent, before any encoder exists.
+    twin = AG.build_agent(cfg.CONDITION_TWO_EYE, shape_for(cfg.MODE_PROBE).world_seed)
+    checks["stateful_forward_ops"] = RT.assert_no_stateful_forward_ops(
+        twin.integrator, twin.forward_model, twin.value)
+    checks["formal_gate"] = formal_gate_report()
+    checks["authorizes_formal_campaign"] = False
+    return checks
+
+
+def acceptance_gate(record: Dict[str, Any],
+                    original: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Assert a retention run reproduced the original local probe exactly.
+
+    Every expected value is recovered from the committed original artifact, never from an
+    abbreviated hash in prose. A single mismatch marks the run
+    ``INVALID_INSTRUMENTATION_NOT_PASSIVE``: the attempt is preserved append-only, retention
+    is not interpreted, and nothing is rerun with adjusted parameters.
+    """
+    from seed_world import phase3f_energy_retention as RT
+
+    if original is None:
+        original = ART.read(os.path.join(original_probe_dir(), RESULT_FILE))
+    want = original["content"]
+    got = record["content"]
+    mismatches: List[Dict[str, Any]] = []
+
+    def _cmp(label: str, a: Any, b: Any) -> None:
+        if a != b:
+            mismatches.append({"field": label, "original": a, "observed": b})
+
+    for field in ("food_schedule_sha256", "settings_sha256", "protocol_version",
+                  "parent_protocol_version", "data_namespace", "consolidation_calls",
+                  "shape"):
+        _cmp(field, want.get(field), got.get(field))
+
+    for condition, ref in want["conditions"].items():
+        cur = got["conditions"].get(condition)
+        if cur is None:
+            mismatches.append({"field": condition, "original": "present",
+                               "observed": "absent"})
+            continue
+        for field in ("bootstrap", "learned_phase", "learned_phase_blocks", "evaluation",
+                      "credit_summary", "state_hashes", "checkpoints", "parameter_counts",
+                      "weights_changed", "frozen_for_evaluation", "hunger_diagnostic"):
+            if field in ref:
+                _cmp(condition + "." + field, ref[field], cur.get(field))
+
+    return {"reproduces_original": not mismatches,
+            "n_mismatches": len(mismatches),
+            "mismatches": mismatches[:32],
+            "marker": (None if not mismatches else RT.INVALID_MARKER),
+            "expected_recovered_from": "the committed original run_result.json content"}
+
+
+def assert_expected_population(observer, strict: bool = True) -> Dict[str, Any]:
+    """The exact counts tomorrow's run must reproduce, recovered from the credit audit."""
+    from seed_world import phase3f_energy_retention as RT
+
+    expected = {"n_training_episodes": 47, "n_fed": 13, "n_starved": 34,
+                "n_value_updates": 7086,
+                "bootstrap_contact_times": [5, 34, 184, 25],
+                "learned_block_3_contact_time": 42}
+    fed = [e for e in observer.episodes if e["fed"]]
+    actual = {
+        "n_training_episodes": len(observer.episodes),
+        "n_fed": len(fed),
+        "n_starved": len(observer.episodes) - len(fed),
+        "n_value_updates": sum(int(e["n_optimizer_steps"]) for e in observer.episodes),
+        "bootstrap_contact_times": [int(e["trajectory_length"]) for e in fed
+                                    if e["phase"] == "bootstrap"],
+    }
+    scalar_ok = all(actual[k] == expected[k] for k in
+                    ("n_training_episodes", "n_fed", "n_starved", "n_value_updates"))
+    ok = scalar_ok and actual["bootstrap_contact_times"] == expected[
+        "bootstrap_contact_times"]
+    if strict and not ok:
+        raise RunError(
+            "the observed population " + repr(actual) + " does not reproduce the original "
+            + repr(expected) + "; this run is " + RT.INVALID_MARKER + " and must not be "
+            "interpreted")
+    return {"expected": expected, "actual": actual, "reproduced": bool(ok)}
+
+
+def run_retention_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
+                        progress: Say = None, preflight: Optional[Dict[str, Any]] = None,
+                        require_clean: bool = True,
+                        enforce_population: bool = True) -> Dict[str, Any]:
+    """The local probe, observed. ``EXPLORATORY_DIAGNOSTIC_ONLY``, ``verdict: null``.
+
+    This runs :func:`run_local_probe` itself -- not a copy -- under the identical registered
+    shape, schedule and seeds, with a strictly passive observer attached. It runs no formal
+    gate, requires no token, exposes no parameter-tuning flag, and writes into a fresh
+    append-only attempt directory so no earlier artifact can be overwritten.
+    """
+    from seed_world import phase3f_energy_retention as RT
+
+    checks = preflight if preflight is not None else retention_preflight(
+        require_clean=require_clean)
+    root = out_dir or RT.attempt_root(DEFAULT_OUT_DIR)
+    trace_path = os.path.join(root, RT.RETENTION_TRACE_FILE)
+    if os.path.exists(trace_path):
+        raise RunError(trace_path + " already exists; attempts are append-only")
+
+    observers: Dict[str, Any] = {}
+
+    def _factory(condition: str):
+        observers[condition] = RT.RetentionObserver(condition=condition)
+        return observers[condition]
+
+    started = time.time()
+    record = run_local_probe(encoder=encoder, out_dir=root, bank=bank, progress=progress,
+                             observer_factory=_factory)
+    gate = acceptance_gate(record)
+
+    observer = observers[cfg.CONDITION_TWO_EYE]
+    population = assert_expected_population(
+        observer, strict=bool(enforce_population) and gate["reproduces_original"])
+    untrained = observer.assert_banks_untrained(observer.learner())
+
+    fed_contacts = [{"phase": e["phase"], "episode_index": e["episode_index"],
+                     "n_transitions": int(e["trajectory_length"]),
+                     "transition_of_contact_zero_based": int(e["trajectory_length"]) - 1,
+                     "time_to_food": int(e["trajectory_length"])}
+                    for e in observer.episodes if e["fed"]]
+
+    passivity = {
+        "structural": checks["stateful_forward_ops"],
+        "n_guarded_observer_calls": len(observer.passivity_checks),
+        "all_guarded_calls_passed": all(c["passed"] for c in observer.passivity_checks),
+        "banks_untrained": untrained,
+        "reproduces_original_local_probe": gate,
+        "expected_population": population,
+        "encoder_calls_attributable_to_retention": int(
+            observer.n_encoder_calls_attributable),
+        "renderer_calls_attributable_to_retention": int(
+            observer.n_renderer_calls_attributable),
+        "observer_optimizer_steps": int(observer.n_observer_optimizer_steps),
+        "invalid_marker_if_failed": RT.INVALID_MARKER,
+    }
+
+    trace = RT.build_trace(
+        observer=observer, git_sha=checks["source_git_sha"],
+        parents=dict(RT.RETENTION_SPEC["parent"],
+                     observed_run_result_sha256=record["manifest_sha256"],
+                     preflight_working_tree_clean=bool(checks["working_tree_clean"])),
+        passivity=passivity, fed_contacts=fed_contacts,
+        shape=shape_for(cfg.MODE_PROBE).record(),
+        wall_seconds=time.time() - started,
+        marker=(RT.RETENTION_MARKER if gate["reproduces_original"] else RT.INVALID_MARKER))
+    RT.write_trace(trace_path, trace)
+    return {"retention_trace": trace, "run_result": record, "root": root,
+            "acceptance_gate": gate}
 
 
 # ---------------------------------------------------------------------------

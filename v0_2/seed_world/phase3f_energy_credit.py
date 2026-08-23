@@ -307,6 +307,10 @@ class EpisodicValueLearner:
         self.n_passes = 0
         self.n_updates = 0
         self.passes: List[BackwardPass] = []
+        # An optional strictly passive reader (``phase3f_energy_retention``). While it is
+        # ``None`` the executed path below is byte-for-byte the registered one; an observer
+        # only ever *reads* already-computed quantities and may never take a step.
+        self.observer: Optional[Any] = None
 
     def learn_from_episode(self, transitions: Sequence[LivedTransition], *, fed: bool,
                            outcome: str) -> BackwardPass:
@@ -319,6 +323,14 @@ class EpisodicValueLearner:
         total = len(transitions)
         targets = monte_carlo_returns(total, fed=fed)
         before = _state_signature(self.value)
+        observer = self.observer
+        if observer is not None:
+            # Read every prediction BEFORE a single step is taken. The sweep below runs in
+            # reverse and steps as it goes, so its own in-pass readings are contaminated for
+            # every transition but the terminal one; this hook is outside the loop for
+            # exactly that reason.
+            observer.before_sweep(self, list(transitions), list(targets),
+                                  fed=fed, outcome=outcome)
 
         errors: List[float] = []
         values_before: List[float] = []
@@ -332,9 +344,15 @@ class EpisodicValueLearner:
             loss = 0.5 * (predicted - target).pow(2).mean()
             self.optimizer.zero_grad(set_to_none=True)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(self.value.parameters(), cfg.GRAD_CLIP_NORM)
+            # ``clip_grad_norm_`` already computes and returns the pre-clip total norm; the
+            # name binding below is the whole instrumentation. No second clip, no second
+            # backward, and the clipping itself is the registered one, unchanged.
+            grad_norm = torch.nn.utils.clip_grad_norm_(self.value.parameters(),
+                                                       cfg.GRAD_CLIP_NORM)
             self.optimizer.step()
             v = float(predicted.detach().reshape(-1)[0].item())
+            if observer is not None:
+                observer.note_step(t, float(loss.detach().item()), float(grad_norm))
             values_before.append(v)
             errors.append(abs(float(targets[t]) - v))
             self.n_updates += 1
@@ -349,6 +367,10 @@ class EpisodicValueLearner:
             mean_value_before=(float(np.mean(values_before)) if values_before else 0.0),
             value_state_changed=(total > 0 and _state_signature(self.value) != before))
         self.passes.append(record)
+        if observer is not None:
+            # The same frozen inputs, re-read after the sweep. This is the "did the
+            # prediction move toward its target" measurement the audit could not make.
+            observer.after_sweep(self, fed=fed, outcome=outcome)
         return record
 
     def summary(self) -> Dict[str, Any]:

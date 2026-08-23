@@ -390,7 +390,8 @@ def run_foraging_episode(agent: ForagingAgent, env: EP.ForagingEnvironment, *, e
                          epsilon: float = cfg.EXPLORATION_EPSILON,
                          keep_belief_samples: bool = False,
                          forced: Optional[EP.ForcedOutcome] = None,
-                         record_kind: str = cfg.PROBE_RECORD_KIND) -> EpisodeTrace:
+                         record_kind: str = cfg.PROBE_RECORD_KIND,
+                         observer: Optional[Any] = None) -> EpisodeTrace:
     """One energy-bounded foraging bout under the enforced causal order.
 
     ``bootstrap`` selects the natural-exposure regime: while it is true the agent moves by the
@@ -400,6 +401,12 @@ def run_foraging_episode(agent: ForagingAgent, env: EP.ForagingEnvironment, *, e
 
     ``renderer_for`` maps a world to its strip renderer; the perception world changes every
     episode because the source moves.
+
+    ``observer`` is an optional strictly passive reader
+    (:mod:`seed_world.phase3f_energy_retention`). While it is ``None`` — which is every
+    historical call site — the executed path is byte-for-byte the registered one. When it is
+    present it is *told* what the loop already computed and never asked for anything, so it
+    cannot reach the selected action, the trajectory or the terminal verdict.
     """
     EP.assert_forced_outcome_allowed(forced, record_kind)
     energy = EP.resolve_start_energy(forced)
@@ -509,6 +516,11 @@ def run_foraging_episode(agent: ForagingAgent, env: EP.ForagingEnvironment, *, e
             nominal_action=(applied.nominal_turn, applied.nominal_forward),
             effective_action=(applied.effective_turn, applied.effective_forward),
             prediction_error=residual))
+        if observer is not None:
+            # After the store, and before ``z_lr``/``error_prev`` advance below, so the
+            # retained landmark inputs are exactly those the live selector consumed at t.
+            observer.note_transition(t, belief=belief.detach(), z_lr=z_lr, energy=energy,
+                                     prev_error=error_prev, nominal=nominal, source=source)
 
         decision = {"timestep": t, "source": source,
                     "residual": round_field(residual),
