@@ -116,7 +116,7 @@ def build_agent(condition: str, seed: int) -> LearnedAgent:
     """Build one condition's apparatus from its registered init seed."""
     if condition not in cfg.LEARNED_CONDITIONS:
         raise AgentError(f"{condition!r} is not a learned condition")
-    integrator = IN.build_integrator(condition)
+    integrator = IN.build_integrator(condition, seed=seed)
     belief_dim = integrator.belief_dim
     forward_model = PR.build_predictor(belief_dim, seed=seed)
     value = VL.build_value(belief_dim, seed=seed)

@@ -140,7 +140,9 @@ def build_agent(condition: str, model_seed: int) -> ForagingAgent:
     # The torch initializers take a 32-bit-friendly stream; the derived 64-bit seed is folded
     # deterministically rather than truncated at a call site.
     torch_seed = int(init % (2 ** 31 - 1))
-    integrator = IN.build_integrator(condition)
+    # All three modules are born from this one registered seed. The integrator takes its own
+    # scoped draw, so the agent no longer depends on ambient global RNG.
+    integrator = IN.build_integrator(condition, seed=torch_seed)
     belief_dim = integrator.belief_dim
     forward_model = PR.build_predictor(belief_dim, seed=torch_seed)
     value = VL.build_value(belief_dim, seed=torch_seed)

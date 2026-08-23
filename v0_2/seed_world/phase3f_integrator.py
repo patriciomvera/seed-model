@@ -165,8 +165,19 @@ class StatelessFusion(BeliefModule):
         return self.fuse(torch.cat([z_lr, intero], dim=-1))
 
 
-def build_integrator(condition: str) -> BeliefModule:
-    """The one integrator of a condition. No architecture is selected at a call site."""
+#: A fixed offset from the predictor's stream, distinct from the value head's ``104729``, so
+#: the three modules of one agent are born from three separate draws of the same registered
+#: seed rather than from one shared stream.
+INTEGRATOR_SEED_OFFSET: int = 224737
+
+#: The seed used when no caller supplies one. A constant, deliberately: an unseeded
+#: construction must still be *reproducible*, never a draw from whatever ambient state
+#: happens to exist.
+DEFAULT_INTEGRATOR_SEED: int = 0
+
+
+def _construct(condition: str) -> BeliefModule:
+    """The architecture of a condition. No architecture is selected at a call site."""
     if condition == cfg.CONDITION_HUNGER_TWO_EYE:
         return TwoEyeIntegrator()
     if condition == cfg.CONDITION_SINGLE_EYE:
@@ -180,6 +191,28 @@ def build_integrator(condition: str) -> BeliefModule:
             f"{cfg.RETIRED_CONDITIONS[condition]!r} and may not be rebuilt")
     raise IntegratorError(
         f"{condition!r} has no integrator; the random-walk baseline learns nothing")
+
+
+def build_integrator(condition: str, *, seed: Optional[int] = None) -> BeliefModule:
+    """The one integrator of a condition, born deterministically from ``seed``.
+
+    **Why this is scoped rather than a bare ``manual_seed``.** The predictor and the value
+    head seed the global stream and leave it seeded; the integrator was constructed *before*
+    either of them and therefore drew from whatever ambient global state happened to exist.
+    That made the agent's birth depend on how much RNG the process had already consumed —
+    two identical calls in one process produced two different organisms, and a fresh process
+    produced a third. ``torch.random.fork_rng`` confines the seeding to this construction:
+    the draw is a pure function of ``seed``, and the caller's stream is byte-identical on the
+    way out, so nothing downstream can be shifted by an agent having been built.
+
+    The architecture, the initialization distribution and every ``reset_parameters`` call are
+    the module's own and are untouched. Only *which* draw is taken changes, and only from
+    "whatever was there" to "the registered seed".
+    """
+    base = DEFAULT_INTEGRATOR_SEED if seed is None else int(seed)
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed((base + INTEGRATOR_SEED_OFFSET) % (2 ** 31 - 1))
+        return _construct(condition)
 
 
 def assert_stateless(module: BeliefModule, *, trials: int = 8) -> Dict[str, Any]:
@@ -377,6 +410,7 @@ def build_integrator_manifest() -> Dict[str, Any]:
 __all__ = [
     "IntegratorError", "pack_interoceptive", "BeliefModule", "TwoEyeIntegrator",
     "SingleEyeIntegrator", "StatelessFusion", "build_integrator", "assert_stateless",
+    "INTEGRATOR_SEED_OFFSET", "DEFAULT_INTEGRATOR_SEED",
     "capacity_report",
     "eye_recovery_probe", "build_integrator_manifest",
 ]
