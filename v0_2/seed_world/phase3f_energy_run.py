@@ -770,9 +770,58 @@ def retention_preflight(*, require_clean: bool = True) -> Dict[str, Any]:
     twin = AG.build_agent(cfg.CONDITION_TWO_EYE, shape_for(cfg.MODE_PROBE).world_seed)
     checks["stateful_forward_ops"] = RT.assert_no_stateful_forward_ops(
         twin.integrator, twin.forward_model, twin.value)
+    checks["initialisation_reproducible"] = assert_reproducible_initialization(
+        strict=bool(require_clean))
     checks["formal_gate"] = formal_gate_report()
     checks["authorizes_formal_campaign"] = False
     return checks
+
+
+def assert_reproducible_initialization(*, strict: bool = True) -> Dict[str, Any]:
+    """Can a fresh process rebuild the agent the original probe actually trained?
+
+    Checked **before** the probe runs, because the answer decides whether the run can be
+    compared to the original at all, and because a 56-minute run that cannot be compared is
+    a wasted hour rather than a result.
+
+    ``build_agent`` constructs the integrator before any ``torch.manual_seed`` call, so the
+    GRU cell is drawn from ambient global torch RNG while the predictor and value head seed
+    explicitly. A fresh process therefore reproduces two of the three modules and not the
+    third. This is a property of the organism, not of the observer, and the report says so
+    in its own body so the two can never be conflated.
+    """
+    from seed_world import phase3f_energy_retention as RT
+
+    original = ART.read(os.path.join(original_probe_dir(), RESULT_FILE))
+    shape = shape_for(cfg.MODE_PROBE)
+    condition = cfg.CONDITION_TWO_EYE
+    recorded = original["content"]["conditions"][condition]["state_hashes"]["start"]
+    fresh = AG.build_agent(condition, shape.world_seed).state_hashes()
+    mismatched = sorted(k for k in recorded if recorded[k] != fresh.get(k))
+    report = {
+        "reproducible": not mismatched,
+        "mismatched_modules": mismatched,
+        "reproduced_modules": sorted(k for k in recorded if recorded[k] == fresh.get(k)),
+        "cause": (None if not mismatched else
+                  "build_agent constructs the integrator before any torch.manual_seed "
+                  "call, so its weights come from ambient global torch RNG; the predictor "
+                  "and value head seed explicitly and do reproduce"),
+        "preexisting": bool(mismatched),
+        "introduced_by_the_observer": False,
+        "marker": (None if not mismatched else RT.INVALID_INITIALISATION_MARKER),
+    }
+    if strict and mismatched:
+        raise RunError(
+            "the original probe's initialisation is not reproducible in a fresh process: "
+            + ", ".join(mismatched) + " differ before a single episode runs. "
+            + str(report["cause"]) + ". This is "
+            + RT.INVALID_INITIALISATION_MARKER + " -- a property of the organism at this "
+            "commit, present before any instrumentation existed. The retention run would "
+            "train a different agent from the one the original probe trained, so its "
+            "acceptance gate cannot pass and its numbers could not be compared to the "
+            "original. Resolving it changes how the organism is initialised, which is a "
+            "scientific decision and is not the instrument's to make.")
+    return report
 
 
 def acceptance_gate(record: Dict[str, Any],
@@ -849,6 +898,18 @@ def assert_expected_population(observer, strict: bool = True) -> Dict[str, Any]:
     return {"expected": expected, "actual": actual, "reproduced": bool(ok)}
 
 
+def _divergence_marker(gate: Dict[str, Any],
+                       initialisation: Optional[Dict[str, Any]]) -> str:
+    """Name the cause of a divergence, never merely the fact of one."""
+    from seed_world import phase3f_energy_retention as RT
+
+    if gate["reproduces_original"]:
+        return RT.RETENTION_MARKER
+    if initialisation is not None and not initialisation.get("reproducible", True):
+        return RT.INVALID_INITIALISATION_MARKER
+    return RT.INVALID_MARKER
+
+
 def run_retention_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
                         progress: Say = None, preflight: Optional[Dict[str, Any]] = None,
                         require_clean: bool = True,
@@ -903,7 +964,9 @@ def run_retention_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
         "renderer_calls_attributable_to_retention": int(
             observer.n_renderer_calls_attributable),
         "observer_optimizer_steps": int(observer.n_observer_optimizer_steps),
-        "invalid_marker_if_failed": RT.INVALID_MARKER,
+        "initialisation_reproducible": checks.get("initialisation_reproducible"),
+        "invalid_marker_if_not_passive": RT.INVALID_MARKER,
+        "invalid_marker_if_preexisting": RT.INVALID_INITIALISATION_MARKER,
     }
 
     trace = RT.build_trace(
@@ -914,7 +977,7 @@ def run_retention_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
         passivity=passivity, fed_contacts=fed_contacts,
         shape=shape_for(cfg.MODE_PROBE).record(),
         wall_seconds=time.time() - started,
-        marker=(RT.RETENTION_MARKER if gate["reproduces_original"] else RT.INVALID_MARKER))
+        marker=_divergence_marker(gate, checks.get("initialisation_reproducible")))
     RT.write_trace(trace_path, trace)
     return {"retention_trace": trace, "run_result": record, "root": root,
             "acceptance_gate": gate}

@@ -74,6 +74,16 @@ RETENTION_MARKER: str = cfg.DIAGNOSTIC_MARKER
 #: Marker a future run must carry if its passivity gate fails.
 INVALID_MARKER: str = "INVALID_INSTRUMENTATION_NOT_PASSIVE"
 
+#: Marker for a divergence that is **not** the observer's fault. ``build_agent`` constructs
+#: the integrator *before* any ``torch.manual_seed`` call, so the GRU cell is drawn from
+#: whatever ambient global torch RNG state exists; the predictor and value head then seed
+#: explicitly and are ambient-independent. A fresh process therefore cannot reproduce the
+#: original probe's integrator initialisation, and since the integrator shapes every belief,
+#: all three final hashes diverge. This is a property of the organism at commit ``7c9d1e7``,
+#: present before any instrumentation existed, and attributing it to the observer would be a
+#: false accusation against the instrument and a false clearance for the defect.
+INVALID_INITIALISATION_MARKER: str = "INVALID_PREEXISTING_INITIALISATION_NONDETERMINISM"
+
 #: Number of deterministic lived-state landmarks per banked trajectory.
 N_LANDMARKS: int = 8
 
@@ -222,6 +232,8 @@ RETENTION_SPEC: Dict[str, Any] = {
         "stateful_forward_ops_checked": list(STATEFUL_FORWARD_OPS)
         + list(STATEFUL_BUFFER_NAMES),
         "failure_marker": INVALID_MARKER,
+        "preexisting_divergence_marker": INVALID_INITIALISATION_MARKER,
+        "divergence_causes_are_never_conflated": True,
     },
     "serialization": {
         "scalars_and_identifiers_only": True,
@@ -1152,6 +1164,7 @@ _validate()
 __all__ = [
     "UNDEFINED_EPSILON", "RETENTION_IDENTITY", "RETENTION_TRACE_FILE", "RETENTION_MARKER",
     "INVALID_MARKER", "N_LANDMARKS", "FORBIDDEN_PAYLOAD_TYPES", "STATEFUL_FORWARD_OPS",
+    "INVALID_INITIALISATION_MARKER",
     "RetentionError", "PassivityViolation", "RETENTION_SPEC", "retention_spec_sha256",
     "landmark_indices", "early_half_count", "safe_ratio", "target_weighted_mean",
     "moved_toward", "assert_no_stateful_forward_ops", "PassivitySnapshot",

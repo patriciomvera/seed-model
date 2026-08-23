@@ -896,3 +896,72 @@ def test_a_tampered_trace_fails_revalidation(tmp_path, observed_job):
         json.dump(raw, fh)
     with pytest.raises(ART.ArtifactError, match="integrity failure"):
         ART.read(path)
+
+
+# ---------------------------------------------------------------------------
+# A pre-existing divergence must never be blamed on the observer.
+# ---------------------------------------------------------------------------
+
+def test_the_integrator_initialisation_is_ambient_rng_dependent():
+    """The defect this instrument found, pinned so it cannot be rediscovered by surprise.
+
+    ``build_agent`` constructs the integrator before any ``torch.manual_seed`` call, so the
+    GRU cell is drawn from ambient global torch RNG. The predictor and value head seed
+    explicitly and are ambient-independent. This is a property of the organism, not of the
+    observer, and it predates every line of instrumentation.
+    """
+    torch.manual_seed(1)
+    a = AG.build_agent(cfg.CONDITION_TWO_EYE, 0).state_hashes()
+    torch.manual_seed(2)
+    b = AG.build_agent(cfg.CONDITION_TWO_EYE, 0).state_hashes()
+    assert a["integrator"] != b["integrator"], "the integrator became seed-controlled"
+    assert a["forward_model"] == b["forward_model"]
+    assert a["value"] == b["value"]
+
+
+def test_the_original_probe_initialisation_is_reported_honestly():
+    report = RUN.assert_reproducible_initialization(strict=False)
+    assert report["introduced_by_the_observer"] is False
+    assert set(report["reproduced_modules"]) | set(report["mismatched_modules"]) == \
+        {"integrator", "forward_model", "value"}
+    if not report["reproducible"]:
+        assert report["preexisting"] is True
+        assert report["marker"] == RT.INVALID_INITIALISATION_MARKER
+        assert "torch.manual_seed" in report["cause"]
+
+
+def test_a_preexisting_divergence_is_not_labelled_an_instrument_failure():
+    """The marker must name the cause, never merely the fact, of a divergence."""
+    reproduced = {"reproduces_original": True}
+    diverged = {"reproduces_original": False}
+    good_init = {"reproducible": True}
+    bad_init = {"reproducible": False}
+
+    assert RUN._divergence_marker(reproduced, good_init) == RT.RETENTION_MARKER
+    assert RUN._divergence_marker(reproduced, bad_init) == RT.RETENTION_MARKER
+    # Divergence with a reproducible start really is the instrument's problem.
+    assert RUN._divergence_marker(diverged, good_init) == RT.INVALID_MARKER
+    # Divergence that was already present before a single episode ran is not.
+    assert RUN._divergence_marker(diverged, bad_init) == RT.INVALID_INITIALISATION_MARKER
+    assert RT.INVALID_MARKER != RT.INVALID_INITIALISATION_MARKER
+
+
+def test_the_preflight_refuses_an_unreproducible_initialisation(monkeypatch):
+    """A run that could not be compared to the original must not consume an hour first."""
+    monkeypatch.setattr(RUN, "_git",
+                        lambda *a: ("" if a[0] == "status" else "0" * 40))
+    report = RUN.assert_reproducible_initialization(strict=False)
+    if report["reproducible"]:
+        pytest.skip("initialisation reproduces here; the refusal path has nothing to catch")
+    with pytest.raises(RUN.RunError, match=RT.INVALID_INITIALISATION_MARKER):
+        RUN.retention_preflight(require_clean=True)
+    # And the reason names the organism, not the instrument.
+    with pytest.raises(RUN.RunError, match="not the instrument"):
+        RUN.assert_reproducible_initialization(strict=True)
+
+
+def test_the_spec_records_that_causes_are_never_conflated():
+    gate = RT.RETENTION_SPEC["passivity_gate"]
+    assert gate["failure_marker"] == RT.INVALID_MARKER
+    assert gate["preexisting_divergence_marker"] == RT.INVALID_INITIALISATION_MARKER
+    assert gate["divergence_causes_are_never_conflated"] is True

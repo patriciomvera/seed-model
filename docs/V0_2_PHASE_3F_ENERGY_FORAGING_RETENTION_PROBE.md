@@ -2,7 +2,8 @@
 
 **Date:** 2026-08-23 · **Identity:** `swm-p3f-0.3-energy-foraging-retention-probe-v1`
 **Diagnostic specification SHA-256:**
-`e12e7c2c20da03daddebb32a0e0b9ba274f45a93c31b0598b5c78b18dc11516d`
+`ded0a8bdbaa6161a0faeadad26fac1a076fb0c8c18fb277eed9ecffab250008d`
+(amendment A1, §11 — supersedes `e12e7c2c…`; **no measurement changed**)
 **Parent protocol:** `swm-p3f-0.3-energy-foraging-exploratory`
 
 > **`EXPLORATORY_DIAGNOSTIC_ONLY`.** This is a passive observational instrument, not a new
@@ -141,9 +142,10 @@ whether those might eventually be needed. It does not implement them.
 
 Everything in this section is fixed **before** the instrumentation exists. The machine-readable
 form is `RETENTION_SPEC` in `v0_2/seed_world/phase3f_energy_retention.py`, whose canonical
-hash is `e12e7c2c20da03daddebb32a0e0b9ba274f45a93c31b0598b5c78b18dc11516d` — the value in this
-document's header. A test asserts the two agree, so the measurements cannot drift after a
-result is seen.
+hash is `ded0a8bdbaa6161a0faeadad26fac1a076fb0c8c18fb277eed9ecffab250008d` — the value in
+this document's header. A test asserts the two agree, so the measurements cannot drift after
+a result is seen. That test is what caught amendment A1 (§11) rather than letting it pass
+silently.
 
 **Observed population.** Every naturally `FED` two-eye (`hunger_two_eye_integrated`) *training*
 trajectory — bootstrap and learned alike, since `run_local_probe` passes `learning=True` to
@@ -319,10 +321,65 @@ Also required, exactly:
 | Fallback substitution caused by observation | none |
 | Additional encoder calls attributable to retention | **0** |
 
-If any required scientific result or final hash differs, the run is marked
-**`INVALID_INSTRUMENTATION_NOT_PASSIVE`**. In that case the failed attempt is preserved
-append-only, retention is **not** interpreted, the run is **not** repeated with adjusted
-parameters, and the discrepancy is reported.
+### 8.1 A blocking finding: the gate cannot currently pass
+
+**This was discovered while building the instrument, and it is not caused by the instrument.**
+
+`build_agent` constructs the integrator **before** any `torch.manual_seed` call:
+
+```python
+integrator    = IN.build_integrator(condition)              # no seed: ambient global RNG
+forward_model = PR.build_predictor(belief_dim, seed=...)    # torch.manual_seed(seed)
+value         = VL.build_value(belief_dim, seed=...)        # torch.manual_seed(seed + 104729)
+```
+
+So the GRU cell's weights are drawn from whatever global torch RNG state happens to exist at
+that moment, while the predictor and value head seed explicitly and are ambient-independent.
+Measured against the committed original probe, at the same seed, in a fresh process:
+
+| Module | Reproduces the original probe's initialisation? |
+|---|---|
+| `forward_model` | **yes** — `af10d998…` |
+| `value` | **yes** — `54344885…` |
+| `integrator` | **no** — original `4a92cc6f…`, fresh build `b4863f1b…` |
+
+Because the integrator shapes every belief, and every belief feeds both the forward model's
+prediction error and `V_food`, a divergent integrator makes all three *final* hashes diverge
+too. The same non-determinism is directly observable in the engineering smoke: at the
+**unmodified** parent commit `7c9d1e7`, repeated runs in one process produced value-head
+hashes `af7a7f7f…`, then `3c0b9171…`, then `3c0b9171…`.
+
+Consequences, stated plainly:
+
+* Tomorrow's run **cannot** reproduce the original probe's final hashes, and its acceptance
+  gate as written above **will not pass**.
+* That failure would say nothing about the observer. Its cause predates every line of
+  instrumentation, and the deterministic A/B (§7, and the test suite) shows the observer
+  changes nothing *within* a process.
+* Reporting it as `INVALID_INSTRUMENTATION_NOT_PASSIVE` would be a false accusation against
+  the instrument and a false clearance for the real defect.
+
+**How the gate handles it.** Two markers exist and are never conflated:
+
+| Marker | Meaning |
+|---|---|
+| `INVALID_INSTRUMENTATION_NOT_PASSIVE` | the initialisation reproduced, and the run still diverged — the observer is at fault |
+| `INVALID_PREEXISTING_INITIALISATION_NONDETERMINISM` | the run diverged from a start that already differed, before a single episode ran |
+
+`assert_reproducible_initialization` runs inside the preflight, **before** the frozen encoder
+loads, and **refuses to start the run** rather than spending 56 minutes producing an artifact
+that could not be compared to the original.
+
+**What this preregistration does not do about it.** Seeding the integrator would change how
+the organism is initialised. That is a scientific decision about the experiment, not a
+property of the instrument, and it is explicitly outside the scope of an observational
+diagnostic. It is recorded here for the decision to be taken deliberately.
+
+### 8.2 On any invalidation, under either marker
+
+The failed attempt is **preserved append-only**, exactly where it fell. Retention is **not**
+interpreted. The run is **not** repeated with adjusted parameters. The discrepancy is
+reported, with the marker naming its cause.
 
 ---
 
@@ -355,3 +412,29 @@ general foraging competence, and it does not become able to by being run once.
 * It creates **no** result artifact, **no** notebook and **no** closing report.
 * It modifies, reinterprets or replaces **no** committed artifact, including the local probe
   and the credit audit it observes.
+
+---
+
+## 11. Amendment register
+
+Preregistration is only meaningful if changes to it are visible. Every change to
+`RETENTION_SPEC` after the first commit is recorded here with its reason.
+
+### A1 — 2026-08-23, `e12e7c2c…` → `ded0a8bd…`
+
+**What changed.** Two keys were added to `passivity_gate`:
+`preexisting_divergence_marker` and `divergence_causes_are_never_conflated`.
+
+**Why.** Building the instrument surfaced the initialisation non-determinism recorded in §8.1.
+The specification as first written had exactly one failure marker, which would have forced a
+pre-existing organism defect to be reported as an instrument failure. The amendment adds the
+second marker so the artifact can name the true cause.
+
+**What did not change.** No measurement, no population, no cadence, no landmark rule, no
+numerical rule, no undefined-denominator rule, no output restriction. The write, retention,
+action-coupling and episode-measurement sections are byte-identical to the first commit. The
+amendment is about how a *failure* is labelled, not about what is measured.
+
+**How it was caught.** By the test asserting that the live specification hash equals the value
+this document records. It fired on the first run after the change, which is the behaviour the
+test exists for.
