@@ -216,9 +216,22 @@ def retention_and_interference(trace: Dict[str, Any]) -> Dict[str, Any]:
                     float(end_trace) / float(post_trace))})
 
     surviving = [m["fraction_of_write_surviving"] for m in material]
+    # The ratio's denominator is the immediate post-update trace, which can sit arbitrarily
+    # close to zero; one such bank produces a huge ratio from a tiny movement. The direction
+    # count below is the same question asked without dividing, so a near-zero denominator
+    # cannot dominate the answer.
+    n_above = sum(1 for m in material
+                  if m["end_of_training_trace"] > m["post_update_trace"])
     return {
         "question": "did the trace survive later episodes, and did STARVED weaken it?",
         "n_material_writes": len(material),
+        "n_ending_above_immediate_write": int(n_above),
+        "fraction_ending_above_immediate_write": (
+            _round(n_above / len(material)) if material else None),
+        "ratio_denominator_note": (
+            "fraction_of_write_surviving divides by the immediate post-update trace; where "
+            "that denominator is near zero the ratio is unstable, so the direction count "
+            "above is reported beside it and never replaced by it"),
         "median_fraction_of_write_surviving": (
             _round(float(statistics.median(surviving))) if surviving else None),
         "fraction_of_write_surviving": _stat(surviving),
@@ -464,15 +477,24 @@ def compare(control: Dict[str, Any], memory: Dict[str, Any]) -> Dict[str, Any]:
 
 def build_comparison(*, trace: Dict[str, Any], run_result: Dict[str, Any],
                      git_sha: str,
-                     control_trace: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """The whole scalar-only comparison artifact, in its hashed envelope."""
+                     control_trace: Optional[Dict[str, Any]] = None,
+                     control_run_result: Optional[Dict[str, Any]] = None,
+                     derived_at_git_sha: Optional[str] = None) -> Dict[str, Any]:
+    """The whole scalar-only comparison artifact, in its hashed envelope.
+
+    Both sides carry their behaviour block, so the artifact answers the behavioural half of
+    the comparison -- feeding by learned block, frozen-evaluation rate, capped time to food,
+    collisions -- without a reader having to open two run results and pair them by hand.
+    """
     from seed_world import phase3f_energy_memory as MEM
     from seed_world import phase3f_energy_retention as RT
 
     if control_trace is None:
         control_trace = read_control_trace()
+    if control_run_result is None:
+        control_run_result = read_control_run_result()
     control_check = assert_reproduces_control(control_trace)
-    control_derived = derive(control_trace)
+    control_derived = derive(control_trace, control_run_result)
     memory_derived = derive(trace, run_result)
 
     content = {
@@ -487,9 +509,16 @@ def build_comparison(*, trace: Dict[str, Any], run_result: Dict[str, Any],
         "authorizes_formal_campaign": False,
         "resolves_open_decisions": [],
         "source_git_sha": str(git_sha),
+        # Where the derivation itself was run. Normally the same commit; it differs when a
+        # committed trace is re-derived later, which is a re-reading of an unchanged
+        # measurement and never a re-run of the organism.
+        "derived_at_git_sha": (str(git_sha) if derived_at_git_sha is None
+                               else str(derived_at_git_sha)),
+        "organism_re_run_for_this_derivation": False,
         "source_trace_sha256": sha256_of(_content(trace)),
         "source_run_result_sha256": sha256_of(_content(run_result)),
         "control_artifacts": dict(MEM.CONTROL_RETENTION_ARTIFACTS),
+        "control_run_result_sha256": sha256_of(_content(control_run_result)),
         "control_definitions_reproduced": control_check,
         "control_classification": CONTROL_HEADLINES["classification"],
         "derived_only": (
@@ -519,6 +548,20 @@ def control_trace_path() -> str:
                         "attempt_001", RT.RETENTION_TRACE_FILE)
 
 
+def control_run_result_path() -> str:
+    """The committed control run result. Read-only, always."""
+    import os
+
+    from seed_world import phase3f_energy_run as RUN
+    return os.path.join(os.path.dirname(control_trace_path()), RUN.RESULT_FILE)
+
+
+def read_control_run_result() -> Dict[str, Any]:
+    """Read the committed control run result, for its behaviour block."""
+    from seed_world import phase3f_artifacts as ART
+    return ART.read(control_run_result_path())
+
+
 def read_control_trace() -> Dict[str, Any]:
     """Read the committed control trace and confirm it is the one that was published."""
     from seed_world import phase3f_artifacts as ART
@@ -539,5 +582,5 @@ __all__ = [
     "AnalysisError", "population", "immediate_write", "retention_and_interference",
     "action_coupling", "value_head_movement", "behaviour", "derive", "headlines",
     "assert_reproduces_control", "compare", "build_comparison", "control_trace_path",
-    "read_control_trace",
+    "read_control_trace", "control_run_result_path", "read_control_run_result",
 ]
