@@ -300,6 +300,11 @@ class EpisodicValueLearner:
     decision the amendment authorized and nothing more.
     """
 
+    #: One optimizer step per lived transition. Declared rather than inferred, so a
+    #: consistency check can ask a learner what it does instead of assuming the registered
+    #: answer; the bounded-memory subclass declares ``per_episode``.
+    granularity: str = "per_transition"
+
     def __init__(self, value, *, lr: float = cfg.VALUE_LEARNING_RATE):
         self.value = value
         self.optimizer = torch.optim.AdamW(value.parameters(), lr=float(lr),
@@ -313,11 +318,18 @@ class EpisodicValueLearner:
         self.observer: Optional[Any] = None
 
     def learn_from_episode(self, transitions: Sequence[LivedTransition], *, fed: bool,
-                           outcome: str) -> BackwardPass:
+                           outcome: str, **episode_identity: Any) -> BackwardPass:
         """Exactly one bounded backward pass over the transitions the agent just lived.
 
         Called **after** the terminal event, never during the bout, so no future observation
         can reach the action that was already taken.
+
+        ``episode_identity`` (``natural``, ``phase``, ``episode_index``) is accepted and
+        **ignored** here. This learner has no memory to write, so nothing about it depends on
+        which episode it is looking at; the keyword exists only so the one call site in
+        :mod:`seed_world.phase3f_energy_agent` can serve both this registered path and the
+        bounded-memory subclass without branching on the learner's type. The executed
+        arithmetic below is byte-for-byte the registered one.
         """
         assert_payload_clean(list(transitions))
         total = len(transitions)

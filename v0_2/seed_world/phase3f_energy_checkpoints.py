@@ -281,12 +281,15 @@ class PassiveCheckpoint:
     parameter_counts: Dict[str, int]
     credit_summary: Dict[str, Any]
     binary_path: Optional[str] = None
+    food_memory: Optional[Dict[str, Any]] = None
 
     def as_record(self) -> Dict[str, Any]:
         return {"learned_episodes": int(self.learned_episodes),
                 "identity": dict(self.identity),
                 "parameter_counts": dict(self.parameter_counts),
                 "credit_summary": dict(self.credit_summary),
+                "food_memory": (None if self.food_memory is None
+                                else dict(self.food_memory)),
                 "binary_path": self.binary_path,
                 "passive": True,
                 "evaluated_a_candidate": False,
@@ -343,7 +346,8 @@ class CheckpointLog:
         entry = PassiveCheckpoint(
             learned_episodes=int(learned_episodes), identity=identity,
             parameter_counts=agent.parameter_counts(),
-            credit_summary=agent.credit.summary(), binary_path=path)
+            credit_summary=agent.credit.summary(), binary_path=path,
+            food_memory=agent.food_memory.as_record())
         self._entries.append(entry)
         return entry
 
@@ -380,6 +384,9 @@ def _write_binary(agent, directory: str, learned_episodes: int) -> str:
     torch.save({"integrator": agent.integrator.state_dict(),
                 "forward_model": agent.forward_model.state_dict(),
                 "value": agent.value.state_dict(),
+                # An agent that resumed without its last food encounter would have forgotten
+                # something it lived through, so the memory travels with the weights.
+                "food_memory": agent.food_memory.state_dict(),
                 "condition": agent.condition,
                 "protocol_version": cfg.PROTOCOL_VERSION,
                 "learned_episodes": int(learned_episodes)}, path)

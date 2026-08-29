@@ -53,6 +53,7 @@ from seed_world import phase3f_energy_body as BD
 from seed_world import phase3f_energy_config as cfg
 from seed_world import phase3f_energy_credit as CR
 from seed_world import phase3f_energy_episodes as EP
+from seed_world import phase3f_energy_memory as MEM
 from seed_world import phase3f_energy_seeds as S
 from seed_world import phase3f_integrator as IN
 from seed_world import phase3f_predictor as PR
@@ -103,6 +104,9 @@ class ForagingAgent:
     credit: CR.EpisodicValueLearner
     buffer: CR.EpisodeBuffer
     init_seed: int
+    #: The agent's bounded episodic memory of feeding. Empty at birth, and empty for the
+    #: registered learner, which has nothing to write into it.
+    food_memory: MEM.OneSlotFoodMemory = field(default_factory=MEM.OneSlotFoodMemory)
 
     @property
     def belief_dim(self) -> int:
@@ -132,8 +136,19 @@ class ForagingAgent:
         self.value.eval()
 
 
-def build_agent(condition: str, model_seed: int) -> ForagingAgent:
-    """Build one condition's apparatus from its registered init seed."""
+def build_agent(condition: str, model_seed: int, *,
+                food_memory: bool = False) -> ForagingAgent:
+    """Build one condition's apparatus from its registered init seed.
+
+    ``food_memory`` selects the exploratory bounded-memory condition
+    (:mod:`seed_world.phase3f_energy_memory`): the value head is updated once per episode
+    and the agent keeps its latest natural ``FED`` trajectory. It is ``False`` at every
+    historical call site, and while it is ``False`` the constructed organism is the
+    registered one — same three modules, same seeds, same optimizers, same learner.
+
+    A new agent's memory is always empty: an organism that has not eaten has nothing to
+    remember, and the flag chooses a learner, never a starting memory.
+    """
     if condition not in cfg.LEARNED_CONDITIONS:
         raise AgentError(f"{condition!r} is not a learned condition")
     init = S.derive_seed(S.DOMAIN_INIT, condition=condition, model_seed=int(model_seed))
@@ -149,31 +164,50 @@ def build_agent(condition: str, model_seed: int) -> ForagingAgent:
     params = list(integrator.parameters()) + list(forward_model.parameters())
     optimizer = (torch.optim.AdamW(params, lr=cfg.PREDICTOR_LEARNING_RATE,
                                    weight_decay=cfg.WEIGHT_DECAY) if params else None)
+    memory = MEM.OneSlotFoodMemory()
+    credit = (MEM.AtomicFoodMemoryLearner(value, memory=memory) if food_memory
+              else CR.EpisodicValueLearner(value))
     return ForagingAgent(condition=condition, integrator=integrator,
                          forward_model=forward_model, value=value,
-                         predictor_optimizer=optimizer,
-                         credit=CR.EpisodicValueLearner(value),
-                         buffer=CR.EpisodeBuffer(), init_seed=int(model_seed))
+                         predictor_optimizer=optimizer, credit=credit,
+                         buffer=CR.EpisodeBuffer(), init_seed=int(model_seed),
+                         food_memory=memory)
 
 
 def clone_agent(agent: ForagingAgent) -> ForagingAgent:
-    """A deep, independent copy sharing no storage with its source."""
-    twin = build_agent(agent.condition, agent.init_seed)
+    """A deep, independent copy sharing no storage with its source.
+
+    The copy carries what the source remembers. A clone is the *same* organism at the same
+    moment of its life, so forgetting its last food encounter here would make a frozen
+    evaluation a different animal from the one that was trained.
+    """
+    twin = build_agent(agent.condition, agent.init_seed,
+                       food_memory=isinstance(agent.credit, MEM.AtomicFoodMemoryLearner))
     twin.integrator.load_state_dict(copy.deepcopy(agent.integrator.state_dict()))
     twin.forward_model.load_state_dict(copy.deepcopy(agent.forward_model.state_dict()))
     twin.value.load_state_dict(copy.deepcopy(agent.value.state_dict()))
+    twin.food_memory.restore(copy.deepcopy(agent.food_memory.state_dict()))
+    if isinstance(twin.credit, MEM.AtomicFoodMemoryLearner):
+        twin.credit.memory = twin.food_memory
     if twin.state_hashes() != agent.state_hashes():
         raise AgentError("the clone does not start from the source's exact weights")
     return twin
 
 
 def freeze(agent: ForagingAgent) -> ForagingAgent:
-    """A copy that cannot learn: eval mode, no gradients, no optimizer use."""
+    """A copy that cannot learn: eval mode, no gradients, no optimizer use.
+
+    Its food memory is frozen too. Evaluation may *read* what the agent learned and what it
+    remembers — that is the behaviour under test — but a write, a replacement or a clear
+    during evaluation would let the frozen phase edit the organism it is measuring, so the
+    copy's memory refuses all three.
+    """
     twin = clone_agent(agent)
     for module in (twin.integrator, twin.forward_model, twin.value):
         module.eval()
         for p in module.parameters():
             p.requires_grad_(False)
+    twin.food_memory.read_only = True
     return twin
 
 
@@ -581,8 +615,12 @@ def run_foraging_episode(agent: ForagingAgent, env: EP.ForagingEnvironment, *, e
     # 11. exactly one bounded backward Monte Carlo pass over the lived bout.
     lived = agent.buffer.close()
     if learning and lived:
+        # ``natural`` is the firewall between the scientific path and the forced fixtures the
+        # smoke mode uses: a forced or synthetic outcome is passed through the update it
+        # always had, and is refused entry to any memory downstream of it.
         trace.backward_pass = agent.credit.learn_from_episode(
-            lived, fed=fed, outcome=outcome_name).as_record()
+            lived, fed=fed, outcome=outcome_name, natural=bool(forced is None),
+            phase=str(role), episode_index=int(episode)).as_record()
 
     trace.outcome = EP.EpisodeOutcome(
         role=role, layout_id=env.layout_id, world_seed=env.world_seed, episode=int(episode),
