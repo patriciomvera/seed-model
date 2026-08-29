@@ -62,6 +62,12 @@ from seed_world.provenance import round_field, sha256_of
 #: produce is reported as ``None`` rather than fabricated.
 UNDEFINED_EPSILON: float = 1e-12
 
+#: Update granularities an observed learner may declare. Mirrored from
+#: :mod:`seed_world.phase3f_energy_memory`, which is not imported here so that the observer
+#: stays independent of the condition it observes.
+GRANULARITY_PER_TRANSITION: str = "per_transition"
+GRANULARITY_PER_EPISODE: str = "per_episode"
+
 #: The identity of this diagnostic. Separate from the local probe it observes, on purpose.
 RETENTION_IDENTITY: str = "swm-p3f-0.3-energy-foraging-retention-probe-v1"
 
@@ -979,23 +985,38 @@ class RetentionObserver:
         self.passivity_checks.append({"where": where, "passed": True})
 
     def assert_banks_untrained(self, learner) -> Dict[str, Any]:
-        """Prove the optimizer never consumed a banked trajectory.
+        """Prove the optimizer never consumed a bank **this observer** holds.
 
-        The learner counts one update per lived transition of the episodes it actually ran.
-        If a bank had been replayed, that count would exceed the lived total.
+        The claim is about the instrument, not about the learner's own mechanism: the banks
+        below are the observer's frozen copies, and if one of them had reached the optimizer
+        the step count would exceed what the learner's declared granularity allows.
+
+        Granularity is asked of the learner rather than assumed. The registered learner takes
+        one step per lived transition; the bounded-memory learner takes exactly one per
+        episode and replays its *own* one-slot memory, which is part of the condition under
+        observation and never one of these banks.
         """
         lived = sum(int(e["trajectory_length"]) for e in self.episodes)
-        if int(learner.n_updates) != lived:
+        granularity = getattr(learner, "granularity", GRANULARITY_PER_TRANSITION)
+        expected = (len(self.episodes) if granularity == GRANULARITY_PER_EPISODE
+                    else lived)
+        if int(learner.n_updates) != expected:
             raise RetentionError(
-                f"the value optimizer took {learner.n_updates} steps for {lived} lived "
-                "transitions; a banked trajectory reached the optimizer, which would make "
-                "this an intervention rather than an observation")
+                f"the value optimizer took {learner.n_updates} steps where a {granularity} "
+                f"learner over {len(self.episodes)} episodes and {lived} lived transitions "
+                f"allows exactly {expected}; an observer bank reached the optimizer, which "
+                "would make this an intervention rather than an observation")
         if self.n_observer_optimizer_steps:
             raise RetentionError("the observer took an optimizer step")
         return {"lived_transitions": int(lived),
                 "optimizer_steps": int(learner.n_updates),
+                "expected_optimizer_steps": int(expected),
+                "update_granularity": str(granularity),
                 "banked_trajectories": len(self.banks),
-                "banks_replayed": False, "observer_optimizer_steps": 0}
+                "observer_banks_replayed": False,
+                "banks_replayed": False, "observer_optimizer_steps": 0,
+                "learner_own_memory_replays": int(
+                    getattr(learner, "n_memory_replays", 0))}
 
     # -- summaries and serialization ---------------------------------------
 
@@ -1073,13 +1094,21 @@ class RetentionObserver:
 # Append-only output.
 # ---------------------------------------------------------------------------
 
-def attempt_root(base: str, *, identity: str = RETENTION_IDENTITY) -> str:
+#: Where the observed conditions keep their append-only attempts, one subdirectory each.
+RETENTION_SUBDIR: str = "_retention_probe"
+FOOD_MEMORY_SUBDIR: str = "_food_memory_probe"
+
+
+def attempt_root(base: str, *, identity: str = RETENTION_IDENTITY,
+                 subdir: str = RETENTION_SUBDIR) -> str:
     """The next unused append-only attempt directory. Never an existing one.
 
     A failed attempt is preserved exactly where it fell and a retry claims a new directory,
-    so no attempt can overwrite the original probe or a sibling attempt.
+    so no attempt can overwrite the original probe or a sibling attempt. ``subdir`` keeps a
+    derived condition's attempts out of the control's directory entirely, so the committed
+    control cannot be reached even by an off-by-one in the attempt counter.
     """
-    root = os.path.join(base, "_retention_probe", identity)
+    root = os.path.join(base, subdir, identity)
     used = []
     if os.path.isdir(root):
         used = [int(n.rsplit("_", 1)[1]) for n in os.listdir(root)
@@ -1103,13 +1132,23 @@ def build_trace(*, observer: RetentionObserver, git_sha: str,
                 parents: Dict[str, Any], passivity: Dict[str, Any],
                 fed_contacts: List[Dict[str, Any]],
                 shape: Dict[str, Any], wall_seconds: float,
-                marker: str = RETENTION_MARKER) -> Dict[str, Any]:
-    """The whole scalar-only artifact, in its hashed envelope."""
+                marker: str = RETENTION_MARKER,
+                identity: str = RETENTION_IDENTITY,
+                condition_declaration: Optional[Dict[str, Any]] = None
+                ) -> Dict[str, Any]:
+    """The whole scalar-only artifact, in its hashed envelope.
+
+    ``identity`` and ``condition_declaration`` let a derived condition record itself in the
+    same instrument's format. The measurements, their definitions and their numerical rules
+    are unchanged, which is the point: a comparison between two conditions is only readable
+    if both were measured by the same instrument.
+    """
     content = {
         "schema": "phase3f_energy_retention_trace",
         "schema_version": "phase3f-energy-retention-trace-1.0",
         "experiment_id": cfg.EXPERIMENT_ID,
-        "identity": RETENTION_IDENTITY,
+        "identity": str(identity),
+        "condition_declaration": condition_declaration,
         "diagnostic_specification_sha256": retention_spec_sha256(),
         "diagnostic_specification": RETENTION_SPEC,
         "source_git_sha": str(git_sha),

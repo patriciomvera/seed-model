@@ -277,11 +277,15 @@ MODE_WORKLOAD: str = "workload"
 MODE_SMOKE: str = "smoke"
 MODE_PROBE: str = "local-probe"
 MODE_RETENTION_PROBE: str = "retention-probe"
+#: The bounded food-memory condition derived from the retention-probe organism. It is a mode,
+#: not a configuration change: no value below moves, so ``settings_sha256`` is untouched and
+#: the retention probe's preflight still recognises the configuration it observed.
+MODE_FOOD_MEMORY_PROBE: str = "food-memory-probe"
 MODE_STATUS: str = "status"
 MODE_FORMAL_JOB: str = "formal-job"
 MODE_CAMPAIGN: str = "campaign"
 MODES: Tuple[str, ...] = (MODE_VERIFY, MODE_WORKLOAD, MODE_SMOKE, MODE_PROBE,
-                          MODE_RETENTION_PROBE, MODE_STATUS,
+                          MODE_RETENTION_PROBE, MODE_FOOD_MEMORY_PROBE, MODE_STATUS,
                           MODE_FORMAL_JOB, MODE_CAMPAIGN)
 
 SMOKE_MARKER: str = ("NON-SCIENTIFIC ENGINEERING SMOKE — FORCED OUTCOME FIXTURES — PLUMBING "
@@ -654,7 +658,7 @@ __all__ = [
     "FOOD_START_SEPARATION_MARGIN", "PLACEMENT_USES_VISIBILITY",
     "MODE_VERIFY", "MODE_WORKLOAD", "MODE_SMOKE", "MODE_PROBE", "MODE_STATUS",
     "MODE_FORMAL_JOB", "MODE_CAMPAIGN", "MODES",
-    "MODE_RETENTION_PROBE",
+    "MODE_RETENTION_PROBE", "MODE_FOOD_MEMORY_PROBE",
     "SMOKE_MARKER", "SMOKE_RECORD_KIND", "PROBE_MARKER", "PROBE_RECORD_KIND",
     "FORMAL_RECORD_KIND", "DIAGNOSTIC_MARKER", "SMOKE_N_LAYOUTS", "SMOKE_SEED",
     "SMOKE_HORIZON", "SMOKE_FORCED_FED_STEP",

@@ -7,6 +7,7 @@
     python tools/run_phase_3f_energy.py smoke         # ENGINEERING plumbing, forced fixtures
     python tools/run_phase_3f_energy.py local-probe   # NON-SCIENTIFIC bounded natural probe
     python tools/run_phase_3f_energy.py retention-probe  # EXPLORATORY_DIAGNOSTIC_ONLY observer
+    python tools/run_phase_3f_energy.py food-memory-probe  # the bounded-memory condition
     python tools/run_phase_3f_energy.py status        # revalidate durable artifacts
 
 Two modes exist only so that attempting them fails loudly and explains itself::
@@ -34,6 +35,16 @@ into a fresh append-only attempt directory so no earlier artifact can be overwri
 preflight and passivity guards run **before** the frozen encoder is loaded, and it refuses to
 start if a parent artifact hash differs or the source tree is dirty. ``local-probe`` itself is
 unchanged: with no observer attached the executed path is byte-for-byte the registered one.
+
+``food-memory-probe`` runs the **same** local-probe configuration, schedule, seeds and
+observer as ``retention-probe``, with exactly one difference: the agent is built with the
+one-slot food memory and the atomic episode-level value update
+(:mod:`seed_world.phase3f_energy_memory`). It shares ``retention-probe``'s preflight, is
+``EXPLORATORY_DIAGNOSTIC_ONLY``, carries ``verdict: null``, runs no formal gate, needs no
+token, resolves neither O7 nor O8, and writes into its own append-only attempt directory
+under its own identity, so no control artifact is reachable from it. Its trajectories are
+**not** expected to match the control's after learning begins: the memory changes the value
+head, and the value head scores the actions.
 
 Nothing here opens a sealed confirmatory layout, nothing here opens a consolidation layout,
 and no result computed with the fixture encoder is a scientific result.
@@ -170,6 +181,46 @@ def cmd_retention_probe(args) -> int:
     return 0 if out["acceptance_gate"]["reproduces_original"] else 3
 
 
+def cmd_food_memory_probe(args) -> int:
+    """The bounded-memory condition. Same preflight, same instrument, one changed learner."""
+    preflight = R.retention_preflight()
+    _say(cfg.DIAGNOSTIC_MARKER)
+    _say(json.dumps({"preflight": {k: v for k, v in preflight.items()
+                                   if not isinstance(v, dict)}},
+                    indent=1, sort_keys=True, default=str))
+    _threads()
+    out = R.run_food_memory_probe(encoder=_encoder(args.encoder), out_dir=args.out_dir,
+                                  progress=_say, preflight=preflight)
+    content = out["retention_trace"]["content"]
+    analysis = out["analysis"]["content"]
+    _say(json.dumps({"root": out["root"],
+                     "retention_trace_sha256": out["retention_trace"]["manifest_sha256"],
+                     "food_memory_manifest_sha256":
+                         out["food_memory_manifest"]["manifest_sha256"],
+                     "analysis_sha256": out["analysis"]["manifest_sha256"],
+                     "identity": content["identity"],
+                     "marker": content["marker"],
+                     "verdict": content["verdict"],
+                     "acceptance_gate": {
+                         "reproduces_original": out["acceptance_gate"][
+                             "reproduces_original"],
+                         "n_mismatches": out["acceptance_gate"]["n_mismatches"]},
+                     "passivity": {
+                         "n_guarded_observer_calls":
+                             content["passivity_gate"]["n_guarded_observer_calls"],
+                         "all_guarded_calls_passed":
+                             content["passivity_gate"]["all_guarded_calls_passed"]},
+                     "control_definitions_reproduced":
+                         analysis["control_definitions_reproduced"]["reproduces_control"],
+                     "headlines": {r["field"]: {"control": r["control"],
+                                                "food_memory": r["food_memory"]}
+                                   for r in analysis["headline_comparison"]["rows"]},
+                     "wall_seconds": content["wall_seconds"]},
+                    indent=1, sort_keys=True))
+    _say(cfg.DIAGNOSTIC_MARKER)
+    return 0 if out["acceptance_gate"]["reproduces_original"] else 3
+
+
 def cmd_status(args) -> int:
     print(json.dumps(R.status(args.out_dir), indent=1, sort_keys=True, default=str))
     return 0
@@ -209,6 +260,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(cfg.MODE_PROBE, parents=[common]).set_defaults(fn=cmd_local_probe)
     sub.add_parser(cfg.MODE_RETENTION_PROBE,
                    parents=[common]).set_defaults(fn=cmd_retention_probe)
+    sub.add_parser(cfg.MODE_FOOD_MEMORY_PROBE,
+                   parents=[common]).set_defaults(fn=cmd_food_memory_probe)
     sub.add_parser(cfg.MODE_STATUS, parents=[common]).set_defaults(fn=cmd_status)
 
     for blocked in (cfg.MODE_FORMAL_JOB, cfg.MODE_CAMPAIGN):

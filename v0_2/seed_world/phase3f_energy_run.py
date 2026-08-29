@@ -40,6 +40,7 @@ import torch
 
 from seed_world import phase3f_artifacts as ART
 from seed_world import phase3f_energy_agent as AG
+from seed_world import phase3f_energy_analysis as AN
 from seed_world import phase3f_energy_body as BD
 from seed_world import phase3f_energy_bootstrap as BS
 from seed_world import phase3f_energy_checkpoints as CK
@@ -338,17 +339,30 @@ def verify_checkpoint_reload(path: str, agent) -> Dict[str, Any]:
     if blob.get("condition") != agent.condition:
         raise CK.CheckpointError("checkpoint binary belongs to a different condition")
     before = agent.state_hashes()
+    memory_before = agent.food_memory.state_dict()
     twin = AG.build_agent(agent.condition, agent.init_seed)
     twin.integrator.load_state_dict(blob["integrator"])
     twin.forward_model.load_state_dict(blob["forward_model"])
     twin.value.load_state_dict(blob["value"])
+    twin.food_memory.restore(blob.get("food_memory"))
     if twin.state_hashes() != before:
         raise CK.CheckpointError(
             "a reloaded checkpoint does not reproduce its recorded hashes")
+    # A resumed agent must not have forgotten its last food encounter. The content hash is
+    # over the stored beliefs, hungers and targets themselves, so "preserved" means exact.
+    memory_after = twin.food_memory.state_dict()
+    if (bool(memory_before.get("occupied")) != bool(memory_after.get("occupied"))
+            or memory_before.get("content_sha256") != memory_after.get("content_sha256")):
+        raise CK.CheckpointError(
+            "a reloaded checkpoint does not reproduce the agent's food memory; a resumed "
+            "agent would have forgotten a feeding it actually lived through")
     if agent.state_hashes() != before:                     # pragma: no cover - defect path
         raise CK.CheckpointError("verifying a checkpoint modified the live agent")
     return {"path": os.path.basename(path), "reload_reproduces_hashes": True,
             "learned_episodes": int(blob.get("learned_episodes", -1)),
+            "food_memory_occupied": bool(memory_after.get("occupied")),
+            "food_memory_content_sha256": memory_after.get("content_sha256"),
+            "reload_preserves_food_memory": True,
             "live_agent_modified": False}
 
 
@@ -494,7 +508,8 @@ def run_smoke(*, encoder, out_dir: Optional[str] = None, bank=None,
 
 def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
                     progress: Say = None,
-                    observer_factory: Optional[Callable[[str], Any]] = None
+                    observer_factory: Optional[Callable[[str], Any]] = None,
+                    agent_factory: Optional[Callable[[str, int], Any]] = None
                     ) -> Dict[str, Any]:
     """One bounded, NON-SCIENTIFIC natural probe under its own reduced identity.
 
@@ -505,6 +520,14 @@ def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
     The acceptable conclusions from this probe are exactly four: the organism can execute the
     complete lifecycle locally; natural food contacts do or do not occur; the learning
     plumbing changes weights causally; and a larger campaign may or may not be warranted.
+
+    ``agent_factory`` optionally supplies the organism. While it is ``None`` -- which is
+    every historical call site, including ``local-probe`` and ``retention-probe`` -- the
+    agent is the registered :func:`seed_world.phase3f_energy_agent.build_agent` one. The
+    food-memory condition passes a factory that differs in exactly one respect: the learner.
+    Everything else this function does -- shape, world, layouts, food schedule, seeds,
+    bootstrap rule, checkpoint schedule, exploration, evaluation -- is literally the same
+    code, so the two conditions cannot drift apart in anything but the learner.
 
     ``observer_factory`` optionally supplies a strictly passive reader
     (:mod:`seed_world.phase3f_energy_retention`) for each learned condition. While it is
@@ -541,7 +564,8 @@ def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
     results: Dict[str, Any] = {}
     for condition in shape.conditions:
         learned = condition in cfg.LEARNED_CONDITIONS
-        agent = AG.build_agent(condition, shape.world_seed) if learned else None
+        build = agent_factory if agent_factory is not None else AG.build_agent
+        agent = build(condition, shape.world_seed) if learned else None
         hashes_start = agent.state_hashes() if learned else None
         observer = (observer_factory(condition)
                     if (learned and observer_factory is not None) else None)
@@ -652,6 +676,7 @@ def run_local_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
             entry.update({
                 "checkpoints": log.as_record(),
                 "credit_summary": agent.credit.summary(),
+                "food_memory": agent.food_memory.as_record(),
                 "state_hashes": {"start": hashes_start, "end": agent.state_hashes()},
                 "weights_changed": hashes_start != agent.state_hashes(),
                 "frozen_for_evaluation": frozen.state_hashes() == agent.state_hashes(),
@@ -915,9 +940,19 @@ def assert_expected_population(observer, strict: bool = True) -> Dict[str, Any]:
     world hands it is a result to be accepted, not a target to be hit. Accepting a different
     number is the whole difference between measuring and curating.
 
-    What is enforced is internal consistency: one optimizer step per lived transition, and
-    every episode terminal in exactly one of ``FED`` or ``STARVED``.
+    What is enforced is internal consistency: the optimizer step count matches the learner's
+    **declared** update granularity, and every episode is terminal in exactly one of ``FED``
+    or ``STARVED``. The registered learner declares ``per_transition`` and must show one step
+    per lived transition. The bounded-memory learner declares ``per_episode`` and must show
+    exactly one step per episode — that is its whole mechanism, so requiring the old count
+    would be requiring the change not to have happened.
     """
+    from seed_world import phase3f_energy_memory as MEM
+
+    try:
+        granularity = str(observer.learner().granularity)
+    except Exception:                          # an unattached observer has no learner to ask
+        granularity = MEM.GRANULARITY_PER_TRANSITION
     fed = [e for e in observer.episodes if e["fed"]]
     actual = {
         "n_training_episodes": len(observer.episodes),
@@ -934,14 +969,22 @@ def assert_expected_population(observer, strict: bool = True) -> Dict[str, Any]:
                   "n_value_updates": 7086,
                   "bootstrap_contact_times": [5, 34, 184, 25],
                   "learned_block_3_contact_time": 42}
+    expected_updates = (actual["n_training_episodes"]
+                        * MEM.OPTIMIZER_STEPS_PER_EPISODE
+                        if granularity == MEM.GRANULARITY_PER_EPISODE
+                        else actual["n_transitions"])
+    actual["update_granularity"] = granularity
+    actual["expected_value_updates"] = int(expected_updates)
     consistent = bool(
-        actual["n_value_updates"] == actual["n_transitions"]
+        actual["n_value_updates"] == expected_updates
         and actual["n_fed"] + actual["n_starved"] == actual["n_training_episodes"])
     if strict and not consistent:
         raise RunError(
             "the observed population is internally inconsistent: " + repr(actual)
-            + "; one optimizer step per lived transition is a structural invariant")
+            + "; a " + granularity + " learner must take exactly "
+            + str(expected_updates) + " optimizer steps")
     return {"actual": actual, "historical_for_context": historical,
+            "update_granularity": granularity,
             "internally_consistent": consistent,
             "matches_historical": actual["n_fed"] == historical["n_fed"],
             "historical_match_is_required": False,
@@ -1030,6 +1073,133 @@ def run_retention_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
         marker=_divergence_marker(gate, checks.get("initialisation_reproducible")))
     RT.write_trace(trace_path, trace)
     return {"retention_trace": trace, "run_result": record, "root": root,
+            "acceptance_gate": gate}
+
+
+# ---------------------------------------------------------------------------
+# The bounded food-memory condition.
+# ---------------------------------------------------------------------------
+
+FOOD_MEMORY_MANIFEST_FILE: str = "food_memory_manifest.json"
+FOOD_MEMORY_ANALYSIS_FILE: str = "food_memory_analysis.json"
+
+
+def run_food_memory_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
+                          progress: Say = None, preflight: Optional[Dict[str, Any]] = None,
+                          require_clean: bool = True,
+                          enforce_population: bool = True) -> Dict[str, Any]:
+    """The same local probe, the same instrument, one changed learner.
+
+    Everything the control ran is reused rather than reimplemented: the same
+    :func:`run_local_probe`, the same registered shape, the same world seed, the same
+    layouts, the same food schedule, the same bootstrap rule and counts, the same
+    exploration, the same evaluation, and the same passive
+    :class:`~seed_world.phase3f_energy_retention.RetentionObserver`. The only difference is
+    that the agent is built with ``food_memory=True``: one atomic optimizer step per episode,
+    and one remembered natural ``FED`` trajectory replayed at half weight against each later
+    ``STARVED`` episode.
+
+    ``EXPLORATORY_DIAGNOSTIC_ONLY``, ``verdict: null``. It runs no formal gate, needs no
+    token, resolves neither O7 nor O8, and writes into a fresh append-only attempt directory
+    under its own identity so no control artifact can be reached.
+
+    Trajectories after learning begins are **not** expected to match the control. The memory
+    changes the value head, the value head scores the candidates, so the two organisms live
+    different lives from the first learned selection onward. What must match is the
+    configuration, and that is what the acceptance gate compares.
+    """
+    from seed_world import phase3f_energy_memory as MEM
+    from seed_world import phase3f_energy_retention as RT
+
+    checks = preflight if preflight is not None else retention_preflight(
+        require_clean=require_clean)
+    root = out_dir or RT.attempt_root(DEFAULT_OUT_DIR, identity=MEM.FOOD_MEMORY_IDENTITY,
+                                      subdir=RT.FOOD_MEMORY_SUBDIR)
+    trace_path = os.path.join(root, RT.RETENTION_TRACE_FILE)
+    if os.path.exists(trace_path):
+        raise RunError(trace_path + " already exists; attempts are append-only")
+
+    declaration = MEM.build_food_memory_manifest()
+    for name, expected in MEM.CONTROL_RETENTION_ARTIFACTS.items():
+        if not isinstance(expected, str) or len(expected) != 64:
+            raise RunError("the control artifact register is malformed at " + name)
+
+    observers: Dict[str, Any] = {}
+
+    def _observer(condition: str):
+        observers[condition] = RT.RetentionObserver(condition=condition)
+        return observers[condition]
+
+    def _agent(condition: str, model_seed: int):
+        return AG.build_agent(condition, model_seed, food_memory=True)
+
+    started = time.time()
+    record = run_local_probe(encoder=encoder, out_dir=root, bank=bank, progress=progress,
+                             observer_factory=_observer, agent_factory=_agent)
+    gate = acceptance_gate(record)
+
+    observer = observers[cfg.CONDITION_TWO_EYE]
+    population = assert_expected_population(observer, strict=bool(enforce_population))
+    untrained = observer.assert_banks_untrained(observer.learner())
+    learner = observer.learner()
+    if learner.granularity != MEM.GRANULARITY_PER_EPISODE:
+        raise RunError(
+            "the food-memory probe ran the registered per-transition learner; the condition "
+            "it claims to measure was not the condition it ran")
+
+    fed_contacts = [{"phase": e["phase"], "episode_index": e["episode_index"],
+                     "n_transitions": int(e["trajectory_length"]),
+                     "transition_of_contact_zero_based": int(e["trajectory_length"]) - 1,
+                     "time_to_food": int(e["trajectory_length"])}
+                    for e in observer.episodes if e["fed"]]
+
+    passivity = {
+        "structural": checks["stateful_forward_ops"],
+        "n_guarded_observer_calls": len(observer.passivity_checks),
+        "all_guarded_calls_passed": all(c["passed"] for c in observer.passivity_checks),
+        "banks_untrained": untrained,
+        "reproduces_original_local_probe": gate,
+        "expected_population": population,
+        "encoder_calls_attributable_to_retention": int(
+            observer.n_encoder_calls_attributable),
+        "renderer_calls_attributable_to_retention": int(
+            observer.n_renderer_calls_attributable),
+        "observer_optimizer_steps": int(observer.n_observer_optimizer_steps),
+        "initialisation_reproducible": checks.get("initialisation_reproducible"),
+        "invalid_marker_if_not_passive": RT.INVALID_MARKER,
+        "invalid_marker_if_preexisting": RT.INVALID_INITIALISATION_MARKER,
+    }
+
+    condition_declaration = dict(
+        declaration["content"],
+        food_memory_manifest_sha256=declaration["manifest_sha256"],
+        final_food_memory=(record["content"]["conditions"][cfg.CONDITION_TWO_EYE]
+                           ["food_memory"]),
+        credit_summary=record["content"]["conditions"][cfg.CONDITION_TWO_EYE][
+            "credit_summary"],
+        trajectories_expected_to_match_control_after_learning=False,
+    )
+
+    trace = RT.build_trace(
+        observer=observer, git_sha=checks["source_git_sha"],
+        parents=dict(RT.RETENTION_SPEC["parent"],
+                     observed_run_result_sha256=record["manifest_sha256"],
+                     control_retention_artifacts=dict(MEM.CONTROL_RETENTION_ARTIFACTS),
+                     preflight_working_tree_clean=bool(checks["working_tree_clean"])),
+        passivity=passivity, fed_contacts=fed_contacts,
+        shape=shape_for(cfg.MODE_PROBE).record(),
+        wall_seconds=time.time() - started,
+        marker=_divergence_marker(gate, checks.get("initialisation_reproducible")),
+        identity=MEM.FOOD_MEMORY_IDENTITY,
+        condition_declaration=condition_declaration)
+    ART.write(os.path.join(root, FOOD_MEMORY_MANIFEST_FILE), declaration)
+    RT.write_trace(trace_path, trace)
+
+    analysis = AN.build_comparison(trace=trace, run_result=record,
+                                   git_sha=checks["source_git_sha"])
+    ART.write(os.path.join(root, FOOD_MEMORY_ANALYSIS_FILE), analysis)
+    return {"retention_trace": trace, "run_result": record, "root": root,
+            "food_memory_manifest": declaration, "analysis": analysis,
             "acceptance_gate": gate}
 
 
