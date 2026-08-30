@@ -20,6 +20,19 @@ substrate is built, because the whole value of an explicit instinct layer is los
 moment a rule is admitted without passing the test below. When `instinct.py` is created,
 it is created under this law.
 
+> **Current status (2026-08-30) — read the 2026-08-30 amendment before this line.** The
+> paragraph above is v0.1 history and is preserved as written. `instinct.py` was created
+> under this law on 2026-07-07 and is frozen at
+> `experiment/seed_world/instinct.py` (v0.1, `random_walk_with_surface_clearance`). Since
+> 2026-08-30 there is a **second, additional** instinct substrate: the v0.2 survival ROM at
+> `v0_2/seed_world/phase3f_instinct.py`. **Motivation is no longer future v0.3 work.** The
+> v0.2 organism is born with a primary survival priority and with executable dispositions
+> that act on it; what remains deferred to v0.3 is *food-specific associative memory and
+> adaptive foraging strategy*, not motivation. Gate C (the Emergence Ledger) is
+> **operative**, not deferred — it became operative at Phase 3-F. Every capacity the v0.2
+> ROM preinstalls is a capacity v0.2 has forfeited the right to call emergent, and the
+> forfeited list is in the amendment below and in `INSTINCT_MANIFEST`.
+
 **Two substrates, kept apart (see `PROTOCOL.md`, two-kinds-of-emergence entry).**
 `instinct.py` is the substrate of **emergence from rules** — fixed local rules that, across
 many agents, produce collective complexity no single agent contains. The **learned world
@@ -223,3 +236,139 @@ not design "an ant instinct." This is the *Odysseus-tied-to-the-mast* discipline
 
 *(Gate A — the executable no-leakage form of locality — is operative **now**; see the Gate 2
 strengthening above. Gates B and C are deferred law, operative from v0.3+.)*
+
+---
+
+## 2026-08-30 — The v0.2 survival ROM (append-only amendment)
+
+**Nothing above this line is retracted.** The July design history stands as written: the two
+gates, the derived-variable closure, the shared-encoder note and the deferred law are all
+preserved verbatim and all still bind. This amendment **adds** a second instinct substrate
+and records, in advance, exactly what admitting it costs.
+
+### The governing distinction
+
+> **Instinct defines what the organism must accomplish. Learning discovers how to
+> accomplish it better.**
+
+This is the line the amendment draws. An innate *priority* is not an innate *method*. The
+v0.1 random walk had neither: it was a null locomotion mechanism with no priority at all,
+which is why v0.1 could honestly claim it was not a motivation. v0.2 gives the organism a
+priority and the minimum executable dispositions to act on it, and gives it **no method**
+worth the name — no route, no map, no learned association, no memory of what worked.
+
+### The one innate priority
+
+> **Survive by maintaining energy; maintaining energy requires seeking food.**
+
+The organism is **not** born knowing: a food ID or label; food coordinates; a route or
+waypoint; the exact appearance of food; a learned association; a map; or which previous
+action produced food.
+
+It **is** born with six generic local dispositions, and only these:
+
+1. explore when no relevant local signal is present;
+2. investigate a compact perceptual discontinuity;
+3. orient and approach while that signal remains perceptible;
+4. avoid or turn away from an extended near surface;
+5. retain a bounded short-lived pursuit orientation if the signal disappears briefly;
+6. continue searching after energy is restored.
+
+### Locality does not require sensory blindness
+
+Gate 2 was never a rule against *seeing*. It is a rule about **provenance**: every input must
+be a quantity the embodied organism could itself have produced from its own body and its own
+first-person channel. v0.1's `random_walk_action(rng)` read nothing at all, which made Gate A
+trivial to satisfy and made the rule useless for anything but wandering.
+
+This amendment states the boundary explicitly, and it is a clarification of Gate 2, **not a
+relaxation of it**:
+
+> **An instinct rule may consume the organism's own first-person raycast information and its
+> own internal energy/hunger. It may consume nothing else.**
+
+The ordered ray distances are **common inherited sensory machinery**, in exactly the sense the
+2026-07-07 shared-encoder entry established — a reflex arc, the species' wiring, not a
+privileged channel. Reading a depth discontinuity is not reading a food label: the v0.2 rules
+are structurally unable to tell food from a rock, and they do not try.
+
+**Gate 2 and the derived-variable prohibition remain fully binding.** Still forbidden as an
+instinct input, without exception: the true world layout, global coordinates, god-view,
+object identities or `kind` labels, bounding boxes, food identity, food coordinates, true
+distance or bearing to food, routes, waypoints, target poses, future observations, progress
+flags, **scene-wide normalization of any kind**, another agent's hidden state, and any global
+count or aggregate. A local reading may still be scaled only by a constant the organism is
+born with or by another local reading of its own.
+
+**Gate A still holds structurally.** `v0_2/seed_world/phase3f_instinct.py` imports no world,
+geometry, food, layout, sidecar, artifact or debug module. Its one decision function accepts
+exactly four parameters — the organism's own RNG, its own energy, its own ordered ray
+profiles, and its own bounded instinct state — and the absence of a fifth parameter is the
+mechanism by which nothing else can enter. Validation raises rather than asserts, so it
+survives `python -O`.
+
+### What is now hard-coded, and admitted as such
+
+The following are classified `HARD_CODED_INSTINCT`, declared in `INSTINCT_MANIFEST`, and
+entered in the Emergence Ledger as **not claimable**:
+
+- generic visual investigation of a compact perceptual discontinuity;
+- generic visual orientation toward such a signal, and the first approach to it;
+- obstacle response to an extended near surface;
+- bounded pursuit persistence across a brief loss of the signal;
+- exploration as a search routine.
+
+### Emergence claims forfeited by preinstalling them
+
+Under Gate 1, every capacity we preinstall is a capacity we forfeit the right to call
+emergent. v0.2 therefore **forfeits**, for this condition and permanently:
+
+- initial curiosity toward a perceptual discontinuity;
+- generic visual orientation toward a local signal;
+- the first approach to anything seen;
+- obstacle turning in response to an extended near surface;
+- short-lived pursuit persistence across a brief loss of signal;
+- **searching behaviour as such** — the pre-registered ledger row that read "'the agent
+  searches' may be said only if it emerged from learned behaviour" is, for this condition,
+  answered in the negative: a preinstalled search routine now exists.
+
+**The Emergence Ledger (Gate C) is activated for this behaviour.** No behaviour of the v0.2
+innate-foraging condition may be reported without its ledger row, and every directed
+behaviour listed above carries `claimable: false`.
+
+### Exploration is demoted, not removed
+
+The unbiased random walk survives unchanged, in draw order and parameters, but its standing
+changes: **it is now an exploration behaviour of last resort, reached only when no stronger
+survival-relevant local signal is available.** The arbitration order is fixed and is the order
+the code runs:
+
+    1. broad-surface avoidance, when immediately required
+    2. visible compact-signal approach
+    3. bounded pursuit continuation
+    4. seeded random exploration
+
+### The ROM is immutable during life
+
+The instinct ROM does not change during an organism's lifetime. Nothing in it learns, adapts,
+decays or is written to. Its only state is bounded working state — a mode, one self-relative
+angular trace, one age — which is born empty, resets for every new organism, and is
+structurally incapable of holding a food identity, coordinate, image, latent or trajectory.
+It is working state, not memory.
+
+### Explicitly deferred to v0.3
+
+Remembering that a particular appearance is food; learned positive or negative cue
+associations; episodic food replay; learned avoidance such as fire → damage; route learning;
+behaviour-modifying active memory; learning from parents or peers; reproduction.
+
+The existing predictor and integrator may continue their established perceptual-dynamics
+learning. What is deferred is **food-specific memory that changes behaviour**.
+
+### v0.1 is preserved
+
+`experiment/seed_world/instinct.py` is **not** modified. It still declares
+`INSTINCT_VERSION = "0.1"` and `POLICY_SOURCE = "instinct.random_walk_with_surface_clearance"`
+and still reproduces v0.1 exactly. The v0.2 ROM is a separate module with a separate version,
+a separate policy source and a separate manifest hash. Preserving historical reproducibility
+and adding a new substrate are not in tension, and neither is traded for the other.
