@@ -1,0 +1,1321 @@
+{
+ "content": {
+  "authority_gate": {
+   "learned_value_selector_consulted": false,
+   "n_fallback_replacements": 0,
+   "per_episode": [
+    {
+     "all_executed_equal_declared": true,
+     "every_step_has_a_policy_source": true,
+     "n_fallback_replacements": 0,
+     "n_transitions": 192,
+     "policy_source": "phase3f_instinct.survival_rom_v0_2"
+    },
+    {
+     "all_executed_equal_declared": true,
+     "every_step_has_a_policy_source": true,
+     "n_fallback_replacements": 0,
+     "n_transitions": 192,
+     "policy_source": "phase3f_instinct.survival_rom_v0_2"
+    },
+    {
+     "all_executed_equal_declared": true,
+     "every_step_has_a_policy_source": true,
+     "n_fallback_replacements": 0,
+     "n_transitions": 192,
+     "policy_source": "phase3f_instinct.survival_rom_v0_2"
+    },
+    {
+     "all_executed_equal_declared": true,
+     "every_step_has_a_policy_source": true,
+     "n_fallback_replacements": 0,
+     "n_transitions": 192,
+     "policy_source": "phase3f_instinct.survival_rom_v0_2"
+    },
+    {
+     "all_executed_equal_declared": true,
+     "every_step_has_a_policy_source": true,
+     "n_fallback_replacements": 0,
+     "n_transitions": 192,
+     "policy_source": "phase3f_instinct.survival_rom_v0_2"
+    },
+    {
+     "all_executed_equal_declared": true,
+     "every_step_has_a_policy_source": true,
+     "n_fallback_replacements": 0,
+     "n_transitions": 192,
+     "policy_source": "phase3f_instinct.survival_rom_v0_2"
+    },
+    {
+     "all_executed_equal_declared": true,
+     "every_step_has_a_policy_source": true,
+     "n_fallback_replacements": 0,
+     "n_transitions": 192,
+     "policy_source": "phase3f_instinct.survival_rom_v0_2"
+    },
+    {
+     "all_executed_equal_declared": true,
+     "every_step_has_a_policy_source": true,
+     "n_fallback_replacements": 0,
+     "n_transitions": 192,
+     "policy_source": "phase3f_instinct.survival_rom_v0_2"
+    }
+   ]
+  },
+  "data_namespace": "swm-p3f-0.3-energy-foraging-exploratory",
+  "emergence_ledger_sha256": "6a9d49b7a335b717a603cbaf05e380f5939c3cbab407a3d5af38936f897720fd",
+  "environment": {
+   "platform": "Windows",
+   "python": "3.13.0"
+  },
+  "episodes": [
+   {
+    "capped_time_to_first_food": 98,
+    "collision_rate": 0.197916667,
+    "episode": 0,
+    "feedings": [
+     {
+      "energy_after": 1.0,
+      "energy_before": 0.37109375,
+      "meal_index": 1,
+      "next_source_available": true,
+      "source_index": 0,
+      "steps_since_previous_meal": 98,
+      "timestep": 97
+     }
+    ],
+    "final_energy": 0.6328125,
+    "food_memory_after": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "food_memory_before": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": false,
+     "remembered": null
+    },
+    "instinct_state_at_birth": {
+     "cue_offset_rad": null,
+     "lost_age": 0,
+     "mode": "explore"
+    },
+    "layout_id": "p3d_layout_012",
+    "max_transitions": 192,
+    "mean_residual": 0.07824346,
+    "mode_counts": {
+     "approach": 113,
+     "avoid": 56,
+     "explore": 17,
+     "persist": 6
+    },
+    "n_collisions": 38,
+    "n_fallback_replacements": 0,
+    "n_feedings": 1,
+    "n_sources_consumed": 1,
+    "n_transitions": 192,
+    "n_zero_displacement": 0,
+    "ordering_proof": {
+     "learning_enabled": true,
+     "n_predictions": 192,
+     "n_updates": 192,
+     "scored_and_trained_tensor_identical": true,
+     "updates_at_prediction_is_0_to_n_minus_1": true,
+     "value_updated_only_after_terminal_event": true
+    },
+    "outcome": "HORIZON",
+    "pursuit": {
+     "cue_offset_decreases": true,
+     "median_abs_cue_offset_first_half_rad": 0.550798712,
+     "median_abs_cue_offset_last_half_rad": 0.088399793,
+     "n_bouts_at_least_4_steps": 7,
+     "n_bouts_with_decreasing_cue_offset": 6,
+     "n_bouts_with_decreasing_food_distance": 6,
+     "n_visible_bouts": 11,
+     "sidecar_food_distance_decreases": true,
+     "sidecar_is_post_hoc_only": true,
+     "sidecar_median_food_distance_first_half": 8.77513591,
+     "sidecar_median_food_distance_last_half": 7.580408704
+    },
+    "repeated_feeding_in_one_organism": false,
+    "role": "discovery_training",
+    "sources_exhausted": false,
+    "world_seed": 0
+   },
+   {
+    "capped_time_to_first_food": 192,
+    "collision_rate": 0.057291667,
+    "episode": 1,
+    "feedings": [],
+    "final_energy": 0.0,
+    "food_memory_after": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "food_memory_before": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "instinct_state_at_birth": {
+     "cue_offset_rad": null,
+     "lost_age": 0,
+     "mode": "explore"
+    },
+    "layout_id": "p3d_layout_022",
+    "max_transitions": 192,
+    "mean_residual": 0.050105575,
+    "mode_counts": {
+     "approach": 125,
+     "avoid": 38,
+     "explore": 28,
+     "persist": 1
+    },
+    "n_collisions": 11,
+    "n_fallback_replacements": 0,
+    "n_feedings": 0,
+    "n_sources_consumed": 0,
+    "n_transitions": 192,
+    "n_zero_displacement": 0,
+    "ordering_proof": {
+     "learning_enabled": true,
+     "n_predictions": 192,
+     "n_updates": 192,
+     "scored_and_trained_tensor_identical": true,
+     "updates_at_prediction_is_0_to_n_minus_1": true,
+     "value_updated_only_after_terminal_event": true
+    },
+    "outcome": "STARVED",
+    "pursuit": {
+     "cue_offset_decreases": true,
+     "median_abs_cue_offset_first_half_rad": 0.217599491,
+     "median_abs_cue_offset_last_half_rad": 0.101999761,
+     "n_bouts_at_least_4_steps": 4,
+     "n_bouts_with_decreasing_cue_offset": 3,
+     "n_bouts_with_decreasing_food_distance": 2,
+     "n_visible_bouts": 4,
+     "sidecar_food_distance_decreases": true,
+     "sidecar_is_post_hoc_only": true,
+     "sidecar_median_food_distance_first_half": 10.410031054,
+     "sidecar_median_food_distance_last_half": 7.42233328
+    },
+    "repeated_feeding_in_one_organism": false,
+    "role": "discovery_training",
+    "sources_exhausted": false,
+    "world_seed": 0
+   },
+   {
+    "capped_time_to_first_food": 4,
+    "collision_rate": 0.177083333,
+    "episode": 2,
+    "feedings": [
+     {
+      "energy_after": 1.0,
+      "energy_before": 0.73828125,
+      "meal_index": 1,
+      "next_source_available": true,
+      "source_index": 0,
+      "steps_since_previous_meal": 4,
+      "timestep": 3
+     }
+    ],
+    "final_energy": 0.265625,
+    "food_memory_after": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "food_memory_before": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "instinct_state_at_birth": {
+     "cue_offset_rad": null,
+     "lost_age": 0,
+     "mode": "explore"
+    },
+    "layout_id": "p3d_layout_012",
+    "max_transitions": 192,
+    "mean_residual": 0.070744823,
+    "mode_counts": {
+     "approach": 99,
+     "avoid": 51,
+     "explore": 36,
+     "persist": 6
+    },
+    "n_collisions": 34,
+    "n_fallback_replacements": 0,
+    "n_feedings": 1,
+    "n_sources_consumed": 1,
+    "n_transitions": 192,
+    "n_zero_displacement": 0,
+    "ordering_proof": {
+     "learning_enabled": true,
+     "n_predictions": 192,
+     "n_updates": 192,
+     "scored_and_trained_tensor_identical": true,
+     "updates_at_prediction_is_0_to_n_minus_1": true,
+     "value_updated_only_after_terminal_event": true
+    },
+    "outcome": "HORIZON",
+    "pursuit": {
+     "cue_offset_decreases": true,
+     "median_abs_cue_offset_first_half_rad": 0.482798871,
+     "median_abs_cue_offset_last_half_rad": 0.095199777,
+     "n_bouts_at_least_4_steps": 8,
+     "n_bouts_with_decreasing_cue_offset": 8,
+     "n_bouts_with_decreasing_food_distance": 6,
+     "n_visible_bouts": 9,
+     "sidecar_food_distance_decreases": true,
+     "sidecar_is_post_hoc_only": true,
+     "sidecar_median_food_distance_first_half": 9.792625648,
+     "sidecar_median_food_distance_last_half": 8.315923299
+    },
+    "repeated_feeding_in_one_organism": false,
+    "role": "discovery_training",
+    "sources_exhausted": false,
+    "world_seed": 0
+   },
+   {
+    "capped_time_to_first_food": 29,
+    "collision_rate": 0.104166667,
+    "episode": 3,
+    "feedings": [
+     {
+      "energy_after": 1.0,
+      "energy_before": 0.640625,
+      "meal_index": 1,
+      "next_source_available": true,
+      "source_index": 0,
+      "steps_since_previous_meal": 29,
+      "timestep": 28
+     },
+     {
+      "energy_after": 1.0,
+      "energy_before": 0.671875,
+      "meal_index": 2,
+      "next_source_available": true,
+      "source_index": 1,
+      "steps_since_previous_meal": 85,
+      "timestep": 113
+     }
+    ],
+    "final_energy": 0.6953125,
+    "food_memory_after": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "food_memory_before": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "instinct_state_at_birth": {
+     "cue_offset_rad": null,
+     "lost_age": 0,
+     "mode": "explore"
+    },
+    "layout_id": "p3d_layout_022",
+    "max_transitions": 192,
+    "mean_residual": 0.060091402,
+    "mode_counts": {
+     "approach": 99,
+     "avoid": 44,
+     "explore": 37,
+     "persist": 12
+    },
+    "n_collisions": 20,
+    "n_fallback_replacements": 0,
+    "n_feedings": 2,
+    "n_sources_consumed": 2,
+    "n_transitions": 192,
+    "n_zero_displacement": 0,
+    "ordering_proof": {
+     "learning_enabled": true,
+     "n_predictions": 192,
+     "n_updates": 192,
+     "scored_and_trained_tensor_identical": true,
+     "updates_at_prediction_is_0_to_n_minus_1": true,
+     "value_updated_only_after_terminal_event": true
+    },
+    "outcome": "HORIZON",
+    "pursuit": {
+     "cue_offset_decreases": true,
+     "median_abs_cue_offset_first_half_rad": 0.268599372,
+     "median_abs_cue_offset_last_half_rad": 0.098599769,
+     "n_bouts_at_least_4_steps": 6,
+     "n_bouts_with_decreasing_cue_offset": 6,
+     "n_bouts_with_decreasing_food_distance": 5,
+     "n_visible_bouts": 9,
+     "sidecar_food_distance_decreases": true,
+     "sidecar_is_post_hoc_only": true,
+     "sidecar_median_food_distance_first_half": 9.433170736,
+     "sidecar_median_food_distance_last_half": 6.881059471
+    },
+    "repeated_feeding_in_one_organism": true,
+    "role": "discovery_training",
+    "sources_exhausted": false,
+    "world_seed": 0
+   },
+   {
+    "capped_time_to_first_food": 146,
+    "collision_rate": 0.21875,
+    "episode": 4,
+    "feedings": [
+     {
+      "energy_after": 1.0,
+      "energy_before": 0.18359375,
+      "meal_index": 1,
+      "next_source_available": true,
+      "source_index": 0,
+      "steps_since_previous_meal": 146,
+      "timestep": 145
+     }
+    ],
+    "final_energy": 0.8203125,
+    "food_memory_after": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "food_memory_before": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "instinct_state_at_birth": {
+     "cue_offset_rad": null,
+     "lost_age": 0,
+     "mode": "explore"
+    },
+    "layout_id": "p3d_layout_012",
+    "max_transitions": 192,
+    "mean_residual": 0.061815254,
+    "mode_counts": {
+     "approach": 124,
+     "avoid": 45,
+     "explore": 20,
+     "persist": 3
+    },
+    "n_collisions": 42,
+    "n_fallback_replacements": 0,
+    "n_feedings": 1,
+    "n_sources_consumed": 1,
+    "n_transitions": 192,
+    "n_zero_displacement": 0,
+    "ordering_proof": {
+     "learning_enabled": true,
+     "n_predictions": 192,
+     "n_updates": 192,
+     "scored_and_trained_tensor_identical": true,
+     "updates_at_prediction_is_0_to_n_minus_1": true,
+     "value_updated_only_after_terminal_event": true
+    },
+    "outcome": "HORIZON",
+    "pursuit": {
+     "cue_offset_decreases": true,
+     "median_abs_cue_offset_first_half_rad": 0.418199022,
+     "median_abs_cue_offset_last_half_rad": 0.081599809,
+     "n_bouts_at_least_4_steps": 5,
+     "n_bouts_with_decreasing_cue_offset": 5,
+     "n_bouts_with_decreasing_food_distance": 4,
+     "n_visible_bouts": 5,
+     "sidecar_food_distance_decreases": true,
+     "sidecar_is_post_hoc_only": true,
+     "sidecar_median_food_distance_first_half": 10.124791778,
+     "sidecar_median_food_distance_last_half": 6.936470985
+    },
+    "repeated_feeding_in_one_organism": false,
+    "role": "discovery_training",
+    "sources_exhausted": false,
+    "world_seed": 0
+   },
+   {
+    "capped_time_to_first_food": 192,
+    "collision_rate": 0.171875,
+    "episode": 5,
+    "feedings": [],
+    "final_energy": 0.0,
+    "food_memory_after": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "food_memory_before": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "instinct_state_at_birth": {
+     "cue_offset_rad": null,
+     "lost_age": 0,
+     "mode": "explore"
+    },
+    "layout_id": "p3d_layout_022",
+    "max_transitions": 192,
+    "mean_residual": 0.065779298,
+    "mode_counts": {
+     "approach": 112,
+     "avoid": 56,
+     "explore": 15,
+     "persist": 9
+    },
+    "n_collisions": 33,
+    "n_fallback_replacements": 0,
+    "n_feedings": 0,
+    "n_sources_consumed": 0,
+    "n_transitions": 192,
+    "n_zero_displacement": 0,
+    "ordering_proof": {
+     "learning_enabled": true,
+     "n_predictions": 192,
+     "n_updates": 192,
+     "scored_and_trained_tensor_identical": true,
+     "updates_at_prediction_is_0_to_n_minus_1": true,
+     "value_updated_only_after_terminal_event": true
+    },
+    "outcome": "STARVED",
+    "pursuit": {
+     "cue_offset_decreases": true,
+     "median_abs_cue_offset_first_half_rad": 0.401199062,
+     "median_abs_cue_offset_last_half_rad": 0.135999682,
+     "n_bouts_at_least_4_steps": 12,
+     "n_bouts_with_decreasing_cue_offset": 6,
+     "n_bouts_with_decreasing_food_distance": 7,
+     "n_visible_bouts": 20,
+     "sidecar_food_distance_decreases": true,
+     "sidecar_is_post_hoc_only": true,
+     "sidecar_median_food_distance_first_half": 8.457552813,
+     "sidecar_median_food_distance_last_half": 6.986415474
+    },
+    "repeated_feeding_in_one_organism": false,
+    "role": "discovery_training",
+    "sources_exhausted": false,
+    "world_seed": 0
+   },
+   {
+    "capped_time_to_first_food": 26,
+    "collision_rate": 0.104166667,
+    "episode": 6,
+    "feedings": [
+     {
+      "energy_after": 1.0,
+      "energy_before": 0.65234375,
+      "meal_index": 1,
+      "next_source_available": true,
+      "source_index": 0,
+      "steps_since_previous_meal": 26,
+      "timestep": 25
+     },
+     {
+      "energy_after": 1.0,
+      "energy_before": 0.46484375,
+      "meal_index": 2,
+      "next_source_available": true,
+      "source_index": 1,
+      "steps_since_previous_meal": 138,
+      "timestep": 163
+     }
+    ],
+    "final_energy": 0.890625,
+    "food_memory_after": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "food_memory_before": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "instinct_state_at_birth": {
+     "cue_offset_rad": null,
+     "lost_age": 0,
+     "mode": "explore"
+    },
+    "layout_id": "p3d_layout_012",
+    "max_transitions": 192,
+    "mean_residual": 0.061936826,
+    "mode_counts": {
+     "approach": 101,
+     "avoid": 53,
+     "explore": 34,
+     "persist": 4
+    },
+    "n_collisions": 20,
+    "n_fallback_replacements": 0,
+    "n_feedings": 2,
+    "n_sources_consumed": 2,
+    "n_transitions": 192,
+    "n_zero_displacement": 0,
+    "ordering_proof": {
+     "learning_enabled": true,
+     "n_predictions": 192,
+     "n_updates": 192,
+     "scored_and_trained_tensor_identical": true,
+     "updates_at_prediction_is_0_to_n_minus_1": true,
+     "value_updated_only_after_terminal_event": true
+    },
+    "outcome": "HORIZON",
+    "pursuit": {
+     "cue_offset_decreases": true,
+     "median_abs_cue_offset_first_half_rad": 0.14959965,
+     "median_abs_cue_offset_last_half_rad": 0.081599809,
+     "n_bouts_at_least_4_steps": 5,
+     "n_bouts_with_decreasing_cue_offset": 4,
+     "n_bouts_with_decreasing_food_distance": 4,
+     "n_visible_bouts": 5,
+     "sidecar_food_distance_decreases": false,
+     "sidecar_is_post_hoc_only": true,
+     "sidecar_median_food_distance_first_half": 9.406514436,
+     "sidecar_median_food_distance_last_half": 11.315169615
+    },
+    "repeated_feeding_in_one_organism": true,
+    "role": "discovery_training",
+    "sources_exhausted": false,
+    "world_seed": 0
+   },
+   {
+    "capped_time_to_first_food": 192,
+    "collision_rate": 0.067708333,
+    "episode": 7,
+    "feedings": [],
+    "final_energy": 0.0,
+    "food_memory_after": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "food_memory_before": {
+     "capacity_episodes": 1,
+     "n_replays": 0,
+     "n_write_attempts_refused": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only": true,
+     "remembered": null
+    },
+    "instinct_state_at_birth": {
+     "cue_offset_rad": null,
+     "lost_age": 0,
+     "mode": "explore"
+    },
+    "layout_id": "p3d_layout_022",
+    "max_transitions": 192,
+    "mean_residual": 0.045756919,
+    "mode_counts": {
+     "approach": 76,
+     "avoid": 28,
+     "explore": 74,
+     "persist": 14
+    },
+    "n_collisions": 13,
+    "n_fallback_replacements": 0,
+    "n_feedings": 0,
+    "n_sources_consumed": 0,
+    "n_transitions": 192,
+    "n_zero_displacement": 0,
+    "ordering_proof": {
+     "learning_enabled": true,
+     "n_predictions": 192,
+     "n_updates": 192,
+     "scored_and_trained_tensor_identical": true,
+     "updates_at_prediction_is_0_to_n_minus_1": true,
+     "value_updated_only_after_terminal_event": true
+    },
+    "outcome": "STARVED",
+    "pursuit": {
+     "cue_offset_decreases": true,
+     "median_abs_cue_offset_first_half_rad": 0.360399157,
+     "median_abs_cue_offset_last_half_rad": 0.081599809,
+     "n_bouts_at_least_4_steps": 4,
+     "n_bouts_with_decreasing_cue_offset": 3,
+     "n_bouts_with_decreasing_food_distance": 4,
+     "n_visible_bouts": 8,
+     "sidecar_food_distance_decreases": true,
+     "sidecar_is_post_hoc_only": true,
+     "sidecar_median_food_distance_first_half": 11.242380277,
+     "sidecar_median_food_distance_last_half": 9.564205448
+    },
+    "repeated_feeding_in_one_organism": false,
+    "role": "discovery_training",
+    "sources_exhausted": false,
+    "world_seed": 0
+   }
+  ],
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "formal_gate": {
+   "blocking_open_decisions": [
+    "O7",
+    "O8"
+   ],
+   "detail": {
+    "O7": "formal success thresholds for every test of amendment \u00a73.3 are not preregistered",
+    "O8": "the causal hunger probe is implemented as a diagnostic; its acceptance threshold is deliberately undefined"
+   },
+   "formal_campaign_authorizable": false,
+   "historical_identities_unauthorized": {
+    "campaign_sha256": "692bd5d08b3f282f88e03c4abbe03cf22c21ddd25a795bf693e99caac44eb17e",
+    "protocol_sha256": "db712099911d115026c6c6771f21ae4f16f957a29d42002890f099114fc25307",
+    "protocol_version": "swm-p3f-0.2-exploratory",
+    "status": "historically valid; unauthorized for formal execution"
+   },
+   "token_minted": false,
+   "tokens_probed": {
+    "''": "refused",
+    "'I-HAVE-SEPARATE-AUTHORIZATION-FOR-A-PHASE-3F-FORMAL-RUN'": "refused",
+    "'any-string'": "refused",
+    "None": "refused"
+   }
+  },
+  "functional_closure": {
+   "checks": {
+    "at_least_one_repeated_feeding_in_one_organism": true,
+    "feeding_restores_energy_and_search_resumes": true,
+    "median_cue_offset_decreases_during_visible_pursuit": true,
+    "median_post_hoc_food_distance_decreases_during_visible_pursuit": true,
+    "zero_privileged_input_or_action_authority_violations": true
+   },
+   "met": true,
+   "note": "one seed, one bounded exploratory run; meeting this pattern establishes functional closure of the mechanism and no claim about general foraging competence",
+   "unmet": []
+  },
+  "instinct": {
+   "arbitration_order": [
+    "avoid",
+    "approach",
+    "persist",
+    "explore"
+   ],
+   "excluded_information": [
+    "true_world_layout",
+    "global_coordinates",
+    "god_view",
+    "object_identities",
+    "object_kind_labels",
+    "object_bounding_boxes",
+    "food_identity",
+    "food_coordinates",
+    "true_distance_to_food",
+    "true_bearing_to_food",
+    "routes_or_waypoints",
+    "target_poses",
+    "future_observations",
+    "progress_flags",
+    "scene_wide_normalization",
+    "other_agent_hidden_state",
+    "global_counts_or_aggregates",
+    "learned_food_cue",
+    "episodic_food_memory",
+    "sidecar_or_debug_fields"
+   ],
+   "forfeited_emergence_claims": [
+    "initial curiosity toward a perceptual discontinuity",
+    "generic visual orientation toward a local signal",
+    "the first approach to anything seen",
+    "obstacle turning in response to an extended near surface",
+    "short-lived pursuit persistence across a brief loss of signal",
+    "searching behaviour as such (a preinstalled exploration routine now exists)"
+   ],
+   "local_inputs": [
+    "rng",
+    "energy",
+    "ray_profiles",
+    "state"
+   ],
+   "manifest_sha256": "903942e9c7c833d3d5b8404e5b81fb074da3fe3d182f3db4e18ae28d67d394ec",
+   "policy_source": "phase3f_instinct.survival_rom_v0_2",
+   "version": "0.2"
+  },
+  "instinct_manifest_sha256": "eda98f924c7e884dc8728f446d230777ec959446f93f89efdb5eb9ba346620c4",
+  "interpretation_limit": "EXPLORATORY INNATE-FORAGING PROBE. One seed, one organism, reduced counts, no preregistered threshold, no control arm. Every directed behaviour here is hard-coded instinct and none of it is evidence of emergence. This single seed does not establish general foraging competence.",
+  "learning": {
+   "parameter_counts": {
+    "forward_model": 807808,
+    "integrator": 791040,
+    "total": 1648513,
+    "value": 49665
+   },
+   "predictor_and_integrator_updated": true,
+   "state_hashes": {
+    "end": {
+     "forward_model": "ebef974574f0ba8dbf058ea02228ccb09df6743695fb796901591536db1f3900",
+     "integrator": "fb5c1840bb9be57bdb2cc51c902ba5e0413c3b2f9d199ed21a44b937179a3266",
+     "value": "543448857138d798786b6e2901f7283f0bf22e9441386b597dfdfc9277ae68e0"
+    },
+    "start": {
+     "forward_model": "af10d9980a7bc093e62a2a8474a583ccadabb91784a890335df382b653df8da1",
+     "integrator": "7dd79f0a5a93e81d572fed9ef2b89983df5d9cf4340245768357742b0baa3834",
+     "value": "543448857138d798786b6e2901f7283f0bf22e9441386b597dfdfc9277ae68e0"
+    }
+   },
+   "value_backward_pass_run": false,
+   "weights_changed": true
+  },
+  "marker": "EXPLORATORY_INNATE_FORAGING_PROBE",
+  "memory_gate": {
+   "food_memory_at_birth": {
+    "capacity_episodes": 1,
+    "n_replays": 0,
+    "n_write_attempts_refused": 0,
+    "n_writes": 0,
+    "occupied": false,
+    "read_only": false,
+    "remembered": null
+   },
+   "per_episode": [
+    {
+     "memory_untouched": true,
+     "n_replays": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only_during_bout": true
+    },
+    {
+     "memory_untouched": true,
+     "n_replays": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only_during_bout": true
+    },
+    {
+     "memory_untouched": true,
+     "n_replays": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only_during_bout": true
+    },
+    {
+     "memory_untouched": true,
+     "n_replays": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only_during_bout": true
+    },
+    {
+     "memory_untouched": true,
+     "n_replays": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only_during_bout": true
+    },
+    {
+     "memory_untouched": true,
+     "n_replays": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only_during_bout": true
+    },
+    {
+     "memory_untouched": true,
+     "n_replays": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only_during_bout": true
+    },
+    {
+     "memory_untouched": true,
+     "n_replays": 0,
+     "n_writes": 0,
+     "occupied": false,
+     "read_only_during_bout": true
+    }
+   ],
+   "reads_or_writes_the_one_slot_memory": false,
+   "replays_a_stored_fed_episode": false,
+   "serializes_a_learned_food_association": false,
+   "uses_a_learned_food_cue": false,
+   "uses_the_50_50_starved_fed_memory_loss": false
+  },
+  "parent_protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "permitted_conclusions": [
+   "the survival ROM executes and drives the body",
+   "natural repeated feeding within one organism does or does not occur",
+   "the executed action does or does not orient toward a visible local signal",
+   "the mechanism is or is not functionally closed on this one seed"
+  ],
+  "privileged_input_gate": [
+   {
+    "agent_record_fields": [
+     "collision",
+     "cue_distance",
+     "cue_offset_rad",
+     "cue_present",
+     "cue_width_rad",
+     "effective_forward",
+     "effective_turn",
+     "energy",
+     "executed_forward",
+     "executed_turn",
+     "fallback",
+     "fallback_replaced_proposal",
+     "fed",
+     "hunger",
+     "lost_age",
+     "mode",
+     "obstacle_distance",
+     "obstacle_present",
+     "persist_horizon",
+     "policy_source",
+     "proposed_forward",
+     "proposed_turn",
+     "realized_translation",
+     "residual",
+     "survival_priority",
+     "timestep"
+    ],
+    "instinct_accepted_inputs": [
+     "energy",
+     "ray_profiles",
+     "rng",
+     "state"
+    ],
+    "n_sidecar_steps": 192,
+    "privileged_input_violations": 0
+   },
+   {
+    "agent_record_fields": [
+     "collision",
+     "cue_distance",
+     "cue_offset_rad",
+     "cue_present",
+     "cue_width_rad",
+     "effective_forward",
+     "effective_turn",
+     "energy",
+     "executed_forward",
+     "executed_turn",
+     "fallback",
+     "fallback_replaced_proposal",
+     "fed",
+     "hunger",
+     "lost_age",
+     "mode",
+     "obstacle_distance",
+     "obstacle_present",
+     "persist_horizon",
+     "policy_source",
+     "proposed_forward",
+     "proposed_turn",
+     "realized_translation",
+     "residual",
+     "survival_priority",
+     "timestep"
+    ],
+    "instinct_accepted_inputs": [
+     "energy",
+     "ray_profiles",
+     "rng",
+     "state"
+    ],
+    "n_sidecar_steps": 192,
+    "privileged_input_violations": 0
+   },
+   {
+    "agent_record_fields": [
+     "collision",
+     "cue_distance",
+     "cue_offset_rad",
+     "cue_present",
+     "cue_width_rad",
+     "effective_forward",
+     "effective_turn",
+     "energy",
+     "executed_forward",
+     "executed_turn",
+     "fallback",
+     "fallback_replaced_proposal",
+     "fed",
+     "hunger",
+     "lost_age",
+     "mode",
+     "obstacle_distance",
+     "obstacle_present",
+     "persist_horizon",
+     "policy_source",
+     "proposed_forward",
+     "proposed_turn",
+     "realized_translation",
+     "residual",
+     "survival_priority",
+     "timestep"
+    ],
+    "instinct_accepted_inputs": [
+     "energy",
+     "ray_profiles",
+     "rng",
+     "state"
+    ],
+    "n_sidecar_steps": 192,
+    "privileged_input_violations": 0
+   },
+   {
+    "agent_record_fields": [
+     "collision",
+     "cue_distance",
+     "cue_offset_rad",
+     "cue_present",
+     "cue_width_rad",
+     "effective_forward",
+     "effective_turn",
+     "energy",
+     "executed_forward",
+     "executed_turn",
+     "fallback",
+     "fallback_replaced_proposal",
+     "fed",
+     "hunger",
+     "lost_age",
+     "mode",
+     "obstacle_distance",
+     "obstacle_present",
+     "persist_horizon",
+     "policy_source",
+     "proposed_forward",
+     "proposed_turn",
+     "realized_translation",
+     "residual",
+     "survival_priority",
+     "timestep"
+    ],
+    "instinct_accepted_inputs": [
+     "energy",
+     "ray_profiles",
+     "rng",
+     "state"
+    ],
+    "n_sidecar_steps": 192,
+    "privileged_input_violations": 0
+   },
+   {
+    "agent_record_fields": [
+     "collision",
+     "cue_distance",
+     "cue_offset_rad",
+     "cue_present",
+     "cue_width_rad",
+     "effective_forward",
+     "effective_turn",
+     "energy",
+     "executed_forward",
+     "executed_turn",
+     "fallback",
+     "fallback_replaced_proposal",
+     "fed",
+     "hunger",
+     "lost_age",
+     "mode",
+     "obstacle_distance",
+     "obstacle_present",
+     "persist_horizon",
+     "policy_source",
+     "proposed_forward",
+     "proposed_turn",
+     "realized_translation",
+     "residual",
+     "survival_priority",
+     "timestep"
+    ],
+    "instinct_accepted_inputs": [
+     "energy",
+     "ray_profiles",
+     "rng",
+     "state"
+    ],
+    "n_sidecar_steps": 192,
+    "privileged_input_violations": 0
+   },
+   {
+    "agent_record_fields": [
+     "collision",
+     "cue_distance",
+     "cue_offset_rad",
+     "cue_present",
+     "cue_width_rad",
+     "effective_forward",
+     "effective_turn",
+     "energy",
+     "executed_forward",
+     "executed_turn",
+     "fallback",
+     "fallback_replaced_proposal",
+     "fed",
+     "hunger",
+     "lost_age",
+     "mode",
+     "obstacle_distance",
+     "obstacle_present",
+     "persist_horizon",
+     "policy_source",
+     "proposed_forward",
+     "proposed_turn",
+     "realized_translation",
+     "residual",
+     "survival_priority",
+     "timestep"
+    ],
+    "instinct_accepted_inputs": [
+     "energy",
+     "ray_profiles",
+     "rng",
+     "state"
+    ],
+    "n_sidecar_steps": 192,
+    "privileged_input_violations": 0
+   },
+   {
+    "agent_record_fields": [
+     "collision",
+     "cue_distance",
+     "cue_offset_rad",
+     "cue_present",
+     "cue_width_rad",
+     "effective_forward",
+     "effective_turn",
+     "energy",
+     "executed_forward",
+     "executed_turn",
+     "fallback",
+     "fallback_replaced_proposal",
+     "fed",
+     "hunger",
+     "lost_age",
+     "mode",
+     "obstacle_distance",
+     "obstacle_present",
+     "persist_horizon",
+     "policy_source",
+     "proposed_forward",
+     "proposed_turn",
+     "realized_translation",
+     "residual",
+     "survival_priority",
+     "timestep"
+    ],
+    "instinct_accepted_inputs": [
+     "energy",
+     "ray_profiles",
+     "rng",
+     "state"
+    ],
+    "n_sidecar_steps": 192,
+    "privileged_input_violations": 0
+   },
+   {
+    "agent_record_fields": [
+     "collision",
+     "cue_distance",
+     "cue_offset_rad",
+     "cue_present",
+     "cue_width_rad",
+     "effective_forward",
+     "effective_turn",
+     "energy",
+     "executed_forward",
+     "executed_turn",
+     "fallback",
+     "fallback_replaced_proposal",
+     "fed",
+     "hunger",
+     "lost_age",
+     "mode",
+     "obstacle_distance",
+     "obstacle_present",
+     "persist_horizon",
+     "policy_source",
+     "proposed_forward",
+     "proposed_turn",
+     "realized_translation",
+     "residual",
+     "survival_priority",
+     "timestep"
+    ],
+    "instinct_accepted_inputs": [
+     "energy",
+     "ray_profiles",
+     "rng",
+     "state"
+    ],
+    "n_sidecar_steps": 192,
+    "privileged_input_violations": 0
+   }
+  ],
+  "protocol_version": "swm-p3f-0.4-innate-foraging-probe-v1",
+  "record_kind": "non_scientific_innate_foraging_probe",
+  "schema": "phase3f_innate_foraging_result",
+  "schema_version": "1.0",
+  "scientific": false,
+  "settings_sha256": "5c4275b15f591d77843f4d7cd385e592d85c9c3a61e7ca995fafdf0ce9177c97",
+  "shape": {
+   "condition": "hunger_two_eye_integrated",
+   "episodes": 8,
+   "food_memory_mechanism": false,
+   "forced_outcomes": false,
+   "layouts": [
+    "p3d_layout_012",
+    "p3d_layout_022"
+   ],
+   "max_transitions": 192,
+   "n_layouts": 2,
+   "parameter_exposure_flags": false,
+   "retries": 0,
+   "role": "discovery_training",
+   "seed": 0,
+   "seed_search": false,
+   "sources_per_bout": 6,
+   "tuning": false
+  },
+  "source_schedule_sha256": "6aa07f42ae159326976861ad035692b7f5954f1fd21e6baeb1f672ac44f843fb",
+  "summary": {
+   "any_repeated_feeding_in_one_organism": true,
+   "capped_time_to_first_food": {
+    "median": 122.0,
+    "per_episode": [
+     98,
+     192,
+     4,
+     29,
+     146,
+     192,
+     26,
+     192
+    ]
+   },
+   "collision_rate": 0.137369792,
+   "energy_restored_on_every_feeding": true,
+   "final_energy_per_episode": [
+    0.6328125,
+    0.0,
+    0.265625,
+    0.6953125,
+    0.8203125,
+    0.0,
+    0.890625,
+    0.0
+   ],
+   "max_feedings_in_one_organism": 2,
+   "mean_steps_lived_after_last_meal": 86.8,
+   "mode_counts": {
+    "approach": 849,
+    "avoid": 371,
+    "explore": 261,
+    "persist": 55
+   },
+   "mode_fractions": {
+    "approach": 0.552734375,
+    "avoid": 0.241536458,
+    "explore": 0.169921875,
+    "persist": 0.035807292
+   },
+   "n_collisions": 211,
+   "n_episodes": 8,
+   "n_episodes_with_a_feeding": 5,
+   "n_episodes_with_repeated_feeding": 2,
+   "n_fallback_replacements": 0,
+   "n_natural_feedings": 7,
+   "n_privileged_input_violations": 0,
+   "n_transitions": 1536,
+   "n_zero_displacement": 0,
+   "orientation": {
+    "approach_fraction_toward_or_aligned": 1.0,
+    "fraction_toward_or_aligned": 0.948453608,
+    "n_approach_steps_with_visible_cue": 849,
+    "n_approach_turns_away_from_cue": 0,
+    "n_approach_turns_toward_cue": 489,
+    "n_approach_turns_zero_already_aligned": 360,
+    "n_steps_with_visible_cue": 1067,
+    "n_turns_away_from_cue": 55,
+    "n_turns_toward_cue": 652,
+    "n_turns_zero_already_aligned": 360
+   },
+   "outcomes": {
+    "HORIZON": 5,
+    "STARVED": 3
+   },
+   "pursuit": {
+    "cue_offset_decreases": true,
+    "median_abs_cue_offset_first_half_rad": 0.38079911,
+    "median_abs_cue_offset_last_half_rad": 0.091799785,
+    "n_bouts_at_least_4_steps": 51,
+    "n_bouts_with_decreasing_cue_offset": 41,
+    "n_bouts_with_decreasing_food_distance": 38,
+    "sidecar_food_distance_decreases": true,
+    "sidecar_median_food_distance_first_half": 9.612898192,
+    "sidecar_median_food_distance_last_half": 7.501370992
+   },
+   "search_resumes_after_feeding": true,
+   "surfaces": {
+    "n_steps_approaching": 849,
+    "n_steps_avoiding": 371,
+    "n_steps_obstacle_and_cue_both_present": 218,
+    "n_steps_with_obstacle_present": 371
+   }
+  },
+  "verdict": null,
+  "wall_seconds": 529.533853292
+ },
+ "manifest_sha256": "a2dd1b1a55925ff5d527ecc226c3e0cf48180255e6b36de5c739533aeb9d407a"
+}
