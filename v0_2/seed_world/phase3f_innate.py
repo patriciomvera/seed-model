@@ -302,7 +302,8 @@ class InnateTrace:
 def run_innate_episode(agent: AG.ForagingAgent, env: EP.ForagingEnvironment, *, encoder,
                        renderer_for, role: str, episode: int, learning: bool = True,
                        n_sources: int = INNATE_SOURCES_PER_EPISODE,
-                       record_kind: str = INNATE_RECORD_KIND) -> InnateTrace:
+                       record_kind: str = INNATE_RECORD_KIND,
+                       recorder: Optional[Any] = None) -> InnateTrace:
     """One energy-bounded bout in which the survival ROM drives the body.
 
     The order per transition is the registered one, with feeding resolved between the act and
@@ -313,6 +314,13 @@ def run_innate_episode(agent: AG.ForagingAgent, env: EP.ForagingEnvironment, *, 
 
     ``n_sources`` bounds the pre-declared succession. It is a schedule length, not a target,
     and no part of it reaches the organism.
+
+    ``recorder`` is an optional **strictly passive** website-replay writer
+    (:mod:`seed_world.phase3f_replay`). While it is ``None`` — which is every historical call
+    site — the executed path is byte-for-byte the registered one. When it is present it is
+    *told* what the loop already computed and is never asked for anything, so it cannot reach
+    the RNG, the instinct decision, the action, the trajectory, the contact verdict, the
+    energy or any learner state. The same discipline the retention observer runs under.
     """
     if record_kind not in (INNATE_RECORD_KIND, "test"):
         raise InnateError(
@@ -348,6 +356,11 @@ def run_innate_episode(agent: AG.ForagingAgent, env: EP.ForagingEnvironment, *, 
                         max_transitions=int(max_transitions),
                         instinct_state_at_birth=istate.as_record(),
                         food_memory_before=memory_before)
+
+    if recorder is not None:
+        recorder.begin_bout(env=env, role=role, episode=int(episode), sources=sources,
+                            start_pose=pose, max_transitions=int(max_transitions),
+                            start_energy=float(energy))
 
     dist_t = env.distances(world, pose)
     z_lr = torch.as_tensor(AG._encode_pair(encoder, renderer, dist_t)).reshape(1, -1)
@@ -443,6 +456,19 @@ def run_innate_episode(agent: AG.ForagingAgent, env: EP.ForagingEnvironment, *, 
                 mode=decision.mode, cue_present=decision.cue_present,
                 cue_offset_rad=decision.cue_offset_rad))
 
+        if recorder is not None:
+            # Told, never asked. Every value below was already computed by the loop, and the
+            # call happens after the transition is fully resolved, so nothing it does can
+            # reach a decision that has not already been made.
+            recorder.note_step(
+                step=t, pose_before=pose, pose_after=nxt, decision=decision,
+                applied=applied, realized=float(realized), collided=bool(collided),
+                energy_before=transition.energy_t, energy_after=transition.energy_t1,
+                hunger_before=transition.hunger_t, hunger_after=transition.hunger_t1,
+                contact=bool(contact), source_index=source_index,
+                consumed_source=(sources[trace.n_sources_consumed - 1] if contact else None),
+                active_source=food, ray_profiles=dist_t, starved=bool(transition.starved))
+
         trace.residuals.append(float(residual))
         trace.mode_counts[decision.mode] = trace.mode_counts.get(decision.mode, 0) + 1
         trace.n_collisions += int(collided)
@@ -467,6 +493,9 @@ def run_innate_episode(agent: AG.ForagingAgent, env: EP.ForagingEnvironment, *, 
         raise InnateError("the innate bout ended with no terminal verdict")
 
     agent.buffer.reset()
+    if recorder is not None:
+        recorder.end_bout(outcome=outcome, n_transitions=len(trace.steps),
+                          final_energy=float(energy))
     trace.outcome = outcome
     trace.n_transitions = len(trace.steps)
     trace.final_energy = float(energy)
@@ -950,22 +979,35 @@ def _source_schedule_record(schedule: Dict[str, List[Dict[str, Any]]]) -> Dict[s
 
 def run_innate_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
                      progress=None, episodes: int = INNATE_EPISODES,
-                     n_layouts: int = INNATE_N_LAYOUTS) -> Dict[str, Any]:
+                     n_layouts: int = INNATE_N_LAYOUTS,
+                     world_seed: Optional[int] = None,
+                     model_seed: Optional[int] = None,
+                     recorder_factory: Optional[Any] = None) -> Dict[str, Any]:
     """One bounded, exploratory innate-foraging run: one organism identity, one seed.
 
     No sweep, no seed search, no tuning, no retry on behaviour, no formal token, no notebook
     and no memory mechanism. The permitted conclusions are exactly the twelve integrated
     observations the protocol asks for, and none of them is a claim about general foraging
     competence.
+
+    ``world_seed`` and ``model_seed`` are the closure campaign's registered replicate bundle.
+    While both are ``None`` — the local probe's call — they resolve to the single registered
+    :data:`INNATE_SEED`, so the executed path is byte-for-byte the committed one. They are
+    supplied only from a committed seed registry; there is no CLI flag and no search.
+
+    ``recorder_factory`` optionally supplies the strictly passive website-replay writer for
+    each bout. While it is ``None`` the loop records nothing extra and behaves identically.
     """
     started = time.time()
+    world_seed = INNATE_SEED if world_seed is None else int(world_seed)
+    model_seed = INNATE_SEED if model_seed is None else int(model_seed)
     root = out_dir or os.path.join(R.DEFAULT_OUT_DIR, "_innate_foraging_probe",
                                    INNATE_PROTOCOL_VERSION)
     bank = list(bank if bank is not None else RL.build_bank())
-    envs = R._environments(bank, INNATE_ROLE, INNATE_SEED, int(n_layouts))
+    envs = R._environments(bank, INNATE_ROLE, world_seed, int(n_layouts))
     renderer_for = R._renderer_cache()
 
-    agent = AG.build_agent(INNATE_CONDITION, INNATE_SEED)
+    agent = AG.build_agent(INNATE_CONDITION, model_seed)
     hashes_start = agent.state_hashes()
     memory_at_birth = agent.food_memory.as_record()
 
@@ -973,8 +1015,10 @@ def run_innate_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
     traces: List[InnateTrace] = []
     for i in range(int(episodes)):
         env = envs[i % len(envs)]
+        recorder = None if recorder_factory is None else recorder_factory(i)
         trace = run_innate_episode(agent, env, encoder=encoder, renderer_for=renderer_for,
-                                   role=INNATE_ROLE, episode=i, learning=True)
+                                   role=INNATE_ROLE, episode=i, learning=True,
+                                   recorder=recorder)
         traces.append(trace)
         pose = env.start_pose(role=INNATE_ROLE, episode=i)
         schedule[f"{env.layout_id}#episode{i}"] = [
@@ -1012,7 +1056,8 @@ def run_innate_probe(*, encoder, out_dir: Optional[str] = None, bank=None,
         "marker": INNATE_MARKER,
         "scientific": False,
         "verdict": None,
-        "shape": {"condition": INNATE_CONDITION, "seed": INNATE_SEED, "role": INNATE_ROLE,
+        "shape": {"condition": INNATE_CONDITION, "seed": world_seed,
+                  "world_seed": world_seed, "model_seed": model_seed, "role": INNATE_ROLE,
                   "n_layouts": int(n_layouts), "episodes": int(episodes),
                   "sources_per_bout": INNATE_SOURCES_PER_EPISODE,
                   "layouts": [e.layout_id for e in envs],
