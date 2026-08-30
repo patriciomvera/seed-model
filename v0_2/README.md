@@ -258,13 +258,33 @@ energy-bounded path above.
 
 ## Current next step
 
+The Phase 3-F **closure campaign** is prepared and **not yet executed**.
+
+| | |
+|---|---|
+| Notebook | [`notebooks/swm_phase3f_innate_foraging_v0_2_colab.ipynb`](../notebooks/swm_phase3f_innate_foraging_v0_2_colab.ipynb) |
+| Contract | [`docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md`](../docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md) |
+| Campaign identity | `swm-p3f-0.4-innate-foraging-colab-closure-v1` |
+| Specification hash | `4473409d444d2d8776fdb0632f3760291456c73d142e3aa24ab1fbef4113fc41` |
+| Pinned implementation SHA | `11e52559703f82a46c7f9bde8d6878cead570b49` |
+| Runner | `tools/run_phase_3f_innate_closure.py` |
+
+Five predeclared replicates, eight bouts each, forty bouts, one process per replicate, the
+real frozen encoder, the existing organism and the existing continuing-life food contract.
+Replicate 0 reuses the registered local bundle and reproduces the committed local run;
+replicates 1–4 are derived from a namespaced SHA-256 and committed before execution. The
+notebook defaults to verify-only and refuses to run without an explicit authorization switch.
+
 The remaining v0.2 work, in order:
 
-1. create the Colab notebook for the Phase 3-F replication;
-2. **pin it to the `main` commit that carries this README**, not to the merge commit;
-3. run the pre-declared replication **without tuning**;
-4. write the final v0.2 closing record;
-5. create the final version tag.
+1. ~~create the Colab notebook for the Phase 3-F replication~~ — **done**, pinned to
+   `11e5255`, the commit that carries the campaign runner and replay exporter;
+2. run the pre-declared closure campaign **without tuning**;
+3. write the final v0.2 closing record;
+4. create the final version tag.
+
+**v0.2 remains open.** It is not tagged, and it stays open until the campaign has run and the
+closing record is written.
 
 **Roadmap, not completed functionality.** v0.3 is expected to build on this substrate by
 combining stable instinctive priorities with **acquired memory** and **additional perceptors** —
