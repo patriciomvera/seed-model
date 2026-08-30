@@ -1,0 +1,214 @@
+{
+ "content": {
+  "anything_claimable": true,
+  "by_origin": {
+   "artifact_or_debugging_intervention": [
+    "the encoded field of view and what reaches the latent",
+    "a forced resolution in the engineering smoke",
+    "the true distance from body to source falling during a pursuit bout"
+   ],
+   "hard_coded_instinct": [
+    "hunger exists and creates internal pressure",
+    "unbiased random-walk locomotion",
+    "exploring when no compact local signal is visible",
+    "investigating a compact perceptual discontinuity",
+    "orienting the body toward a visible local signal",
+    "turning away from an extended near surface",
+    "continuing to pursue briefly after a signal disappears",
+    "hunger lengthening pursuit persistence"
+   ],
+   "hard_coded_world_physics": [
+    "actual food contact resolves hunger",
+    "the world is impenetrable and the body slides along surfaces",
+    "a consumed source disappearing and the next one becoming visible",
+    "energy being restored to full by contact"
+   ],
+   "learned_predictor_integrator_value_policy": [
+    "which perceptual histories correlate with resolution",
+    "food recognition",
+    "searching behaviour",
+    "route and obstacle behaviour",
+    "any advantage of temporal integration over instantaneous fusion",
+    "which perceptual transitions the forward model predicts well"
+   ]
+  },
+  "entries": [
+   {
+    "behavior": "hunger exists and creates internal pressure",
+    "claimable": false,
+    "evidence": "declared in the hunger manifest; a bounded scalar with fixed dynamics",
+    "note": "preinstalled by design; having a need is never claimed as emergent",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "actual food contact resolves hunger",
+    "claimable": false,
+    "evidence": "the environment computes contact from privileged state; only the resulting hunger change crosses into the agent's path",
+    "note": "a hard-coded consequence, in the same place impenetrability lives",
+    "origin": "hard_coded_world_physics"
+   },
+   {
+    "behavior": "the world is impenetrable and the body slides along surfaces",
+    "claimable": false,
+    "evidence": "the unchanged swept-disc collision core",
+    "note": "",
+    "origin": "hard_coded_world_physics"
+   },
+   {
+    "behavior": "unbiased random-walk locomotion",
+    "claimable": false,
+    "evidence": "policy.random_walk_action, unchanged since v0.1, consumes only its own RNG",
+    "note": "the bootstrap mechanism and the baseline; never the final behaviour",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "which perceptual histories correlate with resolution",
+    "claimable": true,
+    "evidence": "V_drive fitted by TD(0) on the agent's own r_drive alone",
+    "note": "",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "food recognition",
+    "claimable": true,
+    "evidence": "no food identity, kind label or marker exists in the agent-facing payload",
+    "note": "claimable only because nothing preinstalled it",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "searching behaviour",
+    "claimable": true,
+    "evidence": "no preinstalled search routine exists in instinct or policy",
+    "note": "'the agent searches' may be said only if it emerged from learned behaviour",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "route and obstacle behaviour",
+    "claimable": true,
+    "evidence": "no hard-coded action rule; no 'if wall ahead, turn'; no route, waypoint or shortest-path information reaches the agent",
+    "note": "potentially learned unless the implementation proves otherwise",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "any advantage of temporal integration over instantaneous fusion",
+    "claimable": true,
+    "evidence": "the stateless control performs learned two-eye fusion over the same inputs at the same belief width and within 0.065% of the same parameter count, so the contrast is temporal persistence and not capacity",
+    "note": "claimable only since the 2026-08-17 capacity amendment; under the retired zero-parameter control the same advantage was explained equally well by ~791k extra parameters",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "the encoded field of view and what reaches the latent",
+    "claimable": false,
+    "evidence": "a property of the Step Zero preprocessing, measured and recorded",
+    "note": "a property of the measurement apparatus, not of the agent",
+    "origin": "artifact_or_debugging_intervention"
+   },
+   {
+    "behavior": "a forced resolution in the engineering smoke",
+    "claimable": false,
+    "evidence": "the smoke's forced_resolution_step fixture, refused by every formal path",
+    "note": "exists so the learning path can be exercised deterministically; never a result",
+    "origin": "artifact_or_debugging_intervention"
+   },
+   {
+    "behavior": "exploring when no compact local signal is visible",
+    "claimable": false,
+    "evidence": "phase3f_instinct.decide falls through to the inherited v0.1 seeded random walk when no rule above it fires",
+    "note": "a preinstalled search routine now exists; 'the agent searches' is forfeit",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "investigating a compact perceptual discontinuity",
+    "claimable": false,
+    "evidence": "the approach rule, declared in INSTINCT_MANIFEST and computed from the raw ray horizon's depth steps",
+    "note": "initial curiosity and first approach are preinstalled, not learned",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "orienting the body toward a visible local signal",
+    "claimable": false,
+    "evidence": "the approach rule selects the support turn that reduces the cue offset",
+    "note": "visual orientation is preinstalled; it is not evidence of learned seeking",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "turning away from an extended near surface",
+    "claimable": false,
+    "evidence": "the avoidance rule, from ray geometry alone, never from object type",
+    "note": "obstacle turning is preinstalled; the pre-registered 'route and obstacle behaviour' row's learned reading is forfeit for this condition",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "continuing to pursue briefly after a signal disappears",
+    "claimable": false,
+    "evidence": "the bounded persistence rule and its fixed horizon, carried in InstinctState and reset for every organism",
+    "note": "bounded working state, not episodic memory",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "hunger lengthening pursuit persistence",
+    "claimable": false,
+    "evidence": "persist_horizon(hunger); energy modulates a scalar horizon and supplies no direction anywhere in the ROM",
+    "note": "",
+    "origin": "hard_coded_instinct"
+   },
+   {
+    "behavior": "a consumed source disappearing and the next one becoming visible",
+    "claimable": false,
+    "evidence": "the environment consumes the touched source and activates the next of a schedule resolved before the bout; the organism is told nothing",
+    "note": "",
+    "origin": "hard_coded_world_physics"
+   },
+   {
+    "behavior": "energy being restored to full by contact",
+    "claimable": false,
+    "evidence": "the unchanged registered energy mechanism (phase3f_energy_body.step)",
+    "note": "",
+    "origin": "hard_coded_world_physics"
+   },
+   {
+    "behavior": "which perceptual transitions the forward model predicts well",
+    "claimable": true,
+    "evidence": "the predictor and integrator keep their established per-transition update; nothing about food memory is involved",
+    "note": "perceptual dynamics only; no behavioural claim rests on it here",
+    "origin": "learned_predictor_integrator_value_policy"
+   },
+   {
+    "behavior": "the true distance from body to source falling during a pursuit bout",
+    "claimable": false,
+    "evidence": "computed post hoc in the sidecar from god-view positions the organism never receives; it is a measurement of the instinct, not a behaviour of its own",
+    "note": "reported as evidence about a hard-coded rule, never as an emergent result",
+    "origin": "artifact_or_debugging_intervention"
+   }
+  ],
+  "experiment_id": "phase_3f_hunger_driven_v1",
+  "gate": "Gate C (INSTINCT.md, deferred discipline 1) \u2014 OPERATIVE from Phase 3-F",
+  "origins": [
+   "hard_coded_world_physics",
+   "hard_coded_instinct",
+   "learned_predictor_integrator_value_policy",
+   "artifact_or_debugging_intervention"
+  ],
+  "protocol_version": "swm-p3f-0.2-exploratory",
+  "record_kind": "non_scientific_innate_foraging_probe",
+  "rule": "if a behaviour cannot be classified into exactly one origin, it cannot be claimed",
+  "schema": "phase3f_emergence_ledger",
+  "schema_version": "phase3f-emergence-ledger-1.0",
+  "smoke_behaviour_is_never_evidence_of_emergence": true,
+  "structurally_empty_origins": {
+   "inter_agent_interaction": []
+  },
+  "structurally_empty_reason": "Phase 3-F has one agent; a second agent is v0.4",
+  "validation": {
+   "each_behavior_has_exactly_one_origin": true,
+   "n_entries": 21,
+   "origins_used": [
+    "artifact_or_debugging_intervention",
+    "hard_coded_instinct",
+    "hard_coded_world_physics",
+    "learned_predictor_integrator_value_policy"
+   ]
+  }
+ },
+ "manifest_sha256": "6a9d49b7a335b717a603cbaf05e380f5939c3cbab407a3d5af38936f897720fd"
+}

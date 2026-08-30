@@ -1,0 +1,1230 @@
+{
+ "content": {
+  "acceptance_threshold_defined": false,
+  "authorizes_formal_campaign": false,
+  "claim_boundary": "The bounded food memory improved or failed to improve the persistence and behavioral use of naturally acquired food value under the registered local probe. One seed, one deterministic run, no preregistered threshold: it licenses no claim about general food-seeking competence and resolves no open decision.",
+  "control": {
+   "action_coupling": {
+    "chance_first_place_rate": 0.066666667,
+    "lived_action_rank": {
+     "max": 16.0,
+     "mean": 8.209488273,
+     "median": 8.0,
+     "min": 1.0,
+     "n": 1876
+    },
+    "lived_action_rank_chance_level": 8.0,
+    "lived_action_rank_first_place_rate": 0.076759062,
+    "lived_action_rank_minus_chance": 0.209488273,
+    "lived_minus_median_score": {
+     "max": 0.018342763,
+     "mean": 0.000145482,
+     "median": 4.813e-06,
+     "min": -0.013494298,
+     "n": 1876
+    },
+    "n_candidates": 15,
+    "n_comparable_for_top_change": 1806,
+    "n_landmark_rescorings": 1876,
+    "n_top_action_changed": 1075,
+    "question": "did lived actions improve in rank or margin, and did retained value reach action selection?",
+    "top_action_change_rate": 0.595238095,
+    "top_two_margin": {
+     "max": 0.004285723,
+     "mean": 0.000175721,
+     "median": 6.3162e-05,
+     "min": 0.0,
+     "n": 1876
+    }
+   },
+   "behaviour": {
+    "bootstrap": {
+     "cap_raised": false,
+     "forced_resolution_used": false,
+     "n_bootstrap_episodes": 15,
+     "n_natural_fed": 4,
+     "n_starved": 11,
+     "ready": true,
+     "status": "READY",
+     "threshold_lowered": false
+    },
+    "feeding_rate_by_learned_block": [
+     {
+      "block": 0,
+      "collision_rate_per_transition": 0.201005025,
+      "episode_range": [
+       0,
+       7
+      ],
+      "fallback_rate": 0.000717875,
+      "feeding_success_rate": 0.125,
+      "mean_capped_time_to_food": 174.125,
+      "n_episodes": 8,
+      "n_fed": 1
+     },
+     {
+      "block": 1,
+      "collision_rate_per_transition": 0.391982183,
+      "episode_range": [
+       8,
+       15
+      ],
+      "fallback_rate": 0.0,
+      "feeding_success_rate": 0.25,
+      "mean_capped_time_to_food": 168.375,
+      "n_episodes": 8,
+      "n_fed": 2
+     },
+     {
+      "block": 2,
+      "collision_rate_per_transition": 0.363090129,
+      "episode_range": [
+       16,
+       23
+      ],
+      "fallback_rate": 0.0,
+      "feeding_success_rate": 0.25,
+      "mean_capped_time_to_food": 145.625,
+      "n_episodes": 8,
+      "n_fed": 2
+     },
+     {
+      "block": 3,
+      "collision_rate_per_transition": 0.421052632,
+      "episode_range": [
+       24,
+       31
+      ],
+      "fallback_rate": 0.00074129,
+      "feeding_success_rate": 0.125,
+      "mean_capped_time_to_food": 168.625,
+      "n_episodes": 8,
+      "n_fed": 1
+     }
+    ],
+    "food_memory": null,
+    "frozen_evaluation": {
+     "collision_rate_per_transition": 0.28025912,
+     "fallback_rate": 0.000340948,
+     "feeding_success_rate": 0.0625,
+     "mean_capped_time_to_food": 183.3125,
+     "n_episodes": 16,
+     "n_fed": 1
+    },
+    "frozen_for_evaluation": true,
+    "learned_phase": {
+     "action_source_counts": {
+      "epsilon_explore": 975,
+      "fallback_patrol": 2,
+      "learned_selection": 4277,
+      "total": 5254
+     },
+     "collision_rate_per_transition": 0.342405786,
+     "fallback_rate": 0.000380662,
+     "feeding_success_rate": 0.1875,
+     "mean_capped_time_to_food": 164.1875,
+     "median_time_to_food_when_fed": 29.0,
+     "n_fed": 6,
+     "n_starved": 26
+    },
+    "weights_changed": true
+   },
+   "immediate_write": {
+    "criterion": "every lived state moved toward its target and both MAE and MSE fell over that trajectory's own update",
+    "long_bout_threshold_source": "the committed control's own split, fixed before this run",
+    "long_bout_threshold_transitions": 35,
+    "long_trajectories": {
+     "delta_mae": {
+      "max": 0.0354166,
+      "mean": 0.029669729,
+      "median": 0.030012263,
+      "min": 0.023237791,
+      "n": 4
+     },
+     "delta_target_weighted_value": {
+      "max": -0.005154645,
+      "mean": -0.028766172,
+      "median": -0.031236131,
+      "min": -0.047437784,
+      "n": 4
+     },
+     "fraction_moved_toward_target": {
+      "max": 0.413043478,
+      "mean": 0.36362082,
+      "median": 0.387907402,
+      "min": 0.265625,
+      "n": 4
+     },
+     "n_trajectories": 4,
+     "n_write_successes": 0,
+     "success_rate": 0.0,
+     "trajectory_lengths": [
+      49,
+      67,
+      128,
+      184
+     ]
+    },
+    "n_write_successes": 6,
+    "n_writes": 10,
+    "per_trajectory": [
+     {
+      "bank_id": 0,
+      "delta_mae": -0.152917458,
+      "delta_mse": -0.256047895,
+      "delta_target_weighted_value": 0.153493125,
+      "episode_index": 2,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 5,
+      "phase": "bootstrap",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 1,
+      "delta_mae": -0.241057421,
+      "delta_mse": -0.223435085,
+      "delta_target_weighted_value": 0.254780922,
+      "episode_index": 4,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 34,
+      "phase": "bootstrap",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 2,
+      "delta_mae": 0.023237791,
+      "delta_mse": 0.010932507,
+      "delta_target_weighted_value": -0.045738988,
+      "episode_index": 11,
+      "fraction_moved_toward_target": 0.413043478,
+      "long_bout": true,
+      "n_transitions": 184,
+      "phase": "bootstrap",
+      "write_succeeded": false
+     },
+     {
+      "bank_id": 3,
+      "delta_mae": -0.370031699,
+      "delta_mse": -0.28713502,
+      "delta_target_weighted_value": 0.454707733,
+      "episode_index": 14,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 25,
+      "phase": "bootstrap",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 4,
+      "delta_mae": 0.024784902,
+      "delta_mse": 0.014380298,
+      "delta_target_weighted_value": -0.016733273,
+      "episode_index": 3,
+      "fraction_moved_toward_target": 0.387755102,
+      "long_bout": true,
+      "n_transitions": 49,
+      "phase": "learned",
+      "write_succeeded": false
+     },
+     {
+      "bank_id": 5,
+      "delta_mae": 0.0354166,
+      "delta_mse": 0.017430375,
+      "delta_target_weighted_value": -0.047437784,
+      "episode_index": 12,
+      "fraction_moved_toward_target": 0.265625,
+      "long_bout": true,
+      "n_transitions": 128,
+      "phase": "learned",
+      "write_succeeded": false
+     },
+     {
+      "bank_id": 6,
+      "delta_mae": 0.035239625,
+      "delta_mse": 0.014648969,
+      "delta_target_weighted_value": -0.005154645,
+      "episode_index": 15,
+      "fraction_moved_toward_target": 0.388059701,
+      "long_bout": true,
+      "n_transitions": 67,
+      "phase": "learned",
+      "write_succeeded": false
+     },
+     {
+      "bank_id": 7,
+      "delta_mae": -0.093630755,
+      "delta_mse": -0.16159509,
+      "delta_target_weighted_value": 0.093640066,
+      "episode_index": 17,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 4,
+      "phase": "learned",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 8,
+      "delta_mae": -0.211274013,
+      "delta_mse": -0.303465211,
+      "delta_target_weighted_value": 0.212020301,
+      "episode_index": 23,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 9,
+      "phase": "learned",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 9,
+      "delta_mae": -0.083152516,
+      "delta_mse": -0.13920051,
+      "delta_target_weighted_value": 0.083270054,
+      "episode_index": 27,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 5,
+      "phase": "learned",
+      "write_succeeded": true
+     }
+    ],
+    "question": "was the food experience written into the value function immediately?",
+    "short_trajectories": {
+     "delta_mae": {
+      "max": -0.083152516,
+      "mean": -0.192010644,
+      "median": -0.182095736,
+      "min": -0.370031699,
+      "n": 6
+     },
+     "delta_target_weighted_value": {
+      "max": 0.454707733,
+      "mean": 0.208652033,
+      "median": 0.182756713,
+      "min": 0.083270054,
+      "n": 6
+     },
+     "fraction_moved_toward_target": {
+      "max": 1.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "min": 1.0,
+      "n": 6
+     },
+     "n_trajectories": 6,
+     "n_write_successes": 6,
+     "success_rate": 1.0,
+     "trajectory_lengths": [
+      4,
+      5,
+      5,
+      9,
+      25,
+      34
+     ]
+    },
+    "write_success_rate": 0.6
+   },
+   "population": {
+    "fed_trajectory_lengths": [
+     4,
+     5,
+     5,
+     9,
+     25,
+     34,
+     49,
+     67,
+     128,
+     184
+    ],
+    "n_long_fed_bouts": 4,
+    "n_natural_fed": 10,
+    "n_natural_starved": 37,
+    "n_optimizer_steps": 7614,
+    "n_training_episodes": 47,
+    "n_transitions": 7614,
+    "optimizer_steps_per_episode": {
+     "max": 192.0,
+     "mean": 162.0,
+     "median": 192.0,
+     "min": 4.0,
+     "n": 47
+    },
+    "positive_target_transitions": 510,
+    "zero_target_transitions": 7104
+   },
+   "retention_and_interference": {
+    "fraction_after_starved_that_decreased": 0.736040609,
+    "fraction_ending_above_immediate_write": 0.0,
+    "fraction_of_write_surviving": {
+     "max": 0.359242284,
+     "mean": 0.10759794,
+     "median": 0.088456419,
+     "min": -0.139604955,
+     "n": 6
+    },
+    "material_write_decay": [
+     {
+      "bank_id": 0,
+      "end_of_training_trace": 0.053100883,
+      "episode_index": 2,
+      "fraction_of_write_surviving": 0.359242284,
+      "n_transitions": 5,
+      "phase": "bootstrap",
+      "post_update_trace": 0.147813566,
+      "pre_update_trace": -0.005679559
+     },
+     {
+      "bank_id": 1,
+      "end_of_training_trace": 0.018880729,
+      "episode_index": 4,
+      "fraction_of_write_surviving": 0.10836214,
+      "n_transitions": 34,
+      "phase": "bootstrap",
+      "post_update_trace": 0.174237322,
+      "pre_update_trace": -0.0805436
+     },
+     {
+      "bank_id": 3,
+      "end_of_training_trace": 0.010300509,
+      "episode_index": 14,
+      "fraction_of_write_surviving": 0.02072916,
+      "n_transitions": 25,
+      "phase": "bootstrap",
+      "post_update_trace": 0.496909143,
+      "pre_update_trace": 0.04220141
+     },
+     {
+      "bank_id": 7,
+      "end_of_training_trace": -0.015578998,
+      "episode_index": 17,
+      "fraction_of_write_surviving": -0.139604955,
+      "n_transitions": 4,
+      "phase": "learned",
+      "post_update_trace": 0.111593446,
+      "pre_update_trace": 0.01795338
+     },
+     {
+      "bank_id": 8,
+      "end_of_training_trace": 0.014529933,
+      "episode_index": 23,
+      "fraction_of_write_surviving": 0.068550699,
+      "n_transitions": 9,
+      "phase": "learned",
+      "post_update_trace": 0.211958932,
+      "pre_update_trace": -6.1369e-05
+     },
+     {
+      "bank_id": 9,
+      "end_of_training_trace": 0.025260029,
+      "episode_index": 27,
+      "fraction_of_write_surviving": 0.228308309,
+      "n_transitions": 5,
+      "phase": "learned",
+      "post_update_trace": 0.11063999,
+      "pre_update_trace": 0.027369936
+     }
+    ],
+    "median_fraction_of_write_surviving": 0.088456419,
+    "n_after_fed_observations": 45,
+    "n_after_fed_that_decreased": 0,
+    "n_after_starved_observations": 197,
+    "n_after_starved_that_decreased": 145,
+    "n_ending_above_immediate_write": 0,
+    "n_material_writes": 6,
+    "observations_after_fed_episode": {
+     "max": 0.485725021,
+     "mean": 0.11217962,
+     "median": 0.072781996,
+     "min": 0.013128588,
+     "n": 45
+    },
+    "observations_after_starved_episode": {
+     "max": 0.056898894,
+     "mean": -0.031428758,
+     "median": -0.010603122,
+     "min": -0.494575789,
+     "n": 197
+    },
+    "question": "did the trace survive later episodes, and did STARVED weaken it?",
+    "ratio_denominator_note": "fraction_of_write_surviving divides by the immediate post-update trace; where that denominator is near zero the ratio is unstable, so the direction count above is reported beside it and never replaced by it",
+    "retention_ratio_at_end_of_learned_training": {
+     "max": 6.225809862,
+     "mean": 0.85662493,
+     "median": 0.386284745,
+     "min": -0.358098616,
+     "n": 10
+    }
+   },
+   "value_head_movement": {
+    "fed": {
+     "cumulative_parameter_delta_norm": 7.10634809,
+     "mean_grad_norm": {
+      "max": 2.11044395,
+      "mean": 0.928291987,
+      "median": 0.679095165,
+      "min": 0.145241851,
+      "n": 10
+     },
+     "mean_loss": {
+      "max": 0.393168919,
+      "mean": 0.176963276,
+      "median": 0.098261692,
+      "min": 0.013740911,
+      "n": 10
+     },
+     "mean_steps": 51.0,
+     "n": 10,
+     "value_head_parameter_delta_norm": {
+      "max": 1.261759162,
+      "mean": 0.710634809,
+      "median": 0.895153194,
+      "min": 0.093322568,
+      "n": 10
+     }
+    },
+    "starved": {
+     "cumulative_parameter_delta_norm": 6.58359714,
+     "mean_grad_norm": {
+      "max": 0.0868199,
+      "mean": 0.029402968,
+      "median": 0.023792361,
+      "min": 0.012185362,
+      "n": 37
+     },
+     "mean_loss": {
+      "max": 0.003540517,
+      "mean": 0.000363468,
+      "median": 0.000103268,
+      "min": 3.0171e-05,
+      "n": 37
+     },
+     "mean_steps": 192.0,
+     "n": 37,
+     "value_head_parameter_delta_norm": {
+      "max": 0.718619108,
+      "mean": 0.177935058,
+      "median": 0.10180153,
+      "min": 0.032618422,
+      "n": 37
+     }
+    },
+    "step_count_is_not_gradient_weight": true
+   }
+  },
+  "control_artifacts": {
+   "food_schedule_sha256": "704224d026ca346117f16d0af2be3adfd6b28ac4e7b6be93c367d805429ee480",
+   "retention_analysis_sha256": "00929b0d55b85fdab6d4b9136ac6876bf584de2c6d94267c5e3d4e59c60b59c7",
+   "retention_trace_sha256": "fa6f9e811ed13b9b4ebd823f3747bd8fabce9fe61888cad7b2bdd28eac81e67c",
+   "settings_sha256": "5c4275b15f591d77843f4d7cd385e592d85c9c3a61e7ca995fafdf0ce9177c97"
+  },
+  "control_classification": "write_followed_by_interference",
+  "control_definitions_reproduced": {
+   "control_trace_sha256": "fa6f9e811ed13b9b4ebd823f3747bd8fabce9fe61888cad7b2bdd28eac81e67c",
+   "derived_by": "seed_world.phase3f_energy_analysis",
+   "n_headlines_checked": 15,
+   "reproduces_control": true
+  },
+  "control_run_result_sha256": "46b5be66588290fca59a14889e356e5aa0d6c7e2967b0b6587b1592d560f8d8a",
+  "derived_at_git_sha": "998a82be314a01b7ff1742792f5a806048701c3e",
+  "derived_only": "every field below is a deterministic re-derivation from a committed trace; nothing was re-run, re-fitted or re-tuned to produce it",
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "food_memory": {
+   "action_coupling": {
+    "chance_first_place_rate": 0.066666667,
+    "lived_action_rank": {
+     "max": 16.0,
+     "mean": 8.408617424,
+     "median": 9.0,
+     "min": 1.0,
+     "n": 2112
+    },
+    "lived_action_rank_chance_level": 8.0,
+    "lived_action_rank_first_place_rate": 0.080965909,
+    "lived_action_rank_minus_chance": 0.408617424,
+    "lived_minus_median_score": {
+     "max": 0.042404175,
+     "mean": -0.00060583,
+     "median": -4.076e-06,
+     "min": -0.057579756,
+     "n": 2112
+    },
+    "n_candidates": 15,
+    "n_comparable_for_top_change": 2039,
+    "n_landmark_rescorings": 2112,
+    "n_top_action_changed": 1161,
+    "question": "did lived actions improve in rank or margin, and did retained value reach action selection?",
+    "top_action_change_rate": 0.569396763,
+    "top_two_margin": {
+     "max": 0.003085226,
+     "mean": 0.000246544,
+     "median": 0.000142985,
+     "min": 1.04e-07,
+     "n": 2112
+    }
+   },
+   "behaviour": {
+    "bootstrap": {
+     "cap_raised": false,
+     "forced_resolution_used": false,
+     "n_bootstrap_episodes": 15,
+     "n_natural_fed": 4,
+     "n_starved": 11,
+     "ready": true,
+     "status": "READY",
+     "threshold_lowered": false
+    },
+    "feeding_rate_by_learned_block": [
+     {
+      "block": 0,
+      "collision_rate_per_transition": 0.307961505,
+      "episode_range": [
+       0,
+       7
+      ],
+      "fallback_rate": 0.0,
+      "feeding_success_rate": 0.375,
+      "mean_capped_time_to_food": 142.875,
+      "n_episodes": 8,
+      "n_fed": 3
+     },
+     {
+      "block": 1,
+      "collision_rate_per_transition": 0.376953125,
+      "episode_range": [
+       8,
+       15
+      ],
+      "fallback_rate": 0.0,
+      "feeding_success_rate": 0.0,
+      "mean_capped_time_to_food": 192.0,
+      "n_episodes": 8,
+      "n_fed": 0
+     },
+     {
+      "block": 2,
+      "collision_rate_per_transition": 0.285253828,
+      "episode_range": [
+       16,
+       23
+      ],
+      "fallback_rate": 0.0,
+      "feeding_success_rate": 0.25,
+      "mean_capped_time_to_food": 155.125,
+      "n_episodes": 8,
+      "n_fed": 2
+     },
+     {
+      "block": 3,
+      "collision_rate_per_transition": 0.354552184,
+      "episode_range": [
+       24,
+       31
+      ],
+      "fallback_rate": 0.0,
+      "feeding_success_rate": 0.125,
+      "mean_capped_time_to_food": 168.875,
+      "n_episodes": 8,
+      "n_fed": 1
+     }
+    ],
+    "food_memory": {
+     "capacity_episodes": 1,
+     "n_replays": 35,
+     "n_write_attempts_refused": 0,
+     "n_writes": 10,
+     "occupied": true,
+     "read_only": false,
+     "remembered": {
+      "content_sha256": "91f109dc6fe33f1c03e465bb72833003a00ee49c0176b7566643e7b2333425ea",
+      "episode_index": 42,
+      "first_target": 0.735091891,
+      "n_transitions": 7,
+      "outcome": "FED",
+      "phase": "discovery_training",
+      "terminal_target": 1.0,
+      "written_at_updates": 43
+     }
+    },
+    "frozen_evaluation": {
+     "collision_rate_per_transition": 0.36475554,
+     "fallback_rate": 0.000351741,
+     "feeding_success_rate": 0.125,
+     "mean_capped_time_to_food": 177.6875,
+     "n_episodes": 16,
+     "n_fed": 2
+    },
+    "frozen_for_evaluation": true,
+    "learned_phase": {
+     "action_source_counts": {
+      "epsilon_explore": 997,
+      "fallback_patrol": 0,
+      "learned_selection": 4274,
+      "total": 5271
+     },
+     "collision_rate_per_transition": 0.334661355,
+     "fallback_rate": 0.0,
+     "feeding_success_rate": 0.1875,
+     "mean_capped_time_to_food": 164.71875,
+     "median_time_to_food_when_fed": 39.5,
+     "n_fed": 6,
+     "n_starved": 26
+    },
+    "weights_changed": true
+   },
+   "immediate_write": {
+    "criterion": "every lived state moved toward its target and both MAE and MSE fell over that trajectory's own update",
+    "long_bout_threshold_source": "the committed control's own split, fixed before this run",
+    "long_bout_threshold_transitions": 35,
+    "long_trajectories": {
+     "delta_mae": {
+      "max": 0.003782806,
+      "mean": 0.001031365,
+      "median": 0.002200066,
+      "min": -0.004057481,
+      "n": 4
+     },
+     "delta_target_weighted_value": {
+      "max": 0.012526582,
+      "mean": 0.010832015,
+      "median": 0.01130747,
+      "min": 0.008186537,
+      "n": 4
+     },
+     "fraction_moved_toward_target": {
+      "max": 0.679245283,
+      "mean": 0.42510675,
+      "median": 0.391025641,
+      "min": 0.239130435,
+      "n": 4
+     },
+     "n_trajectories": 4,
+     "n_write_successes": 0,
+     "success_rate": 0.0,
+     "trajectory_lengths": [
+      53,
+      84,
+      104,
+      184
+     ]
+    },
+    "n_write_successes": 6,
+    "n_writes": 10,
+    "per_trajectory": [
+     {
+      "bank_id": 0,
+      "delta_mae": -0.010174759,
+      "delta_mse": -0.018620734,
+      "delta_target_weighted_value": 0.010210544,
+      "episode_index": 2,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 5,
+      "phase": "bootstrap",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 1,
+      "delta_mae": -0.014553752,
+      "delta_mse": -0.013030425,
+      "delta_target_weighted_value": 0.01488086,
+      "episode_index": 4,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 34,
+      "phase": "bootstrap",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 2,
+      "delta_mae": 0.003782806,
+      "delta_mse": -0.000582612,
+      "delta_target_weighted_value": 0.011725243,
+      "episode_index": 11,
+      "fraction_moved_toward_target": 0.239130435,
+      "long_bout": true,
+      "n_transitions": 184,
+      "phase": "bootstrap",
+      "write_succeeded": false
+     },
+     {
+      "bank_id": 3,
+      "delta_mae": -0.011533511,
+      "delta_mse": -0.010126492,
+      "delta_target_weighted_value": 0.01164724,
+      "episode_index": 14,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 25,
+      "phase": "bootstrap",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 4,
+      "delta_mae": 0.00298899,
+      "delta_mse": -0.000833913,
+      "delta_target_weighted_value": 0.010889697,
+      "episode_index": 0,
+      "fraction_moved_toward_target": 0.365384615,
+      "long_bout": true,
+      "n_transitions": 104,
+      "phase": "learned",
+      "write_succeeded": false
+     },
+     {
+      "bank_id": 5,
+      "delta_mae": -0.012375104,
+      "delta_mse": -0.010116295,
+      "delta_target_weighted_value": 0.012251048,
+      "episode_index": 1,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 26,
+      "phase": "learned",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 6,
+      "delta_mae": -0.004057481,
+      "delta_mse": -0.00461177,
+      "delta_target_weighted_value": 0.012526582,
+      "episode_index": 3,
+      "fraction_moved_toward_target": 0.679245283,
+      "long_bout": true,
+      "n_transitions": 53,
+      "phase": "learned",
+      "write_succeeded": false
+     },
+     {
+      "bank_id": 7,
+      "delta_mae": -0.004314476,
+      "delta_mse": -0.005812066,
+      "delta_target_weighted_value": 0.004290451,
+      "episode_index": 17,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 5,
+      "phase": "learned",
+      "write_succeeded": true
+     },
+     {
+      "bank_id": 8,
+      "delta_mae": 0.001411143,
+      "delta_mse": -0.000246084,
+      "delta_target_weighted_value": 0.008186537,
+      "episode_index": 23,
+      "fraction_moved_toward_target": 0.416666667,
+      "long_bout": true,
+      "n_transitions": 84,
+      "phase": "learned",
+      "write_succeeded": false
+     },
+     {
+      "bank_id": 9,
+      "delta_mae": -0.008220217,
+      "delta_mse": -0.008787714,
+      "delta_target_weighted_value": 0.008234858,
+      "episode_index": 27,
+      "fraction_moved_toward_target": 1.0,
+      "long_bout": false,
+      "n_transitions": 7,
+      "phase": "learned",
+      "write_succeeded": true
+     }
+    ],
+    "question": "was the food experience written into the value function immediately?",
+    "short_trajectories": {
+     "delta_mae": {
+      "max": -0.004314476,
+      "mean": -0.010195303,
+      "median": -0.010854135,
+      "min": -0.014553752,
+      "n": 6
+     },
+     "delta_target_weighted_value": {
+      "max": 0.01488086,
+      "mean": 0.0102525,
+      "median": 0.010928892,
+      "min": 0.004290451,
+      "n": 6
+     },
+     "fraction_moved_toward_target": {
+      "max": 1.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "min": 1.0,
+      "n": 6
+     },
+     "n_trajectories": 6,
+     "n_write_successes": 6,
+     "success_rate": 1.0,
+     "trajectory_lengths": [
+      5,
+      5,
+      7,
+      25,
+      26,
+      34
+     ]
+    },
+    "write_success_rate": 0.6
+   },
+   "population": {
+    "fed_trajectory_lengths": [
+     5,
+     5,
+     7,
+     25,
+     26,
+     34,
+     53,
+     84,
+     104,
+     184
+    ],
+    "n_long_fed_bouts": 4,
+    "n_natural_fed": 10,
+    "n_natural_starved": 37,
+    "n_optimizer_steps": 47,
+    "n_training_episodes": 47,
+    "n_transitions": 7631,
+    "optimizer_steps_per_episode": {
+     "max": 1.0,
+     "mean": 1.0,
+     "median": 1.0,
+     "min": 1.0,
+     "n": 47
+    },
+    "positive_target_transitions": 527,
+    "zero_target_transitions": 7104
+   },
+   "retention_and_interference": {
+    "fraction_after_starved_that_decreased": 0.0,
+    "fraction_ending_above_immediate_write": 1.0,
+    "fraction_of_write_surviving": {
+     "max": 8.071148303,
+     "mean": -13.432702095,
+     "median": 2.244102079,
+     "min": -159.045711747,
+     "n": 10
+    },
+    "material_write_decay": [
+     {
+      "bank_id": 0,
+      "end_of_training_trace": 0.283888007,
+      "episode_index": 2,
+      "fraction_of_write_surviving": -159.045711747,
+      "n_transitions": 5,
+      "phase": "bootstrap",
+      "post_update_trace": -0.001784946,
+      "pre_update_trace": -0.01199549
+     },
+     {
+      "bank_id": 1,
+      "end_of_training_trace": 0.429951644,
+      "episode_index": 4,
+      "fraction_of_write_surviving": 8.071148303,
+      "n_transitions": 34,
+      "phase": "bootstrap",
+      "post_update_trace": 0.053270195,
+      "pre_update_trace": 0.038389335
+     },
+     {
+      "bank_id": 2,
+      "end_of_training_trace": 0.418781068,
+      "episode_index": 11,
+      "fraction_of_write_surviving": 2.99026672,
+      "n_transitions": 184,
+      "phase": "bootstrap",
+      "post_update_trace": 0.140048065,
+      "pre_update_trace": 0.128322821
+     },
+     {
+      "bank_id": 3,
+      "end_of_training_trace": 0.39802792,
+      "episode_index": 14,
+      "fraction_of_write_surviving": 2.623830959,
+      "n_transitions": 25,
+      "phase": "bootstrap",
+      "post_update_trace": 0.151697242,
+      "pre_update_trace": 0.140050003
+     },
+     {
+      "bank_id": 4,
+      "end_of_training_trace": 0.40425971,
+      "episode_index": 0,
+      "fraction_of_write_surviving": 2.414499144,
+      "n_transitions": 104,
+      "phase": "learned",
+      "post_update_trace": 0.167430049,
+      "pre_update_trace": 0.156540352
+     },
+     {
+      "bank_id": 5,
+      "end_of_training_trace": 0.363718105,
+      "episode_index": 1,
+      "fraction_of_write_surviving": 2.386022267,
+      "n_transitions": 26,
+      "phase": "learned",
+      "post_update_trace": 0.152437012,
+      "pre_update_trace": 0.140185965
+     },
+     {
+      "bank_id": 6,
+      "end_of_training_trace": 0.393695218,
+      "episode_index": 3,
+      "fraction_of_write_surviving": 2.10218189,
+      "n_transitions": 53,
+      "phase": "learned",
+      "post_update_trace": 0.187279331,
+      "pre_update_trace": 0.174752749
+     },
+     {
+      "bank_id": 7,
+      "end_of_training_trace": 0.384410244,
+      "episode_index": 17,
+      "fraction_of_write_surviving": 1.727069472,
+      "n_transitions": 5,
+      "phase": "learned",
+      "post_update_trace": 0.222579491,
+      "pre_update_trace": 0.218289041
+     },
+     {
+      "bank_id": 8,
+      "end_of_training_trace": 0.235549915,
+      "episode_index": 23,
+      "fraction_of_write_surviving": 1.257731669,
+      "n_transitions": 84,
+      "phase": "learned",
+      "post_update_trace": 0.187281533,
+      "pre_update_trace": 0.179094996
+     },
+     {
+      "bank_id": 9,
+      "end_of_training_trace": 0.380689687,
+      "episode_index": 27,
+      "fraction_of_write_surviving": 1.145940372,
+      "n_transitions": 7,
+      "phase": "learned",
+      "post_update_trace": 0.332207239,
+      "pre_update_trace": 0.323972381
+     }
+    ],
+    "median_fraction_of_write_surviving": 2.244102079,
+    "n_after_fed_observations": 45,
+    "n_after_fed_that_decreased": 0,
+    "n_after_starved_observations": 223,
+    "n_after_starved_that_decreased": 0,
+    "n_ending_above_immediate_write": 10,
+    "n_material_writes": 10,
+    "observations_after_fed_episode": {
+     "max": 0.014597537,
+     "mean": 0.009121295,
+     "median": 0.008623371,
+     "min": 0.00302295,
+     "n": 45
+    },
+    "observations_after_starved_episode": {
+     "max": 0.016073735,
+     "mean": 0.00757878,
+     "median": 0.007582113,
+     "min": 0.00059056,
+     "n": 223
+    },
+    "question": "did the trace survive later episodes, and did STARVED weaken it?",
+    "ratio_denominator_note": "fraction_of_write_surviving divides by the immediate post-update trace; where that denominator is near zero the ratio is unstable, so the direction count above is reported beside it and never replaced by it",
+    "retention_ratio_at_end_of_learned_training": {
+     "max": 38.718829801,
+     "mean": 21.318730462,
+     "median": 22.448662631,
+     "min": 6.887466209,
+     "n": 10
+    }
+   },
+   "value_head_movement": {
+    "fed": {
+     "cumulative_parameter_delta_norm": 0.118864574,
+     "mean_grad_norm": {
+      "max": 1.650423884,
+      "mean": 0.776532154,
+      "median": 0.824554116,
+      "min": 0.072941467,
+      "n": 10
+     },
+     "mean_loss": {
+      "max": 0.422501177,
+      "mean": 0.131307901,
+      "median": 0.11641876,
+      "min": 0.018928403,
+      "n": 10
+     },
+     "mean_steps": 1.0,
+     "n": 10,
+     "value_head_parameter_delta_norm": {
+      "max": 0.015522872,
+      "mean": 0.011886457,
+      "median": 0.01224243,
+      "min": 0.007183523,
+      "n": 10
+     }
+    },
+    "starved": {
+     "cumulative_parameter_delta_norm": 0.423516451,
+     "mean_grad_norm": {
+      "max": 0.794718325,
+      "mean": 0.275533116,
+      "median": 0.234611019,
+      "min": 0.012697147,
+      "n": 37
+     },
+     "mean_loss": {
+      "max": 0.206767187,
+      "mean": 0.057087857,
+      "median": 0.036352597,
+      "min": 0.000166505,
+      "n": 37
+     },
+     "mean_steps": 1.0,
+     "n": 37,
+     "value_head_parameter_delta_norm": {
+      "max": 0.02224936,
+      "mean": 0.011446391,
+      "median": 0.010536505,
+      "min": 0.007907087,
+      "n": 37
+     }
+    },
+    "step_count_is_not_gradient_weight": true
+   }
+  },
+  "headline_comparison": {
+   "identical_trajectories_expected": false,
+   "identical_trajectories_expected_because": "the memory changes the value head, the value head scores the candidates, so the two organisms diverge from the first learned selection onward",
+   "interpretation": "directional only; one deterministic run per condition at one seed, with no preregistered threshold to test against",
+   "rows": [
+    {
+     "control": 8.209488273,
+     "direction": "higher",
+     "field": "lived_action_rank_mean",
+     "food_memory": 8.408617424,
+     "higher_is_better": false
+    },
+    {
+     "control": 0.088456419,
+     "direction": "higher",
+     "field": "median_fraction_of_write_surviving",
+     "food_memory": 2.244102079,
+     "higher_is_better": true
+    },
+    {
+     "control": 45,
+     "direction": "unchanged",
+     "field": "n_after_fed_observations",
+     "food_memory": 45,
+     "higher_is_better": false
+    },
+    {
+     "control": 0,
+     "direction": "unchanged",
+     "field": "n_after_fed_that_decreased",
+     "food_memory": 0,
+     "higher_is_better": false
+    },
+    {
+     "control": 197,
+     "direction": "higher",
+     "field": "n_after_starved_observations",
+     "food_memory": 223,
+     "higher_is_better": false
+    },
+    {
+     "control": 145,
+     "direction": "lower",
+     "field": "n_after_starved_that_decreased",
+     "food_memory": 0,
+     "higher_is_better": false
+    },
+    {
+     "control": 1806,
+     "direction": "higher",
+     "field": "n_comparable_for_top_change",
+     "food_memory": 2039,
+     "higher_is_better": false
+    },
+    {
+     "control": 10,
+     "direction": "unchanged",
+     "field": "n_fed",
+     "food_memory": 10,
+     "higher_is_better": true
+    },
+    {
+     "control": 0,
+     "direction": "unchanged",
+     "field": "n_long_bout_write_successes",
+     "food_memory": 0,
+     "higher_is_better": true
+    },
+    {
+     "control": 4,
+     "direction": "unchanged",
+     "field": "n_long_bouts",
+     "food_memory": 4,
+     "higher_is_better": false
+    },
+    {
+     "control": 37,
+     "direction": "unchanged",
+     "field": "n_starved",
+     "food_memory": 37,
+     "higher_is_better": false
+    },
+    {
+     "control": 1075,
+     "direction": "higher",
+     "field": "n_top_action_changed",
+     "food_memory": 1161,
+     "higher_is_better": false
+    },
+    {
+     "control": 6,
+     "direction": "unchanged",
+     "field": "n_write_successes",
+     "food_memory": 6,
+     "higher_is_better": true
+    },
+    {
+     "control": 10,
+     "direction": "unchanged",
+     "field": "n_writes",
+     "food_memory": 10,
+     "higher_is_better": false
+    },
+    {
+     "control": 0.6,
+     "direction": "unchanged",
+     "field": "write_success_rate",
+     "food_memory": 0.6,
+     "higher_is_better": true
+    }
+   ],
+   "threshold": null,
+   "verdict": null
+  },
+  "identity": "swm-p3f-0.3-energy-foraging-food-memory-probe-v1",
+  "interpretation_limit": "EXPLORATORY_DIAGNOSTIC_ONLY. One deterministic run per condition at one seed. It licenses no claim about general food-seeking competence, no population-level statement, and resolves neither O7 nor O8.",
+  "marker": "EXPLORATORY_DIAGNOSTIC_ONLY",
+  "organism_re_run_for_this_derivation": false,
+  "resolves_open_decisions": [],
+  "schema": "phase3f_energy_food_memory_analysis",
+  "schema_version": "phase3f-energy-food-memory-analysis-1.0",
+  "scientific": false,
+  "source_git_sha": "7943a2c11c994961ef98c9f91ccb39f502d332af",
+  "source_run_result_sha256": "07170092bc3b31838228b43a6c2ed8d2d8ac25f6b14557762434b7ab5a1c7b7f",
+  "source_trace_sha256": "5495f6bd8e4ad7512edaea18ab434d931fd0b9f8ffb26c386505882bf0afc358",
+  "verdict": null
+ },
+ "manifest_sha256": "99f73f61aaa1626f5440c85b574fb5740ae3c1e418d5fb60bc7b7750ae254309"
+}

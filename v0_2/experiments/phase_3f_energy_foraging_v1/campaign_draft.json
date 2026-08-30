@@ -1,0 +1,161 @@
+{
+ "content": {
+  "authorized": false,
+  "blocked_by": [
+   "O7",
+   "O8"
+  ],
+  "conditions": [
+   "hunger_two_eye_integrated",
+   "random_walk_baseline",
+   "hunger_single_eye_integrated",
+   "hunger_two_eye_stateless_capacity_matched"
+  ],
+  "configuration_status": "exploratory_candidate",
+  "confirmatory_payloads": "sealed; never enumerated, opened or seeded",
+  "consolidation_episodes": 0,
+  "data_namespace": "swm-p3f-0.3-energy-foraging-exploratory",
+  "draft": true,
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "jobs": [
+   {
+    "condition": "hunger_two_eye_integrated",
+    "job_id": "hunger_two_eye_integrated__seed00",
+    "learned": true,
+    "model_seed": 0,
+    "world_seed": 0
+   },
+   {
+    "condition": "hunger_two_eye_integrated",
+    "job_id": "hunger_two_eye_integrated__seed01",
+    "learned": true,
+    "model_seed": 1,
+    "world_seed": 1
+   },
+   {
+    "condition": "hunger_two_eye_integrated",
+    "job_id": "hunger_two_eye_integrated__seed02",
+    "learned": true,
+    "model_seed": 2,
+    "world_seed": 2
+   },
+   {
+    "condition": "hunger_two_eye_integrated",
+    "job_id": "hunger_two_eye_integrated__seed03",
+    "learned": true,
+    "model_seed": 3,
+    "world_seed": 3
+   },
+   {
+    "condition": "random_walk_baseline",
+    "job_id": "random_walk_baseline__seed00",
+    "learned": false,
+    "model_seed": 0,
+    "world_seed": 0
+   },
+   {
+    "condition": "random_walk_baseline",
+    "job_id": "random_walk_baseline__seed01",
+    "learned": false,
+    "model_seed": 1,
+    "world_seed": 1
+   },
+   {
+    "condition": "random_walk_baseline",
+    "job_id": "random_walk_baseline__seed02",
+    "learned": false,
+    "model_seed": 2,
+    "world_seed": 2
+   },
+   {
+    "condition": "random_walk_baseline",
+    "job_id": "random_walk_baseline__seed03",
+    "learned": false,
+    "model_seed": 3,
+    "world_seed": 3
+   },
+   {
+    "condition": "hunger_single_eye_integrated",
+    "job_id": "hunger_single_eye_integrated__seed00",
+    "learned": true,
+    "model_seed": 0,
+    "world_seed": 0
+   },
+   {
+    "condition": "hunger_single_eye_integrated",
+    "job_id": "hunger_single_eye_integrated__seed01",
+    "learned": true,
+    "model_seed": 1,
+    "world_seed": 1
+   },
+   {
+    "condition": "hunger_single_eye_integrated",
+    "job_id": "hunger_single_eye_integrated__seed02",
+    "learned": true,
+    "model_seed": 2,
+    "world_seed": 2
+   },
+   {
+    "condition": "hunger_single_eye_integrated",
+    "job_id": "hunger_single_eye_integrated__seed03",
+    "learned": true,
+    "model_seed": 3,
+    "world_seed": 3
+   },
+   {
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed00",
+    "learned": true,
+    "model_seed": 0,
+    "world_seed": 0
+   },
+   {
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed01",
+    "learned": true,
+    "model_seed": 1,
+    "world_seed": 1
+   },
+   {
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed02",
+    "learned": true,
+    "model_seed": 2,
+    "world_seed": 2
+   },
+   {
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed03",
+    "learned": true,
+    "model_seed": 3,
+    "world_seed": 3
+   }
+  ],
+  "n_jobs": 16,
+  "pairing_note": "every condition sharing a world seed faces the same layouts, the same start poses and the same food schedule; the model seed reaches the init domain only",
+  "protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "schema": "phase3f_energy_campaign_draft",
+  "schema_version": "phase3f-energy-campaign-draft-1.0",
+  "shape": {
+   "bootstrap_cap": 128,
+   "bootstrap_min_natural_fed": 16,
+   "conditions": [
+    "hunger_two_eye_integrated",
+    "random_walk_baseline",
+    "hunger_single_eye_integrated",
+    "hunger_two_eye_stateless_capacity_matched"
+   ],
+   "evaluation_episodes": 128,
+   "identity": "swm-p3f-0.3-energy-foraging-exploratory",
+   "learned_episodes": 256,
+   "mode": "formal-job",
+   "n_evaluation_layouts": 8,
+   "n_training_layouts": 8,
+   "record_kind": "formal",
+   "scientific": true,
+   "world_seed": -1
+  },
+  "world_seed_is_model_seed": true
+ },
+ "manifest_sha256": "e932ef0be1b190be4f101e59b1a6b99268d20957d5f9d83c5b6cd9182fbba935"
+}

@@ -1,0 +1,43 @@
+{
+ "content": {
+  "actions_depend_on_learned_food_direction": false,
+  "consumes_learned_episodes": false,
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "forced_outcomes_permitted_in": [
+   "non_scientific_smoke",
+   "test"
+  ],
+  "forced_resolution_permitted": false,
+  "guard_note": "the revised exposure guard must later verify this design under episode-varying food placement; the historical measurement of 0.2393 was made under layout-invariant placement and a different episode contract, and is not a property of this world",
+  "hard_cap_episodes": 128,
+  "historical_bootstrap_for_contrast": {
+   "episodes_per_cell": 8,
+   "expected_natural_contacts": 1.914062496,
+   "historical_contact_rate": 0.239257812
+  },
+  "layout_visiting_rule": "round-robin over the training layouts; consults no outcome",
+  "learns_from_lived_trajectory": true,
+  "min_natural_fed": 16,
+  "on_cap_without_minimum": {
+   "forbidden_responses": [
+    "lower the minimum",
+    "raise the cap",
+    "enlarge the food source",
+    "curate placements",
+    "force a contact"
+   ],
+   "meaning": "the job never entered the regime the experiment is about",
+   "must_not_be_reported_as": "failed learning",
+   "permitted_responses": [
+    "report and stop"
+   ],
+   "status": "INVALID_INSUFFICIENT_NATURAL_EXPOSURE"
+  },
+  "paired_across_conditions": true,
+  "policy": "policy.random_walk_action (unchanged, continuous, non-directional)",
+  "protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "schema": "phase3f_energy_bootstrap_manifest",
+  "schema_version": "phase3f-energy-settings-1.0"
+ },
+ "manifest_sha256": "bafccb9b54d25ff79cf0994c8a8817143ddb96d8876e436d2ec17332d51aa83f"
+}

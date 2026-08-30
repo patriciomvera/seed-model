@@ -1,0 +1,90 @@
+{
+ "content": {
+  "assignment_depends_on": [
+   "the fixed role split seed",
+   "the sorted layout ids"
+  ],
+  "assignment_never_depends_on": [
+   "percepts",
+   "latents",
+   "residuals",
+   "contact counts",
+   "any model output",
+   "any Phase 3-F result"
+  ],
+  "calibration_opened": false,
+  "disjoint": {
+   "disjoint": true,
+   "sealed_reserved": 16,
+   "sizes": {
+    "discovery_consolidation": 8,
+    "discovery_training": 8,
+    "validation_evaluation": 8
+   }
+  },
+  "experiment_id": "phase_3f_hunger_driven_v1",
+  "firewall": "no validation observation, metric or result may alter weights, learning rates, architecture, preprocessing, the exploration schedule, the consolidation cadence or the acceptance threshold",
+  "permissions": {
+   "consolidation_decision": [
+    "discovery_consolidation"
+   ],
+   "plastic_update": [
+    "discovery_training"
+   ],
+   "read_only": [
+    "validation_evaluation",
+    "confirmatory"
+   ]
+  },
+  "protocol_version": "swm-p3f-0.2-exploratory",
+  "role_split_seed": 3160816,
+  "roles": {
+   "discovery_consolidation": [
+    "p3d_layout_002",
+    "p3d_layout_006",
+    "p3d_layout_010",
+    "p3d_layout_014",
+    "p3d_layout_018",
+    "p3d_layout_020",
+    "p3d_layout_025",
+    "p3d_layout_033"
+   ],
+   "discovery_training": [
+    "p3d_layout_012",
+    "p3d_layout_022",
+    "p3d_layout_030",
+    "p3d_layout_031",
+    "p3d_layout_038",
+    "p3d_layout_042",
+    "p3d_layout_046",
+    "p3d_layout_047"
+   ],
+   "validation_evaluation": [
+    "p3d_layout_005",
+    "p3d_layout_008",
+    "p3d_layout_028",
+    "p3d_layout_037",
+    "p3d_layout_039",
+    "p3d_layout_040",
+    "p3d_layout_041",
+    "p3d_layout_045"
+   ]
+  },
+  "schema": "phase3f_role_manifest",
+  "schema_version": "phase3f-role-manifest-1.0",
+  "sealed_layout_count": 16,
+  "sealed_layout_ids_recorded": false,
+  "source_bank": {
+   "experiment_id": "phase_3d_discovery_v1",
+   "layout_seed_base": 20260901,
+   "split_seed": 3140809,
+   "split_sizes": {
+    "calibration": 8,
+    "confirmatory_test": 16,
+    "discovery": 16,
+    "validation": 8
+   }
+  }
+ },
+ "manifest_sha256": "18842b7443b990beefdc749ad46b890347a9209dd28b8d6c87f1d6000dcd15f1"
+}

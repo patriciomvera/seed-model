@@ -1,0 +1,74 @@
+{
+ "content": {
+  "append_only": true,
+  "auxiliary_episodes_per_checkpoint": 0,
+  "consolidation_enabled": false,
+  "consolidation_episodes_per_job": 0,
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "historical_identity_refused": {
+   "historical_protocol": "swm-p3f-0.2-exploratory",
+   "reason": "checkpoint was minted under the superseded revision 'swm-p3f-0.2-exploratory'; it belongs to the historical hunger-reward design and cannot be used under 'swm-p3f-0.3-energy-foraging-exploratory', whose episodes end in FED or STARVED and whose credit is full-episode Monte Carlo",
+   "refused": true
+  },
+  "identity_binds": [
+   "protocol version",
+   "data namespace",
+   "perception lineage namespace",
+   "energy contract hash",
+   "food schedule hash",
+   "credit rule",
+   "condition",
+   "integrator family",
+   "stateless flag",
+   "belief width",
+   "world seed",
+   "model seed",
+   "learned episode count",
+   "module state hashes",
+   "pipeline",
+   "lineage id",
+   "perception manifest hash",
+   "encoder checksum"
+  ],
+  "may_accept_or_reject": false,
+  "may_compare_candidates": false,
+  "may_restore": false,
+  "may_select_weights": false,
+  "passive": true,
+  "passivity_proof": {
+   "checked": "parsed source (identifiers, attributes, definitions)",
+   "forbidden_identifiers": [
+    "load_state_dict",
+    "accept",
+    "reject",
+    "restore",
+    "rollback",
+    "consolidate",
+    "Consolidator",
+    "propose",
+    "select_best",
+    "prefer"
+   ],
+   "module": "seed_world.phase3f_energy_checkpoints",
+   "passive": true,
+   "referenced": false
+  },
+  "protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "schedule_learned_episodes": [
+   64,
+   128,
+   192,
+   256
+  ],
+  "schema": "phase3f_energy_checkpoint_manifest",
+  "schema_version": "phase3f-energy-checkpoint-identity-1.0",
+  "superseded_mechanism": {
+   "historical_audit_share": 0.914285714,
+   "historical_consolidation_episodes_per_job": 4096,
+   "historical_total_episodes_per_job": 4480,
+   "name": "stable/plastic accept-reject",
+   "status": "retired from the revised formal path; historical code and reports preserved and never invoked by the revised runner"
+  }
+ },
+ "manifest_sha256": "5cb54f795bc43bd4065d04b8222faf79043f5ef0df64e76b74f559d07921e2b6"
+}

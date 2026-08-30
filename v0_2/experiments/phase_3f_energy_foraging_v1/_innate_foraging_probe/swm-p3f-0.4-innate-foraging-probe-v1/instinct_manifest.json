@@ -1,0 +1,216 @@
+{
+ "content": {
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "historical_v0_1": {
+   "note": "the frozen v0.1 module still reproduces v0.1; the v0.2 ROM is a separate module under the v0.2 tree",
+   "path": "experiment/seed_world/instinct.py",
+   "preserved_unmodified": true
+  },
+  "instinct_manifest": {
+   "arbitration_order": [
+    "avoid",
+    "approach",
+    "persist",
+    "explore"
+   ],
+   "deferred_to_v0_3": [
+    "remembering that a particular appearance is food",
+    "learned positive or negative cue associations",
+    "episodic food replay",
+    "learned avoidance such as fire -> damage",
+    "route learning",
+    "behaviour-modifying active memory",
+    "learning from parents or peers",
+    "reproduction"
+   ],
+   "dispositions": [
+    "explore when no relevant local signal is present",
+    "investigate a compact perceptual discontinuity",
+    "orient and approach while that signal remains perceptible",
+    "avoid or turn away from an extended near surface",
+    "retain a bounded short-lived pursuit orientation if the signal disappears briefly",
+    "continue searching after energy is restored"
+   ],
+   "excluded_information": [
+    "true_world_layout",
+    "global_coordinates",
+    "god_view",
+    "object_identities",
+    "object_kind_labels",
+    "object_bounding_boxes",
+    "food_identity",
+    "food_coordinates",
+    "true_distance_to_food",
+    "true_bearing_to_food",
+    "routes_or_waypoints",
+    "target_poses",
+    "future_observations",
+    "progress_flags",
+    "scene_wide_normalization",
+    "other_agent_hidden_state",
+    "global_counts_or_aggregates",
+    "learned_food_cue",
+    "episodic_food_memory",
+    "sidecar_or_debug_fields"
+   ],
+   "forfeited_emergence_claims": [
+    "initial curiosity toward a perceptual discontinuity",
+    "generic visual orientation toward a local signal",
+    "the first approach to anything seen",
+    "obstacle turning in response to an extended near surface",
+    "short-lived pursuit persistence across a brief loss of signal",
+    "searching behaviour as such (a preinstalled exploration routine now exists)"
+   ],
+   "local_inputs": [
+    "rng",
+    "energy",
+    "ray_profiles",
+    "state"
+   ],
+   "locality_gate": true,
+   "motor_authority": "in the innate-foraging condition the ROM's action is the executed action; no learned value selector may replace it",
+   "parameters": {
+    "approach_align_deg": 10.0,
+    "approach_forward_aligned": 0.6,
+    "approach_forward_turning": 0.2,
+    "avoid_forward": 0.2,
+    "avoid_range": 1.2,
+    "avoid_turn_deg": 20.0,
+    "compact_max_width_deg": 120.0,
+    "compact_min_width_deg": 3.0,
+    "cue_edge_step": 1.0,
+    "explore_max_forward": 0.6,
+    "explore_max_turn_deg": 20.0,
+    "explore_min_forward": 0.2,
+    "eye_axis_offset_deg": 30.0,
+    "eye_fov_deg": 120.0,
+    "forward_sector_deg": 40.0,
+    "forward_support": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "persist_horizon_steps": 4,
+    "persist_urgent_bonus_steps": 2,
+    "turn_support_deg": [
+     -20.0,
+     -10.0,
+     0.0,
+     10.0,
+     20.0
+    ],
+    "urgent_hunger": 0.5
+   },
+   "perception_channel": "the raw ordered (left, right) ray distances of the binocular percept already sampled at that step; not re-cast, not re-rendered, not re-encoded",
+   "policy_source": "phase3f_instinct.survival_rom_v0_2",
+   "primary_priority": "survive by maintaining energy; maintaining energy requires seeking food",
+   "rom_is_immutable_during_life": true,
+   "rules": [
+    {
+     "action_bias": "none (uniform random turn then forward, exactly as v0.1)",
+     "local_information": [
+      "own_rng"
+     ],
+     "name": "explore",
+     "parameters": [
+      "explore_max_turn_deg",
+      "explore_min_forward",
+      "explore_max_forward"
+     ],
+     "summary": "Explore when no compact signal and no immediate broad obstacle is present: the inherited v0.1 seeded random walk, unchanged in draw order (turn, then forward). Exploration is a behaviour of last resort, never a preference."
+    },
+    {
+     "action_bias": "reduce the local cue offset and advance",
+     "local_information": [
+      "own_ordered_ray_distances"
+     ],
+     "name": "approach",
+     "parameters": [
+      "eye_fov_deg",
+      "eye_axis_offset_deg",
+      "cue_edge_step",
+      "compact_min_width_deg",
+      "compact_max_width_deg",
+      "approach_align_deg",
+      "approach_forward_aligned",
+      "approach_forward_turning",
+      "turn_support_deg",
+      "forward_support"
+     ],
+     "summary": "Investigate and approach a compact perceptual discontinuity: a bounded contiguous angular patch of the merged ray horizon whose two sides are genuine depth steps, with more distant returns beyond them. Orient to its angular centre with the nearest inherited support turn and advance. The patch is never classified by object identity and the rule cannot tell food from any other compact thing."
+    },
+    {
+     "action_bias": "turn away from the obstacle, toward the more open side, and creep",
+     "local_information": [
+      "own_ordered_ray_distances"
+     ],
+     "name": "avoid",
+     "parameters": [
+      "cue_edge_step",
+      "compact_max_width_deg",
+      "avoid_range",
+      "forward_sector_deg",
+      "avoid_turn_deg",
+      "avoid_forward",
+      "turn_support_deg",
+      "forward_support"
+     ],
+     "summary": "Turn away from an extended near surface: a patch that runs off the edge of the organism's own field, or is wider than the compact bound, and is within the avoidance range while overlapping the forward sector. The distinction from a compact target is made from ray geometry alone, never from the environment's object type."
+    },
+    {
+     "action_bias": "reduce the retained cue offset and advance",
+     "local_information": [
+      "own_bounded_instinct_state",
+      "own_energy"
+     ],
+     "name": "persist",
+     "parameters": [
+      "persist_horizon_steps",
+      "persist_urgent_bonus_steps",
+      "urgent_hunger",
+      "approach_align_deg",
+      "approach_forward_aligned",
+      "approach_forward_turning",
+      "turn_support_deg",
+      "forward_support"
+     ],
+     "summary": "Bounded pursuit: when a pursued compact signal disappears, keep one self-relative angular trace, corrected by the organism's own executed turn, for a fixed number of steps and then return to exploration. Working state, not memory: no identity, coordinate, image, latent or trajectory, and it resets for every new organism."
+    }
+   ],
+   "supersedes": {
+    "note": "v0.1's frozen module is preserved unmodified for reproducibility; this is a separate, additional identity",
+    "policy_source": "instinct.random_walk_with_surface_clearance",
+    "version": "0.1"
+   },
+   "uses_global_state": false,
+   "uses_perception": true,
+   "version": "0.2",
+   "working_state_fields": [
+    "mode",
+    "cue_offset_rad",
+    "lost_age"
+   ],
+   "working_state_is_not_memory": "bounded, born empty, reset for every organism, and structurally incapable of holding a food identity, coordinate, image, latent or trajectory"
+  },
+  "instinct_manifest_sha256": "903942e9c7c833d3d5b8404e5b81fb074da3fe3d182f3db4e18ae28d67d394ec",
+  "protocol_version": "swm-p3f-0.4-innate-foraging-probe-v1",
+  "record_kind": "non_scientific_innate_foraging_probe",
+  "schema": "phase3f_instinct_manifest",
+  "schema_version": "1.0",
+  "validation": {
+   "local_inputs": [
+    "rng",
+    "energy",
+    "ray_profiles",
+    "state"
+   ],
+   "manifest_sha256": "903942e9c7c833d3d5b8404e5b81fb074da3fe3d182f3db4e18ae28d67d394ec",
+   "n_parameters": 20,
+   "n_rules": 4,
+   "policy_source": "phase3f_instinct.survival_rom_v0_2",
+   "uses_global_state": false,
+   "version": "0.2"
+  }
+ },
+ "manifest_sha256": "eda98f924c7e884dc8728f446d230777ec959446f93f89efdb5eb9ba346620c4"
+}

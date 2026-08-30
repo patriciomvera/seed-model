@@ -1,0 +1,124 @@
+{
+ "content": {
+  "claim_boundary": "The bounded food memory improved or failed to improve the persistence and behavioral use of naturally acquired food value under the registered local probe. One seed, one deterministic run, no preregistered threshold: it licenses no claim about general food-seeking competence and resolves no open decision.",
+  "control_retention_artifacts": {
+   "food_schedule_sha256": "704224d026ca346117f16d0af2be3adfd6b28ac4e7b6be93c367d805429ee480",
+   "retention_analysis_sha256": "00929b0d55b85fdab6d4b9136ac6876bf584de2c6d94267c5e3d4e59c60b59c7",
+   "retention_trace_sha256": "fa6f9e811ed13b9b4ebd823f3747bd8fabce9fe61888cad7b2bdd28eac81e67c",
+   "settings_sha256": "5c4275b15f591d77843f4d7cd385e592d85c9c3a61e7ca995fafdf0ce9177c97"
+  },
+  "derived_from": "swm-p3f-0.3-energy-foraging-retention-probe-v1",
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "identity": "swm-p3f-0.3-energy-foraging-food-memory-probe-v1",
+  "marker": "EXPLORATORY_DIAGNOSTIC_ONLY",
+  "memory": {
+   "bounded": {
+    "capacity_episodes": 1,
+    "checked": "parsed source (identifiers, attributes, definitions)",
+    "consolidation_phase": null,
+    "forbidden_identifiers": [
+     "ReplayBuffer",
+     "sample",
+     "choice",
+     "shuffle",
+     "priority",
+     "prioritized",
+     "consolidate",
+     "Consolidator",
+     "capacity_for",
+     "maxlen",
+     "deque"
+    ],
+    "priority_system": null,
+    "referenced": false,
+    "replays_per_current_episode": 1,
+    "sampling_strategy": null
+   },
+   "capacity_episodes": 1,
+   "cleared_by": "resetting or creating a new agent",
+   "does_not_store": [
+    "images",
+    "encoder outputs",
+    "gradients",
+    "optimizer states",
+    "checkpoints"
+   ],
+   "forced_or_synthetic_may_enter": false,
+   "frozen_evaluation_may_modify": false,
+   "persists_across_bootstrap_and_learned_training": true,
+   "persists_across_checkpoint_reload": true,
+   "replacement_rule": "a natural FED episode replaces the previous FED memory",
+   "starts_empty": true,
+   "starved_may_clear": false,
+   "starved_may_write": false,
+   "stores": [
+    "detached beliefs",
+    "lived hunger values",
+    "Monte Carlo food targets",
+    "episode identity",
+    "trajectory length"
+   ],
+   "written_by": "a natural FED episode only"
+  },
+  "protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "schema": "phase3f_energy_food_memory_manifest",
+  "schema_version": "phase3f-energy-food-memory-1.0",
+  "scientific": false,
+  "unchanged": {
+   "action_candidates": true,
+   "energy_and_hunger": true,
+   "forward_model_learning": true,
+   "gamma": 0.95,
+   "grad_clip_norm": 1.0,
+   "integrator_learning": true,
+   "learning_rate": 0.0001,
+   "monte_carlo_targets": "zero-based transition index t in [0, T-1]; on FED  G_t = gamma**(T-1-t) * R_FOOD, so the contacting transition T-1 receives exactly R_FOOD; on STARVED  G_t = R_STARVED = 0",
+   "optimizer": "AdamW",
+   "perception_and_encoder_lineage": true,
+   "r_food": 1.0,
+   "r_starved": 0.0,
+   "value_architecture": true,
+   "weight_decay": 0.0001,
+   "world_and_food_schedule": true
+  },
+  "update": {
+   "consolidation_phase": null,
+   "fed": "mean value loss over the complete current FED trajectory; then store it",
+   "memory_replays_per_current_episode": 1,
+   "optimizer_steps_per_episode": 1,
+   "priority_system": null,
+   "replay_buffer": false,
+   "rule": "one episode, one mean loss, one backward call, one clip, one step",
+   "sampling_strategy": null,
+   "starved_with_memory": "0.5 * mean(current STARVED loss) + 0.5 * mean(stored FED memory loss)",
+   "starved_without_memory": "mean value loss over the current STARVED trajectory",
+   "superseded_path_still_available": true,
+   "supersedes": "one optimizer step per transition, swept in reverse",
+   "weighting_is_length_independent": true
+  },
+  "verdict": null,
+  "world_free": {
+   "checked": "parsed source (identifiers, attributes, imports)",
+   "forbidden_modules": [
+    "geometry",
+    "collision",
+    "layouts",
+    "raycasting",
+    "binocular",
+    "pose",
+    "render",
+    "phase3f_food",
+    "phase3f_episodes",
+    "phase3f_energy_food",
+    "phase3f_energy_episodes",
+    "phase3d_layouts",
+    "phase3f_roles",
+    "phase3d_world",
+    "phase3e_world"
+   ],
+   "module": "seed_world.phase3f_energy_memory",
+   "referenced": false
+  }
+ },
+ "manifest_sha256": "3785922c5c673c029285faa5ead30ed348cad55244ca2f8afe2340ab71ea9259"
+}

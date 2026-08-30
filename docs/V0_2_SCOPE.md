@@ -11,10 +11,10 @@ controls are settled in advance; the numbers and the confirmatory hypothesis are
 
 **Date:** 2026-07-20
 
-**Last amended:** 2026-08-09 (project note: the online random-walk bridge is **closed** and
-Phase 3-D infrastructure is built but **not authorized to run** — see the 2026-08-09 note
-below; the 2026-08-01 bridge-registration note, the 2026-07-27 movement-refocus note, and the
-2026-07-25 control-naming amendment precede it)
+**Last amended:** 2026-08-16 (amendment: **need enters v0.2** as Phase 3-F, while mortality
+and selection stay in v0.3 — see the 2026-08-16 note below; the 2026-08-09 bridge-closing /
+Phase-3-D-infrastructure note, the 2026-08-01 bridge-registration note, the 2026-07-27
+movement-refocus note, and the 2026-07-25 control-naming amendment precede it)
 
 **Where this sits.** `PREREGISTRATION.md` (v0.1) is frozen and unchanged by this document.
 `V0_1_CLOSING.md` records what v0.1 taught. **This document holds the v0.2 boundary and
@@ -763,6 +763,65 @@ must be independent of the agent's action **in world coordinates**. Perceptual i
 *not* required and is not tested for — an object's perceptual effect legitimately depends on
 agent pose, distance, occlusion, disparity, view direction, and the action-produced change in
 viewpoint. This is the 2026-07-20 rejection of the double-dissociation framing, unchanged.
+
+---
+
+## 2026-08-16 — Amendment: **need enters v0.2** (Phase 3-F); mortality and selection stay in v0.3
+
+**Append-only, and a real scope change — recorded rather than absorbed.** The 2026-07-20
+scope cut above assigns **need, mortality, and learned policy** to v0.3, on the reasoning that
+they change the learning paradigm and would confound the individuation measurement. That
+reasoning is not withdrawn, and nothing above is rewritten. What changes is the **split**:
+need and the first learned hunger-driven action selection move into v0.2 as **Phase 3-F**,
+while mortality and selection remain in v0.3.
+
+> **v0.2 ends with an agent that moves because something is missing and can learn from
+> resolving that lack. v0.3 adds the possibility that the world does not provide, that
+> unresolved need has terminal consequences, and that selection acts on the resulting
+> differences.**
+
+**Why the confound argument does not block this.** The 2026-07-20 entry's concern was that a
+motivated policy changes the sampling distribution and would move the individuation metrics
+"for reasons that have nothing to do with the geometry." Phase 3-F does not touch that
+measurement: it introduces no new confirmatory claim, opens no sealed split, and reuses none
+of the Phase 3-D/3-E residual machinery as an outcome. Its unbiased-policy comparison is
+*preserved by design* — the existing unchanged random walk is one of its four registered
+conditions and its exploration bootstrap. Phase 3-D's confirmatory firewall is untouched: no
+Phase 3-F transition, layout, seed, or trajectory may ever enter Phase 3-C.
+
+**What Phase 3-F is.** The contract is
+[`V0_2_PHASE_3F_HUNGER_DRIVEN_CONTRACT.md`](V0_2_PHASE_3F_HUNGER_DRIVEN_CONTRACT.md), status
+`DESIGN CONTRACT — implementation not yet started`. Its load-bearing constraint is that
+**hunger is pressure, not direction**: a bounded interoceptive scalar is preinstalled in
+`instinct.py` and declares only that a lack exists; distance, bearing, approach gradients,
+source position, food identity, layout identity, routes, and progress flags are forbidden as
+agent inputs, and the only food-linked teaching signal is endogenous drive reduction
+`r_drive_t = h_t − h_t+1`. Privileged state stays in a structurally separate god's-eye
+sidecar, exactly as `phase3d_config`'s `PREDICTOR_VISIBLE_FIELDS` / `SIDECAR_ONLY_FIELDS`
+separation already enforces.
+
+**Two consequences this note records because they are easy to lose.**
+
+1. **`INSTINCT.md`'s Emergence Ledger (Gate C) becomes operative at Phase 3-F, not at v0.3.**
+   The 2026-07-20 transition-to-v0.3 entry above expected Gate C to activate at v0.3 because
+   that is when behavior beyond the unbiased policy first appears. Phase 3-F is now that
+   point, so the ledger binds from here: hunger is recorded as hard-coded instinct, food
+   contact resolving hunger as hard-coded world physics, and only what is left may be claimed
+   as learned. `INSTINCT.md` itself is unchanged — its deferred law simply becomes operative
+   earlier than this document anticipated.
+2. **Phase 3-F opens a new perceptual lineage.** Its Step Zero replaces the inherited
+   centre-crop preprocessing, which Phase 3-E showed retains only 19 of 77 rays per eye and
+   leaves no encoded binocular overlap. Frozen encoder weights do **not** make latents
+   comparable when preprocessing changes: no legacy `f_self` checkpoint may be fed the new
+   latents, and no Phase 3-F residual may be placed beside a Phase 3-D/3-E number as though
+   the two measured the same thing. The legacy pipeline stays valid, reproducible, and
+   unrepaired for every result already recorded under it.
+
+**Unchanged by this amendment.** The v0.1 → v0.2 roadmap table; the Phase 1 / 2 / 3-D0 / 3-D /
+3-C ordering and its firewall; the binocular morphology and its manifest hash; the
+`WORLD_DYNAMICS_MANIFEST` requirement; the exit criterion and its branches; every closing and
+result record. Phase 3-F is an addition to v0.2's content, not a re-ordering of its registered
+flow, and it does not by itself satisfy or replace the v0.2 exit criterion.
 
 ---
 

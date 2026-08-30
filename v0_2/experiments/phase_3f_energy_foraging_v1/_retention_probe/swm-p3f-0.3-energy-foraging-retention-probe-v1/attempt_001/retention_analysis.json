@@ -1,0 +1,404 @@
+{
+ "content": {
+  "acceptance_threshold_defined": false,
+  "authorizes_formal_campaign": false,
+  "classification": {
+   "basis": "the write is demonstrated on six of ten trajectories - every state moved toward its target and both error measures fell - and is then eroded: no observation after a FED episode ever decreased the trace, a clear majority after a STARVED episode did, and the median material write kept under a tenth of its magnitude by the end of learned training",
+   "considered": [
+    "write_failure",
+    "write_followed_by_interference",
+    "retained_value_without_action_coupling",
+    "retained_and_behaviourally_coupled_value",
+    "insufficient_natural_fed_evidence"
+   ],
+   "not_claimed": [
+    "general food-seeking competence",
+    "any population-level statement",
+    "any claim about the historical probe's organism",
+    "any resolution of open decision O7 or O8"
+   ],
+   "sample_limit": "one deterministic exploratory run, one seed, ten naturally FED trajectories, no preregistered threshold",
+   "secondary_findings": [
+    "the write failed outright on all four long trajectories (T > 34), a length-dependent bottleneck inside the episode's own backward sweep",
+    "no action coupling was detectable at any stage; because the value did not durably persist, this run cannot separate 'value present but uncoupled' from 'value gone before it could couple'"
+   ],
+   "selected": "write_followed_by_interference"
+  },
+  "derived_only": "every field below is a deterministic re-derivation from retention_trace.json; nothing was re-run, re-trained or inferred",
+  "diagnostic_specification_sha256": "d190a9879a193b67d0e0939243db46a125e15cd6563f8eb8fb1fb75edbd30c90",
+  "episode_level_optimization": {
+   "fed": {
+    "cumulative_parameter_delta_norm": 7.10634809,
+    "mean_grad_norm": {
+     "max": 2.11044395,
+     "mean": 0.928291987,
+     "median": 0.679095165,
+     "min": 0.145241851,
+     "n": 10
+    },
+    "mean_loss": {
+     "max": 0.393168919,
+     "mean": 0.176963277,
+     "median": 0.098261692,
+     "min": 0.013740911,
+     "n": 10
+    },
+    "mean_steps": 51.0,
+    "n": 10,
+    "value_head_parameter_delta_norm": {
+     "max": 1.261759162,
+     "mean": 0.710634809,
+     "median": 0.895153194,
+     "min": 0.093322568,
+     "n": 10
+    }
+   },
+   "finding": "step count is not gradient weight: 37 STARVED sweeps moved the value head almost as far in total as 10 FED sweeps, and every unit of that movement pointed at zero",
+   "starved": {
+    "cumulative_parameter_delta_norm": 6.58359714,
+    "mean_grad_norm": {
+     "max": 0.0868199,
+     "mean": 0.029402968,
+     "median": 0.023792361,
+     "min": 0.012185362,
+     "n": 37
+    },
+    "mean_loss": {
+     "max": 0.003540517,
+     "mean": 0.000363468,
+     "median": 0.000103268,
+     "min": 3.0171e-05,
+     "n": 37
+    },
+    "mean_steps": 192.0,
+    "n": 37,
+    "value_head_parameter_delta_norm": {
+     "max": 0.718619108,
+     "mean": 0.177935058,
+     "median": 0.10180153,
+     "min": 0.032618422,
+     "n": 37
+    }
+   }
+  },
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "identity": "swm-p3f-0.3-energy-foraging-retention-probe-v1",
+  "interpretation_limit": "EXPLORATORY_DIAGNOSTIC_ONLY. One deterministic run of one reduced local probe at one seed. It can describe an internal causal mechanism within that run; it establishes no population-level claim, no foraging competence, and no verdict. It resolves neither O7 nor O8 and authorizes no formal campaign.",
+  "marker": "EXPLORATORY_DIAGNOSTIC_ONLY",
+  "parent_artifacts": {
+   "credit_audit_sha256": "3d0c9a8f4de0a974ea0cf8429030b342a325a1578df56f2c5037191b5a4c729d",
+   "food_schedule_sha256": "704224d026ca346117f16d0af2be3adfd6b28ac4e7b6be93c367d805429ee480",
+   "local_probe_identity": "swm-p3f-0.3-energy-foraging-local-probe-v1",
+   "local_probe_result_sha256": "c7e3da766ba889a5d50612e3e945990ddf24a251d4df08b70163912014d6e754",
+   "observed_run_result_sha256": "46b5be66588290fca59a14889e356e5aa0d6c7e2967b0b6587b1592d560f8d8a",
+   "parent_protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+   "preflight_working_tree_clean": true,
+   "settings_sha256": "5c4275b15f591d77843f4d7cd385e592d85c9c3a61e7ca995fafdf0ce9177c97"
+  },
+  "passivity": {
+   "all_guarded_calls_passed": true,
+   "banks_untrained": {
+    "banked_trajectories": 10,
+    "banks_replayed": false,
+    "lived_transitions": 7614,
+    "observer_optimizer_steps": 0,
+    "optimizer_steps": 7614
+   },
+   "configuration_gate": {
+    "n_mismatches": 0,
+    "reproduces_original": true
+   },
+   "encoder_calls_attributable_to_retention": 0,
+   "initialisation_reproducible": true,
+   "n_guarded_observer_calls": 140,
+   "renderer_calls_attributable_to_retention": 0
+  },
+  "population": {
+   "fed_contact_times": [
+    5,
+    34,
+    184,
+    25,
+    49,
+    128,
+    67,
+    4,
+    9,
+    5
+   ],
+   "historical_match_is_required": false,
+   "historical_probe_for_context": {
+    "n_fed": 13,
+    "n_starved": 34,
+    "n_value_updates": 7086
+   },
+   "n_fed": 10,
+   "n_starved": 37,
+   "n_training_episodes": 47,
+   "n_transitions": 7614,
+   "n_value_updates": 7614,
+   "positive_target_fraction": 0.066981875,
+   "positive_target_transitions": 510,
+   "zero_target_transitions": 7104
+  },
+  "q1_immediate_write": {
+   "finding": "the write succeeded completely on every short bout and failed on every long bout; the split is by trajectory length, not by phase",
+   "long_trajectories_T_gt_34": {
+    "delta_early_half_target_weighted_value": {
+     "max": -0.01139931,
+     "mean": -0.049278618,
+     "median": -0.032175016,
+     "min": -0.12136513,
+     "n": 4
+    },
+    "delta_mae": {
+     "max": 0.0354166,
+     "mean": 0.029669729,
+     "median": 0.030012263,
+     "min": 0.023237791,
+     "n": 4
+    },
+    "delta_target_weighted_value": {
+     "max": -0.005154645,
+     "mean": -0.028766172,
+     "median": -0.031236131,
+     "min": -0.047437784,
+     "n": 4
+    },
+    "fraction_moved_toward_target": {
+     "max": 0.413043478,
+     "mean": 0.36362082,
+     "median": 0.387907402,
+     "min": 0.265625,
+     "n": 4
+    },
+    "n_trajectories": 4,
+    "n_with_mae_reduced": 0,
+    "n_with_trace_increased": 0,
+    "trajectory_lengths": [
+     49,
+     67,
+     128,
+     184
+    ]
+   },
+   "question": "was the food experience written into the value function immediately?",
+   "short_trajectories_T_le_34": {
+    "delta_early_half_target_weighted_value": {
+     "max": 0.435781124,
+     "mean": 0.197173653,
+     "median": 0.177347376,
+     "min": 0.082111794,
+     "n": 6
+    },
+    "delta_mae": {
+     "max": -0.083152516,
+     "mean": -0.192010644,
+     "median": -0.182095736,
+     "min": -0.370031699,
+     "n": 6
+    },
+    "delta_target_weighted_value": {
+     "max": 0.454707733,
+     "mean": 0.208652034,
+     "median": 0.182756713,
+     "min": 0.083270054,
+     "n": 6
+    },
+    "fraction_moved_toward_target": {
+     "max": 1.0,
+     "mean": 1.0,
+     "median": 1.0,
+     "min": 1.0,
+     "n": 6
+    },
+    "n_trajectories": 6,
+    "n_with_mae_reduced": 6,
+    "n_with_trace_increased": 6,
+    "trajectory_lengths": [
+     4,
+     5,
+     5,
+     9,
+     25,
+     34
+    ]
+   }
+  },
+  "q2_q3_retention_and_interference": {
+   "finding": "every observation following a FED episode raised the stored trace and a clear majority following a STARVED episode lowered it; the median material write retained under a tenth of its immediate magnitude by the end of learned training",
+   "material_write_decay": [
+    {
+     "bank_id": 0,
+     "end_of_training_trace": 0.053100883,
+     "episode_index": 2,
+     "fraction_of_write_surviving": 0.359242284,
+     "n_transitions": 5,
+     "phase": "bootstrap",
+     "post_update_trace": 0.147813566,
+     "pre_update_trace": -0.005679559
+    },
+    {
+     "bank_id": 1,
+     "end_of_training_trace": 0.018880729,
+     "episode_index": 4,
+     "fraction_of_write_surviving": 0.10836214,
+     "n_transitions": 34,
+     "phase": "bootstrap",
+     "post_update_trace": 0.174237322,
+     "pre_update_trace": -0.0805436
+    },
+    {
+     "bank_id": 3,
+     "end_of_training_trace": 0.010300509,
+     "episode_index": 14,
+     "fraction_of_write_surviving": 0.02072916,
+     "n_transitions": 25,
+     "phase": "bootstrap",
+     "post_update_trace": 0.496909143,
+     "pre_update_trace": 0.04220141
+    },
+    {
+     "bank_id": 7,
+     "end_of_training_trace": -0.015578998,
+     "episode_index": 17,
+     "fraction_of_write_surviving": -0.139604955,
+     "n_transitions": 4,
+     "phase": "learned",
+     "post_update_trace": 0.111593446,
+     "pre_update_trace": 0.01795338
+    },
+    {
+     "bank_id": 8,
+     "end_of_training_trace": 0.014529933,
+     "episode_index": 23,
+     "fraction_of_write_surviving": 0.068550699,
+     "n_transitions": 9,
+     "phase": "learned",
+     "post_update_trace": 0.211958932,
+     "pre_update_trace": -6.1369e-05
+    },
+    {
+     "bank_id": 9,
+     "end_of_training_trace": 0.025260029,
+     "episode_index": 27,
+     "fraction_of_write_surviving": 0.228308309,
+     "n_transitions": 5,
+     "phase": "learned",
+     "post_update_trace": 0.11063999,
+     "pre_update_trace": 0.027369936
+    }
+   ],
+   "median_fraction_of_write_surviving": 0.088456419,
+   "n_after_fed_that_decreased": 0,
+   "n_after_starved_that_decreased": 145,
+   "observations_after_fed_episode": {
+    "max": 0.485725021,
+    "mean": 0.11217962,
+    "median": 0.072781996,
+    "min": 0.013128588,
+    "n": 45
+   },
+   "observations_after_starved_episode": {
+    "max": 0.056898894,
+    "mean": -0.031428758,
+    "median": -0.010603122,
+    "min": -0.494575789,
+    "n": 197
+   },
+   "question": "did the trace survive later episodes, and did STARVED weaken it?",
+   "retention_ratio_at_end_of_learned_training": {
+    "max": 6.225809862,
+    "mean": 0.85662493,
+    "median": 0.386284745,
+    "min": -0.358098616,
+    "n": 10
+   },
+   "retention_ratio_by_elapsed_episodes": {
+    "elapsed_1": {
+     "max": 1.93365035,
+     "mean": 0.051180161,
+     "median": 0.169702013,
+     "min": -2.985203806,
+     "n": 10
+    },
+    "elapsed_16": {
+     "max": 6.225809862,
+     "mean": 1.456976611,
+     "median": 0.648232822,
+     "min": -2.397153556,
+     "n": 8
+    },
+    "elapsed_4": {
+     "max": 3.891763875,
+     "mean": 0.173779779,
+     "median": -0.025338128,
+     "min": -1.025781742,
+     "n": 11
+    },
+    "elapsed_8": {
+     "max": 4.006469187,
+     "mean": -2.273134664,
+     "median": 0.068820306,
+     "min": -27.402993908,
+     "n": 10
+    }
+   }
+  },
+  "q4_q5_action_coupling": {
+   "by_occasion": {
+    "after_fed_value_update": {
+     "changed": 0,
+     "comparable": 0
+    },
+    "after_training_episode": {
+     "changed": 1075,
+     "comparable": 1736
+    },
+    "end_of_learned_training": {
+     "changed": 0,
+     "comparable": 70
+    }
+   },
+   "chance_first_place_rate": 0.066666667,
+   "finding": "the candidate ranking churned - the top-ranked action changed between consecutive readings in most re-scorings - while the action the agent actually took sat at chance rank throughout and margins stayed near 1e-4; no systematic preference for the food-reaching action developed",
+   "lived_action_rank": {
+    "max": 16.0,
+    "mean": 8.209488273,
+    "median": 8.0,
+    "min": 1.0,
+    "n": 1876
+   },
+   "lived_action_rank_chance_level": 8.0,
+   "lived_action_rank_first_place_rate": 0.076759062,
+   "lived_minus_median_score": {
+    "max": 0.018342763,
+    "mean": 0.000145482,
+    "median": 4.813e-06,
+    "min": -0.013494298,
+    "n": 1876
+   },
+   "n_candidates": 15,
+   "n_comparable_for_top_change": 1806,
+   "n_landmark_rescorings": 1876,
+   "n_top_action_changed": 1075,
+   "note_on_end_of_training_zero": "the end-of-training reading shows no top-action change because it is taken immediately after the final per-episode reading with no intervening update; it is not evidence of convergence",
+   "question": "did lived actions improve in rank or margin, and did retained value reach action selection?",
+   "top_action_change_rate": 0.595238095,
+   "top_two_margin": {
+    "max": 0.004285723,
+    "mean": 0.000175721,
+    "median": 6.3162e-05,
+    "min": 0.0,
+    "n": 1876
+   }
+  },
+  "resolves_open_decisions": [],
+  "schema": "phase3f_energy_retention_analysis",
+  "schema_version": "phase3f-energy-retention-analysis-1.0",
+  "source_git_sha": "5fca44dd0180d2c9f7b54f5929fc9f05aeab5b8e",
+  "source_trace_sha256": "fa6f9e811ed13b9b4ebd823f3747bd8fabce9fe61888cad7b2bdd28eac81e67c",
+  "verdict": null
+ },
+ "manifest_sha256": "00929b0d55b85fdab6d4b9136ac6876bf584de2c6d94267c5e3d4e59c60b59c7"
+}

@@ -1,0 +1,41 @@
+EMERGENCE LEDGER — phase_3f_hunger_driven_v1 (non_scientific_smoke)
+Gate: Gate C (INSTINCT.md, deferred discipline 1) — OPERATIVE from Phase 3-F
+Rule: if a behaviour cannot be classified into exactly one origin, it cannot be claimed
+
+[hard_coded_world_physics]
+  - actual food contact resolves hunger  (NOT claimable)
+      evidence: the environment computes contact from privileged state; only the resulting hunger change crosses into the agent's path
+      note: a hard-coded consequence, in the same place impenetrability lives
+  - the world is impenetrable and the body slides along surfaces  (NOT claimable)
+      evidence: the unchanged swept-disc collision core
+
+[hard_coded_instinct]
+  - hunger exists and creates internal pressure  (NOT claimable)
+      evidence: declared in the hunger manifest; a bounded scalar with fixed dynamics
+      note: preinstalled by design; having a need is never claimed as emergent
+  - unbiased random-walk locomotion  (NOT claimable)
+      evidence: policy.random_walk_action, unchanged since v0.1, consumes only its own RNG
+      note: the bootstrap mechanism and the baseline; never the final behaviour
+
+[learned_predictor_integrator_value_policy]
+  - which perceptual histories correlate with resolution  (NOT claimable)
+      evidence: V_drive fitted by TD(0) on the agent's own r_drive alone
+  - food recognition  (NOT claimable)
+      evidence: no food identity, kind label or marker exists in the agent-facing payload
+      note: claimable only because nothing preinstalled it
+  - searching behaviour  (NOT claimable)
+      evidence: no preinstalled search routine exists in instinct or policy
+      note: 'the agent searches' may be said only if it emerged from learned behaviour
+  - route and obstacle behaviour  (NOT claimable)
+      evidence: no hard-coded action rule; no 'if wall ahead, turn'; no route, waypoint or shortest-path information reaches the agent
+      note: potentially learned unless the implementation proves otherwise
+
+[artifact_or_debugging_intervention]
+  - the encoded field of view and what reaches the latent  (NOT claimable)
+      evidence: a property of the Step Zero preprocessing, measured and recorded
+      note: a property of the measurement apparatus, not of the agent
+  - a forced resolution in the engineering smoke  (NOT claimable)
+      evidence: the smoke's forced_resolution_step fixture, refused by every formal path
+      note: exists so the learning path can be exercised deterministically; never a result
+
+[inter_agent_interaction] — empty: Phase 3-F has one agent; a second agent is v0.4

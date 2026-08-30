@@ -1,0 +1,135 @@
+{
+ "content": {
+  "arm_seed_layout_selectable_by_cli": false,
+  "conditions": [
+   "hunger_two_eye_integrated",
+   "random_walk_baseline",
+   "hunger_single_eye_integrated",
+   "hunger_two_eye_stateless_capacity_matched"
+  ],
+  "configuration_status": "exploratory_candidate",
+  "confirmatory_payloads": "sealed; never enumerated, opened or seeded",
+  "derived_from_frozen_configuration": true,
+  "experiment_id": "phase_3f_hunger_driven_v1",
+  "jobs": [
+   {
+    "condition": "hunger_two_eye_integrated",
+    "job_id": "hunger_two_eye_integrated__seed00",
+    "learned": true,
+    "seed": 0
+   },
+   {
+    "condition": "hunger_two_eye_integrated",
+    "job_id": "hunger_two_eye_integrated__seed01",
+    "learned": true,
+    "seed": 1
+   },
+   {
+    "condition": "hunger_two_eye_integrated",
+    "job_id": "hunger_two_eye_integrated__seed02",
+    "learned": true,
+    "seed": 2
+   },
+   {
+    "condition": "hunger_two_eye_integrated",
+    "job_id": "hunger_two_eye_integrated__seed03",
+    "learned": true,
+    "seed": 3
+   },
+   {
+    "condition": "random_walk_baseline",
+    "job_id": "random_walk_baseline__seed00",
+    "learned": false,
+    "seed": 0
+   },
+   {
+    "condition": "random_walk_baseline",
+    "job_id": "random_walk_baseline__seed01",
+    "learned": false,
+    "seed": 1
+   },
+   {
+    "condition": "random_walk_baseline",
+    "job_id": "random_walk_baseline__seed02",
+    "learned": false,
+    "seed": 2
+   },
+   {
+    "condition": "random_walk_baseline",
+    "job_id": "random_walk_baseline__seed03",
+    "learned": false,
+    "seed": 3
+   },
+   {
+    "condition": "hunger_single_eye_integrated",
+    "job_id": "hunger_single_eye_integrated__seed00",
+    "learned": true,
+    "seed": 0
+   },
+   {
+    "condition": "hunger_single_eye_integrated",
+    "job_id": "hunger_single_eye_integrated__seed01",
+    "learned": true,
+    "seed": 1
+   },
+   {
+    "condition": "hunger_single_eye_integrated",
+    "job_id": "hunger_single_eye_integrated__seed02",
+    "learned": true,
+    "seed": 2
+   },
+   {
+    "condition": "hunger_single_eye_integrated",
+    "job_id": "hunger_single_eye_integrated__seed03",
+    "learned": true,
+    "seed": 3
+   },
+   {
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed00",
+    "learned": true,
+    "seed": 0
+   },
+   {
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed01",
+    "learned": true,
+    "seed": 1
+   },
+   {
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed02",
+    "learned": true,
+    "seed": 2
+   },
+   {
+    "condition": "hunger_two_eye_stateless_capacity_matched",
+    "job_id": "hunger_two_eye_stateless_capacity_matched__seed03",
+    "learned": true,
+    "seed": 3
+   }
+  ],
+  "n_jobs": 16,
+  "protocol_version": "swm-p3f-0.2-exploratory",
+  "retry_semantics": "a failed or partial job is never resumed in place; a retry creates a new attempt directory and reruns from the same registered seed",
+  "schema": "phase3f_campaign",
+  "schema_version": "phase3f-campaign-1.0",
+  "shape": {
+   "bootstrap_episodes_per_cell": 8,
+   "consolidation_episodes_per_cell": 8,
+   "evaluation_episodes_per_cell": 16,
+   "horizon_override": null,
+   "mode": "formal-job",
+   "n_layouts": null,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "train_episodes_per_cell": 32
+  },
+  "stop_at_first_failure": true
+ },
+ "manifest_sha256": "692bd5d08b3f282f88e03c4abbe03cf22c21ddd25a795bf693e99caac44eb17e"
+}

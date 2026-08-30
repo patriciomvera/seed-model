@@ -1,0 +1,428 @@
+{
+ "content": {
+  "aggregate": {
+   "bootstrap_sum_contact_times": 248,
+   "contact_time_learned_block3_exact": 42,
+   "contact_times_bootstrap_exact": [
+    5,
+    34,
+    184,
+    25
+   ],
+   "fraction_steps_with_positive_target": 0.078746825,
+   "fraction_steps_with_zero_target": 0.921253175,
+   "l2_target_mass_all_fed": {
+    "determined": false,
+    "max": 109.767909599,
+    "min": 99.954970097
+   },
+   "learned_sum_contact_times": 310,
+   "n_feasible_reconstructions_of_the_9_learned_fed": 4608,
+   "n_fed_first_target_lt_0001": {
+    "determined": false,
+    "max": 2,
+    "min": 1
+   },
+   "n_fed_first_target_lt_001": {
+    "determined": false,
+    "max": 2,
+    "min": 1
+   },
+   "n_fed_first_target_lt_005": {
+    "determined": false,
+    "max": 3,
+    "min": 2
+   },
+   "n_fed_first_target_lt_010": {
+    "determined": false,
+    "max": 3,
+    "min": 2
+   },
+   "n_transitions_target_ge_001": {
+    "determined": false,
+    "max": 464,
+    "min": 409
+   },
+   "n_transitions_target_ge_005": {
+    "determined": false,
+    "max": 379,
+    "min": 347
+   },
+   "n_transitions_target_ge_010": {
+    "determined": false,
+    "max": 337,
+    "min": 319
+   },
+   "n_transitions_target_ge_050": {
+    "determined": false,
+    "max": 156,
+    "min": 142
+   },
+   "positive_target_transitions": 558,
+   "sum_targets_all_fed": {
+    "determined": false,
+    "max": 175.155271771,
+    "min": 161.626055492
+   },
+   "total_optimizer_steps": 7086,
+   "zero_target_transitions": 6528
+  },
+  "audited_probe_identity": "swm-p3f-0.3-energy-foraging-local-probe-v1",
+  "behavioural_coupling": {
+   "baseline_collision_rate_learned_blocks": [
+    0.802,
+    0.701,
+    0.621,
+    0.734
+   ],
+   "collision_rate_per_transition_bootstrap_patrol": 0.664,
+   "collision_rate_per_transition_learned_blocks": [
+    0.244,
+    0.402,
+    0.247,
+    0.429
+   ],
+   "fed_attributable_behaviour_change": "NOT IDENTIFIABLE",
+   "interpretation": "learned selection changed behaviour relative to patrol, but the forward model and integrator are trained by prediction error alone, so a collision-rate change cannot be attributed to the food pulse"
+  },
+  "credit_formula": {
+   "gamma": 0.95,
+   "implementation": "[gamma ** (total - 1 - t) * r_food for t in range(total)]",
+   "prose_and_implementation_agree": true,
+   "r_food": 1.0,
+   "r_starved": 0.0,
+   "source": "seed_world/phase3f_energy_credit.py :: monte_carlo_returns",
+   "starved_all_zero": true,
+   "terminal_target_exactly_r_food": true,
+   "zero_based": true
+  },
+  "decision_table": {
+   "A_discount_evaporation": {
+    "reason": "10 to 11 of the 13 FED trajectories carry a first-transition target of at least 0.10; only 1 to 2 fall below 0.01",
+    "status": "NOT SUPPORTED"
+   },
+   "B_learning_or_optimization_bottleneck": {
+    "reason": "no pre/post predictions were preserved; mean_abs_error constrains it but does not resolve it",
+    "status": "UNRESOLVED"
+   },
+   "C_value_to_action_coupling_bottleneck": {
+    "reason": "no per-episode action margins or selections were preserved",
+    "status": "UNRESOLVED"
+   },
+   "D_exposure_bottleneck": {
+    "reason": "the sparsity limb is exact - 7.87% of optimizer steps carried a positive target - but its precondition, that credit and behavioural coupling work, is not established because B and C are unresolved",
+    "status": "PARTIALLY SUPPORTED"
+   }
+  },
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "fed_trajectories_exact": [
+   {
+    "T": 5,
+    "block": null,
+    "contact_time_one_based": 5,
+    "contact_transition_zero_based": 4,
+    "determinacy": "exact",
+    "energy_after_contact": 1.0,
+    "energy_before_contact": 0.734375,
+    "frac_ge_001": 1.0,
+    "frac_ge_005": 1.0,
+    "frac_ge_010": 1.0,
+    "frac_ge_050": 1.0,
+    "hunger_before_contact": 0.265625,
+    "l2_target_mass": 4.115518572,
+    "n_ge_001": 5,
+    "n_ge_005": 5,
+    "n_ge_010": 5,
+    "n_ge_050": 5,
+    "phase": "bootstrap",
+    "quartile_indices_zero_based": [
+     1,
+     2,
+     3
+    ],
+    "recorded_loss_or_update_metadata": null,
+    "sum_positive_targets": 4.52438125,
+    "target_first": 0.81450625,
+    "target_max": 1.0,
+    "target_mean": 0.90487625,
+    "target_median": 0.9025,
+    "target_min": 0.81450625,
+    "target_q25": 0.857375,
+    "target_q50": 0.9025,
+    "target_q75": 0.95,
+    "target_terminal": 1.0
+   },
+   {
+    "T": 34,
+    "block": null,
+    "contact_time_one_based": 34,
+    "contact_transition_zero_based": 33,
+    "determinacy": "exact",
+    "energy_after_contact": 1.0,
+    "energy_before_contact": 0.62109375,
+    "frac_ge_001": 1.0,
+    "frac_ge_005": 1.0,
+    "frac_ge_010": 1.0,
+    "frac_ge_050": 0.411764706,
+    "hunger_before_contact": 0.37890625,
+    "l2_target_mass": 9.942936965,
+    "n_ge_001": 34,
+    "n_ge_005": 34,
+    "n_ge_010": 34,
+    "n_ge_050": 14,
+    "phase": "bootstrap",
+    "quartile_indices_zero_based": [
+     8,
+     16,
+     24
+    ],
+    "recorded_loss_or_update_metadata": null,
+    "sum_positive_targets": 16.503507706,
+    "target_first": 0.18402591,
+    "target_max": 1.0,
+    "target_mean": 0.485397285,
+    "target_median": 0.429123502,
+    "target_min": 0.18402591,
+    "target_q25": 0.277389573,
+    "target_q50": 0.418120335,
+    "target_q75": 0.63024941,
+    "target_terminal": 1.0
+   },
+   {
+    "T": 184,
+    "block": null,
+    "contact_time_one_based": 184,
+    "contact_transition_zero_based": 183,
+    "determinacy": "exact",
+    "energy_after_contact": 1.0,
+    "energy_before_contact": 0.03515625,
+    "frac_ge_001": 0.489130435,
+    "frac_ge_005": 0.320652174,
+    "frac_ge_010": 0.244565217,
+    "frac_ge_050": 0.076086957,
+    "hunger_before_contact": 0.96484375,
+    "l2_target_mass": 10.256410191,
+    "n_ge_001": 90,
+    "n_ge_005": 59,
+    "n_ge_010": 45,
+    "n_ge_050": 14,
+    "phase": "bootstrap",
+    "quartile_indices_zero_based": [
+     45,
+     91,
+     137
+    ],
+    "recorded_loss_or_update_metadata": null,
+    "sum_positive_targets": 19.998407156,
+    "target_first": 8.3834e-05,
+    "target_max": 1.0,
+    "target_mean": 0.108686995,
+    "target_median": 0.009159098,
+    "target_min": 8.3834e-05,
+    "target_q25": 0.000843058,
+    "target_q50": 0.008924249,
+    "target_q75": 0.094468244,
+    "target_terminal": 1.0
+   },
+   {
+    "T": 25,
+    "block": null,
+    "contact_time_one_based": 25,
+    "contact_transition_zero_based": 24,
+    "determinacy": "exact",
+    "energy_after_contact": 1.0,
+    "energy_before_contact": 0.65625,
+    "frac_ge_001": 1.0,
+    "frac_ge_005": 1.0,
+    "frac_ge_010": 1.0,
+    "frac_ge_050": 0.56,
+    "hunger_before_contact": 0.34375,
+    "l2_target_mass": 9.467231023,
+    "n_ge_001": 25,
+    "n_ge_005": 25,
+    "n_ge_010": 25,
+    "n_ge_050": 14,
+    "phase": "bootstrap",
+    "quartile_indices_zero_based": [
+     6,
+     12,
+     18
+    ],
+    "recorded_loss_or_update_metadata": null,
+    "sum_positive_targets": 14.452208538,
+    "target_first": 0.291989024,
+    "target_max": 1.0,
+    "target_mean": 0.578088342,
+    "target_median": 0.540360088,
+    "target_min": 0.291989024,
+    "target_q25": 0.397214318,
+    "target_q50": 0.540360088,
+    "target_q75": 0.735091891,
+    "target_terminal": 1.0
+   },
+   {
+    "T": 42,
+    "block": 3,
+    "contact_time_one_based": 42,
+    "contact_transition_zero_based": 41,
+    "determinacy": "exact",
+    "energy_after_contact": 1.0,
+    "energy_before_contact": 0.58984375,
+    "frac_ge_001": 1.0,
+    "frac_ge_005": 1.0,
+    "frac_ge_010": 1.0,
+    "frac_ge_050": 0.333333333,
+    "hunger_before_contact": 0.41015625,
+    "l2_target_mass": 10.118442301,
+    "n_ge_001": 42,
+    "n_ge_005": 42,
+    "n_ge_010": 42,
+    "n_ge_050": 14,
+    "phase": "learned",
+    "quartile_indices_zero_based": [
+     10,
+     20,
+     30
+    ],
+    "recorded_loss_or_update_metadata": null,
+    "sum_positive_targets": 17.680355574,
+    "target_first": 0.122086549,
+    "target_max": 1.0,
+    "target_mean": 0.420960847,
+    "target_median": 0.349523774,
+    "target_min": 0.122086549,
+    "target_q25": 0.203906826,
+    "target_q50": 0.340561626,
+    "target_q75": 0.568800092,
+    "target_terminal": 1.0
+   }
+  ],
+  "fed_trajectories_group_only": [
+   {
+    "block": 0,
+    "determinacy": "group_only",
+    "mean_T": 86.0,
+    "n_trajectories": 2,
+    "note": "individual T within this block is not recoverable from the artifact",
+    "phase": "learned",
+    "sum_T": 172
+   },
+   {
+    "block": 1,
+    "determinacy": "group_only",
+    "mean_T": 20.0,
+    "n_trajectories": 4,
+    "note": "individual T within this block is not recoverable from the artifact",
+    "phase": "learned",
+    "sum_T": 80
+   },
+   {
+    "block": 2,
+    "determinacy": "group_only",
+    "mean_T": 8.0,
+    "n_trajectories": 2,
+    "note": "individual T within this block is not recoverable from the artifact",
+    "phase": "learned",
+    "sum_T": 16
+   }
+  ],
+  "gradient_audit": {
+   "batch_size": 1,
+   "batched": false,
+   "bootstrap_and_learned_share_the_loss_path": true,
+   "consequence": "predicted values for earlier transitions are computed AFTER the optimizer steps taken for later transitions of the same episode",
+   "fed_and_starved_balanced_or_weighted": false,
+   "gradient_clipping": "clip_grad_norm_(..., 1.0) on every step of both paths",
+   "long_episodes_receive_more_steps": true,
+   "loss": "0.5 * (predicted - target).pow(2).mean() over a single-element tensor",
+   "modules_receiving_food_pulse_gradient": [
+    "value head only"
+   ],
+   "modules_updated_by_a_separate_loss": [
+    "integrator",
+    "forward_model"
+   ],
+   "optimizer_steps_per_episode": "one PER TRANSITION (T steps), not one per episode",
+   "predictor_optimizer": "AdamW(integrator + forward_model, lr=1e-4, weight_decay=1e-4)",
+   "recurrent_state_detached_between_transitions": true,
+   "reduction": "mean over one element, i.e. a per-transition squared error",
+   "separate_loss": "stage_b_model.binocular_loss (prediction error), one step per transition",
+   "sweeps_per_episode": 1,
+   "targets_detached": true,
+   "value_optimizer": "AdamW(value.parameters(), lr=1e-4, weight_decay=1e-4)",
+   "within_pass_updates_are_sequential_in_reverse_order": true
+  },
+  "kind": "forensic audit of already-committed evidence; no run, no inference, no training",
+  "mean_abs_error_analysis": {
+   "cannot_establish": [
+    "that early states gained value",
+    "that the update direction was correct at any particular state",
+    "that any absorbed value reached action selection"
+   ],
+   "confound": "within a pass the updates run in reverse order, so predictions for earlier transitions follow steps already taken for later ones; the scalar cannot separate durable state-dependent value from within-pass adaptation",
+   "definition": "mean over 47 passes of (mean over that pass's transitions of |G_t - v_t|)",
+   "inference": "the preserved scalar is inconsistent with a value head that output zero everywhere, and with any constant value head; it therefore indicates SOME state-dependent absorption",
+   "observed": 0.131963292,
+   "observed_below_both": true,
+   "predicted_best_achievable_by_any_constant_value_head": {
+    "max": 0.163436,
+    "min": 0.159381
+   },
+   "predicted_if_value_head_identically_zero": {
+    "max": 0.163436,
+    "min": 0.154409
+   }
+  },
+  "population": {
+   "bootstrap_episodes": 15,
+   "bootstrap_fed": 4,
+   "bootstrap_starved": 11,
+   "bootstrap_updates_the_same_learner": true,
+   "condition": "hunger_two_eye_integrated",
+   "cross_checks": [
+    "credit_summary.n_passes == 47",
+    "credit_summary.n_fed_passes == 13",
+    "credit_summary.n_starved_passes == 34",
+    "credit_summary.n_updates == 7086 == 2360 + 4726 total transitions",
+    "mean_energy_at_contact implied by sum(T) matches the record to 1e-9 in both phases",
+    "mean_capped_time_to_food implied by sum(T) matches the record in both phases"
+   ],
+   "excluded": [
+    "random_walk_baseline",
+    "frozen evaluation",
+    "engineering smoke forced outcomes",
+    "diagnostic-only probes"
+   ],
+   "learned_episodes": 32,
+   "learned_fed": 9,
+   "learned_starved": 23,
+   "total_fed": 13,
+   "total_starved": 34,
+   "total_trajectories": 47
+  },
+  "preserved_evidence": {
+   "gradient_norms": "ABSENT",
+   "margins_and_selections_occur_only_in": "the final hunger diagnostic, 8 samples of the FINAL model at two hunger levels; zero occurrences anywhere else in the artifact",
+   "only_learning_scalar_preserved": "credit_summary.mean_abs_error = 0.131963292",
+   "optimizer_step_diagnostics": "ABSENT",
+   "per_episode_action_value_margins": "ABSENT",
+   "per_episode_loss": "ABSENT",
+   "per_episode_records": "ABSENT",
+   "per_state_deltas": "ABSENT",
+   "per_transition_prediction_error": "ABSENT",
+   "post_update_predicted_value": "ABSENT",
+   "pre_update_predicted_value": "ABSENT",
+   "selected_action_before_and_after_fed": "ABSENT"
+  },
+  "provenance": {
+   "all_verified_by_recomputation": true,
+   "branch_tip": "785b12c2f5f1ea51ddf8e80fb7ed671d7306a20c",
+   "food_schedule_sha256": "704224d026ca346117f16d0af2be3adfd6b28ac4e7b6be93c367d805429ee480",
+   "run_result_sha256": "c7e3da766ba889a5d50612e3e945990ddf24a251d4df08b70163912014d6e754",
+   "settings_sha256": "5c4275b15f591d77843f4d7cd385e592d85c9c3a61e7ca995fafdf0ce9177c97"
+  },
+  "schema": "phase3f_energy_credit_audit",
+  "schema_version": "phase3f-energy-credit-audit-1.0"
+ },
+ "manifest_sha256": "3d0c9a8f4de0a974ea0cf8429030b342a325a1578df56f2c5037191b5a4c729d"
+}

@@ -1,0 +1,206 @@
+{
+ "content": {
+  "authorization_note": "a workload record is arithmetic; it can never authorize a campaign, and open decisions ['O7', 'O8'] hold the formal gate shut regardless of what this record says",
+  "authorizes_formal_campaign": false,
+  "candidate_actions": {
+   "costs_encoder_calls": false,
+   "note": "each candidate costs one forward-model, one integrator and one value pass over the EFFECTIVE action; anticipation reuses latents the agent already holds",
+   "per_learned_job_max": 1474560,
+   "per_learned_transition": 15,
+   "total_campaign_max": 17694720
+  },
+  "checkpoint_operations": {
+   "auxiliary_episodes_each": 0,
+   "candidate_evaluations_each": 0,
+   "kind": "passive serialization and identity record",
+   "per_learned_job": 4,
+   "total_campaign": 48
+  },
+  "conditions": {
+   "integrator_family": {
+    "hunger_single_eye_integrated": "recurrent_gru",
+    "hunger_two_eye_integrated": "recurrent_gru",
+    "hunger_two_eye_stateless_capacity_matched": "stateless_mlp"
+   },
+   "learned": [
+    "hunger_two_eye_integrated",
+    "hunger_single_eye_integrated",
+    "hunger_two_eye_stateless_capacity_matched"
+   ],
+   "n": 4,
+   "n_learned": 3,
+   "names": [
+    "hunger_two_eye_integrated",
+    "random_walk_baseline",
+    "hunger_single_eye_integrated",
+    "hunger_two_eye_stateless_capacity_matched"
+   ],
+   "random_walk_baseline": "random_walk_baseline",
+   "trains_parameters": {
+    "hunger_single_eye_integrated": true,
+    "hunger_two_eye_integrated": true,
+    "hunger_two_eye_stateless_capacity_matched": true,
+    "random_walk_baseline": false
+   }
+  },
+  "consolidation": {
+   "decisions_per_job": 0,
+   "enabled": false,
+   "episodes_per_job": 0,
+   "episodes_total_campaign": 0,
+   "historical_for_contrast": {
+    "audit_share": 0.914285714,
+    "episodes_per_job": 4096,
+    "total_episodes_per_job": 4480
+   },
+   "status": "retired from the revised formal path (amendment \u00a711)"
+  },
+  "data_namespace": "swm-p3f-0.3-energy-foraging-exploratory",
+  "derived_from": "executable configuration alone",
+  "durable_artifact_categories": [
+   "energy_manifest.json",
+   "food_schedule.json",
+   "credit_manifest.json",
+   "checkpoint_manifest.json",
+   "bootstrap_manifest.json",
+   "campaign_draft.json",
+   "workload.json",
+   "per-job run_result.json",
+   "hunger_diagnostic.json"
+  ],
+  "encoding": {
+   "baseline_encodes": 0,
+   "baseline_note": "the random-walk baseline needs no latents, so it makes no encoder calls at all",
+   "both_eyes_share_one_frozen_encoder": true,
+   "by_condition": {
+    "hunger_single_eye_integrated": 790528,
+    "hunger_two_eye_integrated": 790528,
+    "hunger_two_eye_stateless_capacity_matched": 790528,
+    "random_walk_baseline": 0
+   },
+   "eye_images_per_episode_upper_bound": 386,
+   "eye_images_per_learned_job_max": 197632,
+   "eye_images_total_campaign_max": 2371584,
+   "eyes_per_observation": 2,
+   "observations_per_episode": "n_transitions + 1"
+  },
+  "episodes_per_job": {
+   "bootstrap_consumes_learned_episodes": false,
+   "bootstrap_expected": null,
+   "bootstrap_expected_from_feeding_rate": null,
+   "bootstrap_expected_note": "requires a per-episode feeding rate measured under THIS design; the historical 0.2393 was measured under layout-invariant placement and a different episode contract and is not a property of this world",
+   "bootstrap_expected_rate_source": null,
+   "bootstrap_max": 128,
+   "bootstrap_min_natural_fed_required": 16,
+   "checkpoint_learned_episodes": [
+    64,
+    128,
+    192,
+    256
+   ],
+   "checkpoints": 4,
+   "consolidation": 0,
+   "evaluation": 128,
+   "learned": 256,
+   "total_max": 512
+  },
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "forward_model_updates": {
+   "evaluation_updates": 0,
+   "per_learned_job_max": 73728,
+   "per_transition": 1
+  },
+  "full_proposed_campaign": {
+   "authorized": false,
+   "blocked_by": [
+    "O7",
+    "O8"
+   ],
+   "candidate_evaluations_max": 17694720,
+   "consolidation_episodes": 0,
+   "episodes_max": 8192,
+   "eye_images_max": 2371584,
+   "jobs": 16,
+   "transitions_max": 1572864
+  },
+  "horizon": 192,
+  "horizon_note": "derived from the energy contract: E_0 / metabolic_decrement = 0.75 / 0.00390625 = 192",
+  "jobs": {
+   "baseline": 4,
+   "learned": 12,
+   "total": 16,
+   "unit": "one (condition, world_seed) pair"
+  },
+  "kept_out_of_version_control": [
+   "encoder weights",
+   "checkpoint binaries",
+   "latent arrays",
+   "caches",
+   "full per-transition trajectories at formal scale"
+  ],
+  "kind": "operational metadata, not a scientific parameter",
+  "local_natural_probe": {
+   "bootstrap_cap": 32,
+   "bootstrap_min_natural_fed": 4,
+   "conditions": [
+    "hunger_two_eye_integrated",
+    "random_walk_baseline"
+   ],
+   "episodes_total_max": 160,
+   "evaluation_episodes": 16,
+   "eye_images_upper_bound": 30880,
+   "horizon": 192,
+   "identity": "swm-p3f-0.3-energy-foraging-local-probe-v1",
+   "learned_episodes": 32,
+   "note": "the reduced counts are a separate identity and never overwrite or modify the proposed formal 16/128/256/128 configuration",
+   "record_kind": "non_scientific_local_probe",
+   "scientific": false
+  },
+  "local_smoke": {
+   "conditions": 4,
+   "episodes_per_condition": 2,
+   "episodes_total": 8,
+   "eye_images_upper_bound": 208,
+   "fixture_horizon": 12,
+   "forced_outcomes": [
+    "FED",
+    "STARVED"
+   ],
+   "record_kind": "non_scientific_smoke",
+   "scientific": false
+  },
+  "protocol_version": "swm-p3f-0.3-energy-foraging-exploratory",
+  "schema": "phase3f_energy_workload",
+  "schema_version": "phase3f-energy-workload-1.0",
+  "seeds": {
+   "n": 4,
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "transitions": {
+   "note": "a bout ends at energy exhaustion OR at the first contact, so realized transitions are strictly fewer than these bounds; bootstrap usually stops well before its cap",
+   "per_baseline_job_max": 98304,
+   "per_learned_job_max": 98304,
+   "registered_upper_bound": true,
+   "total_registered_max": 1572864
+  },
+  "value_updates": {
+   "backward_passes_per_episode": 1,
+   "evaluation_note": "evaluation is frozen; no parameter is updated",
+   "evaluation_value_updates": 0,
+   "fed_and_starved_both_produce_a_pass": true,
+   "fed_pass_targets": "gamma ** (T - 1 - t) * R_FOOD",
+   "monte_carlo_passes_per_learned_job_max": 384,
+   "monte_carlo_value_updates_per_learned_job_max": 73728,
+   "rule": "full_episode_monte_carlo",
+   "starved_pass_targets": "0.0 for every transition"
+  },
+  "wall_clock_estimated_here": false,
+  "wall_clock_note": "the repository registers counts, never rates; a measured throughput is combined with these counts outside it"
+ },
+ "manifest_sha256": "bf988ca7be075cb6c93cc52f8e010e92c1c7c53172864eb8d3d9818e9d0a7fd4"
+}

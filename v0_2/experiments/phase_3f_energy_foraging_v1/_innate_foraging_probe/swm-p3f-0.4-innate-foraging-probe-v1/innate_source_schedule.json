@@ -1,0 +1,663 @@
+{
+ "content": {
+  "determined_before_the_bout": true,
+  "experiment_id": "phase_3f_energy_foraging_v1",
+  "first_source_identical_to_historical_placement": true,
+  "key_components": [
+   "role",
+   "world_seed",
+   "layout_id",
+   "episode"
+  ],
+  "placements": {
+   "p3d_layout_012#episode0": [
+    {
+     "food_episode_index": 0,
+     "food_position": [
+      3.277618729,
+      9.887187892
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 4,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|0||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 0,
+     "food_position": [
+      3.96784982,
+      3.588849046
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|0||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 0,
+     "food_position": [
+      17.169681738,
+      9.952889356
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|0||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 0,
+     "food_position": [
+      9.452881693,
+      2.807976132
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 4,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|0||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 0,
+     "food_position": [
+      16.922068935,
+      4.140967083
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|0||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 0,
+     "food_position": [
+      17.49725601,
+      15.812418305
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 17,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|0||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    }
+   ],
+   "p3d_layout_012#episode2": [
+    {
+     "food_episode_index": 2,
+     "food_position": [
+      17.686547039,
+      7.034855699
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|2||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 2,
+     "food_position": [
+      8.902913515,
+      16.319437064
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|2||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 2,
+     "food_position": [
+      4.436020609,
+      2.986407627
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 12,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|2||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 2,
+     "food_position": [
+      3.590100872,
+      14.903137107
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|2||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 2,
+     "food_position": [
+      2.802645254,
+      10.343368208
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|2||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 2,
+     "food_position": [
+      13.756304798,
+      17.406533393
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|2||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    }
+   ],
+   "p3d_layout_012#episode4": [
+    {
+     "food_episode_index": 4,
+     "food_position": [
+      6.45852632,
+      17.644277073
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 3,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|4||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 4,
+     "food_position": [
+      16.474809945,
+      4.265201099
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|4||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 4,
+     "food_position": [
+      17.641775717,
+      10.791047067
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|4||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 4,
+     "food_position": [
+      3.50040315,
+      8.435250284
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|4||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 4,
+     "food_position": [
+      6.95084565,
+      3.643041448
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 11,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|4||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 4,
+     "food_position": [
+      3.15735267,
+      13.574509566
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 3,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|4||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    }
+   ],
+   "p3d_layout_012#episode6": [
+    {
+     "food_episode_index": 6,
+     "food_position": [
+      16.204785334,
+      9.934728005
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 5,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|6||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 6,
+     "food_position": [
+      4.23924623,
+      2.564157907
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|6||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 6,
+     "food_position": [
+      14.979755787,
+      16.53358699
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|6||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 6,
+     "food_position": [
+      2.631832469,
+      14.454047651
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 21,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|6||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 6,
+     "food_position": [
+      2.424041837,
+      8.14841943
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 6,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|6||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 6,
+     "food_position": [
+      5.930719893,
+      17.57775373
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_012|6||",
+     "layout_id": "p3d_layout_012",
+     "role": "discovery_training",
+     "world_seed": 0
+    }
+   ],
+   "p3d_layout_022#episode1": [
+    {
+     "food_episode_index": 1,
+     "food_position": [
+      2.58179893,
+      7.140037002
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|1||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 1,
+     "food_position": [
+      13.988415109,
+      17.484712924
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 5,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|1||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 1,
+     "food_position": [
+      17.508265513,
+      10.69469997
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 7,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|1||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 1,
+     "food_position": [
+      2.913336429,
+      15.422782065
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 5,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|1||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 1,
+     "food_position": [
+      6.069622579,
+      3.265152115
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 9,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|1||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 1,
+     "food_position": [
+      10.654414436,
+      3.374715153
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|1||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    }
+   ],
+   "p3d_layout_022#episode3": [
+    {
+     "food_episode_index": 3,
+     "food_position": [
+      17.575939514,
+      5.366609312
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|3||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 3,
+     "food_position": [
+      2.534922243,
+      3.950085257
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 15,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|3||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 3,
+     "food_position": [
+      2.563108074,
+      10.683674203
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 5,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|3||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 3,
+     "food_position": [
+      14.809521038,
+      16.951568079
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 2,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|3||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 3,
+     "food_position": [
+      13.465333288,
+      3.012508659
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 4,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|3||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 3,
+     "food_position": [
+      6.001687302,
+      16.541633822
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|3||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    }
+   ],
+   "p3d_layout_022#episode5": [
+    {
+     "food_episode_index": 5,
+     "food_position": [
+      3.157263906,
+      8.359868774
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 5,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|5||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 5,
+     "food_position": [
+      10.058970695,
+      2.439201363
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 1,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|5||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 5,
+     "food_position": [
+      16.602534532,
+      3.580799544
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|5||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 5,
+     "food_position": [
+      14.467116107,
+      17.143736834
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|5||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 5,
+     "food_position": [
+      5.366050511,
+      16.540790834
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 2,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|5||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 5,
+     "food_position": [
+      3.051602376,
+      13.095656691
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 11,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|5||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    }
+   ],
+   "p3d_layout_022#episode7": [
+    {
+     "food_episode_index": 7,
+     "food_position": [
+      5.193531447,
+      3.229861435
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|7||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 7,
+     "food_position": [
+      3.333872302,
+      11.289910387
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 4,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|7||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 7,
+     "food_position": [
+      17.132562911,
+      13.040852832
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 7,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|7||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 7,
+     "food_position": [
+      3.757670279,
+      17.214246927
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 8,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|7||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 7,
+     "food_position": [
+      17.334118263,
+      4.331635072
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 3,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|7||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    },
+    {
+     "food_episode_index": 7,
+     "food_position": [
+      9.200500617,
+      16.7547837
+     ],
+     "food_radius": 1.8,
+     "food_resample_count": 0,
+     "food_schedule_key": "swm-p3f-0.3-energy-foraging-exploratory|food|discovery_training|0|p3d_layout_022|7||",
+     "layout_id": "p3d_layout_022",
+     "role": "discovery_training",
+     "world_seed": 0
+    }
+   ]
+  },
+  "protocol_version": "swm-p3f-0.4-innate-foraging-probe-v1",
+  "reaches_the_agent": false,
+  "record_kind": "non_scientific_innate_foraging_probe",
+  "rng_domain": "food",
+  "schema": "phase3f_innate_source_schedule",
+  "schema_version": "1.0",
+  "sources_per_bout": 6
+ },
+ "manifest_sha256": "6aa07f42ae159326976861ad035692b7f5954f1fd21e6baeb1f672ac44f843fb"
+}
