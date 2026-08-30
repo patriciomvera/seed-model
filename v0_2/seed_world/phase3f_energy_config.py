@@ -281,12 +281,18 @@ MODE_RETENTION_PROBE: str = "retention-probe"
 #: not a configuration change: no value below moves, so ``settings_sha256`` is untouched and
 #: the retention probe's preflight still recognises the configuration it observed.
 MODE_FOOD_MEMORY_PROBE: str = "food-memory-probe"
+#: The v0.2 innate-foraging condition: the survival ROM drives the body and feeding does not
+#: end the bout. Like the two above it this is a mode, not a configuration change — no value
+#: in ``registered_settings`` moves, so ``settings_sha256`` is untouched and every historical
+#: preflight still recognises the configuration it observed. Its own identity, shape and
+#: constants live in :mod:`seed_world.phase3f_innate`.
+MODE_INNATE_PROBE: str = "innate-foraging-probe"
 MODE_STATUS: str = "status"
 MODE_FORMAL_JOB: str = "formal-job"
 MODE_CAMPAIGN: str = "campaign"
 MODES: Tuple[str, ...] = (MODE_VERIFY, MODE_WORKLOAD, MODE_SMOKE, MODE_PROBE,
-                          MODE_RETENTION_PROBE, MODE_FOOD_MEMORY_PROBE, MODE_STATUS,
-                          MODE_FORMAL_JOB, MODE_CAMPAIGN)
+                          MODE_RETENTION_PROBE, MODE_FOOD_MEMORY_PROBE, MODE_INNATE_PROBE,
+                          MODE_STATUS, MODE_FORMAL_JOB, MODE_CAMPAIGN)
 
 SMOKE_MARKER: str = ("NON-SCIENTIFIC ENGINEERING SMOKE — FORCED OUTCOME FIXTURES — PLUMBING "
                      "ONLY — NEVER EVIDENCE OF LEARNED FOOD SEEKING")
@@ -658,7 +664,7 @@ __all__ = [
     "FOOD_START_SEPARATION_MARGIN", "PLACEMENT_USES_VISIBILITY",
     "MODE_VERIFY", "MODE_WORKLOAD", "MODE_SMOKE", "MODE_PROBE", "MODE_STATUS",
     "MODE_FORMAL_JOB", "MODE_CAMPAIGN", "MODES",
-    "MODE_RETENTION_PROBE", "MODE_FOOD_MEMORY_PROBE",
+    "MODE_RETENTION_PROBE", "MODE_FOOD_MEMORY_PROBE", "MODE_INNATE_PROBE",
     "SMOKE_MARKER", "SMOKE_RECORD_KIND", "PROBE_MARKER", "PROBE_RECORD_KIND",
     "FORMAL_RECORD_KIND", "DIAGNOSTIC_MARKER", "SMOKE_N_LAYOUTS", "SMOKE_SEED",
     "SMOKE_HORIZON", "SMOKE_FORCED_FED_STEP",

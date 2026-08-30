@@ -184,7 +184,33 @@ def place_food(world: World, *, role: str, world_seed: int, layout_id: str, epis
         raise FoodPlacementError(
             f"a source of radius {r} does not fit in a {world.width}x{world.height} world")
 
+    return _draw_source(world, rng, radius=r, bounds=(lo_x, hi_x, lo_y, hi_y),
+                        start_pose=start_pose, avoid_centers=(), morphology=morphology,
+                        role=role, world_seed=int(world_seed), layout_id=layout_id,
+                        episode=int(episode), key=key)
+
+
+def _draw_source(world: World, rng, *, radius: float,
+                 bounds: Tuple[float, float, float, float],
+                 start_pose: Optional[Tuple[float, float]],
+                 avoid_centers: Sequence[Point],
+                 morphology: MorphologyConfig,
+                 role: str, world_seed: int, layout_id: str, episode: int,
+                 key: str) -> ScheduledFood:
+    """Draw one admissible source from ``rng``, in the single fixed draw order.
+
+    Extracted so one seeded stream can resolve a whole within-episode succession in order
+    without any caller reproducing the acceptance rules. :func:`place_food` passes no
+    ``avoid_centers``, so it is byte-for-byte the placement it always was.
+
+    ``avoid_centers`` holds the centres already resolved in this stream; a later source may
+    not sit on top of an earlier one. It is a property of the schedule, resolved before the
+    bout begins, so it can never depend on where the body happens to be.
+    """
+    r = float(radius)
+    lo_x, hi_x, lo_y, hi_y = bounds
     min_separation = float(morphology.radius + r + cfg.FOOD_START_SEPARATION_MARGIN)
+    source_separation = float(2.0 * r + cfg.FOOD_START_SEPARATION_MARGIN)
     rejected = 0
     for _ in range(cfg.FOOD_PLACEMENT_MAX_TRIES):
         x = float(rng.uniform(lo_x, hi_x))
@@ -198,6 +224,10 @@ def place_food(world: World, *, role: str, world_seed: int, layout_id: str, epis
                     < min_separation:
                 rejected += 1
                 continue
+        if any(math.hypot(x - float(cx), y - float(cy)) < source_separation
+               for (cx, cy) in avoid_centers):
+            rejected += 1
+            continue
         assert_reachable(world, (x, y), r, morphology=morphology)
         return ScheduledFood(role=role, world_seed=int(world_seed), layout_id=layout_id,
                              episode=int(episode), center=(x, y), radius=r,
@@ -207,6 +237,52 @@ def place_food(world: World, *, role: str, world_seed: int, layout_id: str, epis
         f"no admissible position for a source of radius {r} in {layout_id!r} episode "
         f"{episode} after {cfg.FOOD_PLACEMENT_MAX_TRIES} draws ({rejected} rejected); widen "
         "the bounded first-stage geometry, never the agent's information")
+
+
+def predeclare_sequence(world: World, *, role: str, world_seed: int, layout_id: str,
+                        episode: int, count: int, radius: float = cfg.FOOD_RADIUS,
+                        start_pose: Optional[Tuple[float, float]] = None,
+                        morphology: MorphologyConfig = PRIMARY_MORPHOLOGY
+                        ) -> List[ScheduledFood]:
+    """Resolve one bout's whole succession of sources, in order, before the bout begins.
+
+    Continuous feeding needs more than one source per life: when the organism eats, that
+    source is consumed and the next one in this list becomes the active one. The list is
+    drawn from the **same** ``(role, world_seed, layout_id, episode)`` food stream in the same
+    order, so ``predeclare_sequence(..., count=1)`` is exactly ``place_food(...)`` and the
+    historical single-source schedule is a prefix of this one.
+
+    Two properties make the succession a schedule rather than a reward: it is resolved before
+    the first transition, and its key excludes the condition, the model, the weights and every
+    behavioural quantity — so nothing the organism does can move its own next meal. The
+    organism is never told a source's coordinates or identity; it is told nothing at all. The
+    only thing that crosses into its life is the contact verdict and the energy that follows.
+    """
+    n = int(count)
+    if n < 1:
+        raise FoodPlacementError(f"a bout needs at least one source, not {n}")
+    key = S.food_key(role=role, world_seed=int(world_seed), layout_id=layout_id,
+                     episode=int(episode))
+    rng = S.rng(S.DOMAIN_FOOD, role=role, world_seed=int(world_seed), layout_id=layout_id,
+                episode=int(episode))
+    r = float(radius)
+    lo_x, hi_x = r + cfg.FOOD_WALL_MARGIN, world.width - r - cfg.FOOD_WALL_MARGIN
+    lo_y, hi_y = r + cfg.FOOD_WALL_MARGIN, world.height - r - cfg.FOOD_WALL_MARGIN
+    if not (hi_x > lo_x and hi_y > lo_y):
+        raise FoodPlacementError(
+            f"a source of radius {r} does not fit in a {world.width}x{world.height} world")
+
+    out: List[ScheduledFood] = []
+    for index in range(n):
+        # The first source keeps the historical start-pose guarantees; its successors are
+        # drawn against the sources already resolved, never against the body's live position.
+        out.append(_draw_source(
+            world, rng, radius=r, bounds=(lo_x, hi_x, lo_y, hi_y),
+            start_pose=(start_pose if index == 0 else None),
+            avoid_centers=tuple(f.center for f in out), morphology=morphology,
+            role=role, world_seed=int(world_seed), layout_id=layout_id,
+            episode=int(episode), key=key))
+    return out
 
 
 def perception_world(base: World, food: Optional[ScheduledFood]) -> World:
@@ -342,6 +418,7 @@ def assert_roles_disjoint(schedules: Dict[str, Sequence[ScheduledFood]]) -> Dict
 __all__ = [
     "FoodPlacementError", "UnreachableFoodError", "ScheduledFood", "is_legal_center",
     "assert_reachable", "place_food", "perception_world", "collision_world",
-    "assert_food_absent_from_collision_world", "build_schedule", "build_schedule_manifest",
+    "assert_food_absent_from_collision_world", "predeclare_sequence", "build_schedule",
+    "build_schedule_manifest",
     "assert_schedules_paired", "assert_roles_disjoint",
 ]

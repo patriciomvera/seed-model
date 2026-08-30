@@ -8,6 +8,7 @@
     python tools/run_phase_3f_energy.py local-probe   # NON-SCIENTIFIC bounded natural probe
     python tools/run_phase_3f_energy.py retention-probe  # EXPLORATORY_DIAGNOSTIC_ONLY observer
     python tools/run_phase_3f_energy.py food-memory-probe  # the bounded-memory condition
+    python tools/run_phase_3f_energy.py innate-foraging-probe  # the v0.2 survival ROM
     python tools/run_phase_3f_energy.py status        # revalidate durable artifacts
 
 Two modes exist only so that attempting them fails loudly and explains itself::
@@ -45,6 +46,16 @@ token, resolves neither O7 nor O8, and writes into its own append-only attempt d
 under its own identity, so no control artifact is reachable from it. Its trajectories are
 **not** expected to match the control's after learning begins: the memory changes the value
 head, and the value head scores the actions.
+
+``innate-foraging-probe`` runs the **v0.2 innate-foraging condition**
+(:mod:`seed_world.phase3f_innate`): the v0.2 survival ROM chooses the action that is actually
+executed, the learned value selector is not consulted, feeding restores energy without ending
+the bout, and the next source of a schedule fixed before the bout becomes active. It carries
+its own protocol identity, is ``EXPLORATORY_INNATE_FORAGING_PROBE``, carries ``verdict: null``,
+runs no formal gate, needs no token, resolves neither O7 nor O8, uses no food-memory mechanism
+and writes under its own root, so no historical artifact is reachable from it. Every directed
+behaviour it can produce is hard-coded instinct, declared in ``INSTINCT_MANIFEST`` and entered
+in the Emergence Ledger as not claimable.
 
 Nothing here opens a sealed confirmatory layout, nothing here opens a consolidation layout,
 and no result computed with the fixture encoder is a scientific result.
@@ -221,6 +232,38 @@ def cmd_food_memory_probe(args) -> int:
     return 0 if out["acceptance_gate"]["reproduces_original"] else 3
 
 
+def cmd_innate_probe(args) -> int:
+    """The innate-foraging condition. One organism, one seed, no tuning, no memory."""
+    from seed_world import phase3f_innate as INN
+
+    _threads()
+    _say(INN.INNATE_MARKER)
+    out = INN.run_innate_probe(encoder=_encoder(args.encoder), out_dir=args.out_dir,
+                               progress=_say)
+    content = out["result"]["content"]
+    summary = content["summary"]
+    _say(json.dumps({"root": out["root"],
+                     "result_sha256": out["result"]["manifest_sha256"],
+                     "instinct_version": content["instinct"]["version"],
+                     "policy_source": content["instinct"]["policy_source"],
+                     "instinct_manifest_sha256": content["instinct"]["manifest_sha256"],
+                     "emergence_ledger_sha256": content["emergence_ledger_sha256"],
+                     "marker": content["marker"], "verdict": content["verdict"],
+                     "mode_counts": summary["mode_counts"],
+                     "n_natural_feedings": summary["n_natural_feedings"],
+                     "n_episodes_with_repeated_feeding":
+                         summary["n_episodes_with_repeated_feeding"],
+                     "orientation": summary["orientation"],
+                     "pursuit": summary["pursuit"],
+                     "collision_rate": summary["collision_rate"],
+                     "n_fallback_replacements": summary["n_fallback_replacements"],
+                     "functional_closure": content["functional_closure"],
+                     "wall_seconds": content["wall_seconds"]},
+                    indent=1, sort_keys=True))
+    _say(INN.INNATE_MARKER)
+    return 0
+
+
 def cmd_status(args) -> int:
     print(json.dumps(R.status(args.out_dir), indent=1, sort_keys=True, default=str))
     return 0
@@ -262,6 +305,8 @@ def build_parser() -> argparse.ArgumentParser:
                    parents=[common]).set_defaults(fn=cmd_retention_probe)
     sub.add_parser(cfg.MODE_FOOD_MEMORY_PROBE,
                    parents=[common]).set_defaults(fn=cmd_food_memory_probe)
+    sub.add_parser(cfg.MODE_INNATE_PROBE,
+                   parents=[common]).set_defaults(fn=cmd_innate_probe)
     sub.add_parser(cfg.MODE_STATUS, parents=[common]).set_defaults(fn=cmd_status)
 
     for blocked in (cfg.MODE_FORMAL_JOB, cfg.MODE_CAMPAIGN):
