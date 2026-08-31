@@ -6,12 +6,14 @@ the manifest shape, the `param_sha256` procedure) so artifacts stay legible acro
 **Frozen v0.1 is untouched** — `experiment/seed_world/instinct.py` still hashes to
 `6ab7073a…` and still reproduces v0.1 exactly.
 
-**Current status.** The tree now carries binocular perception, a learned action-conditioned
-predictor, online adaptation, autonomous world change, energy and hunger, food-value retention
+**Status: v0.2 CLOSED** — the registered Phase 3-F closure campaign completed on
+**2026-08-31**. The tree carries binocular perception, a learned action-conditioned predictor,
+online adaptation, autonomous world change, energy and hunger, food-value retention
 diagnostics, a bounded food-memory experiment, and an executable **innate-foraging** condition
-driven by a v0.2 survival instinct. The local innate-foraging probe is **complete**. The Colab
-replication and the final v0.2 closing record are **pending**, and **v0.2 is not yet tagged as
-closed**.
+driven by a v0.2 survival instinct. All five predeclared organisms satisfied all five
+registered closure criteria against a registered threshold of three, so **no further tuning,
+additional seeds or additional replicates are required for the v0.2 closure**. See
+[v0.2 closure — innate survival baseline](#v02-closure--innate-survival-baseline).
 
 **Authoritative design.** [`docs/V0_2_SCOPE.md`](../docs/V0_2_SCOPE.md),
 [`docs/V0_2_BINOCULAR_CONTRACT.md`](../docs/V0_2_BINOCULAR_CONTRACT.md) and
@@ -29,10 +31,13 @@ remain authoritative. If code and contract disagree, the contract wins.
 | 3 | **Online random-walk bridge** — fresh online adaptation | **closed** 2026-08-08 | 10/10 formal runs. The v0.2 binocular package makes the perceptual consequences of ego-motion legible to the predictor **much earlier** under paired fresh online experience. |
 | 4 | **Phase 3-D** — autonomous world change | **infrastructure only; not runnable by design** | The instrument exists and is tested; `discovery` refuses because the protocol is a draft and the formal `f_self` checkpoints are absent. |
 | 5 | **Phase 3-E** — online accommodation | **closed** 2026-08-15, **exploratory** | Autonomous world change produced large prediction error wherever it reached the latent; 320 single-transition updates per stream **did not** reduce subsequent error against a frozen copy; adaptation degraded static-world prediction in every unit; action sensitivity survived and strengthened; and the frozen perception pipeline **discards three quarters of each eye before encoding**. |
-| 6 | **Phase 3-F** — energy, hunger, food value, retention, bounded food memory, innate foraging | **exploratory / diagnostic; innate probe complete, v0.2 closure pending** | Three separate findings, summarized below. |
+| 6 | **Phase 3-F** — energy, hunger, food value, retention, bounded food memory, innate foraging | **closed** 2026-08-31 | Three exploratory findings, then the registered five-organism closure campaign: **5 / 5** organisms met all five registered criteria against a **3 / 5** threshold, over 24 `HORIZON` and 16 `STARVED` lives. |
 
 No stage above is a confirmation. The sealed confirmatory splits were never opened, and open
-decisions **O7** and **O8** remain unresolved, so no formal Phase 3-F gate can run.
+decisions **O7** and **O8** remain unresolved, so no formal Phase 3-F gate can run. The closure
+campaign is a **registered engineering and architectural closure** — its own record carries
+`scientific: false` and `verdict: null` — not a population-level inferential study, and it
+authorizes no formal gate.
 
 ---
 
@@ -202,6 +207,220 @@ competence.
 
 ---
 
+# v0.2 closure — innate survival baseline
+
+**Closed 2026-08-31.** The registered campaign
+`swm-p3f-0.4-innate-foraging-colab-closure-v1` ran from the pinned implementation commit
+`11e5255` on one Colab A100, under
+[`docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md`](../docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md).
+Every value in this section is copied from the campaign's own artifacts — `campaign_summary.json`,
+`campaign_validation.json` and `archive_record.json`. Nothing here is recomputed.
+
+## What v0.2 established
+
+A minimal embodied organism in which:
+
+- **morphology is explicit** — a disc body with two 120°/77-ray eyes;
+- **binocular perception is explicit**, first-person, and carries no label and no map;
+- **energy creates an internal survival constraint** — it decreases with action;
+- **hunger is an internal state**, not an external instruction;
+- **the registered survival ROM is the sole motor authority**
+  (`phase3f_instinct.survival_rom_v0_2`);
+- **food location is never supplied through privileged information**;
+- **behavioural food memory is disabled**, and cannot be enabled from this campaign;
+- **the learned predictor and integrator may learn but do not choose actions**;
+- **action changes position**, and therefore the organism's own future sensory and energy
+  state;
+- **feeding restores energy**;
+- **failing to close the perception → action → feeding loop ends the life in `STARVED`**.
+
+Together these form a **minimal functional homeostatic loop**. This is a statement about
+mechanism and about which module owns which decision. It is **not** a claim about cognition,
+understanding, learned foraging, or general intelligence.
+
+## The registered outcome
+
+The registered closure rule required **at least 3 of 5** predeclared organisms to satisfy all
+five criteria. **All 5 of 5 did so.** The rule was fixed in the contract before execution
+(`threshold_fixed_before_execution: true`); no seed, threshold or criterion moved after a
+result was seen.
+
+| | |
+|---|---|
+| Predeclared organisms / replicates | **5** |
+| Bouts per organism | **8** |
+| Total lives | **40** |
+| Registered support threshold | **≥ 3 / 5** organisms meeting all five criteria |
+| Observed | **5 / 5** organisms met all five criteria |
+| `closure.campaign_level_support` | `true` |
+| `campaign_validation.all_valid` | `true` — 5 / 5 jobs, first attempt each |
+
+### The five registered criteria
+
+Recovered verbatim from the committed local artifact's `functional_closure.checks` and frozen
+in `seed_world.phase3f_innate_closure.CLOSURE_CRITERIA`. Pass/fail copied from
+`campaign_summary.json`.
+
+| Registered criterion | r0 | r1 | r2 | r3 | r4 |
+|---|---|---|---|---|---|
+| C1 `at_least_one_repeated_feeding_in_one_organism` | PASS | PASS | PASS | PASS | PASS |
+| C2 `median_cue_offset_decreases_during_visible_pursuit` | PASS | PASS | PASS | PASS | PASS |
+| C3 `median_post_hoc_food_distance_decreases_during_visible_pursuit` | PASS | PASS | PASS | PASS | PASS |
+| C4 `feeding_restores_energy_and_search_resumes` | PASS | PASS | PASS | PASS | PASS |
+| C5 `zero_privileged_input_or_action_authority_violations` | PASS | PASS | PASS | PASS | PASS |
+
+Per organism, `criteria_passed = 5/5`. For the campaign,
+`organisms_passing_all_criteria = 5/5`, against a registered threshold of 3. These are two
+different quantities and the record keeps them apart.
+
+## Descriptive behavioural results
+
+Descriptive outcomes, reported and **not** promoted into gates.
+
+In the instinct-only baseline, **24 of 40 lives reached the registered horizon (60%)**, while
+**16 ended in starvation**. There were **51 natural feeding events**; **24 / 40** bouts
+contained at least one feeding and **16 / 40** contained repeated feeding. Across 7,680
+transitions the dispositions divided into **4,305 approach** (56.1%), **1,912 avoid** (24.9%),
+**1,228 explore** (16.0%) and **235 persist** (3.1%).
+
+The campaign contained **no no-instinct control arm**, so it establishes **no causal survival
+advantage**. The architectural reading is narrower and is the one the record supports: an
+instinct-only organism was viable often enough to establish a nontrivial baseline while
+remaining fallible.
+
+| Replicate | Bouts with feeding | Feeding events | Repeated-feeding bouts | `HORIZON` | `STARVED` |
+|---|---:|---:|---:|---:|---:|
+| r0 | 5 / 8 | 7 | 2 | 5 | 3 |
+| r1 | 7 / 8 | 20 | 6 | 7 | 1 |
+| r2 | 5 / 8 | 9 | 3 | 5 | 3 |
+| r3 | 3 / 8 | 8 | 3 | 3 | 5 |
+| r4 | 4 / 8 | 7 | 2 | 4 | 4 |
+
+The same instinct did **not** produce the same outcome across seeds and layouts: r1 reached
+the horizon in 7 of 8 lives on 20 feedings, r3 in 3 of 8 on 8. That heterogeneity matters —
+v0.2 is not demonstrating a scripted path or a guaranteed solution.
+
+## Integrity of the closure
+
+**Replicate 0 reproduced the committed local probe.** r0 reuses the registered `INNATE_SEED`
+bundle, so the campaign carried its own reproduction check against the committed local
+artifact `a2dd1b1a…`: `reproduces_committed_local_run: true`, with
+`summary_field_mismatches: []` and `bout_index_mismatches: []` across every predeclared
+behavioural field. The comparison is **behavioural**, not bit-level: the predeclared
+non-behavioural fields — `mean_residual`, prediction residuals, the integrator and
+forward-model state hashes, `wall_seconds` and `environment` — were separated *before*
+execution because a different floating-point backend may move them without touching
+behaviour, and they did move (GPU vs. CPU, e.g. `0.07824346` against `0.078243428`). **No
+claim of bit-identical floating-point execution is made.**
+
+**The authority boundaries held.** All nine hard validity requirements passed for all five
+organisms (`campaign_validation.json`): `zero_forced_feeding`,
+`zero_privileged_input_violations`, `zero_replaced_actions`,
+`all_feeding_contacts_physically_valid`, `energy_restored_on_every_feeding`,
+`food_memory_condition_disabled`, `learned_selector_not_consulted`, `no_seed_search`,
+`no_tuning`. Every organism ran under its registered seed bundle, the registered
+specification, and a configuration with no parameter drift, and every artifact revalidated.
+This is the point of the closure: not merely that food was reached, but that it was reached
+**through the intended organism/environment loop**.
+
+## Innate, not emergent
+
+Directed food seeking in v0.2 is **intentionally innate, not an emergent learned strategy**.
+The Emergence Ledger classes every directed behaviour this campaign can produce as
+`hard_coded_instinct` with `claimable: false` — exploring when no compact local signal is
+visible, investigating a compact perceptual discontinuity, orienting toward a visible local
+signal, turning away from an extended near surface, persisting briefly after a signal
+disappears, and hunger lengthening that persistence. *Food recognition* is a separate ledger
+row under `learned_predictor_integrator_value_policy`, and v0.2 **does not claim it**.
+
+The significance of the closure is that this minimal inherited behavioural prior is sufficient
+to sustain a viable but imperfect organism under the registered conditions. Emergent behaviour
+may later arise when memory, learning, richer perception or social interaction interact with
+this base; v0.2 claims none of it.
+
+**The architectural turning point.** v0.2 moves from a system that perceives, predicts and
+moves to an organism with a survival-relevant internal loop:
+
+```text
+energy decreases
+      ↓
+internal need / hunger
+      ↓
+innate behavioral policy
+      ↓
+action
+      ↓
+environmental consequence
+      ↓
+feeding or failure
+      ↓
+energy restored or starvation
+```
+
+**Behavior now has consequences for persistence.** That is the architectural significance of
+v0.2 — and it is an architectural statement, not a claim of biological equivalence.
+
+## Ancestral baseline
+
+The completed v0.2 configuration is retained as a **frozen reference for future versions**:
+
+> **v0.2 instinct-only: 5 organisms, 40 bouts, 24 `HORIZON` / 16 `STARVED`, 51 natural
+> feedings, 5 / 5 registered closure support.**
+
+Future additions — episodic or spatial memory, richer perceptors, learning that can influence
+strategy, collaboration, communication — should be evaluated against this baseline where
+scientifically appropriate. This does **not** define any future experiment, and it does **not**
+assert that a survival percentage must increase monotonically. The principle is only that a
+new mechanism should have an observable functional reason to exist.
+
+## What v0.2 does not establish
+
+Phase 3-F establishes none of the following, and no result derived from this campaign may
+claim them: **learned food recognition**; **general foraging competence**; **emergent
+food-seeking**; **cognition**; **understanding**; **artificial general intelligence**; any
+**population-level biological conclusion**; or a **causal survival advantage** relative to a
+no-instinct control, which this campaign did not contain. The experimental limitation stands
+as registered: *five predeclared organisms, one registered configuration, no control arm, and
+no preregistered minimum effect size.* `campaign_level_support = true` is a statement about a
+registered engineering rule being met — the campaign record carries `scientific: false` and
+`verdict: null` by design — and it is not a stronger scientific inference. The permitted
+conclusion remains exactly the registered one:
+
+> The registered survival ROM did produce persistent and coherent food-seeking behavior across
+> the five predeclared organisms under the Phase 3-F closure campaign.
+
+v0.2 does not solve foraging. It establishes the smallest reliable organism from which better
+strategies can now be meaningfully earned.
+
+## Closure provenance
+
+| | |
+|---|---|
+| Closure date | **2026-08-31** |
+| Campaign identity | `swm-p3f-0.4-innate-foraging-colab-closure-v1` |
+| Frozen scientific commit | `11e52559703f82a46c7f9bde8d6878cead570b49` |
+| Specification hash | `4473409d444d2d8776fdb0632f3760291456c73d142e3aa24ab1fbef4113fc41` |
+| Seed registry hash | `c0d60f865ab8cb7f7b7145fc6dc73e8da155d4e309af96fe6300e71c9bd1d48f` |
+| Frozen configuration hash | `bea1c7b7f8197084d421e8570d901ed4460ac7e5717867210f7167505c4f062e` |
+| Campaign summary hash | `b0aa9b3530a0b95bb4ab9533144f4b349ae7fefd45028732d7eab91907456887` |
+| Campaign validation hash | `9445b2b67d9e5c265daa132f687d03ff5317a85765d718c7949a3b301091c170` |
+| Closure archive | `swm-p3f-0.4-innate-foraging-colab-closure-v1_4473409d_11e5255.zip` — 110 files, 4,736,020 bytes |
+| **Closure archive SHA-256** | `35af33d61a48ed2e74d7abd0558dde012f18dbb3f8fe0f0da9fef51862d88e89` |
+
+The SHA-256 above is the hash of the **closure archive itself**, the artifact
+`archive_campaign` produced — not of any outer download or container ZIP the archive may later
+be wrapped in. The archive carries the five replicate outputs, the per-bout summaries, the
+aggregate summary, the 40 replay movement files and their browser index, the manifests and the
+provenance records.
+
+A five-organism trajectory preview is deterministically regenerable from the archive under the
+predeclared selection — **bout 0 of r0, r1, r2, r3 and r4** — via section 10 of
+[`notebooks/swm_phase3f_innate_foraging_v0_2_colab.ipynb`](../notebooks/swm_phase3f_innate_foraging_v0_2_colab.ipynb).
+No figure is committed here.
+
+
+---
+
 ## Running
 
 ```bash
@@ -258,41 +477,31 @@ energy-bounded path above.
 
 ## Current next step
 
-The Phase 3-F **closure campaign** is prepared and **not yet executed**.
+**Current next step:** preserve and tag the completed v0.2 baseline, then design the next
+version from **observed limitations** rather than by adding capabilities arbitrarily.
 
-| | |
-|---|---|
-| Notebook | [`notebooks/swm_phase3f_innate_foraging_v0_2_colab.ipynb`](../notebooks/swm_phase3f_innate_foraging_v0_2_colab.ipynb) |
-| Contract | [`docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md`](../docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md) |
-| Campaign identity | `swm-p3f-0.4-innate-foraging-colab-closure-v1` |
-| Specification hash | `4473409d444d2d8776fdb0632f3760291456c73d142e3aa24ab1fbef4113fc41` |
-| Pinned implementation SHA | `11e52559703f82a46c7f9bde8d6878cead570b49` |
-| Runner | `tools/run_phase_3f_innate_closure.py` |
+The v0.2 work is complete:
 
-Five predeclared replicates, eight bouts each, forty bouts, one process per replicate, the
-real frozen encoder, the existing organism and the existing continuing-life food contract.
-Replicate 0 reuses the registered local bundle and reproduces the committed local run;
-replicates 1–4 are derived from a namespaced SHA-256 and committed before execution. The
-notebook defaults to verify-only and refuses to run without an explicit authorization switch.
-
-The remaining v0.2 work, in order:
-
-1. ~~create the Colab notebook for the Phase 3-F replication~~ — **done**, pinned to
-   `11e5255`, the commit that carries the campaign runner and replay exporter;
-2. run the pre-declared closure campaign **without tuning**;
-3. write the final v0.2 closing record;
+1. ~~create the Colab notebook for the Phase 3-F replication~~ — **done**, pinned to `11e5255`;
+2. ~~run the pre-declared closure campaign **without tuning**~~ — **done** 2026-08-31,
+   5 / 5 organisms, 40 / 40 lives, no retry and no second attempt on any replicate;
+3. ~~write the final v0.2 closing record~~ — **done**, above;
 4. create the final version tag.
 
-**v0.2 remains open.** It is not tagged, and it stays open until the campaign has run and the
-closing record is written.
+**Horizon, not promises.** Directions the observed limitations make interesting — richer
+perceptors; episodic or spatial memory; learning that can eventually influence strategy under
+explicit authority rules; collaboration between organisms; communication; environmental
+pressures that make such mechanisms functionally necessary. None of these is an approved
+experiment, an ordering, or a commitment. The v0.3 deferrals recorded in
+[`docs/INSTINCT.md`](../docs/INSTINCT.md) — food-specific associative memory, learned cue
+associations, episodic replay, route learning, behaviour-modifying active memory, learning
+from peers, and reproduction — all remain deferred.
 
-**Roadmap, not completed functionality.** v0.3 is expected to build on this substrate by
-combining stable instinctive priorities with **acquired memory** and **additional perceptors** —
-so that instinct continues to define what must be accomplished while learning and memory
-improve how it is accomplished. Nothing in that sentence is implemented, and the v0.3
-deferrals recorded in [`docs/INSTINCT.md`](../docs/INSTINCT.md) — food-specific associative
-memory, learned cue associations, episodic replay, route learning, behaviour-modifying active
-memory, learning from peers, and reproduction — all remain deferred.
+The project discipline is unchanged: the minimum falsifiable organism first; biology and
+ethology as architectural inspiration rather than metaphorical proof; behaviour that arises
+from explicit constraints and interaction; no metric optimized merely to make a result
+prettier. The 16 `STARVED` lives remain part of the evidence, not a defect to be tuned away.
+
 
 ---
 
