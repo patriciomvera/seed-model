@@ -1,0 +1,38 @@
+# Seed Model — documentation map
+
+Start here to understand the project. Version-specific protocols, run reports and
+execution prompts are separate reading paths; they are not the project's foundations.
+This map is navigation only: it introduces no new scope, claim or scientific authority.
+
+## Project foundations — suggested reading order
+
+| Document | Role |
+|---|---|
+| [FRAMING.md](FRAMING.md) | Intellectual positioning and ethological framing. Motivation and lineage, not results. |
+| [PROTOCOL.md](PROTOCOL.md) | Program direction / north-star drawer. Ambition, not an experimental protocol. |
+| [INSTINCT.md](INSTINCT.md) | Instinct design law. What may be preinstalled and what cannot be claimed as emergent. |
+| [PROBES.md](PROBES.md) | Internal probe discipline. Rules for diagnostics, not a substitute for registered outcomes. |
+| [BENCHMARKS.md](BENCHMARKS.md) | External calibration roadmap. External benchmarks, not the definition of project success. |
+
+Read dated amendments with their original entries. Program direction, design law,
+preregistration and measured results have different roles; none substitutes for another.
+
+## Version records
+
+| Version | Where to start |
+|---|---|
+| v0.1 | [Preregistration and closing record](v0_1/README.md) |
+| v0.2 | [Version documentation map](v0_2/README.md) · [Implemented organism and final closeout](../v0_2/README.md) |
+
+For v0.2, use [design and contracts](v0_2/design/README.md) to reconstruct decisions,
+[reports and closeouts](v0_2/reports/README.md) to inspect what happened, and
+[historical prompts](v0_2/prompts/README.md) only to trace implementation instructions.
+
+## Why original files remain at their existing paths
+
+Several paths are embedded in code and historical references. For example,
+`phase3f_energy_config.PROTOCOL_PATH` names the energy-foraging protocol, and
+`phase3f_innate_closure.CONTRACT_DOC` names the closure specification.
+The version folders below are **navigation indexes**, not duplicate documents or a
+physical migration. Original contents and paths remain unchanged and authoritative.
+The frozen v0.1 records and the `v0.2.0` tag are not modified.
