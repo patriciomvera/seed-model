@@ -3,18 +3,20 @@
 from __future__ import annotations
 
 import inspect
+from dataclasses import replace
 
 import numpy as np
 import pytest
 
-from seed_model.associative_memory import (AssociativeMemoryConfig, new_memory_state,
+from seed_model.associative_memory import (AssociativeMemoryConfig, association_key, new_memory_state,
                                            score, update_after_transition)
 from seed_model.food import Food
 from seed_model.geometry import World
-from seed_model.instinct import InstinctState, MODE_APPROACH, new_state
+from seed_model.instinct import InstinctState, MODE_APPROACH, _directed_action, new_state
 from seed_model.memory_controller import AssociativeController
 from seed_model.pose import BodyPose
-from seed_model.static_foraging import StaticFood, StaticForagingConfig, new_lifetime, transition
+from seed_model.static_foraging import (StaticFood, StaticForagingConfig, new_lifetime, observe,
+                                        transition)
 
 
 def _profiles(kind="two"):
@@ -59,6 +61,31 @@ def test_update_equation_duplicate_trace_window_and_empty_trace():
     assert delayed_update.credited_keys == () and outside.entries[0].value == pytest.approx(1.0)
 
 
+def test_delayed_credit_uses_distinct_key_ages_and_excludes_outside_window():
+    config = AssociativeMemoryConfig(capacity=4, learning_rate=0.5, trace_horizon=3,
+                                     trace_decay=0.5, retention_max_age=10)
+    first, second = _key(1), _key(2)
+    state, _ = update_after_transition(new_memory_state(), issued_approach_key=first,
+                                       energy_before=0.5, energy_after=0.5, config=config)
+    state, _ = update_after_transition(state, issued_approach_key=second,
+                                       energy_before=0.5, energy_after=0.5, config=config)
+    state, delayed = update_after_transition(state, issued_approach_key=None,
+                                             energy_before=0.5, energy_after=1.0, config=config)
+    # At ages two and one, weights are 0.25 and 0.5: credits are 1/3 and 2/3.
+    assert delayed.credited_keys == (first, second)
+    assert delayed.credit_fractions == pytest.approx((1.0 / 3.0, 2.0 / 3.0))
+    values = {entry.key: entry.value for entry in state.entries}
+    assert values[first] == pytest.approx(1.0 / 12.0)
+    assert values[second] == pytest.approx(1.0 / 6.0)
+    state, outside = update_after_transition(state, issued_approach_key=None,
+                                             energy_before=0.5, energy_after=1.0, config=config)
+    assert outside.credited_keys == (second,)
+    assert outside.credit_fractions == pytest.approx((1.0,))
+    values = {entry.key: entry.value for entry in state.entries}
+    assert values[first] == pytest.approx(1.0 / 12.0), "the age-three occurrence receives no credit"
+    assert values[second] == pytest.approx(1.0 / 3.0)
+
+
 def test_retention_revision_expiry_and_capacity_eviction_are_bounded():
     config = AssociativeMemoryConfig(capacity=2, learning_rate=1.0, trace_horizon=1,
                                      trace_decay=0.5, retention_max_age=10)
@@ -100,15 +127,23 @@ def test_neutral_controller_matches_rom_modes_state_and_rng():
 def test_acquired_history_changes_only_a_permitted_approach_choice():
     controller = AssociativeController(enabled=True)
     initial = controller.new_memory_state()
-    base = controller.decide(ray_profiles=_profiles(), energy=0.75, instinct_state=new_state(),
+    training_profiles = _profiles()
+    training_energy = 0.75
+    base = controller.decide(ray_profiles=training_profiles, energy=training_energy, instinct_state=new_state(),
                              rng=np.random.default_rng(2), memory_state=initial)
-    alternative = base.candidate_scores[-1].key
+    alternative_candidate = controller._candidates(training_profiles)[-1]
+    alternative_action = _directed_action(alternative_candidate.center_bearing_rad)
+    alternative = association_key(training_profiles, training_energy, alternative_candidate,
+                                  alternative_action, controller.memory_config)
+    assert alternative == base.candidate_scores[-1].key
     memory = initial
+    # These are synthetic permitted completed experiences, not S0 survival observations. Each
+    # uses the same local observation, selected candidate/action, and energy represented by key.
     for _ in range(4):
         memory, _ = update_after_transition(memory, issued_approach_key=alternative,
-                                            energy_before=0.2, energy_after=1.0,
+                                            energy_before=training_energy, energy_after=1.0,
                                             config=controller.memory_config)
-    changed = controller.decide(ray_profiles=_profiles(), energy=0.75, instinct_state=new_state(),
+    changed = controller.decide(ray_profiles=training_profiles, energy=training_energy, instinct_state=new_state(),
                                 rng=np.random.default_rng(2), memory_state=memory)
     assert changed.rom_decision.mode == changed.decision.mode == MODE_APPROACH
     assert changed.selection_source == "memory"
@@ -145,7 +180,6 @@ def test_integrated_outcome_updates_once_and_lifetimes_are_independent():
     assert result.state.memory_state is not None and result.state.memory_state.entries
     before_diagnostic = result.state.memory_state
     # Reading a new observation has no update side effect.
-    from seed_model.static_foraging import observe
     observe(result.state, config)
     assert result.state.memory_state == before_diagnostic
     newborn = new_lifetime(config, BodyPose(2.0, 2.0, 0.0), controller=controller)
@@ -153,13 +187,41 @@ def test_integrated_outcome_updates_once_and_lifetimes_are_independent():
     assert result.state.memory_state != newborn.memory_state
 
 
-def test_reappearance_is_prepared_before_memory_controller_selection():
-    controller = AssociativeController(enabled=False)
+class _RecordingController:
+    """Test-only wrapper that records the exact allowed observation passed to selection."""
+
+    def __init__(self, enabled):
+        self.delegate = AssociativeController(enabled=enabled)
+        self.observations = []
+
+    def new_memory_state(self):
+        return self.delegate.new_memory_state()
+
+    def decide(self, **kwargs):
+        self.observations.append(tuple(np.array(profile, copy=True) for profile in kwargs["ray_profiles"]))
+        return self.delegate.decide(**kwargs)
+
+    def complete(self, *args, **kwargs):
+        return self.delegate.complete(*args, **kwargs)
+
+
+@pytest.mark.parametrize("enabled", (False, True))
+def test_reappearance_is_prepared_before_memory_controller_selection(enabled):
+    controller = _RecordingController(enabled)
     food = StaticFood(Food(4.8, 5.0, 0.4, "site"), energy_yield=0.2, reappearance_delay=0)
     config = StaticForagingConfig(World(12.0, 10.0), (food,), metabolic_cost=0.01)
     first = new_lifetime(config, BodyPose(4.0, 5.0, 0.0), controller=controller)
     consumed = transition(first, config, action=(0.0, 0.0))
+    depleted_observation = observe(consumed.state, config)
+    expected_prepared = replace(consumed.state, foods=tuple(
+        replace(item, available=True, reappears_at_step=None) for item in consumed.state.foods))
+    expected_observation = observe(expected_prepared, config)
+    assert not np.allclose(expected_observation.ray_profiles[0], depleted_observation.ray_profiles[0])
     prepared = transition(consumed.state, config, controller=controller, controller_rng=np.random.default_rng(3))
+    recorded = controller.observations[-1]
+    np.testing.assert_allclose(recorded[0], expected_observation.ray_profiles[0], rtol=0.0, atol=1e-12)
+    np.testing.assert_allclose(recorded[1], expected_observation.ray_profiles[1], rtol=0.0, atol=1e-12)
+    assert not np.allclose(recorded[0], depleted_observation.ray_profiles[0])
     assert prepared.observer.rom_action is not None
     assert prepared.observation.energy == prepared.state.organism.energy
     assert prepared.state.organism.instinct_state == prepared.decision.state

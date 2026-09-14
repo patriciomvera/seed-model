@@ -18,8 +18,10 @@ energy accounting, near-exhaustion ordering, terminal behavior, controller bound
 reproducibility. They are engineering fixtures, not learning or survival outcomes.
 
 Associative-memory checks cover local-key acquisition, exact delayed-credit arithmetic including
-duplicate keys and an empty trace, revision, bounded trace retention, age expiry, deterministic
-eviction, neutral-controller equality with ROM modes and RNG state, approach-only learned action
-influence, avoidance/persist authority, integrated post-outcome update, reappearance preparation,
-and independent reset. They do not demonstrate preference, survival improvement, navigation, or
-any hypothesis result.
+duplicate keys, distinct key ages, an empty trace, and an occurrence outside the credit window;
+revision, bounded trace retention, age expiry, deterministic eviction, neutral-controller equality
+with ROM modes and RNG state, approach-only learned action influence from internally consistent
+synthetic permitted experience, avoidance/persist authority, integrated post-outcome update,
+post-activation reappearance observations for enabled and disabled controllers, and independent
+reset. They do not demonstrate preference, survival improvement, navigation, or any hypothesis
+result.
