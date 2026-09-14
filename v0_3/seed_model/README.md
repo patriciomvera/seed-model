@@ -11,29 +11,32 @@ technical baseline required for later memory and decision work without importing
 From `v0_3/`:
 
 ```powershell
-python -m pip install -e ".[test]"
+python -m pip install -e ".[test,preprocess]"
 python -m pytest
 ```
 
-The package dependency is only NumPy. The tests use the checked-out v0.2 source as a historical
-comparison reference; they do not run campaigns or download encoder weights.
+The runtime package dependency is only NumPy. `preprocess` adds local `transformers` and Pillow
+support for historical pixel preprocessing; it does not download weights. The tests use the
+checked-out v0.2 source as a historical comparison reference; they do not run campaigns.
 
 ## Boundaries
 
 | Boundary | Contents |
 |---|---|
-| Organism-accessible state and signals | Its pose, energy/hunger, raw ordered binocular ray profiles, bounded instinct working state, and its own RNG. |
-| Environment state | Surfaces, food positions/radii, collision resolution, and contact detection. Food coordinates and identifiers remain here. |
+| Controller-accessible state and signals | Energy/hunger, raw ordered binocular ray profiles, bounded instinct working state, and controller RNG. The reference ROM receives exactly these four inputs. |
+| Physical simulation state | Global body pose, surfaces, food positions/radii, collision resolution, and contact detection. It is held by `SimulationState` to resolve the environment, not forwarded to the controller. |
 | Observer-reserved information | Food identities, global coordinates, routes, world layouts, records, manifests, and any future experiment data. |
 
-Feeding is a within-life physical event: it restores energy and leaves pose and instinct working
-state intact. `birth()` starts a new organism lifetime, restoring inherited energy and empty
-instinct working state. No acquired memory exists in this foundation.
+Feeding is a within-life physical event: it restores energy and leaves physical pose and instinct
+working state intact. `birth()` starts a new simulator lifetime, restoring inherited energy and
+empty instinct working state without mutating the preceding lifetime. No acquired memory exists
+in this foundation.
 
 The copied v0.2 ROM remains a reference instinct with bounded working state only. It receives
 exactly RNG, energy, ray profiles, and working state; it cannot receive privileged world inputs.
 Its historical motor authority is preserved as a reference behavior, but this foundation does
-not choose a future memory-versus-instinct arbitration rule.
+not choose a future memory-versus-instinct arbitration rule. A future organism-facing memory
+interface also must not receive global pose unless a separate sensory design explicitly permits it.
 
 ## Reuse inventory and provenance
 
@@ -47,17 +50,18 @@ parameters selected for future memory experiments.
 | Disc movement and collision | `v0_2/seed_world/collision.py` | Ported unchanged except package imports. | Collision/sliding equality tests. |
 | Binocular rays | `v0_2/seed_world/{raycasting,binocular}.py` | Ported unchanged except package imports. | Ray-profile equality tests. |
 | Rendering | `v0_2/seed_world/render.py` | Ported unchanged. | Synthetic full-strip preservation check. |
-| `full_strip_v1` boundary | `v0_2/seed_world/phase3f_perception.py` | Small dependency-free preservation contract in `perception.py`; no encoder is loaded. | Sentinel-column preprocessing test. |
+| `full_strip_v1` boundary | `v0_2/seed_world/phase3f_perception.py`, `encoder.py` | One local `BitImageProcessor` path for each eye: direct 224×224 bicubic resize, crop disabled, RGB conversion, 1/255 rescale, and inherited Bit normalization; no encoder is loaded. | Independent historical processor comparison of dimensions, values, and both input edges for two synthetic eye strips. |
 | Energy and weakening | `v0_2/seed_world/phase3f_energy_{config,body}.py` | Minimal `energy.py` using inherited initial energy, decrement, restoration, and translation scaling. | Deterministic depletion, weakening, and restoration tests. |
 | Food contact | `v0_2/seed_world/phase3f_energy_food.py` | Minimal physical `Food` and contact predicate; no schedules or campaigns. | Contact and within-life continuity tests. |
-| Survival ROM | `v0_2/seed_world/{policy,phase3f_instinct}.py` | Ported as `policy.py` and `instinct.py`; imports renamed only. | Identical-decision and input-boundary tests. |
+| Survival ROM | `v0_2/seed_world/{policy,phase3f_instinct}.py` | Ported as `policy.py` and `instinct.py`; imports renamed only. | Explore, approach, avoid, persist, expiry, and approach→persist equivalence; action, mode, state, and post-decision RNG state all compared. |
 | Provenance and RNG | `v0_2/seed_world/provenance.py`, `phase3f_energy_seeds.py` | Canonical hash helpers ported; small v0.3 namespaced RNG utility added. | Reproducible-domain test. |
 
 ## Pending components and checks
 
 The predictor and integrator remain candidates for later integration. No encoder, frozen weights,
 latent representation, or latent compatibility claim is included. A real-encoder lineage check is
-pending and must not be replaced by synthetic-image validation.
+pending and must not be replaced by synthetic-image validation. Pixel preprocessing equivalence
+does not establish latent equivalence.
 
 This foundation is not the complete v0.2 organism and is not yet the experimental no-memory
 control. It contains no acquired memory, episodes, associations, maps, embeddings, replay,

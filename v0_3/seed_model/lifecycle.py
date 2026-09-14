@@ -15,25 +15,31 @@ from .pose import BodyPose
 
 
 @dataclass(frozen=True)
-class OrganismState:
-    """Only organism state: pose, energy, and bounded instinct working state."""
+class SimulationState:
+    """Simulator-owned physical state, not a controller input object.
 
-    pose: BodyPose
+    ``physical_pose`` is required to resolve movement and food contact in the environment.
+    The local controller wrapper deliberately forwards only energy, ray profiles, instinct
+    working state, and RNG to the ROM. Global coordinates are never exposed to the controller
+    or to a future memory interface without a separate sensory design.
+    """
+
+    physical_pose: BodyPose
     energy: float
     instinct_state: InstinctState
 
 
-def birth(pose: BodyPose) -> OrganismState:
-    """Create a new lifetime with empty instinct working state and inherited energy."""
-    return OrganismState(pose=pose, energy=INITIAL_ENERGY, instinct_state=new_state())
+def birth(physical_pose: BodyPose) -> SimulationState:
+    """Create a simulator lifetime with inherited energy and empty instinct working state."""
+    return SimulationState(physical_pose=physical_pose, energy=INITIAL_ENERGY, instinct_state=new_state())
 
 
-def decide_locally(state: OrganismState, rays: Sequence[np.ndarray], rng: np.random.Generator) -> InstinctDecision:
-    """Call the reference instinct with only its declared local inputs."""
+def decide_locally(state: SimulationState, rays: Sequence[np.ndarray], rng: np.random.Generator) -> InstinctDecision:
+    """Call the ROM with permitted local signals; simulator pose is intentionally omitted."""
     return decide(rng=rng, energy=state.energy, ray_profiles=rays, state=state.instinct_state)
 
 
-def resolve_feeding(state: OrganismState, morphology: MorphologyConfig, food: Food) -> tuple[OrganismState, EnergyTransition]:
+def resolve_feeding(state: SimulationState, morphology: MorphologyConfig, food: Food) -> tuple[SimulationState, EnergyTransition]:
     """Resolve physical contact inside the same life; feeding does not reset the organism."""
-    transition = step(state.energy, contact=is_contacting(state.pose, morphology.radius, food))
-    return OrganismState(pose=state.pose, energy=transition.after, instinct_state=state.instinct_state), transition
+    transition = step(state.energy, contact=is_contacting(state.physical_pose, morphology.radius, food))
+    return SimulationState(physical_pose=state.physical_pose, energy=transition.after, instinct_state=state.instinct_state), transition

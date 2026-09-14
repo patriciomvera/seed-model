@@ -11,6 +11,8 @@ dependencies = ["numpy>=1.23"]
 
 [project.optional-dependencies]
 test = ["pytest>=7.0"]
+preprocess = ["transformers>=4.30", "pillow>=9.0"]
+encoder = ["torch>=2.0", "transformers>=4.30", "pillow>=9.0"]
 
 [tool.setuptools.packages.find]
 where = ["."]

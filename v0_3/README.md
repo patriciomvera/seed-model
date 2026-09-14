@@ -14,8 +14,11 @@ minimal bodily energy/food-contact lifecycle required for subsequent work. It de
 not implement acquired memory, a predictor, an integrator, a campaign, or an experimental
 no-memory control.
 
-The package preserves `full_strip_v1` as a no-crop preprocessing boundary. Real encoder and
-latent-lineage validation remain pending; no weights are downloaded by its checks.
+The package implements `full_strip_v1` pixel preprocessing: full-strip bicubic resize to
+224×224, disabled centre crop, RGB conversion, rescaling, and inherited Bit normalization.
+It is compared with an independently configured historical processor using synthetic inputs.
+Real encoder and latent-lineage validation remain pending; no weights are downloaded by its
+checks.
 
 ## Working hypotheses
 

@@ -6,6 +6,7 @@ import inspect
 import os
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -19,8 +20,8 @@ from seed_model import morphology as current_morphology
 from seed_model import pose as current_pose
 from seed_model.energy import INITIAL_ENERGY, METABOLIC_DECREMENT, effective_action, step, translation_scale
 from seed_model.food import Food
-from seed_model.lifecycle import birth, decide_locally, resolve_feeding
-from seed_model.perception import FULL_STRIP_V1, preprocess_full_strip
+from seed_model.lifecycle import SimulationState, birth, decide_locally, resolve_feeding
+from seed_model.perception import FULL_STRIP_V1, INPUT_HEIGHT, INPUT_WIDTH, preprocess_full_strip
 from seed_model.randomness import derive_seed, rng
 
 
@@ -33,9 +34,12 @@ def historical_reference():
     sys.path.insert(0, str(ROOT / "v0_2"))
     try:
         from seed_world import binocular, collision, geometry, morphology, pose
+        from seed_world import encoder as historical_encoder
         from seed_world import phase3f_instinct as instinct
+        from seed_world import phase3f_perception as perception
         yield {"binocular": binocular, "collision": collision, "geometry": geometry,
-               "instinct": instinct, "morphology": morphology, "pose": pose}
+               "instinct": instinct, "morphology": morphology, "pose": pose,
+               "encoder": historical_encoder, "perception": perception}
     finally:
         sys.path.remove(str(ROOT / "v0_2"))
 
@@ -65,16 +69,61 @@ def test_geometry_rays_and_collision_match_v0_2(historical_reference):
     np.testing.assert_allclose(new_end, old_end, rtol=0.0, atol=1e-12)
 
 
-def test_instinct_decision_matches_v0_2_and_exposes_no_privileged_input(historical_reference):
-    profiles = (np.full(77, 20.0), np.full(77, 20.0))
-    old = historical_reference["instinct"].decide(
-        rng=np.random.default_rng(17), energy=0.4, ray_profiles=profiles,
-        state=historical_reference["instinct"].new_state())
-    new = current_instinct.decide(
-        rng=np.random.default_rng(17), energy=0.4, ray_profiles=profiles,
-        state=current_instinct.new_state())
-    assert new.action == old.action
+def _profiles(kind):
+    far = np.full(77, 20.0)
+    if kind == "explore" or kind == "persist" or kind == "expire":
+        return far, far
+    if kind == "approach":
+        compact = far.copy()
+        compact[35:40] = 5.0
+        return compact, compact
+    if kind == "avoid":
+        near = np.full(77, 0.8)
+        return near, near
+    raise ValueError(f"unknown engineering fixture {kind!r}")
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected_mode", "lost_age"),
+    [("explore", "explore", 0), ("approach", "approach", 0), ("avoid", "avoid", 0),
+     ("persist", "persist", 0), ("expire", "explore", 4)],
+)
+def test_instinct_modes_match_v0_2_with_actions_state_and_rng(
+    historical_reference, kind, expected_mode, lost_age
+):
+    profiles = _profiles(kind)
+    old_instinct = historical_reference["instinct"]
+    old_state = old_instinct.new_state() if kind in ("explore", "approach", "avoid") else old_instinct.InstinctState(
+        mode="persist", cue_offset_rad=0.3, lost_age=lost_age
+    )
+    new_state = current_instinct.new_state() if kind in ("explore", "approach", "avoid") else current_instinct.InstinctState(
+        mode="persist", cue_offset_rad=0.3, lost_age=lost_age
+    )
+    old_rng, new_rng = np.random.default_rng(17), np.random.default_rng(17)
+    old = old_instinct.decide(rng=old_rng, energy=0.75, ray_profiles=profiles, state=old_state)
+    new = current_instinct.decide(rng=new_rng, energy=0.75, ray_profiles=profiles, state=new_state)
+    assert old.mode == expected_mode, "fixture must exercise the historical reference mode"
     assert new.mode == old.mode
+    assert new.action == old.action
+    assert new.state.as_record() == old.state.as_record()
+    assert new_rng.bit_generator.state == old_rng.bit_generator.state
+
+
+def test_instinct_transitions_match_v0_2(historical_reference):
+    old_instinct = historical_reference["instinct"]
+    old_rng, new_rng = np.random.default_rng(41), np.random.default_rng(41)
+    old_first = old_instinct.decide(rng=old_rng, energy=0.75, ray_profiles=_profiles("approach"), state=old_instinct.new_state())
+    new_first = current_instinct.decide(rng=new_rng, energy=0.75, ray_profiles=_profiles("approach"), state=current_instinct.new_state())
+    assert old_first.mode == new_first.mode == "approach"
+    old_second = old_instinct.decide(rng=old_rng, energy=0.75, ray_profiles=_profiles("persist"), state=old_first.state)
+    new_second = current_instinct.decide(rng=new_rng, energy=0.75, ray_profiles=_profiles("persist"), state=new_first.state)
+    assert old_second.mode == new_second.mode == "persist"
+    assert old_second.action == new_second.action
+    assert old_second.state.as_record() == new_second.state.as_record()
+    assert new_rng.bit_generator.state == old_rng.bit_generator.state
+
+
+def test_instinct_decision_signature_is_restricted():
     assert tuple(inspect.signature(current_instinct.decide).parameters) == ("rng", "energy", "ray_profiles", "state")
     assert set(inspect.signature(current_instinct.decide).parameters) == {
         "rng", "energy", "ray_profiles", "state"
@@ -88,28 +137,56 @@ def test_energy_contact_feeding_continuity_and_lifetime_reset():
     assert effective_action((0.2, 1.0), first.after)[0] == 0.2
 
     state = birth(current_pose.BodyPose(4.0, 4.0, 0.0))
+    approach = decide_locally(state, _profiles("approach"), np.random.default_rng(2))
+    state = replace(state, instinct_state=approach.state)
+    before_new_lifetime = state
     food = Food(4.0, 4.0)
     fed_state, event = resolve_feeding(state, current_morphology.PRIMARY_MORPHOLOGY, food)
     assert event.fed and fed_state.energy == 1.0
-    assert fed_state.pose == state.pose
+    assert fed_state.physical_pose == state.physical_pose
     assert fed_state.instinct_state == state.instinct_state
+    assert fed_state.instinct_state.has_trace
 
     next_life = birth(current_pose.BodyPose(2.0, 2.0, 0.0))
     assert next_life.energy == INITIAL_ENERGY
     assert next_life.instinct_state == current_instinct.new_state()
+    assert before_new_lifetime.instinct_state.has_trace
+    assert before_new_lifetime == state
 
 
-def test_full_strip_v1_preserves_all_columns_and_rng_is_reproducible():
-    strip = np.zeros((3, 8, 3), dtype=np.uint8)
-    strip[:, 0, :] = 11
-    strip[:, -1, :] = 29
-    result = preprocess_full_strip(strip)
+def test_full_strip_v1_matches_independent_historical_processor(historical_reference):
+    from transformers import BitImageProcessor
+
+    historical_processor = BitImageProcessor()
+    historical_reference["perception"].configure_processor(historical_processor)
+    strips = []
+    for left_edge, right_edge in [((11, 33, 55), (29, 77, 121)), ((17, 41, 83), (31, 89, 137))]:
+        strip = np.zeros((64, 224, 3), dtype=np.uint8)
+        strip[:, 0, :] = left_edge
+        strip[:, -1, :] = right_edge
+        strips.append(strip)
     assert FULL_STRIP_V1 == "full_strip_v1"
-    assert result.shape == strip.shape
-    np.testing.assert_array_equal(result, strip)
-    assert result is not strip
+    baseline = preprocess_full_strip(np.zeros_like(strips[0]))
+    for strip in strips:
+        historical_image = historical_reference["encoder"].DINOv2Encoder._to_pil(strip)
+        expected = historical_processor(images=historical_image, return_tensors="np")["pixel_values"][0]
+        result = preprocess_full_strip(strip)
+        assert result.shape == (3, INPUT_HEIGHT, INPUT_WIDTH)
+        np.testing.assert_allclose(result, expected, rtol=0.0, atol=1e-6)
+        assert not np.allclose(result[:, :, 0], baseline[:, :, 0])
+        assert not np.allclose(result[:, :, -1], baseline[:, :, -1])
+
+
+def test_rng_is_reproducible_and_pose_is_not_a_controller_input():
     assert derive_seed("organism", 3) == derive_seed("organism", 3)
     np.testing.assert_array_equal(rng("organism", 3).integers(0, 100, size=5), rng("organism", 3).integers(0, 100, size=5))
+    state_a = SimulationState(current_pose.BodyPose(1.0, 1.0, 0.0), 0.75, current_instinct.new_state())
+    state_b = SimulationState(current_pose.BodyPose(99.0, -30.0, 2.0), 0.75, current_instinct.new_state())
+    decision_a = decide_locally(state_a, _profiles("approach"), np.random.default_rng(9))
+    decision_b = decide_locally(state_b, _profiles("approach"), np.random.default_rng(9))
+    assert decision_a.action == decision_b.action
+    assert decision_a.mode == decision_b.mode
+    assert decision_a.state == decision_b.state
 
 
 def test_v0_3_package_imports_without_v0_2_path():
