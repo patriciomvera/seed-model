@@ -1,0 +1,12 @@
+{
+  "experiment_id": "exp_001_s0_memory_pilot",
+  "pre_run_source_sha": "76532801a2562ef5946ccc3be4f0568a0d78d26f",
+  "configuration_hash": "5b04df790cf52785a2b91ecee9576a806f0d90eeecdaf8e537cd9091b7f8dc35",
+  "frozen_manifest_hash": "7c0d444a97cae04d2b517261fd3d439d1f68de82fab787c3107dd2edcc7aefaa",
+  "evaluation_pairs": 32,
+  "evaluation_lifetimes": 64,
+  "smoke_pairs_excluded": 2,
+  "analysis_seed": 2026091401,
+  "bootstrap_resamples": 10000,
+  "outputs": ["evaluation.json.gz", "analysis.json", "paired_lifetimes.svg", "survival.svg", "smoke.json"]
+}

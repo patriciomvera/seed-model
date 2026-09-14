@@ -1,6 +1,6 @@
 # Seed Model v0.3 — canonical design draft
 
-**Status: DESIGN DRAFT — hypotheses provisional; no experiments implemented or executed; no results.**
+**Status: DESIGN DRAFT — hypotheses provisional; one exploratory S0 pilot has been executed.**
 
 This is the canonical source for v0.3's provisional hypotheses, scientific foundations, open
 questions, and references. It is a design record, not a frozen preregistration and not an
@@ -154,8 +154,8 @@ The implemented first experience, bounded-memory, and decision boundary is speci
 draft only; V03-H1–H4 remain canonical in this document.
 
 The planned S0–S3 world progression and future comparison disciplines are recorded in the
-[scenario comparison plan](SCENARIO_COMPARISON_PLAN.md). S0 static foraging is engineering
-infrastructure only; no scientific campaign or result has been added.
+[scenario comparison plan](SCENARIO_COMPARISON_PLAN.md). The single completed exploratory S0
+pilot, including its limitations and auditable artifacts, is [EXP-001](../../v0_3/experiments/exp_001_s0_memory_pilot/REPORT.md).
 
 ## Reference base
 

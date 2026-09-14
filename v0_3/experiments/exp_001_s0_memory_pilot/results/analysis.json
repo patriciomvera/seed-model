@@ -1,0 +1,320 @@
+{
+  "manifest_hash": "7c0d444a97cae04d2b517261fd3d439d1f68de82fab787c3107dd2edcc7aefaa",
+  "config_hash": "5b04df790cf52785a2b91ecee9576a806f0d90eeecdaf8e537cd9091b7f8dc35",
+  "completed_pairs": 32,
+  "completed_lifetimes": 64,
+  "deltas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "mean_delta_T": 0.03125,
+  "bootstrap_95": [
+    0.0,
+    0.09375
+  ],
+  "win_tie_loss": {
+    "enabled": 1,
+    "tie": 31,
+    "disabled": 0
+  },
+  "horizon_survival": {
+    "enabled": 32,
+    "disabled": 31
+  },
+  "first_feed_never": {
+    "enabled": 0,
+    "disabled": 0
+  },
+  "metrics": {
+    "enabled": {
+      "feeding_transitions": 624,
+      "food_instances": 624,
+      "offered_energy": 156.0,
+      "absorbed_energy": 69.5703125,
+      "metabolic_energy": 64.0,
+      "approach_multi": 6021,
+      "distinct_actions": 5439,
+      "distinct_keys": 6021,
+      "lookup_hits": 59,
+      "score_differences": 52,
+      "selected_changes": 50,
+      "issued_changes": 50,
+      "updates": 8889,
+      "peak_entries": 477,
+      "peak_trace": 96
+    },
+    "disabled": {
+      "feeding_transitions": 604,
+      "food_instances": 604,
+      "offered_energy": 151.0,
+      "absorbed_energy": 68.4453125,
+      "metabolic_energy": 63.99609375,
+      "approach_multi": 5960,
+      "distinct_actions": 5382,
+      "distinct_keys": 5960,
+      "lookup_hits": 0,
+      "score_differences": 0,
+      "selected_changes": 0,
+      "issued_changes": 0,
+      "updates": 0,
+      "peak_entries": 0,
+      "peak_trace": 0
+    }
+  },
+  "pairs": [
+    {
+      "case_id": "000",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "001",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "002",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "003",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "004",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "005",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "006",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "007",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 511,
+      "delta_T": 1
+    },
+    {
+      "case_id": "008",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "009",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "010",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "011",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "012",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "013",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "014",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "015",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "016",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "017",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "018",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "019",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "020",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "021",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "022",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "023",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "024",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "025",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "026",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "027",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "028",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "029",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "030",
+      "reflection": false,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    },
+    {
+      "case_id": "031",
+      "reflection": true,
+      "enabled_T": 512,
+      "disabled_T": 512,
+      "delta_T": 0
+    }
+  ]
+}

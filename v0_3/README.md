@@ -1,6 +1,6 @@
 # Seed Model v0.3 — instinct and limited memory
 
-**Status: design draft plus an inherited technical foundation and first bounded associative mechanism; no memory experiment or result exists.**
+**Status: design draft plus an inherited technical foundation, first bounded associative mechanism, and one exploratory S0 pilot.**
 
 v0.3 studies the future design space of explicit instinct and limited acquired memory. Its
 central question remains how memory utility changes with innate dispositions and environment,

@@ -1,0 +1,2162 @@
+[
+  {
+    "case_id": "000",
+    "arm": "enabled",
+    "reflection": false,
+    "T": 32,
+    "horizon_survivor": true,
+    "first_feed": 11,
+    "final_energy": 0.875,
+    "metrics": {
+      "feeding_transitions": 1,
+      "food_instances": 1,
+      "offered_energy": 0.25,
+      "absorbed_energy": 0.25,
+      "metabolic_energy": 0.125,
+      "approach_multi": 10,
+      "distinct_actions": 10,
+      "distinct_keys": 10,
+      "lookup_hits": 0,
+      "score_differences": 0,
+      "selected_changes": 0,
+      "issued_changes": 0,
+      "updates": 17,
+      "peak_entries": 9,
+      "peak_trace": 3
+    },
+    "trace": [
+      {
+        "step": 1,
+        "mode": "approach",
+        "energy": 0.74609375,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 2,
+        "mode": "approach",
+        "energy": 0.7421875,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 3,
+        "mode": "approach",
+        "energy": 0.73828125,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.3490658503988659,
+          0.6
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 4,
+        "mode": "avoid",
+        "energy": 0.734375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 5,
+        "mode": "avoid",
+        "energy": 0.73046875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 6,
+        "mode": "approach",
+        "energy": 0.7265625,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 7,
+        "mode": "approach",
+        "energy": 0.72265625,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 8,
+        "mode": "approach",
+        "energy": 0.71875,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 9,
+        "mode": "approach",
+        "energy": 0.71484375,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 10,
+        "mode": "approach",
+        "energy": 0.7109375,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 11,
+        "mode": "approach",
+        "energy": 0.95703125,
+        "fed": 1,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 12,
+        "mode": "persist",
+        "energy": 0.953125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 13,
+        "mode": "persist",
+        "energy": 0.94921875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 14,
+        "mode": "persist",
+        "energy": 0.9453125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 15,
+        "mode": "persist",
+        "energy": 0.94140625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 16,
+        "mode": "explore",
+        "energy": 0.9375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.341632743737394,
+          0.3543689592348839
+        ],
+        "issued_action": [
+          -0.341632743737394,
+          0.3543689592348839
+        ],
+        "terminal": false
+      },
+      {
+        "step": 17,
+        "mode": "explore",
+        "energy": 0.93359375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.1005942255973721,
+          0.2598041162244443
+        ],
+        "issued_action": [
+          -0.1005942255973721,
+          0.2598041162244443
+        ],
+        "terminal": false
+      },
+      {
+        "step": 18,
+        "mode": "explore",
+        "energy": 0.9296875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.01843744078594617,
+          0.45574340320518036
+        ],
+        "issued_action": [
+          -0.01843744078594617,
+          0.45574340320518036
+        ],
+        "terminal": false
+      },
+      {
+        "step": 19,
+        "mode": "explore",
+        "energy": 0.92578125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.0026326459384689027,
+          0.2703712617926064
+        ],
+        "issued_action": [
+          -0.0026326459384689027,
+          0.2703712617926064
+        ],
+        "terminal": false
+      },
+      {
+        "step": 20,
+        "mode": "explore",
+        "energy": 0.921875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.016853386377953028,
+          0.5681605065827319
+        ],
+        "issued_action": [
+          0.016853386377953028,
+          0.5681605065827319
+        ],
+        "terminal": false
+      },
+      {
+        "step": 21,
+        "mode": "explore",
+        "energy": 0.91796875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.17332726845391883,
+          0.4553465034775424
+        ],
+        "issued_action": [
+          0.17332726845391883,
+          0.4553465034775424
+        ],
+        "terminal": false
+      },
+      {
+        "step": 22,
+        "mode": "explore",
+        "energy": 0.9140625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.2122381408458117,
+          0.32020313234011666
+        ],
+        "issued_action": [
+          -0.2122381408458117,
+          0.32020313234011666
+        ],
+        "terminal": false
+      },
+      {
+        "step": 23,
+        "mode": "avoid",
+        "energy": 0.91015625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 24,
+        "mode": "avoid",
+        "energy": 0.90625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 25,
+        "mode": "avoid",
+        "energy": 0.90234375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 26,
+        "mode": "avoid",
+        "energy": 0.8984375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 27,
+        "mode": "avoid",
+        "energy": 0.89453125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 28,
+        "mode": "avoid",
+        "energy": 0.890625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 29,
+        "mode": "approach",
+        "energy": 0.88671875,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 30,
+        "mode": "approach",
+        "energy": 0.8828125,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 31,
+        "mode": "approach",
+        "energy": 0.87890625,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.6
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 32,
+        "mode": "approach",
+        "energy": 0.875,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      }
+    ]
+  },
+  {
+    "case_id": "000",
+    "arm": "disabled",
+    "reflection": false,
+    "T": 32,
+    "horizon_survivor": true,
+    "first_feed": 11,
+    "final_energy": 0.875,
+    "metrics": {
+      "feeding_transitions": 1,
+      "food_instances": 1,
+      "offered_energy": 0.25,
+      "absorbed_energy": 0.25,
+      "metabolic_energy": 0.125,
+      "approach_multi": 10,
+      "distinct_actions": 10,
+      "distinct_keys": 10,
+      "lookup_hits": 0,
+      "score_differences": 0,
+      "selected_changes": 0,
+      "issued_changes": 0,
+      "updates": 0,
+      "peak_entries": 0,
+      "peak_trace": 0
+    },
+    "trace": [
+      {
+        "step": 1,
+        "mode": "approach",
+        "energy": 0.74609375,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 2,
+        "mode": "approach",
+        "energy": 0.7421875,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 3,
+        "mode": "approach",
+        "energy": 0.73828125,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.3490658503988659,
+          0.6
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 4,
+        "mode": "avoid",
+        "energy": 0.734375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 5,
+        "mode": "avoid",
+        "energy": 0.73046875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 6,
+        "mode": "approach",
+        "energy": 0.7265625,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 7,
+        "mode": "approach",
+        "energy": 0.72265625,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 8,
+        "mode": "approach",
+        "energy": 0.71875,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 9,
+        "mode": "approach",
+        "energy": 0.71484375,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 10,
+        "mode": "approach",
+        "energy": 0.7109375,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 11,
+        "mode": "approach",
+        "energy": 0.95703125,
+        "fed": 1,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 12,
+        "mode": "persist",
+        "energy": 0.953125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 13,
+        "mode": "persist",
+        "energy": 0.94921875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 14,
+        "mode": "persist",
+        "energy": 0.9453125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 15,
+        "mode": "persist",
+        "energy": 0.94140625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 16,
+        "mode": "explore",
+        "energy": 0.9375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.341632743737394,
+          0.3543689592348839
+        ],
+        "issued_action": [
+          -0.341632743737394,
+          0.3543689592348839
+        ],
+        "terminal": false
+      },
+      {
+        "step": 17,
+        "mode": "explore",
+        "energy": 0.93359375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.1005942255973721,
+          0.2598041162244443
+        ],
+        "issued_action": [
+          -0.1005942255973721,
+          0.2598041162244443
+        ],
+        "terminal": false
+      },
+      {
+        "step": 18,
+        "mode": "explore",
+        "energy": 0.9296875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.01843744078594617,
+          0.45574340320518036
+        ],
+        "issued_action": [
+          -0.01843744078594617,
+          0.45574340320518036
+        ],
+        "terminal": false
+      },
+      {
+        "step": 19,
+        "mode": "explore",
+        "energy": 0.92578125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.0026326459384689027,
+          0.2703712617926064
+        ],
+        "issued_action": [
+          -0.0026326459384689027,
+          0.2703712617926064
+        ],
+        "terminal": false
+      },
+      {
+        "step": 20,
+        "mode": "explore",
+        "energy": 0.921875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.016853386377953028,
+          0.5681605065827319
+        ],
+        "issued_action": [
+          0.016853386377953028,
+          0.5681605065827319
+        ],
+        "terminal": false
+      },
+      {
+        "step": 21,
+        "mode": "explore",
+        "energy": 0.91796875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.17332726845391883,
+          0.4553465034775424
+        ],
+        "issued_action": [
+          0.17332726845391883,
+          0.4553465034775424
+        ],
+        "terminal": false
+      },
+      {
+        "step": 22,
+        "mode": "explore",
+        "energy": 0.9140625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.2122381408458117,
+          0.32020313234011666
+        ],
+        "issued_action": [
+          -0.2122381408458117,
+          0.32020313234011666
+        ],
+        "terminal": false
+      },
+      {
+        "step": 23,
+        "mode": "avoid",
+        "energy": 0.91015625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 24,
+        "mode": "avoid",
+        "energy": 0.90625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 25,
+        "mode": "avoid",
+        "energy": 0.90234375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 26,
+        "mode": "avoid",
+        "energy": 0.8984375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 27,
+        "mode": "avoid",
+        "energy": 0.89453125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 28,
+        "mode": "avoid",
+        "energy": 0.890625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 29,
+        "mode": "approach",
+        "energy": 0.88671875,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 30,
+        "mode": "approach",
+        "energy": 0.8828125,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 31,
+        "mode": "approach",
+        "energy": 0.87890625,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.6
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 32,
+        "mode": "approach",
+        "energy": 0.875,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      }
+    ]
+  },
+  {
+    "case_id": "001",
+    "arm": "enabled",
+    "reflection": true,
+    "T": 32,
+    "horizon_survivor": true,
+    "first_feed": 10,
+    "final_energy": 0.94140625,
+    "metrics": {
+      "feeding_transitions": 2,
+      "food_instances": 2,
+      "offered_energy": 0.5,
+      "absorbed_energy": 0.31640625,
+      "metabolic_energy": 0.125,
+      "approach_multi": 11,
+      "distinct_actions": 9,
+      "distinct_keys": 11,
+      "lookup_hits": 0,
+      "score_differences": 0,
+      "selected_changes": 0,
+      "issued_changes": 0,
+      "updates": 22,
+      "peak_entries": 12,
+      "peak_trace": 3
+    },
+    "trace": [
+      {
+        "step": 1,
+        "mode": "approach",
+        "energy": 0.74609375,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 2,
+        "mode": "approach",
+        "energy": 0.7421875,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 3,
+        "mode": "approach",
+        "energy": 0.73828125,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 4,
+        "mode": "avoid",
+        "energy": 0.734375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 5,
+        "mode": "avoid",
+        "energy": 0.73046875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 6,
+        "mode": "avoid",
+        "energy": 0.7265625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 7,
+        "mode": "approach",
+        "energy": 0.72265625,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 8,
+        "mode": "approach",
+        "energy": 0.71875,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 9,
+        "mode": "approach",
+        "energy": 0.71484375,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 10,
+        "mode": "approach",
+        "energy": 0.9609375,
+        "fed": 1,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 11,
+        "mode": "approach",
+        "energy": 0.95703125,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 12,
+        "mode": "approach",
+        "energy": 0.953125,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 13,
+        "mode": "approach",
+        "energy": 0.94921875,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 14,
+        "mode": "approach",
+        "energy": 0.9453125,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 15,
+        "mode": "approach",
+        "energy": 0.94140625,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 16,
+        "mode": "approach",
+        "energy": 0.9375,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 17,
+        "mode": "approach",
+        "energy": 1.0,
+        "fed": 1,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 18,
+        "mode": "persist",
+        "energy": 0.99609375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 19,
+        "mode": "persist",
+        "energy": 0.9921875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 20,
+        "mode": "persist",
+        "energy": 0.98828125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 21,
+        "mode": "persist",
+        "energy": 0.984375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 22,
+        "mode": "explore",
+        "energy": 0.98046875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.29269906872837254,
+          0.42937719703211896
+        ],
+        "issued_action": [
+          0.29269906872837254,
+          0.42937719703211896
+        ],
+        "terminal": false
+      },
+      {
+        "step": 23,
+        "mode": "avoid",
+        "energy": 0.9765625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 24,
+        "mode": "avoid",
+        "energy": 0.97265625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 25,
+        "mode": "avoid",
+        "energy": 0.96875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 26,
+        "mode": "explore",
+        "energy": 0.96484375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.2212824407346508,
+          0.36128951439140844
+        ],
+        "issued_action": [
+          0.2212824407346508,
+          0.36128951439140844
+        ],
+        "terminal": false
+      },
+      {
+        "step": 27,
+        "mode": "explore",
+        "energy": 0.9609375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.27932566627351824,
+          0.41034188697599816
+        ],
+        "issued_action": [
+          0.27932566627351824,
+          0.41034188697599816
+        ],
+        "terminal": false
+      },
+      {
+        "step": 28,
+        "mode": "explore",
+        "energy": 0.95703125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.33224608606515965,
+          0.5419509641108397
+        ],
+        "issued_action": [
+          0.33224608606515965,
+          0.5419509641108397
+        ],
+        "terminal": false
+      },
+      {
+        "step": 29,
+        "mode": "approach",
+        "energy": 0.953125,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 30,
+        "mode": "approach",
+        "energy": 0.94921875,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 31,
+        "mode": "approach",
+        "energy": 0.9453125,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 32,
+        "mode": "approach",
+        "energy": 0.94140625,
+        "fed": 0,
+        "selection_source": "rom_tie",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      }
+    ]
+  },
+  {
+    "case_id": "001",
+    "arm": "disabled",
+    "reflection": true,
+    "T": 32,
+    "horizon_survivor": true,
+    "first_feed": 10,
+    "final_energy": 0.94140625,
+    "metrics": {
+      "feeding_transitions": 2,
+      "food_instances": 2,
+      "offered_energy": 0.5,
+      "absorbed_energy": 0.31640625,
+      "metabolic_energy": 0.125,
+      "approach_multi": 11,
+      "distinct_actions": 9,
+      "distinct_keys": 11,
+      "lookup_hits": 0,
+      "score_differences": 0,
+      "selected_changes": 0,
+      "issued_changes": 0,
+      "updates": 0,
+      "peak_entries": 0,
+      "peak_trace": 0
+    },
+    "trace": [
+      {
+        "step": 1,
+        "mode": "approach",
+        "energy": 0.74609375,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 2,
+        "mode": "approach",
+        "energy": 0.7421875,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 3,
+        "mode": "approach",
+        "energy": 0.73828125,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 4,
+        "mode": "avoid",
+        "energy": 0.734375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 5,
+        "mode": "avoid",
+        "energy": 0.73046875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 6,
+        "mode": "avoid",
+        "energy": 0.7265625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 7,
+        "mode": "approach",
+        "energy": 0.72265625,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 8,
+        "mode": "approach",
+        "energy": 0.71875,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 9,
+        "mode": "approach",
+        "energy": 0.71484375,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 10,
+        "mode": "approach",
+        "energy": 0.9609375,
+        "fed": 1,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 11,
+        "mode": "approach",
+        "energy": 0.95703125,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 12,
+        "mode": "approach",
+        "energy": 0.953125,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 13,
+        "mode": "approach",
+        "energy": 0.94921875,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 14,
+        "mode": "approach",
+        "energy": 0.9453125,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          -0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 15,
+        "mode": "approach",
+        "energy": 0.94140625,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "issued_action": [
+          -0.17453292519943295,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 16,
+        "mode": "approach",
+        "energy": 0.9375,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 17,
+        "mode": "approach",
+        "energy": 1.0,
+        "fed": 1,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 18,
+        "mode": "persist",
+        "energy": 0.99609375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 19,
+        "mode": "persist",
+        "energy": 0.9921875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 20,
+        "mode": "persist",
+        "energy": 0.98828125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 21,
+        "mode": "persist",
+        "energy": 0.984375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.0,
+          0.6
+        ],
+        "issued_action": [
+          0.0,
+          0.6
+        ],
+        "terminal": false
+      },
+      {
+        "step": 22,
+        "mode": "explore",
+        "energy": 0.98046875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.29269906872837254,
+          0.42937719703211896
+        ],
+        "issued_action": [
+          0.29269906872837254,
+          0.42937719703211896
+        ],
+        "terminal": false
+      },
+      {
+        "step": 23,
+        "mode": "avoid",
+        "energy": 0.9765625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 24,
+        "mode": "avoid",
+        "energy": 0.97265625,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 25,
+        "mode": "avoid",
+        "energy": 0.96875,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 26,
+        "mode": "explore",
+        "energy": 0.96484375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.2212824407346508,
+          0.36128951439140844
+        ],
+        "issued_action": [
+          0.2212824407346508,
+          0.36128951439140844
+        ],
+        "terminal": false
+      },
+      {
+        "step": 27,
+        "mode": "explore",
+        "energy": 0.9609375,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.27932566627351824,
+          0.41034188697599816
+        ],
+        "issued_action": [
+          0.27932566627351824,
+          0.41034188697599816
+        ],
+        "terminal": false
+      },
+      {
+        "step": 28,
+        "mode": "explore",
+        "energy": 0.95703125,
+        "fed": 0,
+        "selection_source": "rom",
+        "rom_action": [
+          0.33224608606515965,
+          0.5419509641108397
+        ],
+        "issued_action": [
+          0.33224608606515965,
+          0.5419509641108397
+        ],
+        "terminal": false
+      },
+      {
+        "step": 29,
+        "mode": "approach",
+        "energy": 0.953125,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 30,
+        "mode": "approach",
+        "energy": 0.94921875,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 31,
+        "mode": "approach",
+        "energy": 0.9453125,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      },
+      {
+        "step": 32,
+        "mode": "approach",
+        "energy": 0.94140625,
+        "fed": 0,
+        "selection_source": "rom_neutral",
+        "rom_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "issued_action": [
+          0.3490658503988659,
+          0.2
+        ],
+        "terminal": false
+      }
+    ]
+  }
+]
