@@ -67,6 +67,10 @@ This foundation is not the complete v0.2 organism and is not yet the experimenta
 control. It contains no acquired memory, episodes, associations, maps, embeddings, replay,
 memory cost model, experiment runner, campaign, checkpoint, or scientific result.
 
+The [experience-memory-decision contract](../../docs/v0_3/EXPERIENCE_MEMORY_DECISION_CONTRACT.md)
+records the proposed next boundary and the integration gaps that must be closed before memory
+implementation.
+
 ## Next work item
 
 Define what experience the seed can acquire, which declared decision that experience may modify,

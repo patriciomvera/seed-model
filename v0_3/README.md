@@ -26,6 +26,10 @@ The canonical record lists the provisional candidates V03-H1 through V03-H4. The
 objects, not a preregistration or authorization for experiments. Read the foundations and open
 decisions in [the canonical v0.3 design record](../docs/v0_3/README.md).
 
+The concrete proposed boundary from experience through bounded memory to action selection is in
+the [experience-memory-decision contract](../docs/v0_3/EXPERIENCE_MEMORY_DECISION_CONTRACT.md).
+It specifies no memory algorithm or experiment.
+
 ## Directory index
 
 | Directory | Role |
