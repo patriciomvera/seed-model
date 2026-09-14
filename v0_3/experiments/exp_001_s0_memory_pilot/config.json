@@ -1,0 +1,13 @@
+{
+  "experiment_id": "exp_001_s0_memory_pilot",
+  "root_seed": 20260914,
+  "analysis_seed": 2026091401,
+  "cases": 32,
+  "horizon": 512,
+  "world": {"width": 12.0, "height": 10.0, "triangle_center": [4.0, 5.0], "triangle_circumradius": 0.45, "triangle_orientation_rad": 0.0},
+  "food": {"sites": [[5.0, 3.5], [6.0, 6.5]], "radius": 0.4, "energy_yield": 0.25, "reappearance_delay": 8},
+  "initial": {"energy": 0.75, "x_range": [1.8, 2.2], "y_range": [4.8, 5.2], "heading_degrees_range": [-10.0, 10.0]},
+  "memory": {"capacity": 16, "pooling_bins_per_eye": 4, "distance_max": 20.0, "distance_bins": 8, "bearing_bins": 12, "width_bins": 8, "energy_bins": 4, "learning_rate": 0.5, "trace_horizon": 3, "trace_decay": 0.5, "retention_max_age": 12},
+  "arms": ["enabled", "disabled"],
+  "smoke": {"enabled": true, "pairs": 2, "horizon": 32, "namespace": "exp001-smoke"}
+}

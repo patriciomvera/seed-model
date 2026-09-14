@@ -1,0 +1,688 @@
+{
+  "experiment_id": "exp_001_s0_memory_pilot",
+  "config_hash": "5b04df790cf52785a2b91ecee9576a806f0d90eeecdaf8e537cd9091b7f8dc35",
+  "root_seed": 20260914,
+  "namespace": {
+    "initial": "exp001-initial-state",
+    "controller_pair": "exp001-controller-pair",
+    "smoke": "exp001-smoke",
+    "analysis": 2026091401
+  },
+  "cases": [
+    {
+      "case_id": "000",
+      "reflection": false,
+      "pose": {
+        "x": 1.9220080938513697,
+        "y": 5.097396105380391,
+        "heading": -0.15309863748785327
+      },
+      "controller_seed": 1528623884808752223
+    },
+    {
+      "case_id": "001",
+      "reflection": true,
+      "pose": {
+        "x": 2.015673650172256,
+        "y": 5.042159602997313,
+        "heading": 0.16359973992563673
+      },
+      "controller_seed": 17276584690621629975
+    },
+    {
+      "case_id": "002",
+      "reflection": false,
+      "pose": {
+        "x": 2.173649739044256,
+        "y": 4.890579818250224,
+        "heading": 0.00911531355328137
+      },
+      "controller_seed": 15969133356846911057
+    },
+    {
+      "case_id": "003",
+      "reflection": true,
+      "pose": {
+        "x": 2.033578290808479,
+        "y": 5.088373025035772,
+        "heading": 0.13530150164705992
+      },
+      "controller_seed": 13157467933060247313
+    },
+    {
+      "case_id": "004",
+      "reflection": false,
+      "pose": {
+        "x": 2.1347055583030174,
+        "y": 5.142602582012688,
+        "heading": 0.08904639094455954
+      },
+      "controller_seed": 6231582746900737334
+    },
+    {
+      "case_id": "005",
+      "reflection": true,
+      "pose": {
+        "x": 2.187976915565002,
+        "y": 4.898703680315863,
+        "heading": -0.08110049162291716
+      },
+      "controller_seed": 3896870434786187139
+    },
+    {
+      "case_id": "006",
+      "reflection": false,
+      "pose": {
+        "x": 1.930139141551057,
+        "y": 5.144067125888599,
+        "heading": 0.08556771419155816
+      },
+      "controller_seed": 2418819855924369740
+    },
+    {
+      "case_id": "007",
+      "reflection": true,
+      "pose": {
+        "x": 1.9456698967842492,
+        "y": 5.045039721846434,
+        "heading": 0.0709595723826174
+      },
+      "controller_seed": 12806616675855659663
+    },
+    {
+      "case_id": "008",
+      "reflection": false,
+      "pose": {
+        "x": 2.1672101464016076,
+        "y": 5.059973914632034,
+        "heading": -0.06643852419759008
+      },
+      "controller_seed": 18071090362373217197
+    },
+    {
+      "case_id": "009",
+      "reflection": true,
+      "pose": {
+        "x": 1.8212038445768859,
+        "y": 5.027342115684925,
+        "heading": -0.022303937123784884
+      },
+      "controller_seed": 6198376992304168208
+    },
+    {
+      "case_id": "010",
+      "reflection": false,
+      "pose": {
+        "x": 2.045123219762032,
+        "y": 5.089343424215245,
+        "heading": 0.03513148520052663
+      },
+      "controller_seed": 10839661857669062396
+    },
+    {
+      "case_id": "011",
+      "reflection": true,
+      "pose": {
+        "x": 2.1911275105803805,
+        "y": 5.193081372493122,
+        "heading": 0.16533796805130924
+      },
+      "controller_seed": 7551842922390424672
+    },
+    {
+      "case_id": "012",
+      "reflection": false,
+      "pose": {
+        "x": 2.0894610306915262,
+        "y": 5.074984253588621,
+        "heading": 0.06792566884008373
+      },
+      "controller_seed": 10001166091396121498
+    },
+    {
+      "case_id": "013",
+      "reflection": true,
+      "pose": {
+        "x": 2.089678696621744,
+        "y": 4.928572210199465,
+        "heading": -0.08868821495575582
+      },
+      "controller_seed": 1332221818538833062
+    },
+    {
+      "case_id": "014",
+      "reflection": false,
+      "pose": {
+        "x": 2.192890021310326,
+        "y": 5.190613037362813,
+        "heading": 0.08544172237421578
+      },
+      "controller_seed": 16344866428683514505
+    },
+    {
+      "case_id": "015",
+      "reflection": true,
+      "pose": {
+        "x": 2.1114394561600838,
+        "y": 4.829753624285851,
+        "heading": -0.10610609571880565
+      },
+      "controller_seed": 17248972867690199967
+    },
+    {
+      "case_id": "016",
+      "reflection": false,
+      "pose": {
+        "x": 2.0103337587834718,
+        "y": 4.930911910060161,
+        "heading": 0.16308443300503095
+      },
+      "controller_seed": 11121732317675175241
+    },
+    {
+      "case_id": "017",
+      "reflection": true,
+      "pose": {
+        "x": 1.8613768145110388,
+        "y": 5.123098667287643,
+        "heading": 0.09246945673232063
+      },
+      "controller_seed": 7166979500831604589
+    },
+    {
+      "case_id": "018",
+      "reflection": false,
+      "pose": {
+        "x": 2.058763335280476,
+        "y": 4.9359398231370255,
+        "heading": 0.07934023623422669
+      },
+      "controller_seed": 8779314043382857122
+    },
+    {
+      "case_id": "019",
+      "reflection": true,
+      "pose": {
+        "x": 2.041811759801152,
+        "y": 4.8918406579939555,
+        "heading": 0.0966196923761026
+      },
+      "controller_seed": 969925507688358914
+    },
+    {
+      "case_id": "020",
+      "reflection": false,
+      "pose": {
+        "x": 1.8927609186664855,
+        "y": 5.0798110426729,
+        "heading": -0.07965119086507784
+      },
+      "controller_seed": 4303648846744490203
+    },
+    {
+      "case_id": "021",
+      "reflection": true,
+      "pose": {
+        "x": 2.137403373179486,
+        "y": 4.810973859123543,
+        "heading": 0.08831310503540907
+      },
+      "controller_seed": 230990892358634577
+    },
+    {
+      "case_id": "022",
+      "reflection": false,
+      "pose": {
+        "x": 1.9460960215695482,
+        "y": 4.850361613121304,
+        "heading": 0.020144074088351657
+      },
+      "controller_seed": 6857338172666687920
+    },
+    {
+      "case_id": "023",
+      "reflection": true,
+      "pose": {
+        "x": 2.1256528345124712,
+        "y": 4.8884963167164655,
+        "heading": 0.14806819195030027
+      },
+      "controller_seed": 3144175259596929714
+    },
+    {
+      "case_id": "024",
+      "reflection": false,
+      "pose": {
+        "x": 1.9127690963786335,
+        "y": 5.11713960566662,
+        "heading": 0.005293804974078498
+      },
+      "controller_seed": 8340439075249556483
+    },
+    {
+      "case_id": "025",
+      "reflection": true,
+      "pose": {
+        "x": 2.1812192275312934,
+        "y": 5.089894351380116,
+        "heading": -0.042763327282355795
+      },
+      "controller_seed": 18430944810964568008
+    },
+    {
+      "case_id": "026",
+      "reflection": false,
+      "pose": {
+        "x": 2.1458624150141565,
+        "y": 5.101399788863123,
+        "heading": 0.16985476027181728
+      },
+      "controller_seed": 15608385406456957580
+    },
+    {
+      "case_id": "027",
+      "reflection": true,
+      "pose": {
+        "x": 1.874578568049019,
+        "y": 5.0223928817354295,
+        "heading": 0.17072685115847364
+      },
+      "controller_seed": 12639181873928045230
+    },
+    {
+      "case_id": "028",
+      "reflection": false,
+      "pose": {
+        "x": 2.1505395630979645,
+        "y": 4.867927537085728,
+        "heading": -0.05907358299736157
+      },
+      "controller_seed": 1082105449874064186
+    },
+    {
+      "case_id": "029",
+      "reflection": true,
+      "pose": {
+        "x": 1.937563360270055,
+        "y": 4.886461662803732,
+        "heading": -0.051638538745415685
+      },
+      "controller_seed": 4274145541271885713
+    },
+    {
+      "case_id": "030",
+      "reflection": false,
+      "pose": {
+        "x": 2.039185464552533,
+        "y": 5.017694107507289,
+        "heading": -0.020864337621914492
+      },
+      "controller_seed": 12458838904195029985
+    },
+    {
+      "case_id": "031",
+      "reflection": true,
+      "pose": {
+        "x": 2.0200180811090913,
+        "y": 4.842455908570307,
+        "heading": -0.10870307937441605
+      },
+      "controller_seed": 5083258228854002416
+    }
+  ],
+  "validation": [
+    {
+      "case_id": "000",
+      "within_bounds": true,
+      "clearance": 1.8529919061486302,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "001",
+      "within_bounds": true,
+      "clearance": 1.7593263498277438,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "002",
+      "within_bounds": true,
+      "clearance": 1.6013502609557437,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "003",
+      "within_bounds": true,
+      "clearance": 1.741421709191521,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "004",
+      "within_bounds": true,
+      "clearance": 1.6402944416969825,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "005",
+      "within_bounds": true,
+      "clearance": 1.587023084434998,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "006",
+      "within_bounds": true,
+      "clearance": 1.844860858448943,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "007",
+      "within_bounds": true,
+      "clearance": 1.8293301032157507,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "008",
+      "within_bounds": true,
+      "clearance": 1.6077898535983923,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "009",
+      "within_bounds": true,
+      "clearance": 1.8212038445768859,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "010",
+      "within_bounds": true,
+      "clearance": 1.729876780237968,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "011",
+      "within_bounds": true,
+      "clearance": 1.5838724894196194,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "012",
+      "within_bounds": true,
+      "clearance": 1.6855389693084737,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "013",
+      "within_bounds": true,
+      "clearance": 1.685321303378256,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "014",
+      "within_bounds": true,
+      "clearance": 1.5821099786896737,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "015",
+      "within_bounds": true,
+      "clearance": 1.6635605438399161,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "016",
+      "within_bounds": true,
+      "clearance": 1.7646662412165282,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "017",
+      "within_bounds": true,
+      "clearance": 1.8613768145110388,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "018",
+      "within_bounds": true,
+      "clearance": 1.7162366647195237,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "019",
+      "within_bounds": true,
+      "clearance": 1.733188240198848,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "020",
+      "within_bounds": true,
+      "clearance": 1.8822390813335144,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "021",
+      "within_bounds": true,
+      "clearance": 1.637596626820514,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "022",
+      "within_bounds": true,
+      "clearance": 1.8289039784304517,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "023",
+      "within_bounds": true,
+      "clearance": 1.6493471654875287,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "024",
+      "within_bounds": true,
+      "clearance": 1.8622309036213665,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "025",
+      "within_bounds": true,
+      "clearance": 1.5937807724687065,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "026",
+      "within_bounds": true,
+      "clearance": 1.6291375849858434,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "027",
+      "within_bounds": true,
+      "clearance": 1.874578568049019,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    },
+    {
+      "case_id": "028",
+      "within_bounds": true,
+      "clearance": 1.6244604369020355,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "029",
+      "within_bounds": true,
+      "clearance": 1.8374366397299449,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "030",
+      "within_bounds": true,
+      "clearance": 1.7358145354474668,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 2,
+      "distinct_keys": 2,
+      "distinct_actions": 2,
+      "opportunity": true
+    },
+    {
+      "case_id": "031",
+      "within_bounds": true,
+      "clearance": 1.7549819188909086,
+      "body_clear": true,
+      "food_not_initially_contacting": true,
+      "compact_candidates": 3,
+      "distinct_keys": 3,
+      "distinct_actions": 3,
+      "opportunity": true
+    }
+  ],
+  "manifest_hash": "7c0d444a97cae04d2b517261fd3d439d1f68de82fab787c3107dd2edcc7aefaa"
+}

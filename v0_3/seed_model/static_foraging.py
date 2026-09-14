@@ -109,6 +109,7 @@ class ObserverTransition:
     rom_action: Optional[Tuple[float, float]] = None
     selection_source: Optional[str] = None
     candidate_scores: Tuple[CandidateScore, ...] = ()
+    retrieval_hits: int = 0
     memory_update: Optional[MemoryUpdate] = None
 
 
@@ -257,6 +258,8 @@ def transition(state: StaticForagingState, config: StaticForagingConfig, *,
                                                     else controller_decision.selection_source),
                                   candidate_scores=( () if controller_decision is None
                                                      else controller_decision.candidate_scores),
+                                  retrieval_hits=(0 if controller_decision is None
+                                                  else controller_decision.retrieval_hits),
                                   memory_update=memory_update)
     return TransitionResult(state=next_state, observation=next_observation, observer=observer,
                             decision=decision)

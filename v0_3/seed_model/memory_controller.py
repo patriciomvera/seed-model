@@ -31,6 +31,7 @@ class ControllerDecision:
     selected_key: Optional[AssociationKey]
     selection_source: str
     candidate_scores: Tuple[CandidateScore, ...]
+    retrieval_hits: int
     memory_state: AssociativeMemoryState
 
 
@@ -62,12 +63,12 @@ class AssociativeController:
         memory = self.new_memory_state() if memory_state is None else memory_state
         rom = decide(rng=rng, energy=energy, ray_profiles=ray_profiles, state=instinct_state)
         if rom.mode != MODE_APPROACH:
-            return ControllerDecision(rom, rom, None, "rom", (), memory)
+            return ControllerDecision(rom, rom, None, "rom", (), 0, memory)
         candidates = self._candidates(ray_profiles)
         # The ROM itself established that a compact target exists.  Keep this guard explicit
         # because the controller must never invent a candidate when local segmentation changes.
         if not candidates:
-            return ControllerDecision(rom, rom, None, "rom", (), memory)
+            return ControllerDecision(rom, rom, None, "rom", (), 0, memory)
         prepared = tuple((segment, _directed_action(segment.center_bearing_rad)) for segment in candidates)
         if self.enabled:
             scored = []
@@ -98,7 +99,12 @@ class AssociativeController:
                             state=next_state)
             source = "memory" if self.enabled else "rom_neutral"
         diagnostics = tuple(CandidateScore(item[2], float(item[3])) for item in scored)
-        return ControllerDecision(rom, final, key, source, diagnostics, memory)
+        retained = memory.entries
+        hits = sum(1 for item in diagnostics if any(
+            entry.key == item.key
+            and memory.completed_transitions - entry.last_update_transition <= self.memory_config.retention_max_age
+            for entry in retained)) if self.enabled else 0
+        return ControllerDecision(rom, final, key, source, diagnostics, hits, memory)
 
     def complete(self, memory_state: AssociativeMemoryState, *, selected_key: Optional[AssociationKey],
                  mode: str, energy_before: float, energy_after: float
