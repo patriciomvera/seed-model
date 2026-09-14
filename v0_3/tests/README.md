@@ -16,3 +16,10 @@ Static-foraging checks additionally cover visible, occluded, depleted, and deter
 reappearing food; movement, collision, contact, one-time consumption, next observation, additive
 energy accounting, near-exhaustion ordering, terminal behavior, controller boundaries, and
 reproducibility. They are engineering fixtures, not learning or survival outcomes.
+
+Associative-memory checks cover local-key acquisition, exact delayed-credit arithmetic including
+duplicate keys and an empty trace, revision, bounded trace retention, age expiry, deterministic
+eviction, neutral-controller equality with ROM modes and RNG state, approach-only learned action
+influence, avoidance/persist authority, integrated post-outcome update, reappearance preparation,
+and independent reset. They do not demonstrate preference, survival improvement, navigation, or
+any hypothesis result.

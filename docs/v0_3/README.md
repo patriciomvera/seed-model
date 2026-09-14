@@ -149,7 +149,7 @@ The detailed code-reuse inventory, including morphology, geometry, raycasting, e
 predictor/integrator, and audit infrastructure, is maintained in
 [v0_3/seed_model](../../v0_3/seed_model/README.md).
 
-The proposed experience, bounded-memory, and decision boundary is specified in the
+The implemented first experience, bounded-memory, and decision boundary is specified in the
 [experience-memory-decision contract](EXPERIENCE_MEMORY_DECISION_CONTRACT.md). It is a design
 draft only; V03-H1–H4 remain canonical in this document.
 

@@ -28,4 +28,9 @@ Future comparisons must separate yield-only, availability-only, and combined cha
 
 An eventual report should show outcomes by world and memory configuration; independent replicate counts and uncertainty; survival, first and repeated captures, time and energy costs, and memory resource use. It must distinguish encounter opportunity, choices among available alternatives, and consumption totals. Frequent consumption of abundant food alone is not evidence of preference; repeated feeding at a respawn site is not evidence of learned navigation.
 
-Multiple memory families and configurations remain the comparison target. Bounded associative memory remains a provisional first candidate, not a final architecture choice. No preference for high yield, inference of memory use from survival, or 100% engineering success criterion is prescribed here.
+The first bounded associative candidate and its matched disabled controller are now engineering
+infrastructure for a later S0 comparison. Their approach-only authority and storage rule are
+specified in the [experience-memory-decision contract](EXPERIENCE_MEMORY_DECISION_CONTRACT.md).
+Multiple memory families and configurations remain the comparison target. No preference for high
+yield, inference of memory use from survival, or 100% engineering success criterion is prescribed
+here.

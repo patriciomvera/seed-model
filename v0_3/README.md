@@ -1,6 +1,6 @@
 # Seed Model v0.3 — instinct and limited memory
 
-**Status: design draft plus an inherited technical foundation; no memory experiment or result exists.**
+**Status: design draft plus an inherited technical foundation and first bounded associative mechanism; no memory experiment or result exists.**
 
 v0.3 studies the future design space of explicit instinct and limited acquired memory. Its
 central question remains how memory utility changes with innate dispositions and environment,
@@ -10,9 +10,9 @@ once costs are declared. Historical v0.1 and v0.2 records remain intact.
 
 [`seed_model/`](seed_model/README.md) is now an executable, independently installable package.
 It ports the v0.2 body geometry, collision, binocular rays, rendering, local survival ROM, and
-minimal bodily energy/food-contact lifecycle required for subsequent work. It deliberately does
-not implement acquired memory, a predictor, an integrator, a campaign, or an experimental
-no-memory control.
+minimal bodily energy/food-contact lifecycle required for subsequent work. It now includes a
+bounded tabular associative candidate and matched disabled controller, but not a predictor,
+integrator, campaign, or scientific comparison.
 
 The package implements `full_strip_v1` pixel preprocessing: full-strip bicubic resize to
 224×224, disabled centre crop, RGB conversion, rescaling, and inherited Bit normalization.
@@ -28,12 +28,12 @@ decisions in [the canonical v0.3 design record](../docs/v0_3/README.md).
 
 The concrete proposed boundary from experience through bounded memory to action selection is in
 the [experience-memory-decision contract](../docs/v0_3/EXPERIENCE_MEMORY_DECISION_CONTRACT.md).
-It specifies no memory algorithm or experiment.
+It specifies the implemented associative mechanism, its restricted authority, and open science.
 
 The static S0 foraging transition is now implemented as engineering infrastructure: visible,
 non-colliding food, contact/consumption, additive capped energy, and optional deterministic
 fixed-site reappearance. See the [scenario comparison plan](../docs/v0_3/SCENARIO_COMPARISON_PLAN.md).
-S1–S3, acquired memory, decision arbitration, and scientific comparisons remain pending.
+S1–S3, broader memory authority, and scientific comparisons remain pending.
 
 ## Directory index
 
@@ -49,5 +49,5 @@ S1–S3, acquired memory, decision arbitration, and scientific comparisons remai
 
 Start with the [canonical design record](../docs/v0_3/README.md), then the [v0.2 closeout](../v0_2/README.md), the [instinct design law](../docs/INSTINCT.md), the [food-memory result](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md), and the [innate-foraging closure](../docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md).
 
-The next work item is to declare what experience can be acquired, which decision it may modify,
-and how memory candidates will be compared. No such architecture or decision rule is selected here.
+The next work item is a controlled S0 comparison with a perceptible decision opportunity and
+independent lifetimes. It is not run here.

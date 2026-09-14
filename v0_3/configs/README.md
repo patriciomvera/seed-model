@@ -19,6 +19,11 @@ and separately measured storage, query, and update costs. The organism's availab
 action authority, comparison tolerance, and provenance/seed contracts will also need explicit
 configuration.
 
+`seed_model.associative_memory.DEFAULT_ASSOCIATIVE_CONFIG` is the documented first engineering
+configuration: capacity 16, four ordered pools per eye, eight distance bins, twelve bearing bins,
+eight width bins, four energy/action-forward bins, learning rate 0.5, trace horizon 3, trace decay
+0.5, and retention age 12 transitions. It is not a selected experimental setting or a sweep.
+
 Open decisions include which dimensions define a comparable memory family, what information
 the organism may retrieve, which costs are modeled, and which initial reference implementation
 is appropriate. No values, thresholds, budgets, or protocols are set here.

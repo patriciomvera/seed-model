@@ -1,6 +1,6 @@
 # v0.3 seed model technical foundation
 
-**Status: engineering foundation only. No memory architecture, scientific experiment, campaign, or result is implemented.**
+**Status: engineering foundation with one bounded associative candidate. No scientific experiment, campaign, or result is implemented.**
 
 `seed_model` is an independently installable, version-owned package. It inherits the embodied
 technical baseline required for later memory and decision work without importing `v0_2`, adding
@@ -23,14 +23,14 @@ checked-out v0.2 source as a historical comparison reference; they do not run ca
 
 | Boundary | Contents |
 |---|---|
-| Controller-accessible state and signals | Energy/hunger, raw ordered binocular ray profiles, bounded instinct working state, and controller RNG. The reference ROM receives exactly these four inputs. |
+| Controller-accessible state and signals | Energy/hunger, raw ordered binocular ray profiles, bounded instinct working state, controller RNG, and bounded associations constructed only from permitted local fields. The reference ROM still receives exactly its original four inputs. |
 | Physical simulation state | Global body pose, surfaces, food positions/radii, collision resolution, and contact detection. It is held by `SimulationState` to resolve the environment, not forwarded to the controller. |
 | Observer-reserved information | Food identities, global coordinates, routes, world layouts, records, manifests, and any future experiment data. |
 
 Feeding is a within-life physical event: it restores energy and leaves physical pose and instinct
 working state intact. `birth()` starts a new simulator lifetime, restoring inherited energy and
-empty instinct working state without mutating the preceding lifetime. No acquired memory exists
-in this foundation.
+empty instinct working state without mutating the preceding lifetime. The associative controller
+adds independently reset bounded state only when selected for a lifetime.
 
 The copied v0.2 ROM remains a reference instinct with bounded working state only. It receives
 exactly RNG, energy, ray profiles, and working state; it cannot receive privileged world inputs.
@@ -54,6 +54,7 @@ parameters selected for future memory experiments.
 | Energy and weakening | `v0_2/seed_world/phase3f_energy_{config,body}.py` | Minimal `energy.py` using inherited initial energy, decrement, restoration, and translation scaling. | Deterministic depletion, weakening, and restoration tests. |
 | Food contact | `v0_2/seed_world/phase3f_energy_food.py` | Minimal physical `Food` and contact predicate; no schedules or campaigns. | Contact and within-life continuity tests. |
 | Static foraging transition | v0.2 food/contact and innate-loop ordering as reference only | New `static_foraging.py` composes v0.3 rays, base-world collision, visual-only food, one-time consumption, capped additive energy, and deterministic fixed-site reappearance. | Static transition, visibility/occlusion, energy, terminal, boundary, and reproducibility tests. |
+| Bounded associative outcomes | New v0.3 mechanism; no historical memory module is reused | `associative_memory.py` stores finite local observation/candidate/action/energy keys and scalar energy-delta estimates; `memory_controller.py` only ranks approach candidates after ROM mode selection. | Deterministic update, retention, forgetting, neutral equivalence, authority, and integrated S0 checks. |
 | Survival ROM | `v0_2/seed_world/{policy,phase3f_instinct}.py` | Ported as `policy.py` and `instinct.py`; imports renamed only. | Explore, approach, avoid, persist, expiry, and approach→persist equivalence; action, mode, state, and post-decision RNG state all compared. |
 | Provenance and RNG | `v0_2/seed_world/provenance.py`, `phase3f_energy_seeds.py` | Canonical hash helpers ported; small v0.3 namespaced RNG utility added. | Reproducible-domain test. |
 
@@ -65,12 +66,11 @@ pending and must not be replaced by synthetic-image validation. Pixel preprocess
 does not establish latent equivalence.
 
 This foundation is not the complete v0.2 organism and is not yet the experimental no-memory
-control. It contains no acquired memory, episodes, associations, maps, embeddings, replay,
-memory cost model, experiment runner, campaign, checkpoint, or scientific result.
+control. It contains one bounded associative implementation, but no episodic store, maps,
+embeddings, replay, memory cost model, experiment runner, campaign, checkpoint, or scientific result.
 
 The [experience-memory-decision contract](../../docs/v0_3/EXPERIENCE_MEMORY_DECISION_CONTRACT.md)
-records the proposed next boundary and the integration gaps that must be closed before memory
-implementation.
+records its authority boundary, update rule, accounting, and remaining scientific gaps.
 
 ## Integrated static foraging
 
@@ -89,10 +89,11 @@ result = transition(state, config, action=(0.0, 2.0))
 
 The finite additive feeding rule is intentionally different from v0.2's historical restore-to-full rule. Values are simulated energy units and engineering fixtures, not calorie calibration or selected experimental parameters. Food yield, availability, identifiers, schedules, global pose, realized displacement, and observer accounting never enter controller observations.
 
-No memory update occurs in this transition. The next task is to implement a first bounded memory candidate and a matched decision control after its permitted cues and experiences are settled.
+Pass `controller=AssociativeController(enabled=True)` to `new_lifetime()` and `transition()` to
+use the first candidate; the disabled variant uses the same decision path with neutral scores.
+Its completed energy-delta update occurs only after S0 resolution.
 
 ## Next work item
 
-Define what experience the seed can acquire, which declared decision that experience may modify,
-and how comparable memory candidates will be evaluated. That work must establish its own action
-authority and cost rules before implementation.
+Specify and run no more than a controlled S0 comparison with a perceptible decision opportunity,
+independent lifetimes, and declared scope limits. This repository has not run that comparison.
