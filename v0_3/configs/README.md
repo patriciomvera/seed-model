@@ -1,5 +1,11 @@
 # v0.3 configuration space
 
+**Current implementation note:** `seed_model.static_foraging.StaticForagingConfig` provides
+code-level S0 engineering values for the static base world, explicit food placements, finite
+food yields, metabolic cost, and optional fixed-site reappearance delays. These are not an
+experiment protocol or selected scientific parameters. The comparison structure is in the
+[scenario comparison plan](../../docs/v0_3/SCENARIO_COMPARISON_PLAN.md).
+
 **Status: DESIGN DRAFT — no configuration files or executable defaults exist.**
 
 This directory will hold future version-owned configuration records. The canonical rationale,

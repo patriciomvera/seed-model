@@ -11,3 +11,8 @@ and independent package imports.
 They do not test survival, learning, memory utility, V03-H1 through V03-H4, real encoder
 latents, or scientific outcomes. The pose check verifies the present wrapper behavior; it is not
 a general proof against every future information leak. Real encoder validation remains pending.
+
+Static-foraging checks additionally cover visible, occluded, depleted, and deterministically
+reappearing food; movement, collision, contact, one-time consumption, next observation, additive
+energy accounting, near-exhaustion ordering, terminal behavior, controller boundaries, and
+reproducibility. They are engineering fixtures, not learning or survival outcomes.

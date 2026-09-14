@@ -17,6 +17,14 @@ This document defines a narrow implementation boundary for a later v0.3 task. Th
 
 The historical v0.2 innate loop composed perception, movement, contact, consumption, successor activation, and continuing life. It is a reference, not a v0.3 dependency or an authorization to copy campaign behavior.
 
+## Static-foraging implementation update
+
+The S0 engineering foundation now implements one environment-owned transition: available food is visual-only polygon geometry in the raycast world; the same food remains absent from the collision world; the existing body moves and collides against the base world; all simultaneous eligible food contacts are consumed in declared tuple order; and the next local observation is formed after consumption. Food identifiers, yields, availability, reappearance timing, global pose, realized displacement, and observer accounting remain outside controller input.
+
+Static feeding charges the configured metabolic cost, then applies the sum of offered contacted food energy and clamps to the inherited reserve bounds. Exhaustion is decided after that complete resolution, so a nearly depleted body may be rescued by food reached during the transition. This is intentionally distinct from the historical v0.2 restore-to-full feeding rule; no behavioral equivalence is claimed. Reappearance is optional, deterministic, and occurs only at the start of a later transition, never again in the consuming transition.
+
+The current static foundation still has no acquired memory, selector arbitration, predictor or integrator, moving-world implementation, real encoder validation, or scientific comparison.
+
 ## Proposed causal order and information boundary
 
 ```text

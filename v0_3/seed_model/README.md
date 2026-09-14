@@ -53,6 +53,7 @@ parameters selected for future memory experiments.
 | `full_strip_v1` boundary | `v0_2/seed_world/phase3f_perception.py`, `encoder.py` | One local `BitImageProcessor` path for each eye: direct 224×224 bicubic resize, crop disabled, RGB conversion, 1/255 rescale, and inherited Bit normalization; no encoder is loaded. | Independent historical processor comparison of dimensions, values, and both input edges for two synthetic eye strips. |
 | Energy and weakening | `v0_2/seed_world/phase3f_energy_{config,body}.py` | Minimal `energy.py` using inherited initial energy, decrement, restoration, and translation scaling. | Deterministic depletion, weakening, and restoration tests. |
 | Food contact | `v0_2/seed_world/phase3f_energy_food.py` | Minimal physical `Food` and contact predicate; no schedules or campaigns. | Contact and within-life continuity tests. |
+| Static foraging transition | v0.2 food/contact and innate-loop ordering as reference only | New `static_foraging.py` composes v0.3 rays, base-world collision, visual-only food, one-time consumption, capped additive energy, and deterministic fixed-site reappearance. | Static transition, visibility/occlusion, energy, terminal, boundary, and reproducibility tests. |
 | Survival ROM | `v0_2/seed_world/{policy,phase3f_instinct}.py` | Ported as `policy.py` and `instinct.py`; imports renamed only. | Explore, approach, avoid, persist, expiry, and approach→persist equivalence; action, mode, state, and post-decision RNG state all compared. |
 | Provenance and RNG | `v0_2/seed_world/provenance.py`, `phase3f_energy_seeds.py` | Canonical hash helpers ported; small v0.3 namespaced RNG utility added. | Reproducible-domain test. |
 
@@ -70,6 +71,25 @@ memory cost model, experiment runner, campaign, checkpoint, or scientific result
 The [experience-memory-decision contract](../../docs/v0_3/EXPERIENCE_MEMORY_DECISION_CONTRACT.md)
 records the proposed next boundary and the integration gaps that must be closed before memory
 implementation.
+
+## Integrated static foraging
+
+`static_foraging.py` now provides the S0 transition API. `StaticForagingConfig` owns a base collision world plus simulator-only food instances. Available food is rendered as a regular visual polygon in the raycast world but is excluded from collision geometry; contact uses the food and body discs. A transition observes, obtains a ROM action or supplied engineering action, turns/moves with collision, consumes simultaneous contacts once in configured order, charges metabolism, applies finite offered food energy with a reserve cap, and returns the next local observation plus observer-only accounting.
+
+```python
+from seed_model.food import Food
+from seed_model.geometry import World
+from seed_model.pose import BodyPose
+from seed_model.static_foraging import StaticFood, StaticForagingConfig, new_lifetime, transition
+
+config = StaticForagingConfig(World(12.0, 10.0), (StaticFood(Food(4.5, 5.0, 0.4, "site-0"), 0.5),))
+state = new_lifetime(config, BodyPose(2.0, 5.0, 0.0))
+result = transition(state, config, action=(0.0, 2.0))
+```
+
+The finite additive feeding rule is intentionally different from v0.2's historical restore-to-full rule. Values are simulated energy units and engineering fixtures, not calorie calibration or selected experimental parameters. Food yield, availability, identifiers, schedules, global pose, realized displacement, and observer accounting never enter controller observations.
+
+No memory update occurs in this transition. The next task is to implement a first bounded memory candidate and a matched decision control after its permitted cues and experiences are settled.
 
 ## Next work item
 

@@ -153,6 +153,10 @@ The proposed experience, bounded-memory, and decision boundary is specified in t
 [experience-memory-decision contract](EXPERIENCE_MEMORY_DECISION_CONTRACT.md). It is a design
 draft only; V03-H1–H4 remain canonical in this document.
 
+The planned S0–S3 world progression and future comparison disciplines are recorded in the
+[scenario comparison plan](SCENARIO_COMPARISON_PLAN.md). S0 static foraging is engineering
+infrastructure only; no scientific campaign or result has been added.
+
 ## Reference base
 
 The references below guide interpretation. They do not prove a Seed hypothesis, prescribe an

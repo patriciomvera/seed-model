@@ -30,6 +30,11 @@ The concrete proposed boundary from experience through bounded memory to action 
 the [experience-memory-decision contract](../docs/v0_3/EXPERIENCE_MEMORY_DECISION_CONTRACT.md).
 It specifies no memory algorithm or experiment.
 
+The static S0 foraging transition is now implemented as engineering infrastructure: visible,
+non-colliding food, contact/consumption, additive capped energy, and optional deterministic
+fixed-site reappearance. See the [scenario comparison plan](../docs/v0_3/SCENARIO_COMPARISON_PLAN.md).
+S1–S3, acquired memory, decision arbitration, and scientific comparisons remain pending.
+
 ## Directory index
 
 | Directory | Role |
