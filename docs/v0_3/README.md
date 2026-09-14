@@ -102,7 +102,7 @@ decisions learning can modify.
 
 | Required element | Draft record |
 |---|---|
-| Foundation | The v0.2 survival ROM determined executed actions from local geometry and energy. Its food-memory antecedent could retain value but could not replace ROM actions. Thus instinct can constrain both data acquisition and behavioral expression of memory. |
+| Foundation | The historical food-memory probe used value learning and action selection. Its local comparison improved retention but did not demonstrate useful behavioral coupling, and it changed update frequency together with storage/replay. Separately, the innate-foraging closure reserved motor authority for the ROM and disabled food memory. These distinct conditions show why instinct, exposure, and action authority must be declared separately. |
 | Necessary conditions | Each instinct family must be explicit, local, declared before comparison, and paired with stated environments. The action-authority rule must identify exactly how retrieved memory may, may not, or conditionally may affect action. |
 | Supporting observation | The difference made by the same memory configuration changes across declared instinct–environment combinations, while comparisons isolate the memory effect rather than merely reporting raw differences between organisms. |
 | Contradicting observation | The effect of memory is invariant across the studied combinations despite adequate opportunity for interaction, or observed differences are explained by an uncontrolled change in instinct, exposure, signals, or action authority. |

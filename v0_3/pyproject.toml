@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seed-model-v0-3"
+version = "0.3.0.dev0"
+description = "Seed Model v0.3 inherited technical foundation"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["seed_model*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

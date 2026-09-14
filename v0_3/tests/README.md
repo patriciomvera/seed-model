@@ -1,13 +1,9 @@
-# v0.3 validation responsibilities
+# v0.3 engineering checks
 
-**Status: no tests are created for this documentation-only draft.**
+The executable tests in this directory verify inheritance and package boundaries only. They
+compare representative geometry, rays, collision, and local-ROM decisions with v0.2; verify
+energy, contact, feeding continuity, lifetime reset behavior, full-strip preservation, RNG
+reproducibility, and independent package imports.
 
-Future implementation tests should establish the declared boundary between instinct, acquired
-memory, and observer data; memory capacity and retention limits; retrieval and action-authority
-contracts; physical and sensory validity; perceptual-lineage compatibility; reproducible seed
-and manifest behavior; and the passivity and integrity of records. They should also reject
-privileged inputs and unintended restoration of the legacy perception crop.
-
-These responsibilities follow the [canonical v0.3 design record](../../docs/v0_3/README.md)
-and reuse patterns listed in [`seed_model/`](../seed_model/README.md). They do not define a
-test suite, metrics, thresholds, or experiments yet.
+They do not test survival, learning, memory utility, V03-H1 through V03-H4, real encoder
+latents, or scientific outcomes. Real encoder validation remains a documented pending check.

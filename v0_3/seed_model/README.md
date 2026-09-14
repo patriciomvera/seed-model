@@ -1,27 +1,70 @@
-# v0.3 future code boundary
+# v0.3 seed model technical foundation
 
-**Status: DESIGN DRAFT — no executable package exists in this directory.**
+**Status: engineering foundation only. No memory architecture, scientific experiment, campaign, or result is implemented.**
 
-`seed_model/` reserves a version-owned future code boundary. A later implementation may place
-the organism-facing state, perception contract, bounded memory, decision rule, environment
-interface, and provenance checks here. It must keep organism-accessible state separate from
-researcher logs, observer-only sidecars, and analysis artifacts.
+`seed_model` is an independently installable, version-owned package. It inherits the embodied
+technical baseline required for later memory and decision work without importing `v0_2`, adding
+`v0_2` to `sys.path`, or extracting a shared library.
 
-The scientific source is the [canonical v0.3 design record](../../docs/v0_3/README.md). The
-proposed reuse below is an inventory, not a statement that any v0.2 module can be imported
-unchanged or that a shared library should now be extracted.
+## Installation and checks
 
-## v0.2 reuse inventory
+From `v0_3/`:
 
-| Component | Actual v0.2 paths | Function | Relevant dependencies | Proposed reuse strategy | Adaptation still required |
-|---|---|---|---|---|---|
-| Binocular morphology, pose, geometry, collision, and raycasting | `v0_2/seed_world/morphology.py`; `v0_2/seed_world/pose.py`; `v0_2/seed_world/geometry.py`; `v0_2/seed_world/collision.py`; `v0_2/seed_world/raycasting.py`; `v0_2/seed_world/binocular.py` | Defines the disc body, two-eye geometry, world surfaces, physical motion, and first-surface rays. | Morphology manifest; coordinate conventions; layouts and render contracts. | Study as the embodied baseline for an initial reference implementation. | Make the v0.3 environment and sensory contracts explicit; confirm all configuration and historical-contract assumptions before reuse. |
-| Rendering and frozen encoder integrity | `v0_2/seed_world/render.py`; `v0_2/seed_world/encoder.py`; `v0_2/seed_world/encoder_guard.py`; `v0_2/seed_world/manifest.py`; `v0_2/seed_world/provenance.py` | Produces eye rasters/latents and records guarded encoder, morphology, and hash identity. | Renderer output shape; processor settings; DINOv2 lineage; canonical hashing. | Reuse the integrity and provenance pattern where the same perceptual path is retained. | Frozen weights alone do not establish compatibility if rendering or preprocessing changes. Re-guard the complete v0.3 lineage. |
-| Full-strip perception lineage | `v0_2/seed_world/phase3f_perception.py` | Defines and audits `full_strip_v1`, preserving the full binocular strip through preprocessing. | Renderer dimensions; processor resize/crop settings; encoder; predictor lineage. | Treat `full_strip_v1` as the v0.2 reference candidate. | Do not accidentally restore the legacy centre crop. Any preprocessing change creates a new lineage, requiring new compatible latents and models. |
-| Energy, hunger, food contact, and continuing lives | `v0_2/seed_world/phase3f_energy_body.py`; `v0_2/seed_world/phase3f_hunger.py`; `v0_2/seed_world/phase3f_energy_food.py`; `v0_2/seed_world/phase3f_energy_episodes.py`; `v0_2/seed_world/phase3f_innate.py` | Implements bodily energy, interoception, physical feeding, source succession, and lives that continue after feeding. | Collision/world geometry; food schedule; episode contract; instinct loop. | Use as the reference for a life with bodily consequences and repeated feeding. | Specify which bodily objective v0.3 evaluates and distinguish its existing metabolic workload from memory storage or retrieval cost. |
-| Predictor and integrator | `v0_2/seed_world/phase3f_predictor.py`; `v0_2/seed_world/phase3f_integrator.py`; `v0_2/seed_world/phase3f_agent.py` | Learns action-conditioned perceptual consequences and integrates prediction-related state. | Perceptual lineage, PyTorch state, agent update ordering, checkpoints. | Preserve as candidates for a perceptual-learning baseline. | Define whether, and through what declared interface, their learned state may affect a v0.3 action. They are not a memory decision mechanism by themselves. |
-| Provenance, reproducible seeds, manifests, and passive records | `v0_2/seed_world/provenance.py`; `v0_2/seed_world/manifest.py`; `v0_2/seed_world/phase3f_seeds.py`; `v0_2/seed_world/phase3f_artifacts.py`; `v0_2/seed_world/phase3f_replay.py`; `v0_2/seed_world/phase3f_energy_checkpoints.py` | Provides canonical hashes, separated RNG domains, durable manifests, append-only attempts, and passive replay/observer records. | Frozen configuration identity; output schema; filesystem layout; recorder passivity checks. | Reuse these audit patterns from the first future executable design. | Register v0.3 domains, schemas, and access boundaries; preserve the distinction between an organism's memory and an observer's complete record. |
-| v0.2 survival instinct | `v0_2/seed_world/phase3f_instinct.py`; `v0_2/seed_world/phase3f_innate.py`; `v0_2/seed_world/phase3f_ledger.py`; `docs/INSTINCT.md` | Declares a local, geometry-only survival ROM whose arbitration owns executed actions. | Raw ray profiles, energy, bounded instinct state, organism RNG; emergence ledger. | Use as an explicit comparison reference for a declared instinct condition. | The v0.2 innate loop prevents memory from replacing actions. v0.3 must define its own action-decision and authority rule before testing behavioral memory. |
-| Food-memory antecedent | `v0_2/seed_world/phase3f_energy_memory.py`; `v0_2/seed_world/phase3f_energy_episodes.py`; `v0_2/seed_world/phase3f_value.py`; `docs/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md` | Implements a bounded one-slot episodic food-memory condition and its retention analysis. | Episode-level learning/replay; value head; update schedule; food contract. | Treat as an antecedent and candidate comparison mechanism only. | Its probe changed storage/replay and update frequency together, so no effect can be assigned to one mechanism alone. The existing episode memory does not choose the v0.3 architecture. |
+```powershell
+python -m pip install -e ".[test]"
+python -m pytest
+```
 
-No source files are copied and no common library is extracted by this draft.
+The package dependency is only NumPy. The tests use the checked-out v0.2 source as a historical
+comparison reference; they do not run campaigns or download encoder weights.
+
+## Boundaries
+
+| Boundary | Contents |
+|---|---|
+| Organism-accessible state and signals | Its pose, energy/hunger, raw ordered binocular ray profiles, bounded instinct working state, and its own RNG. |
+| Environment state | Surfaces, food positions/radii, collision resolution, and contact detection. Food coordinates and identifiers remain here. |
+| Observer-reserved information | Food identities, global coordinates, routes, world layouts, records, manifests, and any future experiment data. |
+
+Feeding is a within-life physical event: it restores energy and leaves pose and instinct working
+state intact. `birth()` starts a new organism lifetime, restoring inherited energy and empty
+instinct working state. No acquired memory exists in this foundation.
+
+The copied v0.2 ROM remains a reference instinct with bounded working state only. It receives
+exactly RNG, energy, ray profiles, and working state; it cannot receive privileged world inputs.
+Its historical motor authority is preserved as a reference behavior, but this foundation does
+not choose a future memory-versus-instinct arbitration rule.
+
+## Reuse inventory and provenance
+
+Source baseline commit: `c69fa2aca1a5a74aa6441a2f5fb54d92f452fed9` (v0.2 source paths were
+unchanged by that documentation-only commit). Inherited values are engineering references, not
+parameters selected for future memory experiments.
+
+| Component | Source | Destination / change | Verification |
+|---|---|---|---|
+| Morphology, pose, geometry | `v0_2/seed_world/{morphology,pose,geometry}.py` | Ported to `seed_model`; imports renamed only. | Representative geometry equality tests. |
+| Disc movement and collision | `v0_2/seed_world/collision.py` | Ported unchanged except package imports. | Collision/sliding equality tests. |
+| Binocular rays | `v0_2/seed_world/{raycasting,binocular}.py` | Ported unchanged except package imports. | Ray-profile equality tests. |
+| Rendering | `v0_2/seed_world/render.py` | Ported unchanged. | Synthetic full-strip preservation check. |
+| `full_strip_v1` boundary | `v0_2/seed_world/phase3f_perception.py` | Small dependency-free preservation contract in `perception.py`; no encoder is loaded. | Sentinel-column preprocessing test. |
+| Energy and weakening | `v0_2/seed_world/phase3f_energy_{config,body}.py` | Minimal `energy.py` using inherited initial energy, decrement, restoration, and translation scaling. | Deterministic depletion, weakening, and restoration tests. |
+| Food contact | `v0_2/seed_world/phase3f_energy_food.py` | Minimal physical `Food` and contact predicate; no schedules or campaigns. | Contact and within-life continuity tests. |
+| Survival ROM | `v0_2/seed_world/{policy,phase3f_instinct}.py` | Ported as `policy.py` and `instinct.py`; imports renamed only. | Identical-decision and input-boundary tests. |
+| Provenance and RNG | `v0_2/seed_world/provenance.py`, `phase3f_energy_seeds.py` | Canonical hash helpers ported; small v0.3 namespaced RNG utility added. | Reproducible-domain test. |
+
+## Pending components and checks
+
+The predictor and integrator remain candidates for later integration. No encoder, frozen weights,
+latent representation, or latent compatibility claim is included. A real-encoder lineage check is
+pending and must not be replaced by synthetic-image validation.
+
+This foundation is not the complete v0.2 organism and is not yet the experimental no-memory
+control. It contains no acquired memory, episodes, associations, maps, embeddings, replay,
+memory cost model, experiment runner, campaign, checkpoint, or scientific result.
+
+## Next work item
+
+Define what experience the seed can acquire, which declared decision that experience may modify,
+and how comparable memory candidates will be evaluated. That work must establish its own action
+authority and cost rules before implementation.
