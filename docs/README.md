@@ -23,6 +23,7 @@ preregistration and measured results have different roles; none substitutes for 
 |---|---|
 | v0.1 | [Preregistration and closing record](v0_1/README.md) |
 | v0.2 | [Version documentation map](v0_2/README.md) · [Implemented organism and final closeout](../v0_2/README.md) |
+| v0.3 | [Design draft: instinct, limited memory, and environment](v0_3/README.md) · [Reserved implementation layout](../v0_3/README.md) |
 
 For v0.2, use [design and contracts](v0_2/design/README.md) to reconstruct decisions,
 [reports and closeouts](v0_2/reports/README.md) to inspect what happened, and
@@ -36,3 +37,9 @@ Several paths are embedded in code and historical references. For example,
 The version folders below are **navigation indexes**, not duplicate documents or a
 physical migration. Original contents and paths remain unchanged and authoritative.
 The frozen v0.1 records and the `v0.2.0` tag are not modified.
+
+## v0.3 status
+
+**DESIGN DRAFT — hypotheses provisional; no experiments implemented or executed; no
+results.** The v0.3 record defines candidate hypotheses and open design questions only. It
+does not authorize an experiment, a campaign, or a result claim.

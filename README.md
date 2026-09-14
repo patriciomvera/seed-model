@@ -1,5 +1,10 @@
 # Seed Model
 
+> **v0.3 navigation and status (2026-09-14).** The historical roadmap below is preserved as
+> written. The current next design record is [v0.3](v0_3/README.md): **DESIGN DRAFT —
+> hypotheses provisional; no experiments implemented or executed; no results.**
+> Its canonical scientific design is [docs/v0_3](docs/v0_3/README.md).
+
 > **Seed Model v0.1 tests the smallest action-conditioned predictive loop from which a
 > persistent agent may later grow.** It does not attempt to reconstruct a complete world.
 > It asks whether an agent can learn the perceptual consequences of its own movement under a
