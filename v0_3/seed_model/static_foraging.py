@@ -19,8 +19,10 @@ from .collision import swept_forward
 from .energy import ENERGY_MAX, ENERGY_MIN, INITIAL_ENERGY, METABOLIC_DECREMENT, effective_action, hunger_of
 from .food import Food, is_contacting
 from .geometry import Polygon, World
+from .associative_memory import AssociativeMemoryState, MemoryUpdate
 from .instinct import InstinctDecision
 from .lifecycle import SimulationState, birth, decide_locally
+from .memory_controller import AssociativeController, CandidateScore
 from .morphology import PRIMARY_MORPHOLOGY, MorphologyConfig
 from .pose import BodyPose
 
@@ -87,6 +89,7 @@ class StaticForagingState:
     foods: Tuple[StaticFood, ...]
     step_index: int = 0
     terminal: bool = False
+    memory_state: Optional[AssociativeMemoryState] = None
 
 
 @dataclass(frozen=True)
@@ -103,6 +106,10 @@ class ObserverTransition:
     consumed_identifiers: Tuple[str, ...]
     terminal: bool
     realized_displacement: Tuple[float, float]
+    rom_action: Optional[Tuple[float, float]] = None
+    selection_source: Optional[str] = None
+    candidate_scores: Tuple[CandidateScore, ...] = ()
+    memory_update: Optional[MemoryUpdate] = None
 
 
 @dataclass(frozen=True)
@@ -142,11 +149,13 @@ def observe(state: StaticForagingState, config: StaticForagingConfig) -> Control
                                  hunger=hunger_of(state.organism.energy))
 
 
-def new_lifetime(config: StaticForagingConfig, pose: BodyPose, *, energy: float = INITIAL_ENERGY) -> StaticForagingState:
+def new_lifetime(config: StaticForagingConfig, pose: BodyPose, *, energy: float = INITIAL_ENERGY,
+                 controller: Optional[AssociativeController] = None) -> StaticForagingState:
     """Create an independent static-foraging lifetime with configured initial availability."""
     organism = birth(pose)
     organism = replace(organism, energy=min(ENERGY_MAX, max(ENERGY_MIN, float(energy))))
-    return StaticForagingState(organism=organism, foods=config.foods)
+    return StaticForagingState(organism=organism, foods=config.foods,
+                               memory_state=None if controller is None else controller.new_memory_state())
 
 
 def _activate_due_food(state: StaticForagingState) -> StaticForagingState:
@@ -179,26 +188,41 @@ def _consume_contacts(foods: Sequence[StaticFood], pose: BodyPose, morphology: M
 
 def transition(state: StaticForagingState, config: StaticForagingConfig, *,
                action: Optional[Tuple[float, float]] = None,
-               controller_rng: Optional[np.random.Generator] = None) -> TransitionResult:
+               controller_rng: Optional[np.random.Generator] = None,
+               controller: Optional[AssociativeController] = None) -> TransitionResult:
     """Run observe, choose/issue, move, consume, charge, and observe-next in that order.
 
-    If ``action`` is absent, the unchanged ROM receives only the local observation and the
-    caller-owned controller RNG. An externally supplied action is for deterministic engineering
-    checks and leaves ROM working state unchanged. Exhaustion is evaluated after simultaneous
-    contact and energy clamping, so a near-empty body can be rescued by food reached this step.
+    Due food activation precedes the current observation and controller decision.  A supplied
+    action remains a deterministic engineering path and leaves ROM state unchanged.  With an
+    associative controller, its local decision advances the one canonical ROM state, then its
+    memory receives only the issued approach key and completed energy delta after resolution.
     """
     if state.terminal:
         raise RuntimeError("an exhausted lifetime cannot act or feed without an explicit reset")
     current = _activate_due_food(state)
     current_observation = observe(current, config)
     decision: Optional[InstinctDecision] = None
+    controller_decision = None
+    memory_state = current.memory_state
     if action is None:
         if controller_rng is None:
             raise ValueError("a controller RNG is required when no action is supplied")
-        decision = decide_locally(current.organism, current_observation.ray_profiles, controller_rng)
-        issued_action = decision.action
-        instinct_state = decision.state
+        if controller is None:
+            decision = decide_locally(current.organism, current_observation.ray_profiles, controller_rng)
+            issued_action = decision.action
+            instinct_state = decision.state
+        else:
+            controller_decision = controller.decide(ray_profiles=current_observation.ray_profiles,
+                                                    energy=current_observation.energy,
+                                                    instinct_state=current.organism.instinct_state,
+                                                    rng=controller_rng, memory_state=memory_state)
+            decision = controller_decision.decision
+            issued_action = decision.action
+            instinct_state = decision.state
+            memory_state = controller_decision.memory_state
     else:
+        if controller is not None:
+            raise ValueError("an associative controller cannot use the external-action path")
         issued_action = (float(action[0]), float(action[1]))
         instinct_state = current.organism.instinct_state
     effective = effective_action(issued_action, current.organism.energy)
@@ -211,15 +235,29 @@ def transition(state: StaticForagingState, config: StaticForagingConfig, *,
     final_energy = min(ENERGY_MAX, after_cost + offered)
     absorbed = final_energy - after_cost
     terminal = final_energy <= ENERGY_MIN
+    memory_update = None
+    if controller is not None and controller_decision is not None:
+        memory_state, memory_update = controller.complete(
+            memory_state if memory_state is not None else controller.new_memory_state(),
+            selected_key=controller_decision.selected_key, mode=decision.mode,
+            energy_before=current.organism.energy, energy_after=final_energy)
     organism = SimulationState(physical_pose=moved, energy=final_energy, instinct_state=instinct_state)
     next_state = StaticForagingState(organism=organism, foods=foods,
-                                     step_index=current.step_index + 1, terminal=terminal)
+                                     step_index=current.step_index + 1, terminal=terminal,
+                                     memory_state=memory_state)
     next_observation = observe(next_state, config)
     observer = ObserverTransition(step_index=current.step_index, issued_action=issued_action,
                                   effective_action=effective, metabolic_cost=config.metabolic_cost,
                                   offered_food_energy=offered, absorbed_food_energy=absorbed,
                                   final_energy=final_energy, consumed_identifiers=consumed,
-                                  terminal=terminal, realized_displacement=(dx, dy))
+                                  terminal=terminal, realized_displacement=(dx, dy),
+                                  rom_action=(None if controller_decision is None
+                                              else controller_decision.rom_decision.action),
+                                  selection_source=(None if controller_decision is None
+                                                    else controller_decision.selection_source),
+                                  candidate_scores=( () if controller_decision is None
+                                                     else controller_decision.candidate_scores),
+                                  memory_update=memory_update)
     return TransitionResult(state=next_state, observation=next_observation, observer=observer,
                             decision=decision)
 
