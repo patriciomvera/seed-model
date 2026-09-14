@@ -123,9 +123,9 @@ Before drafting:
 
 Read completely before editing:
 
-* `docs/V0_2_SCOPE.md`
-* `docs/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`
-* `docs/V0_2_STAGE_B_CONTRACT.md`
+* `docs/results/v0_02/V0_2_SCOPE.md`
+* `docs/results/v0_02/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`
+* `docs/results/v0_02/V0_2_STAGE_B_CONTRACT.md`
 * the registered Stage B v1 and v2 protocols;
 * the Stage B v1 and v2 reports, summaries, learning curves, manifests, and active result indexes;
 * the v0.1 closing report;
@@ -695,7 +695,7 @@ Create, following established repository naming conventions:
 
 2. A repository-grounded implementation and smoke-test plan, preferably:
 
-   `docs/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`
+   `docs/results/v0_02/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`
 
 3. A tracked copy of this authorization prompt using the existing Claude Code prompt convention.
 

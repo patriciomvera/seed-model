@@ -14,7 +14,7 @@
 | Replay schema | `swm-p3f-replay-1.0` |
 
 This is the **one** design document for this campaign. It does not amend
-[`INSTINCT.md`](INSTINCT.md), the
+[`INSTINCT.md`](../../INSTINCT.md), the
 [innate-foraging result](V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md), or any Phase 3-F record
 above it; those remain authoritative and this contract summarizes them.
 

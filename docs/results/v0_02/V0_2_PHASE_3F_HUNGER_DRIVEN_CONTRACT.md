@@ -22,15 +22,15 @@ Phase 3-D or Phase 3-E. The single existing document it changes is
 | Document | Role here |
 |---|---|
 | [`V0_2_SCOPE.md`](V0_2_SCOPE.md) | The v0.2 boundary and phase ordering; amended append-only by §17 |
-| [`INSTINCT.md`](INSTINCT.md) | Gate 1, Gate 2/Gate A locality, and the Emergence Ledger (Gate C), which Phase 3-F activates |
+| [`INSTINCT.md`](../../INSTINCT.md) | Gate 1, Gate 2/Gate A locality, and the Emergence Ledger (Gate C), which Phase 3-F activates |
 | [`V0_2_BINOCULAR_CONTRACT.md`](V0_2_BINOCULAR_CONTRACT.md) | The frozen morphology and the fusion-after-encoding boundary, both inherited unchanged |
 | [`V0_2_STAGE_B_CONTRACT.md`](V0_2_STAGE_B_CONTRACT.md) §6, §14 | The forward-model architecture, the action-conditioning contract, and the authoritative metric contract |
 | [`V0_2_PHASE_3E_ONLINE_ACCOMMODATION.md`](V0_2_PHASE_3E_ONLINE_ACCOMMODATION.md) | The encoder-aperture finding and the causal online-update contract Phase 3-F reuses |
 | [`V0_2_PHASE_3E_CLOSING.md`](V0_2_PHASE_3E_CLOSING.md) | What online plasticity did and did not buy; the "weight movement is not improvement" lesson |
 | [`V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md`](V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md) | Layout bank, splits, RNG domains, reset policy, god's-eye sidecar discipline |
 | [`V0_2_ONLINE_BRIDGE_CLOSING.md`](V0_2_ONLINE_BRIDGE_CLOSING.md) | The online random-walk regime, its boundary domination, and its right-censoring |
-| [`PROTOCOL.md`](PROTOCOL.md) | North-star direction only: the world may be chaotic, arbitrary, indifferent — never claims |
-| [`FRAMING.md`](FRAMING.md) | Umwelt positioning and the anti-over-attribution discipline |
+| [`PROTOCOL.md`](../../PROTOCOL.md) | North-star direction only: the world may be chaotic, arbitrary, indifferent — never claims |
+| [`FRAMING.md`](../../FRAMING.md) | Umwelt positioning and the anti-over-attribution discipline |
 
 `PREREGISTRATION.md` and the repository-root `README.md` are frozen historical v0.1
 documents, read for provenance only.
@@ -67,8 +67,8 @@ The target is the first Seed agent that **moves with increasing competence and f
 functional reason**.
 
 "Functional reason" is exactly what it says. Hunger here is a bounded scalar internal state
-and a valence signal, never a want, an urge, or a desire ([`INSTINCT.md`](INSTINCT.md),
-naming discipline; [`PROTOCOL.md`](PROTOCOL.md), teleology entry).
+and a valence signal, never a want, an urge, or a desire ([`INSTINCT.md`](../../INSTINCT.md),
+naming discipline; [`PROTOCOL.md`](../../PROTOCOL.md), teleology entry).
 
 ---
 
@@ -135,7 +135,7 @@ have *produced this number* from what it senses and what it is?"
 
 The environment **may** compute contact, hunger resolution, collision, and episode
 termination using privileged state — that is world physics, and it is where true geometry
-legitimately enters ([`INSTINCT.md`](INSTINCT.md), instinct-decision versus
+legitimately enters ([`INSTINCT.md`](../../INSTINCT.md), instinct-decision versus
 world-enforcement).
 
 Privileged state must live in a **structurally separate god's-eye sidecar**, following the
@@ -156,7 +156,7 @@ The first Phase 3-F stage deliberately contains **one reachable food source per 
 
 This is recorded as a **bounded first-stage simplification, not the final position of the
 program**. A world that always provides a reachable resolution is easier than the future
-world [`PROTOCOL.md`](PROTOCOL.md) faces the program toward, where the environment may be
+world [`PROTOCOL.md`](../../PROTOCOL.md) faces the program toward, where the environment may be
 chaotic, arbitrary, indifferent — and may genuinely fail to provide. Worlds that may not
 provide, mortality when hunger remains unresolved, and selection across agents belong to
 **v0.3**.
@@ -564,7 +564,7 @@ Required properties:
   not require the two to be separable.
 
 Do **not** claim that the integrated state constitutes semantics, understanding, meaning, or
-consciousness ([`FRAMING.md`](FRAMING.md), anti-over-attribution).
+consciousness ([`FRAMING.md`](../../FRAMING.md), anti-over-attribution).
 
 ---
 
@@ -678,7 +678,7 @@ during Phase 3-F.
 
 ## 13. Emergence Ledger
 
-[`INSTINCT.md`](INSTINCT.md) defines the Emergence Ledger (Gate C) as **deferred law,
+[`INSTINCT.md`](../../INSTINCT.md) defines the Emergence Ledger (Gate C) as **deferred law,
 operative once behavior beyond the random walk exists**. Phase 3-F is that point. Gate C
 becomes **operative** here.
 
@@ -839,7 +839,7 @@ to v0.3.
 
 Phase 3-F brings **need** and the **first learned hunger-driven action selection** into v0.2,
 while leaving **mortality and selection** in v0.3. This is a real scope change and is recorded
-as a dated append-only note in `docs/V0_2_SCOPE.md` (2026-08-16). It is not absorbed silently.
+as a dated append-only note in `docs/results/v0_02/V0_2_SCOPE.md` (2026-08-16). It is not absorbed silently.
 
 > **v0.2 ends with an agent that moves because something is missing and can learn from
 > resolving that lack. v0.3 adds the possibility that the world does not provide, that

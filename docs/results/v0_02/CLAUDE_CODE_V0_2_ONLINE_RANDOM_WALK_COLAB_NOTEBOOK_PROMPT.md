@@ -67,10 +67,10 @@ No ejecutes el notebook ni ninguna corrida formal durante esta tarea. Solo créa
 
 Antes de escribir el notebook, inspecciona como mínimo:
 
-* `docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`
+* `docs/results/v0_02/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`
 * `v0_2/experiments/online_random_walk_bridge_v1/online_protocol_registry.json`
 * el plan de implementación vigente;
-* `docs/V0_2_SCOPE.md`
+* `docs/results/v0_02/V0_2_SCOPE.md`
 * `tools/run_online_bridge.py`
 * los módulos `online_*.py`;
 * las configuraciones y schemas del puente;

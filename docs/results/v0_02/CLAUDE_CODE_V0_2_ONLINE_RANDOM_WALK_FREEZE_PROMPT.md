@@ -92,12 +92,12 @@ Do not assume those two historical documents remain at the repository root. Loca
 
 Before changing documentation or code, read:
 
-* `docs/V0_2_SCOPE.md`;
-* `docs/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`;
-* `docs/V0_2_STAGE_B_CONTRACT.md`;
+* `docs/results/v0_02/V0_2_SCOPE.md`;
+* `docs/results/v0_02/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`;
+* `docs/results/v0_02/V0_2_STAGE_B_CONTRACT.md`;
 * `docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL_DRAFT.md`;
-* `docs/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`;
-* `docs/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md`;
+* `docs/results/v0_02/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`;
+* `docs/results/v0_02/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md`;
 * registered Stage B v1 and v2 protocols;
 * Stage B v1 and v2 reports, summaries, learning curves, manifests, and active indexes;
 * the v0.1 closing report;

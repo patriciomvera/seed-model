@@ -133,13 +133,13 @@ draft into an implementation task.
 
 ## v0.2 starting point and limits
 
-The v0.2 [food-memory result](../V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md) is an
+The v0.2 [food-memory result](../results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md) is an
 important antecedent, not a v0.3 architecture choice. Its one-slot condition retained naturally
 acquired food value after starved episodes but did not show behavioral action coupling. It also
 changed storage/replay and update frequency together, so its outcome cannot be attributed to a
 single memory mechanism.
 
-The [innate-foraging closure](../V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md) provides an
+The [innate-foraging closure](../results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md) provides an
 explicit local survival baseline. It does not provide the v0.3 action rule: the ROM held motor
 authority, so memory could not substitute actions. The v0.2 perception reference is
 `full_strip_v1`; restoring the prior centre crop would be a lineage error. Frozen encoder

@@ -6,7 +6,7 @@
 
 **Date:** 2026-07-27
 
-**Relationship to the governing documents.** `docs/V0_2_STAGE_B_CONTRACT.md` remains the
+**Relationship to the governing documents.** `docs/results/v0_02/V0_2_STAGE_B_CONTRACT.md` remains the
 governing Stage B contract and is **not** amended in place by this document. Contract §7.5
 and §13 require that any change to a frozen choice create a *new, explicitly versioned*
 Stage B experiment rather than a continuation of `stage_b_first_look_v1`. This document is

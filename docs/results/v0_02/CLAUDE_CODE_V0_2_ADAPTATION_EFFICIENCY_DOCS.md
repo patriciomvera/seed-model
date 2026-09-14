@@ -94,7 +94,7 @@ Preserve any append-only or frozen-history policy in `V0_2_SCOPE.md`. Do not rew
 
 Create:
 
-`docs/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`
+`docs/results/v0_02/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`
 
 If the repository has a clearly established canonical path for this kind of active v0.2 decision record, use that location instead and avoid duplicates.
 
@@ -172,7 +172,7 @@ Raw Stage B v2 metrics may be linked through the completed report, but do not du
 
 ## 5. Binding cross-version interpretation
 
-Insert the following section verbatim under the heading `## Cross-version interpretation` in `docs/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`.
+Insert the following section verbatim under the heading `## Cross-version interpretation` in `docs/results/v0_02/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`.
 
 Do not weaken it, strengthen it, replace it with a prohibition, or add a contradictory “binding constraint” elsewhere.
 

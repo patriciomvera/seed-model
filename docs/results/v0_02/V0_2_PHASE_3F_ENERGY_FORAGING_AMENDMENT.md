@@ -161,7 +161,7 @@ is the substance of the amendment.
 | **Memory** | The **persistence of successful experience in learned parameters** — the durable trace that makes the next bout more likely to succeed. | Predictor, integrator and drive-value weights |
 
 **INTERPRETATION.** These are functional roles, not psychological states. "Hedonic" names a
-short high-salience teaching event, in the naming discipline of [`INSTINCT.md`](INSTINCT.md);
+short high-salience teaching event, in the naming discipline of [`INSTINCT.md`](../../INSTINCT.md);
 it is not a claim about pleasure. See §14.
 
 ### 2.2 What the previous implementation did and did not establish

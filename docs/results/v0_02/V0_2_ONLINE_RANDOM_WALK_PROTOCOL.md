@@ -49,7 +49,7 @@ inspected. Formal execution requires a separate authorization.
 | Stage B governing contract | [`V0_2_STAGE_B_CONTRACT.md`](V0_2_STAGE_B_CONTRACT.md) |
 | Stage B v2 protocol (frozen pre-run) | [`V0_2_STAGE_B_V2_PROTOCOL.md`](V0_2_STAGE_B_V2_PROTOCOL.md) |
 | Binocular morphology contract | [`V0_2_BINOCULAR_CONTRACT.md`](V0_2_BINOCULAR_CONTRACT.md) |
-| v0.1 closing report | [`V0_1_CLOSING.md`](V0_1_CLOSING.md) |
+| v0.1 closing report | [`V0_1_CLOSING.md`](../../V0_1_CLOSING.md) |
 | Stage B v1 / v2 artifacts | `../v0_2/experiments/stage_b_first_look_v1/`, `../v0_2/experiments/stage_b_first_look_v2/` |
 | v0.1 executable predictor stack | `../experiment/seed_world/` (`predictor`, `predictor_config`, `predictor_data`, `train_predictor`, `instinct`, `world`, `perception`, `confirmatory`) |
 | v0.1 committed manifests | `../experiment/manifests/layout_manifest.json`, `../experiment/manifests/evaluation_transition_manifest.json` |
@@ -65,7 +65,7 @@ The live v0.1 geometric-continuity finding concerns **absolute predictive diffic
 
 > `interior < near-surface < border/occlusion`
 
-together with the central v0.1 dissociation ([`V0_1_CLOSING.md`](V0_1_CLOSING.md) §3): PSS
+together with the central v0.1 dissociation ([`V0_1_CLOSING.md`](../../V0_1_CLOSING.md) §3): PSS
 measures *action-information utility*, not absolute difficulty, and the two axes come apart.
 The obsolete lexical-consensus tier-transfer hypothesis is **not** the live v0.1 claim and is
 not reintroduced anywhere in this protocol.
@@ -1022,7 +1022,7 @@ regeneration; the formal-run guard; and both arm entry points.
    both arms relative to historical v0.1.
 6. **Validation distribution change for Arm A** — random-walk-natural rather than
    action-balanced (§6.1, A4).
-7. **Trivial-transition floor** — [`V0_1_CLOSING.md`](V0_1_CLOSING.md) §5.2 records that
+7. **Trivial-transition floor** — [`V0_1_CLOSING.md`](../../V0_1_CLOSING.md) §5.2 records that
    random-walk transitions are often perceptually near-trivial and drive `E_copy` toward its
    floor. The regime is inherited deliberately for continuity with v0.1 and is a known
    limitation of the instrument.

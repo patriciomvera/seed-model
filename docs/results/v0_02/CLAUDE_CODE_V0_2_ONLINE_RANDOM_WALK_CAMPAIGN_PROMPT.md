@@ -111,10 +111,10 @@ You must remove this blocker by implementing the actual formal execution path. D
 
 Before modifying any code, inspect the current state of `origin/main` and, at minimum:
 
-* `docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`
+* `docs/results/v0_02/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`
 * `v0_2/experiments/online_random_walk_bridge_v1/online_protocol_registry.json`
-* `docs/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`
-* `docs/V0_2_SCOPE.md`
+* `docs/results/v0_02/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md`
+* `docs/results/v0_02/V0_2_SCOPE.md`
 * `tools/run_online_bridge.py`
 * all `online_*.py` modules;
 * `online_run.py`

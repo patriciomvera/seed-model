@@ -77,7 +77,7 @@ Listed so the review can see the blast radius. **None is modified now.**
 | `v0_2/seed_world/collision.py` | Optionally vectorize `_first_contact` across segments | **Medium** — must be proven bit-identical to the current loop, or the Stage A physical-validity tests lose meaning |
 | `v0_2/seed_world/layouts.py` | Only if human decision A (new layout bank) is taken; then a **new** manifest version, never an in-place edit | **High** — changes a hashed manifest; requires its own authorization |
 | `v0_2/README.md` | Add a section for the new experiment once it exists | Low |
-| `docs/V0_2_SCOPE.md` | Dated note on freeze and on results, appended | Low |
+| `docs/results/v0_02/V0_2_SCOPE.md` | Dated note on freeze and on results, appended | Low |
 
 Anything under `v0_2/datasets/discovery_small_v1/`, `v0_2/experiments/stage_b_first_look_v1/`,
 `v0_2/experiments/stage_b_first_look_v2/`, `experiment/manifests/`, the root `README.md`, and
