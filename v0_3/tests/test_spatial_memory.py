@@ -1,12 +1,15 @@
 """Focused engineering checks for the one-anchor opt-in spatial memory."""
 from __future__ import annotations
 import pytest
+import numpy as np
 from seed_model.orientation import OrientationState
 from seed_model.spatial_memory import FoodPlaceAnchor, ReturnState, eligible, update, ANCHOR_MAX_AGE
 from seed_model.static_foraging import StaticFood, StaticForagingConfig, new_lifetime, transition
 from seed_model.food import Food
 from seed_model.geometry import World
 from seed_model.pose import BodyPose
+from seed_model.memory_controller import AssociativeController
+from seed_model.associative_memory import AssociativeMemoryConfig, CANDIDATE_LOCAL_V1
 
 def test_anchor_acquires_replaces_expires_and_times_out():
     anchor,state=update(None,ReturnState(),orientation=OrientationState(1,2),transition=1,gain=.2,used_return=False)
@@ -25,3 +28,21 @@ def test_integrated_positive_feeding_acquires_post_motion_anchor_and_birth_reset
     result=transition(state,config,action=(0,0))
     assert result.state.anchor is not None and result.state.anchor.gain == pytest.approx(.4)
     assert new_lifetime(config,BodyPose(2,2,0),orientation_enabled=True,spatial_memory_enabled=True).anchor is None
+
+def test_controller_executed_anchor_return_and_refeeding_regression():
+    food=StaticFood(Food(5,5,.4,'site'),energy_yield=.25,reappearance_delay=8)
+    config=StaticForagingConfig(World(12,10),(food,),metabolic_cost=1/256)
+    controller=AssociativeController(memory_config=AssociativeMemoryConfig(representation=CANDIDATE_LOCAL_V1))
+    state=new_lifetime(config,BodyPose(3,5,0),energy=.75,controller=controller,orientation_enabled=True,
+                       recovery_enabled=True,spatial_memory_enabled=True)
+    generator=np.random.default_rng(123); fed=[]; returns=[]; reentered=None; outside=False
+    for step in range(1,81):
+        result=transition(state,config,controller=controller,controller_rng=generator); state=result.state
+        if result.observer.consumed_identifiers: fed.append(step)
+        if result.observer.motor_authority=='return': returns.append(step)
+        if state.anchor is not None and step >= 3:
+            distance=((state.orientation.x-state.anchor.x)**2+(state.orientation.y-state.anchor.y)**2)**.5
+            outside = outside or distance > .5
+            if outside and reentered is None and distance <= .5: reentered=step
+    assert fed[:2] == [2,24] and returns and reentered == 19
+    assert state.anchor is not None
