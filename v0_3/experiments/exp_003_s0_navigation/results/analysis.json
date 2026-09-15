@@ -1,0 +1,53 @@
+{
+  "manifest_hash": "c6880672e4f092bf46cfec832b01e424a5089fb2da3c170617f25eed701df332",
+  "config_hash": "de7d9e3ce7c4ae97222fb0ee10370f2ba9353cc87ed144b6d57fd61f515e75cf",
+  "completed_cases": 64,
+  "completed_lifetimes": 256,
+  "quantile_method": "numpy linear",
+  "contrasts": {
+    "spatial_minus_local": {
+      "mean": 0.0328676700592041,
+      "median": 0.029766082763671875,
+      "positive": 64,
+      "zero": 0,
+      "negative": 0,
+      "bootstrap_95": [
+        0.029930713772773742,
+        0.03621853291988373
+      ]
+    },
+    "recovery_minus_legacy": {
+      "mean": 0.013586878776550293,
+      "median": 0.0,
+      "positive": 10,
+      "zero": 52,
+      "negative": 2,
+      "bootstrap_95": [
+        0.002400374412536621,
+        0.030902153253555293
+      ]
+    },
+    "local_minus_recovery": {
+      "mean": -0.00958096981048584,
+      "median": -0.006237030029296875,
+      "positive": 10,
+      "zero": 0,
+      "negative": 54,
+      "bootstrap_95": [
+        -0.012743672728538514,
+        -0.006732434034347534
+      ]
+    },
+    "spatial_minus_recovery": {
+      "mean": 0.02328670024871826,
+      "median": 0.0225677490234375,
+      "positive": 64,
+      "zero": 0,
+      "negative": 0,
+      "bootstrap_95": [
+        0.022402039170265196,
+        0.024180293083190918
+      ]
+    }
+  }
+}

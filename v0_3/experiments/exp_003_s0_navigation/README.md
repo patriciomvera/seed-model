@@ -1,6 +1,6 @@
 # EXP-003 S0 navigation
 
-This directory is the executable pre-run definition for the four-arm S0 navigation comparison. It is ready for the separately authorized evaluation, but contains no scientific evaluation records or conclusions.
+This directory contains the completed four-arm S0 navigation comparison, its frozen execution inputs, checkpoints, compressed records, analysis, and report. The original pre-run freeze is preserved and was superseded by the runner-integrity correction used for execution.
 
 From `v0_3/`, prepare only if rebuilding manifests is necessary, then run smoke:
 
@@ -10,11 +10,11 @@ python experiments/exp_003_s0_navigation/run.py --smoke
 python experiments/exp_003_s0_navigation/analyze.py --synthetic-check
 ```
 
-The next bounded task may evaluate and analyze the frozen cohort with:
+The executed commands were:
 
 ```powershell
 python experiments/exp_003_s0_navigation/run.py --evaluate
 python experiments/exp_003_s0_navigation/analyze.py
 ```
 
-`--evaluate` is intentionally not run during preparation. It writes `results/evaluation.json.gz`; analysis produces summaries and SVG figures only from that saved payload.
+The payload is retained under its input-identity attempt directory and copied to `results/evaluation.json.gz` for the existing analysis entry point. Missing horizon-survival and selected trajectory figures remain deferred.
