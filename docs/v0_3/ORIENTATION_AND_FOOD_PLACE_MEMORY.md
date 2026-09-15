@@ -13,6 +13,15 @@ precision. It receives neither physical poses nor a world reference. Feeding pre
 state; birth resets it independently. Sensor noise, drift correction, visual odometry, recovery,
 food-place acquisition, return authority, and EXP-003 remain pending.
 
+Stage 2 adds opt-in bounded innate recovery. Two consecutive attempted translations are treated
+as blocked when total ideal measured body displacement is below `max(1e-6, 10% of the
+weakness-adjusted expected forward distance)`. The next four transitions commit to the opposite
+of the last failed turn (zero-turn ties choose negative), using inherited 20-degree turn and 0.2
+forward support. Measured progress exits the bout; repeated failure exhausts it and ordinary
+arbitration retries. This fixed working state is installed instinct, not acquired memory. It is
+subordinate only to physical collision resolution and does not add food-place memory, return
+navigation, or EXP-003 execution.
+
 This is an engineering abstraction, conceptually informed by navigation literature rather than a
 copied neural module: [Virtual Fly Brain central complex](https://www.virtualflybrain.org/docs/anatomy-diagrams/anatomy-of-the-central-complex/)
 and [Hulse et al. (2021)](https://elifesciences.org/articles/66039) provide anatomical context;

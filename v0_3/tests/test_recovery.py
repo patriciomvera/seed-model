@@ -1,0 +1,37 @@
+"""Engineering checks for opt-in bounded blocked-locomotion recovery."""
+from __future__ import annotations
+import math
+import numpy as np
+import pytest
+from seed_model.orientation import BodilyMotion
+from seed_model.recovery import RECOVERY_STEPS, active, new_recovery_state, update
+from seed_model.pose import BodyPose
+from seed_model.static_foraging import StaticForagingConfig, new_lifetime, transition
+from seed_model.geometry import World
+
+def test_recovery_requires_two_blocked_attempts_commits_and_exits_on_progress():
+    state = new_recovery_state()
+    state = update(state, expected_forward=.2, issued_turn=0.0, motion=BodilyMotion(0, 0, 0))
+    assert state.blocked_count == 1 and not active(state)
+    state = update(state, expected_forward=.2, issued_turn=0.0, motion=BodilyMotion(0, 0, 0))
+    assert active(state) and state.turn_sign == -1 and state.remaining == RECOVERY_STEPS
+    state = update(state, expected_forward=.2, issued_turn=-.3, motion=BodilyMotion(.2, 0, 0))
+    assert not active(state) and state.blocked_count == 0
+
+def test_recovery_does_not_confuse_weakened_progress_and_is_bounded():
+    state = new_recovery_state()
+    state = update(state, expected_forward=.1, issued_turn=.1, motion=BodilyMotion(.05, 0, 0))
+    assert state.blocked_count == 0
+    for _ in range(2): state = update(state, expected_forward=.2, issued_turn=-.1, motion=BodilyMotion(0, 0, 0))
+    for _ in range(RECOVERY_STEPS): state = update(state, expected_forward=.2, issued_turn=.3, motion=BodilyMotion(0, 0, 0))
+    assert not active(state)
+
+def test_opt_in_recovery_lifecycle_requires_orientation_and_preserves_legacy():
+    config = StaticForagingConfig(World(12, 10), (), metabolic_cost=0.0)
+    with pytest.raises(ValueError, match="requires"):
+        new_lifetime(config, BodyPose(2, 2), recovery_enabled=True)
+    state = new_lifetime(config, BodyPose(.500001, 2, math.pi), orientation_enabled=True, recovery_enabled=True)
+    for _ in range(2): state = transition(state, config, action=(0.0, .2)).state
+    assert state.recovery is not None and active(state.recovery)
+    newborn = new_lifetime(config, BodyPose(2, 2), orientation_enabled=True, recovery_enabled=True)
+    assert newborn.recovery == new_recovery_state() and newborn.orientation is not None
