@@ -13,3 +13,7 @@ configuration, prepared manifest, direct runner, analysis definition, auditable 
 [report](exp_001_s0_memory_pilot/REPORT.md). Its conclusions are limited to that fixed pilot.
 See the dated [EXP-001 erratum](../../docs/v0_3/EXP_001_ERRATA.md) for a smoke/evaluation overlap
 identified after the frozen report; frozen experiment artifacts remain unchanged.
+
+[`exp_002_s0_representation_comparison/`](exp_002_s0_representation_comparison/PROTOCOL.md)
+contains the prospective three-arm S0 representation comparison, its frozen configuration and
+manifests, runner, passive observer records, analysis, and report.
