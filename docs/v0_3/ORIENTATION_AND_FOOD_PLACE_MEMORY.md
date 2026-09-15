@@ -22,6 +22,17 @@ arbitration retries. This fixed working state is installed instinct, not acquire
 subordinate only to physical collision resolution and does not add food-place memory, return
 navigation, or EXP-003 execution.
 
+Stage 3 adds one opt-in acquired anchor, not a route or map. A strictly positive completed net
+energy change stores the post-motion internal position, gain, and update transition, replacing any
+prior anchor. It remains eligible through age 256 and expires when older; retrieval does not
+refresh it. Zero-net feeding at saturation does not acquire or refresh it. When ordinary local
+arbitration is in explore or persist and no higher-priority recovery, avoidance, or visible
+approach applies, the anchor can issue a legal directed return action. The installed return rule
+uses a 0.5 internal-unit arrival tolerance and a 64-transition budget (including interruptions);
+timeout invalidates the anchor. The destination is acquired, but orientation, steering, and
+timeout behavior are installed mechanisms. Scientific benefit and EXP-003 execution remain
+pending.
+
 This is an engineering abstraction, conceptually informed by navigation literature rather than a
 copied neural module: [Virtual Fly Brain central complex](https://www.virtualflybrain.org/docs/anatomy-diagrams/anatomy-of-the-central-complex/)
 and [Hulse et al. (2021)](https://elifesciences.org/articles/66039) provide anatomical context;
