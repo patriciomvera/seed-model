@@ -11,3 +11,5 @@ as distinct from organism memory.
 [`exp_001_s0_memory_pilot/`](exp_001_s0_memory_pilot/PROTOCOL.md) contains its fixed protocol,
 configuration, prepared manifest, direct runner, analysis definition, auditable outputs, and
 [report](exp_001_s0_memory_pilot/REPORT.md). Its conclusions are limited to that fixed pilot.
+See the dated [EXP-001 erratum](../../docs/v0_3/EXP_001_ERRATA.md) for a smoke/evaluation overlap
+identified after the frozen report; frozen experiment artifacts remain unchanged.

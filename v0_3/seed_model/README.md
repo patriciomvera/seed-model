@@ -91,9 +91,26 @@ The finite additive feeding rule is intentionally different from v0.2's historic
 
 Pass `controller=AssociativeController(enabled=True)` to `new_lifetime()` and `transition()` to
 use the first candidate; the disabled variant uses the same decision path with neutral scores.
-Its completed energy-delta update occurs only after S0 resolution.
+Its completed energy-delta update occurs only after S0 resolution. The historical default is
+`scene_context_v1`; select candidate-local reuse explicitly:
+
+```python
+from seed_model.associative_memory import AssociativeMemoryConfig
+from seed_model.memory_controller import AssociativeController
+
+controller = AssociativeController(memory_config=AssociativeMemoryConfig(
+    representation="candidate_local_v1"))
+```
+
+The formats share one learner and controller. Historical keys include ordered pooled context plus
+six candidate/action/energy fields (14 fields with four pools per eye); candidate-local keys
+contain only those six fields. State records its format and cannot be supplied to the other.
+Candidate-local reuse can alias differing scenes; logical bounds do not estimate Python overhead,
+computation, or energy.
 
 ## Next work item
 
-Specify and run no more than a controlled S0 comparison with a perceptible decision opportunity,
-independent lifetimes, and declared scope limits. This repository has not run that comparison.
+Specify, before running, a controlled S0 comparison of both representations and matched disabled
+control with fresh evaluation cases, disjoint smoke cases, provenance, outcomes, and analysis.
+Account for the survival ceiling and preserve EXP-001's original primary endpoint. This task has
+not run that comparison.

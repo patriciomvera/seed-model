@@ -13,6 +13,15 @@ authorization for an experiment or campaign. The reserved directory layout is
 **How does the utility of different memory configurations change with the organism's innate
 dispositions and the conditions of its environment, considering their costs?**
 
+## Future presentation direction
+
+Seed Model is intended to become a public experimental laboratory with inspectable simulations,
+reproducible comparisons, and eventual programmatic access through an API and/or MCP. It is
+inspired by [Virtual Fly Brain](https://www.virtualflybrain.org/), while remaining distinct:
+VFB is an anatomical and connectomic resource, whereas Seed studies simulated organisms. This is
+a presentation and access direction only; no website, API, or MCP is implemented or deployed by
+the current engineering work.
+
 The question concerns a memory's role in the organism's life. It does not ask whether a
 researcher can retain a complete record, whether a model's weights changed, or whether a trace
 was merely stored. A memory configuration may benefit, fail to benefit, or harm performance

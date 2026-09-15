@@ -25,6 +25,10 @@ The consequence of a transition is unavailable to the action that produced it. T
 
 The documented engineering configuration has capacity `K=16`, trace horizon `W=3`, trace decay `lambda=0.5`, learning rate `alpha=0.5`, and retention maximum age 12 completed transitions. These are fixed implementation values, not selected S0 parameters or an optimized memory budget.
 
+Two explicit key formats are available. `scene_context_v1` remains the default, preserving configurations that omit the selector and the historical EXP-001 representation: ordered left/right pools followed by bearing, distance, width, turn, forward, and energy. With four pools per eye it has 14 integer fields, while its dimension remains configurable with pool count. `candidate_local_v1` contains exactly the same six candidate/action/energy fields, using the same ordering, units, clipping, and quantization, but omits pooled context. Both retain complete binocular observation and inherited segmentation for the ROM and candidate extraction. The format is selected for a lifetime through `AssociativeMemoryConfig.representation`; acquired state carries that identity and mismatched supplied state is rejected rather than reinterpreted.
+
+Candidate-local reuse deliberately merges equal local bins from differing surroundings. This perceptual aliasing can aggregate consequences that should differ; no hidden identity or approximate matching repairs it here. The bounds are at most 16 logical entries (key, scalar value, update age) and three trace occurrences plus counters. They do not estimate Python overhead, computational work, or bodily energy.
+
 For completed transition `t`, the observed bodily outcome is `r_t = energy_(t+1) - energy_t`. Every completed transition ages the trace; an issued approach appends its selected key at age zero. Occurrences older than `W-1` are discarded. Duplicate keys combine their `lambda^age` weights and normalize over all eligible occurrences to give `c_k`. Each distinct eligible key updates once:
 
 ```text
@@ -42,6 +46,12 @@ The historical ROM is unchanged and remains a standalone reference. The new cont
 The selected candidate is converted to a command by the inherited directed-approach motor support. If it differs from the ROM target, the result is explicitly labeled an associative selection; its pursuit trace uses that selected cue and issued turn. Negative values cannot veto approach, create idling, disable feeding, alter body physics, or rewrite survival priorities. This opening neither learns places/routes nor chooses an out-of-sight target or abandonment of approach.
 
 `AssociativeController(enabled=False)` is the matched memory-disabled condition. It uses the same ROM call, candidate enumeration, action generation, ties, body, sensing, and transition path, but returns neutral scores and retains neither associations nor a trace. With no effective evidence, the enabled controller returns the ROM action, mode, next working state, and RNG consumption exactly. Observer diagnostics may record ROM proposal, final action, source, scores, and applied update; they are never controller inputs.
+
+## Engineering verification and future boundary
+
+Focused deterministic checks cover historical key outputs and default selection, neutral action/mode/state/RNG equivalence for both formats, acquisition, retained positive retrieval, permitted action influence, cross-context candidate-local reuse, historical exact-key miss, aliasing, contrary revision, later favorable revision, delay credit, bounded storage, expiry, eviction, reset, terminal update, and a normal S0 energy path. These controlled probes establish mechanism behavior only. A negative estimate is experienced net energy change under the credit rule, not a food label; unknown zero is not learned positive evidence; expiration is not evidence that a relation became false.
+
+The next scientific step is a prospective comparison of both representations and their matched disabled controls in one declared S0 condition, with fresh evaluation cases, genuinely disjoint smoke cases, configuration provenance, outcomes, and analysis. It must address the survival ceiling while preserving EXP-001's original endpoint and report. Changes in scarcity, retention, capacity, authority, or food quality remain separately declared interventions.
 
 ## What remains open
 
