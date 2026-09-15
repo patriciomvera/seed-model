@@ -2,6 +2,7 @@
 from __future__ import annotations
 import pytest
 import numpy as np
+from dataclasses import replace
 from seed_model.orientation import OrientationState
 from seed_model.spatial_memory import FoodPlaceAnchor, ReturnState, eligible, update, ANCHOR_MAX_AGE
 from seed_model.static_foraging import StaticFood, StaticForagingConfig, new_lifetime, transition
@@ -10,6 +11,8 @@ from seed_model.geometry import World
 from seed_model.pose import BodyPose
 from seed_model.memory_controller import AssociativeController
 from seed_model.associative_memory import AssociativeMemoryConfig, CANDIDATE_LOCAL_V1
+from seed_model.recovery import RecoveryState
+from seed_model.spatial_memory import FoodPlaceAnchor, ReturnState, RETURN_MAX_STEPS
 
 def test_anchor_acquires_replaces_expires_and_times_out():
     anchor,state=update(None,ReturnState(),orientation=OrientationState(1,2),transition=1,gain=.2,used_return=False)
@@ -46,3 +49,23 @@ def test_controller_executed_anchor_return_and_refeeding_regression():
             if outside and reentered is None and distance <= .5: reentered=step
     assert fed[:2] == [2,24] and returns and reentered == 19
     assert state.anchor is not None
+
+def test_return_priority_timeout_and_empty_neutrality():
+    config=StaticForagingConfig(World(12,10),(),metabolic_cost=0)
+    controller=AssociativeController(memory_config=AssociativeMemoryConfig(representation=CANDIDATE_LOCAL_V1))
+    base=new_lifetime(config,BodyPose(2,2,0),controller=controller,orientation_enabled=True,spatial_memory_enabled=True)
+    anchor=FoodPlaceAnchor(4,2,.2,0)
+    returning=replace(base,anchor=anchor,return_state=ReturnState())
+    returned=transition(returning,config,controller=controller,controller_rng=np.random.default_rng(4))
+    assert returned.observer.motor_authority=='return' and returned.decision.mode=='return'
+    recovering=replace(returning,recovery=RecoveryState(turn_sign=-1,remaining=2))
+    recovered=transition(recovering,config,controller=controller,controller_rng=np.random.default_rng(4))
+    assert recovered.observer.motor_authority=='recovery' and recovered.decision.mode=='recovery'
+    active=replace(returning,return_state=ReturnState(remaining=1,active=True))
+    timed=transition(active,config,controller=controller,controller_rng=np.random.default_rng(4))
+    assert timed.state.anchor is None and timed.state.return_state == ReturnState()
+    empty=new_lifetime(config,BodyPose(2,2,0),controller=controller,orientation_enabled=True,spatial_memory_enabled=True)
+    plain=new_lifetime(config,BodyPose(2,2,0),controller=controller)
+    ra=transition(empty,config,controller=controller,controller_rng=np.random.default_rng(8))
+    rb=transition(plain,config,controller=controller,controller_rng=np.random.default_rng(8))
+    assert ra.observer.issued_action==rb.observer.issued_action and ra.state.organism==rb.state.organism

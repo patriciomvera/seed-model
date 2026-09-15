@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 import numpy as np
 import pytest
+from dataclasses import replace
 from seed_model.orientation import BodilyMotion
 from seed_model.recovery import RECOVERY_STEPS, active, new_recovery_state, update
 from seed_model.pose import BodyPose
@@ -35,3 +36,17 @@ def test_opt_in_recovery_lifecycle_requires_orientation_and_preserves_legacy():
     assert state.recovery is not None and active(state.recovery)
     newborn = new_lifetime(config, BodyPose(2, 2), orientation_enabled=True, recovery_enabled=True)
     assert newborn.recovery == new_recovery_state() and newborn.orientation is not None
+
+@pytest.mark.parametrize('x,y,heading', ((.500001,.500001,225),(11.499999,.500001,315),
+                                          (11.499999,9.499999,45),(.500001,9.499999,135)))
+def test_real_controller_recovery_escapes_all_four_corners(x,y,heading):
+    config=StaticForagingConfig(World(12,10),(),metabolic_cost=0)
+    state=new_lifetime(config,BodyPose(x,y,math.radians(heading)),orientation_enabled=True,recovery_enabled=True)
+    generator=np.random.default_rng(123); authorities=[]; resumed=False
+    for _ in range(64):
+        result=transition(state,config,controller_rng=generator); state=result.state
+        authorities.append(result.observer.motor_authority)
+        resumed |= math.hypot(*result.observer.realized_displacement)>1e-6
+    pose=state.organism.physical_pose; radius=config.morphology.radius
+    assert 'recovery' in authorities and resumed
+    assert min(pose.x,12-pose.x,pose.y,10-pose.y)>radius+.15
