@@ -17,3 +17,7 @@ identified after the frozen report; frozen experiment artifacts remain unchanged
 [`exp_002_s0_representation_comparison/`](exp_002_s0_representation_comparison/PROTOCOL.md)
 contains the prospective three-arm S0 representation comparison, its frozen configuration and
 manifests, runner, passive observer records, analysis, and report.
+
+[`exp_003_s0_navigation/`](exp_003_s0_navigation/README.md) contains the frozen pre-run
+four-arm navigation definition. Its smoke records are engineering verification only; the
+64-case evaluation has not been run.

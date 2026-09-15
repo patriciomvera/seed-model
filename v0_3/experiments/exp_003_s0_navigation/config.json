@@ -1,0 +1,14 @@
+{
+  "experiment_id": "exp_003_s0_navigation",
+  "root_seed": 2026091503,
+  "analysis_seed": 202609150301,
+  "cases": 64,
+  "horizon": 512,
+  "smoke_cases": 2,
+  "smoke_horizon": 32,
+  "world": {"width": 12.0, "height": 10.0, "triangle_center": [4.0, 5.0], "triangle_circumradius": 0.45, "triangle_orientation_rad": 0.0},
+  "food": {"sites": [[5.0, 3.5], [6.0, 6.5]], "radius": 0.4, "energy_yield": 0.25, "reappearance_delay": 8},
+  "initial": {"energy": 0.75, "x_range": [1.8, 2.2], "y_range": [4.8, 5.2], "heading_degrees_range": [-10.0, 10.0]},
+  "memory": {"capacity": 16, "pooling_bins_per_eye": 4, "distance_max": 20.0, "distance_bins": 8, "bearing_bins": 12, "width_bins": 8, "energy_bins": 4, "learning_rate": 0.5, "trace_horizon": 3, "trace_decay": 0.5, "retention_max_age": 12},
+  "arms": ["legacy_rom", "recovery_rom", "recovery_local", "recovery_local_spatial"]
+}

@@ -121,6 +121,7 @@ class ObserverTransition:
     memory_update: Optional[MemoryUpdate] = None
     bodily_motion: Optional[BodilyMotion] = None
     motor_authority: str = "proposal"
+    proposed_associative_key: Optional[tuple] = None
 
 
 @dataclass(frozen=True)
@@ -302,7 +303,9 @@ def transition(state: StaticForagingState, config: StaticForagingConfig, *,
                                                      else controller_decision.candidate_scores),
                                   retrieval_hits=(0 if controller_decision is None
                                                   else controller_decision.retrieval_hits),
-                                  memory_update=memory_update, bodily_motion=motion, motor_authority=motor_authority)
+                                  memory_update=memory_update, bodily_motion=motion, motor_authority=motor_authority,
+                                  proposed_associative_key=(None if controller_decision is None
+                                                            else controller_decision.selected_key))
     return TransitionResult(state=next_state, observation=next_observation, observer=observer,
                             decision=decision)
 

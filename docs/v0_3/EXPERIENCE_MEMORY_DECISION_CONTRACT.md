@@ -10,6 +10,8 @@ S0 now has a complete environment-owned transition. Available static food is vis
 
 The physical simulator holds global pose to resolve movement and contact; this does not make it an organism input. The controller receives only ordered binocular ray profiles, own energy and hunger, bounded ROM working state, its RNG, and retained acquired memory. The memory module itself accepts only rays, energy, a locally segmented candidate and issued action, then an energy change.
 
+The opt-in navigation path additionally gives the organism completed body-frame motion, not simulator poses or observer records. It integrates ideal, collision-resolved translation and rotation into lifetime-owned orientation. Recovery uses only completed motion, bounded state, the issued command, and weakening; spatial return uses internal orientation plus one acquired anchor recorded only after a strictly positive lived energy consequence. Recovery preempts return, and ordinary avoidance/visible approach preempt return. Observer records retain proposal, executed authority, proposed associative key, and actual credited keys without becoming controller input.
+
 ## Causal order and reset semantics
 
 ```text

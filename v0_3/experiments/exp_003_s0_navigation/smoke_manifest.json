@@ -1,0 +1,42 @@
+{
+  "experiment_id": "exp_003_s0_navigation",
+  "phase": "smoke",
+  "config_hash": "de7d9e3ce7c4ae97222fb0ee10370f2ba9353cc87ed144b6d57fd61f515e75cf",
+  "arms": [
+    "legacy_rom",
+    "recovery_rom",
+    "recovery_local",
+    "recovery_local_spatial"
+  ],
+  "cases": [
+    {
+      "experiment_id": "exp_003_s0_navigation",
+      "phase": "smoke",
+      "case_id": "000",
+      "case_index": 0,
+      "reflection": false,
+      "pose": {
+        "x": 2.0252943536120047,
+        "y": 5.126403554240733,
+        "heading": 0.12842427314968352
+      },
+      "initial_seed": 13990273927099743243,
+      "controller_seed": 13000824130363169293
+    },
+    {
+      "experiment_id": "exp_003_s0_navigation",
+      "phase": "smoke",
+      "case_id": "001",
+      "case_index": 1,
+      "reflection": true,
+      "pose": {
+        "x": 2.164469060275347,
+        "y": 4.875385181741114,
+        "heading": -0.1695003637827588
+      },
+      "initial_seed": 4777863737056818171,
+      "controller_seed": 6037079423120108117
+    }
+  ],
+  "manifest_hash": "5e631d9e6b9e379798a8ea076e90912cdd47a3bd402da289fa463535b56ac863"
+}

@@ -1,6 +1,6 @@
 # Seed Model v0.3 — instinct and limited memory
 
-**Status: design draft plus an inherited technical foundation, first bounded associative mechanism, and one exploratory S0 pilot.**
+**Status: inherited technical foundation, bounded associative/navigation mechanisms, an exploratory S0 pilot, and a frozen pre-run EXP-003 definition.**
 
 v0.3 studies the future design space of explicit instinct and limited acquired memory. Its
 central question remains how memory utility changes with innate dispositions and environment,
@@ -33,7 +33,7 @@ It specifies the implemented associative mechanism, its restricted authority, an
 The static S0 foraging transition is now implemented as engineering infrastructure: visible,
 non-colliding food, contact/consumption, additive capped energy, and optional deterministic
 fixed-site reappearance. See the [scenario comparison plan](../docs/v0_3/SCENARIO_COMPARISON_PLAN.md).
-S1–S3, broader memory authority, and scientific comparisons remain pending.
+S1–S3 and scientific comparisons beyond the completed historical pilot remain pending. EXP-003 has an executable pre-run definition but its evaluation has not yet been executed.
 
 ## Directory index
 
@@ -41,7 +41,7 @@ S1–S3, broader memory authority, and scientific comparisons remain pending.
 |---|---|
 | [`seed_model/`](seed_model/README.md) | Implemented version-owned embodied foundation and provenance inventory. |
 | [`configs/`](configs/README.md) | Future memory and experiment configuration decisions. |
-| [`experiments/`](experiments/README.md) | Reserved for future designs; no experiments are runnable. |
+| [`experiments/`](experiments/README.md) | Frozen historical experiments and the executable, not-yet-evaluated EXP-003 definition. |
 | [`tests/`](tests/README.md) | Engineering inheritance checks only. |
 | [`tools/`](tools/README.md) | Reserved future utilities; no experiment runner exists. |
 
