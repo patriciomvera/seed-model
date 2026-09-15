@@ -19,9 +19,9 @@ reproducibility. They are engineering fixtures, not learning or survival outcome
 
 Associative-memory checks cover local-key acquisition, exact delayed-credit arithmetic including
 duplicate keys, distinct key ages, an empty trace, and an occurrence outside the credit window;
-revision, bounded trace retention, age expiry, deterministic eviction, neutral-controller equality
-with ROM modes and RNG state, approach-only learned action influence from internally consistent
-synthetic permitted experience, avoidance/persist authority, integrated post-outcome update,
-post-activation reappearance observations for enabled and disabled controllers, and independent
-reset. They do not demonstrate preference, survival improvement, navigation, or any hypothesis
-result.
+revision through immediately preceding controller-selected keys, bounded trace retention, age
+expiry, deterministic eviction, representation rejection before every controller path or RNG
+draw, neutral-controller equality with ROM modes and RNG state, approach-only learned action
+influence from internally consistent controlled experience, avoidance/persist authority, and
+integrated post-outcome update/reset for both key formats using reference settings. They do not
+demonstrate preference, survival improvement, navigation, or any hypothesis result.
