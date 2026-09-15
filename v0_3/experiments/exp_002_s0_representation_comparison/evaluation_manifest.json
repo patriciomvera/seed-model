@@ -1,0 +1,845 @@
+{
+  "experiment_id": "exp_002_s0_representation_comparison",
+  "phase": "evaluation",
+  "config_hash": "b5185101bc2de1fd6c65dfe1d60a692199c4024a3222e925a86c04700a9fabc2",
+  "arms": [
+    "memory_disabled",
+    "scene_memory",
+    "local_memory"
+  ],
+  "cases": [
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "000",
+      "case_index": 0,
+      "reflection": false,
+      "pose": {
+        "x": 2.0220778543199462,
+        "y": 5.078668917250999,
+        "heading": -0.13022907581433138
+      },
+      "controller_seed": 16708383278391771047
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "001",
+      "case_index": 1,
+      "reflection": true,
+      "pose": {
+        "x": 2.0852158202077926,
+        "y": 4.95338348244148,
+        "heading": 0.0506208908620508
+      },
+      "controller_seed": 18347180350857391795
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "002",
+      "case_index": 2,
+      "reflection": false,
+      "pose": {
+        "x": 1.8796390178279756,
+        "y": 4.9136843367246295,
+        "heading": -0.0016215718520359048
+      },
+      "controller_seed": 7386078099509613939
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "003",
+      "case_index": 3,
+      "reflection": true,
+      "pose": {
+        "x": 2.101921585018242,
+        "y": 4.811271051098875,
+        "heading": 0.09260589895108547
+      },
+      "controller_seed": 16814631419860183600
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "004",
+      "case_index": 4,
+      "reflection": false,
+      "pose": {
+        "x": 2.0309225087951965,
+        "y": 5.134280654860357,
+        "heading": 0.1664152431359841
+      },
+      "controller_seed": 13074593013839430214
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "005",
+      "case_index": 5,
+      "reflection": true,
+      "pose": {
+        "x": 1.9922542868984385,
+        "y": 5.034765457203694,
+        "heading": 0.14570321454978966
+      },
+      "controller_seed": 18220713299585804578
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "006",
+      "case_index": 6,
+      "reflection": false,
+      "pose": {
+        "x": 2.1192986486501724,
+        "y": 4.82610965809817,
+        "heading": 0.0033377257025668018
+      },
+      "controller_seed": 4018865307423841694
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "007",
+      "case_index": 7,
+      "reflection": true,
+      "pose": {
+        "x": 1.8405219041017389,
+        "y": 5.057840545838487,
+        "heading": -0.11493448089543992
+      },
+      "controller_seed": 16721320462219533119
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "008",
+      "case_index": 8,
+      "reflection": false,
+      "pose": {
+        "x": 2.0693005852406094,
+        "y": 5.077837017894203,
+        "heading": -0.15043189280370506
+      },
+      "controller_seed": 8773762521716414310
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "009",
+      "case_index": 9,
+      "reflection": true,
+      "pose": {
+        "x": 1.8501281022916025,
+        "y": 5.199890436546818,
+        "heading": 0.0898141764065803
+      },
+      "controller_seed": 13736419227625833258
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "010",
+      "case_index": 10,
+      "reflection": false,
+      "pose": {
+        "x": 1.8760105402241634,
+        "y": 4.941682902743924,
+        "heading": -0.04410637274670787
+      },
+      "controller_seed": 6936384483992851721
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "011",
+      "case_index": 11,
+      "reflection": true,
+      "pose": {
+        "x": 2.1561523716257502,
+        "y": 5.0414920655584075,
+        "heading": 0.0601997310599577
+      },
+      "controller_seed": 9429261324690374840
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "012",
+      "case_index": 12,
+      "reflection": false,
+      "pose": {
+        "x": 2.051291596639977,
+        "y": 4.894552508134336,
+        "heading": 0.11584874120326275
+      },
+      "controller_seed": 2036690756233994960
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "013",
+      "case_index": 13,
+      "reflection": true,
+      "pose": {
+        "x": 2.0681644039449343,
+        "y": 4.955083040654959,
+        "heading": -0.1469925278356995
+      },
+      "controller_seed": 12685250896509447564
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "014",
+      "case_index": 14,
+      "reflection": false,
+      "pose": {
+        "x": 1.864024132934858,
+        "y": 4.87496279259671,
+        "heading": -0.021338054205034655
+      },
+      "controller_seed": 17511221331431007338
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "015",
+      "case_index": 15,
+      "reflection": true,
+      "pose": {
+        "x": 2.0709121423311543,
+        "y": 4.823121178487868,
+        "heading": 0.03989874601574133
+      },
+      "controller_seed": 13495029055874440912
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "016",
+      "case_index": 16,
+      "reflection": false,
+      "pose": {
+        "x": 1.8517972776502958,
+        "y": 5.030368802070937,
+        "heading": -0.13088601354454688
+      },
+      "controller_seed": 6684750396031832753
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "017",
+      "case_index": 17,
+      "reflection": true,
+      "pose": {
+        "x": 2.01698521288621,
+        "y": 4.933202175094866,
+        "heading": 0.0759226877152395
+      },
+      "controller_seed": 12893711294725147438
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "018",
+      "case_index": 18,
+      "reflection": false,
+      "pose": {
+        "x": 2.1742582516445745,
+        "y": 4.903630761033839,
+        "heading": -0.02675477262220055
+      },
+      "controller_seed": 15057881469439242755
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "019",
+      "case_index": 19,
+      "reflection": true,
+      "pose": {
+        "x": 2.0941334847477084,
+        "y": 5.026558295858642,
+        "heading": 0.015327049587524488
+      },
+      "controller_seed": 11091453397526873767
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "020",
+      "case_index": 20,
+      "reflection": false,
+      "pose": {
+        "x": 1.8476792541079268,
+        "y": 5.139961397372842,
+        "heading": -0.06233204151257434
+      },
+      "controller_seed": 2362005834500484209
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "021",
+      "case_index": 21,
+      "reflection": true,
+      "pose": {
+        "x": 2.0203262665688313,
+        "y": 4.920947162266876,
+        "heading": 0.06215267674007149
+      },
+      "controller_seed": 9100016000443856874
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "022",
+      "case_index": 22,
+      "reflection": false,
+      "pose": {
+        "x": 1.9555931297643807,
+        "y": 4.80873802644066,
+        "heading": -0.010539822773189704
+      },
+      "controller_seed": 6885384806187060329
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "023",
+      "case_index": 23,
+      "reflection": true,
+      "pose": {
+        "x": 2.1597973089672857,
+        "y": 4.8875610014953175,
+        "heading": 0.013645863041794297
+      },
+      "controller_seed": 10429518601784378517
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "024",
+      "case_index": 24,
+      "reflection": false,
+      "pose": {
+        "x": 1.9353635616147409,
+        "y": 5.15174374305142,
+        "heading": 0.033347554943153675
+      },
+      "controller_seed": 12446249659063654827
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "025",
+      "case_index": 25,
+      "reflection": true,
+      "pose": {
+        "x": 2.095842863664083,
+        "y": 5.164413940901415,
+        "heading": -0.01490146142748484
+      },
+      "controller_seed": 6232322077931256411
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "026",
+      "case_index": 26,
+      "reflection": false,
+      "pose": {
+        "x": 2.159709599288527,
+        "y": 5.199927162617256,
+        "heading": -0.13678276005179066
+      },
+      "controller_seed": 922678233045058979
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "027",
+      "case_index": 27,
+      "reflection": true,
+      "pose": {
+        "x": 1.8752369009133563,
+        "y": 4.802788124665738,
+        "heading": -0.1026125232452325
+      },
+      "controller_seed": 5666519074721176571
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "028",
+      "case_index": 28,
+      "reflection": false,
+      "pose": {
+        "x": 2.074918923440319,
+        "y": 4.8812469483021905,
+        "heading": 0.059414587904000726
+      },
+      "controller_seed": 6705929280777830268
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "029",
+      "case_index": 29,
+      "reflection": true,
+      "pose": {
+        "x": 2.1256711256257805,
+        "y": 5.1559415267429545,
+        "heading": -0.14669479519613604
+      },
+      "controller_seed": 922593009436696565
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "030",
+      "case_index": 30,
+      "reflection": false,
+      "pose": {
+        "x": 1.9543347918947611,
+        "y": 5.1357319492221905,
+        "heading": -0.13346494514963417
+      },
+      "controller_seed": 2485672595227476785
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "031",
+      "case_index": 31,
+      "reflection": true,
+      "pose": {
+        "x": 2.0177201304657304,
+        "y": 4.856237784647635,
+        "heading": -0.0625706946313254
+      },
+      "controller_seed": 7759134684794672626
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "032",
+      "case_index": 32,
+      "reflection": false,
+      "pose": {
+        "x": 2.162669512712061,
+        "y": 4.958127890613286,
+        "heading": 0.13924657112916172
+      },
+      "controller_seed": 8614057334103726071
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "033",
+      "case_index": 33,
+      "reflection": true,
+      "pose": {
+        "x": 2.1067052056240874,
+        "y": 4.906731777861001,
+        "heading": 0.13674517202117648
+      },
+      "controller_seed": 4898985346958182222
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "034",
+      "case_index": 34,
+      "reflection": false,
+      "pose": {
+        "x": 2.186837197434417,
+        "y": 4.916852876785759,
+        "heading": 0.0637252252593401
+      },
+      "controller_seed": 14104418393419334391
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "035",
+      "case_index": 35,
+      "reflection": true,
+      "pose": {
+        "x": 2.0144442473036333,
+        "y": 5.001473183009138,
+        "heading": 0.10499360505190346
+      },
+      "controller_seed": 1874257184913803983
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "036",
+      "case_index": 36,
+      "reflection": false,
+      "pose": {
+        "x": 1.971181304225377,
+        "y": 5.025789874594175,
+        "heading": -0.10566653317873356
+      },
+      "controller_seed": 6459985945836507628
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "037",
+      "case_index": 37,
+      "reflection": true,
+      "pose": {
+        "x": 1.8168840216644722,
+        "y": 4.916133846319131,
+        "heading": 0.10671735563237494
+      },
+      "controller_seed": 9529932782411362523
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "038",
+      "case_index": 38,
+      "reflection": false,
+      "pose": {
+        "x": 2.0513507325859948,
+        "y": 5.114548820994528,
+        "heading": -0.15074894089564847
+      },
+      "controller_seed": 4636711692239065012
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "039",
+      "case_index": 39,
+      "reflection": true,
+      "pose": {
+        "x": 2.0484266010166903,
+        "y": 5.179800143444905,
+        "heading": -0.03991721142666089
+      },
+      "controller_seed": 7403299890493595825
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "040",
+      "case_index": 40,
+      "reflection": false,
+      "pose": {
+        "x": 1.8637010927469164,
+        "y": 4.846981172464475,
+        "heading": -0.16640222283322656
+      },
+      "controller_seed": 13729727544765695791
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "041",
+      "case_index": 41,
+      "reflection": true,
+      "pose": {
+        "x": 2.1920269745589427,
+        "y": 5.174179466016286,
+        "heading": 0.08783866003140481
+      },
+      "controller_seed": 15297240522469214077
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "042",
+      "case_index": 42,
+      "reflection": false,
+      "pose": {
+        "x": 1.9233106511928908,
+        "y": 5.066765689417016,
+        "heading": -0.1663087018876479
+      },
+      "controller_seed": 598352707022068670
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "043",
+      "case_index": 43,
+      "reflection": true,
+      "pose": {
+        "x": 2.0253595152070947,
+        "y": 4.944181173608494,
+        "heading": -0.12603801491931396
+      },
+      "controller_seed": 4420821811092579555
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "044",
+      "case_index": 44,
+      "reflection": false,
+      "pose": {
+        "x": 1.8183502702663457,
+        "y": 4.958297928418266,
+        "heading": -0.0764752583852338
+      },
+      "controller_seed": 5432257850112187735
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "045",
+      "case_index": 45,
+      "reflection": true,
+      "pose": {
+        "x": 1.9429042315985616,
+        "y": 4.841334530729727,
+        "heading": 0.10734141524482947
+      },
+      "controller_seed": 1917635764267085566
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "046",
+      "case_index": 46,
+      "reflection": false,
+      "pose": {
+        "x": 2.0109888984096584,
+        "y": 4.977193169508305,
+        "heading": -0.03451233451368859
+      },
+      "controller_seed": 12332416095705942440
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "047",
+      "case_index": 47,
+      "reflection": true,
+      "pose": {
+        "x": 2.13388778561664,
+        "y": 4.906723762466352,
+        "heading": 0.12194952834079624
+      },
+      "controller_seed": 2097852210456529745
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "048",
+      "case_index": 48,
+      "reflection": false,
+      "pose": {
+        "x": 1.8617032848149537,
+        "y": 4.895945685255949,
+        "heading": -0.0361603794583298
+      },
+      "controller_seed": 760376990789642312
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "049",
+      "case_index": 49,
+      "reflection": true,
+      "pose": {
+        "x": 2.0714628256232803,
+        "y": 4.954864688284208,
+        "heading": 0.06869511030822822
+      },
+      "controller_seed": 12130835453826383518
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "050",
+      "case_index": 50,
+      "reflection": false,
+      "pose": {
+        "x": 1.8598651734308824,
+        "y": 5.088498502712025,
+        "heading": 0.06843026520531346
+      },
+      "controller_seed": 524945334448808603
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "051",
+      "case_index": 51,
+      "reflection": true,
+      "pose": {
+        "x": 2.0805215777881623,
+        "y": 5.04031321370199,
+        "heading": 0.10816636813227543
+      },
+      "controller_seed": 14598433227008931419
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "052",
+      "case_index": 52,
+      "reflection": false,
+      "pose": {
+        "x": 2.0611299135491428,
+        "y": 5.190330627670377,
+        "heading": -0.07992458075938054
+      },
+      "controller_seed": 659971990677469903
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "053",
+      "case_index": 53,
+      "reflection": true,
+      "pose": {
+        "x": 1.9551092894466442,
+        "y": 4.827966766083204,
+        "heading": -0.1359807977623503
+      },
+      "controller_seed": 12507683001480422955
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "054",
+      "case_index": 54,
+      "reflection": false,
+      "pose": {
+        "x": 1.8325575557584965,
+        "y": 4.87383227668672,
+        "heading": 0.03389471041647246
+      },
+      "controller_seed": 14385223764377020891
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "055",
+      "case_index": 55,
+      "reflection": true,
+      "pose": {
+        "x": 2.0035334859194656,
+        "y": 4.974226057691438,
+        "heading": 0.04866822756965065
+      },
+      "controller_seed": 5440162415911523065
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "056",
+      "case_index": 56,
+      "reflection": false,
+      "pose": {
+        "x": 1.8920602525554118,
+        "y": 5.024645206063413,
+        "heading": 0.01717905349385145
+      },
+      "controller_seed": 12850617945409346079
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "057",
+      "case_index": 57,
+      "reflection": true,
+      "pose": {
+        "x": 1.8488630074054184,
+        "y": 4.902298553127803,
+        "heading": 0.07197413158371611
+      },
+      "controller_seed": 11429894272332054886
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "058",
+      "case_index": 58,
+      "reflection": false,
+      "pose": {
+        "x": 1.9706332126876693,
+        "y": 4.852081648381449,
+        "heading": -0.008034000321119311
+      },
+      "controller_seed": 16490954592180293649
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "059",
+      "case_index": 59,
+      "reflection": true,
+      "pose": {
+        "x": 2.131880036159437,
+        "y": 4.833689411422255,
+        "heading": 0.01538365266800886
+      },
+      "controller_seed": 14530714592345052448
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "060",
+      "case_index": 60,
+      "reflection": false,
+      "pose": {
+        "x": 2.038864813149242,
+        "y": 5.184014371545457,
+        "heading": -0.14040099351334612
+      },
+      "controller_seed": 334314125999599566
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "061",
+      "case_index": 61,
+      "reflection": true,
+      "pose": {
+        "x": 2.090500403766083,
+        "y": 5.019069065883552,
+        "heading": 0.14106753591008175
+      },
+      "controller_seed": 8935742639150289115
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "062",
+      "case_index": 62,
+      "reflection": false,
+      "pose": {
+        "x": 1.9188704270411845,
+        "y": 4.805064533658094,
+        "heading": 0.011327666893393503
+      },
+      "controller_seed": 506852379864839242
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "evaluation",
+      "case_id": "063",
+      "case_index": 63,
+      "reflection": true,
+      "pose": {
+        "x": 2.0506736708667717,
+        "y": 5.050777539914747,
+        "heading": -0.11795019533026682
+      },
+      "controller_seed": 12516703396127648701
+    }
+  ],
+  "manifest_hash": "977b29b62c6cb5f7d5c5d3192c829f96791dbf5d8323e488d27c1ce90b213113"
+}

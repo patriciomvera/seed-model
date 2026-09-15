@@ -1,0 +1,39 @@
+{
+  "experiment_id": "exp_002_s0_representation_comparison",
+  "phase": "smoke",
+  "config_hash": "b5185101bc2de1fd6c65dfe1d60a692199c4024a3222e925a86c04700a9fabc2",
+  "arms": [
+    "memory_disabled",
+    "scene_memory",
+    "local_memory"
+  ],
+  "cases": [
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "smoke",
+      "case_id": "000",
+      "case_index": 0,
+      "reflection": false,
+      "pose": {
+        "x": 1.8849321010347555,
+        "y": 4.885846814526715,
+        "heading": 0.08225013584437008
+      },
+      "controller_seed": 5533635497675728842
+    },
+    {
+      "experiment_id": "exp_002_s0_representation_comparison",
+      "phase": "smoke",
+      "case_id": "001",
+      "case_index": 1,
+      "reflection": true,
+      "pose": {
+        "x": 2.024632844204422,
+        "y": 4.9259238196101585,
+        "heading": 0.1680768305882184
+      },
+      "controller_seed": 5904915284885684701
+    }
+  ],
+  "manifest_hash": "2d0cbe964c567a0bcf768e9341f89bad34389e4f8a70a9e41df2c2bf1873e2a7"
+}
