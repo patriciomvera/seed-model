@@ -25,6 +25,7 @@ from .lifecycle import SimulationState, birth, decide_locally
 from .memory_controller import AssociativeController, CandidateScore
 from .morphology import PRIMARY_MORPHOLOGY, MorphologyConfig
 from .pose import BodyPose
+from .orientation import BodilyMotion, OrientationState, bodily_motion, integrate
 
 DEFAULT_FOOD_VERTICES = 12
 
@@ -90,6 +91,7 @@ class StaticForagingState:
     step_index: int = 0
     terminal: bool = False
     memory_state: Optional[AssociativeMemoryState] = None
+    orientation: Optional[OrientationState] = None
 
 
 @dataclass(frozen=True)
@@ -111,6 +113,7 @@ class ObserverTransition:
     candidate_scores: Tuple[CandidateScore, ...] = ()
     retrieval_hits: int = 0
     memory_update: Optional[MemoryUpdate] = None
+    bodily_motion: Optional[BodilyMotion] = None
 
 
 @dataclass(frozen=True)
@@ -151,12 +154,14 @@ def observe(state: StaticForagingState, config: StaticForagingConfig) -> Control
 
 
 def new_lifetime(config: StaticForagingConfig, pose: BodyPose, *, energy: float = INITIAL_ENERGY,
-                 controller: Optional[AssociativeController] = None) -> StaticForagingState:
+                 controller: Optional[AssociativeController] = None,
+                 orientation_enabled: bool = False) -> StaticForagingState:
     """Create an independent static-foraging lifetime with configured initial availability."""
     organism = birth(pose)
     organism = replace(organism, energy=min(ENERGY_MAX, max(ENERGY_MIN, float(energy))))
     return StaticForagingState(organism=organism, foods=config.foods,
-                               memory_state=None if controller is None else controller.new_memory_state())
+                               memory_state=None if controller is None else controller.new_memory_state(),
+                               orientation=OrientationState() if orientation_enabled else None)
 
 
 def _activate_due_food(state: StaticForagingState) -> StaticForagingState:
@@ -242,10 +247,12 @@ def transition(state: StaticForagingState, config: StaticForagingConfig, *,
             memory_state if memory_state is not None else controller.new_memory_state(),
             selected_key=controller_decision.selected_key, mode=decision.mode,
             energy_before=current.organism.energy, energy_after=final_energy)
+    motion = bodily_motion(current.organism.physical_pose, moved)
+    orientation = None if current.orientation is None else integrate(current.orientation, motion)
     organism = SimulationState(physical_pose=moved, energy=final_energy, instinct_state=instinct_state)
     next_state = StaticForagingState(organism=organism, foods=foods,
                                      step_index=current.step_index + 1, terminal=terminal,
-                                     memory_state=memory_state)
+                                     memory_state=memory_state, orientation=orientation)
     next_observation = observe(next_state, config)
     observer = ObserverTransition(step_index=current.step_index, issued_action=issued_action,
                                   effective_action=effective, metabolic_cost=config.metabolic_cost,
@@ -260,7 +267,7 @@ def transition(state: StaticForagingState, config: StaticForagingConfig, *,
                                                      else controller_decision.candidate_scores),
                                   retrieval_hits=(0 if controller_decision is None
                                                   else controller_decision.retrieval_hits),
-                                  memory_update=memory_update)
+                                  memory_update=memory_update, bodily_motion=motion)
     return TransitionResult(state=next_state, observation=next_observation, observer=observer,
                             decision=decision)
 

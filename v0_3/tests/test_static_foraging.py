@@ -11,6 +11,7 @@ from seed_model.food import Food
 from seed_model.geometry import World, square
 from seed_model.morphology import PRIMARY_MORPHOLOGY
 from seed_model.pose import BodyPose
+from seed_model.orientation import BodilyMotion, OrientationState, integrate, wrap_angle
 from seed_model.static_foraging import (
     ControllerObservation,
     StaticFood,
@@ -128,3 +129,40 @@ def test_controller_boundary_rom_path_and_reproducibility():
     assert "identifier" not in result_a.observation.__dict__
     assert "energy_yield" not in result_a.observation.__dict__
     assert PRIMARY_MORPHOLOGY.radius == pytest.approx(0.5)
+
+
+def test_opt_in_orientation_integrates_resolved_motion_and_preserves_legacy_path():
+    config = _config(metabolic_cost=0.0)
+    spatial = new_lifetime(config, BodyPose(2.0, 2.0, 0.0), orientation_enabled=True)
+    legacy = new_lifetime(config, BodyPose(2.0, 2.0, 0.0))
+    assert spatial.orientation == OrientationState() and legacy.orientation is None
+    straight = transition(spatial, config, action=(0.0, 1.0))
+    assert straight.observer.bodily_motion == BodilyMotion(1.0, 0.0, 0.0)
+    assert straight.state.orientation.x == pytest.approx(1.0, abs=1e-12)
+    turned = transition(straight.state, config, action=(np.pi / 2.0, 1.0))
+    # The sensor reports pre-transition body axes; integration rotates it once by internal heading.
+    assert turned.observer.bodily_motion.lateral == pytest.approx(1.0, abs=1e-12)
+    assert turned.state.orientation.x == pytest.approx(1.0, abs=1e-12)
+    assert turned.state.orientation.y == pytest.approx(1.0, abs=1e-12)
+    assert turned.state.orientation.heading_rad == pytest.approx(np.pi / 2.0, abs=1e-12)
+    assert transition(legacy, config, action=(0.0, 1.0)).state.orientation is None
+
+
+def test_orientation_handles_weakened_and_blocked_motion_rotation_feeding_and_reset():
+    empty = _config(metabolic_cost=0.0)
+    weak = new_lifetime(empty, BodyPose(2.0, 2.0, 0.0), energy=0.375, orientation_enabled=True)
+    weakened = transition(weak, empty, action=(0.0, 1.0))
+    assert weakened.observer.bodily_motion.forward == pytest.approx(0.5, abs=1e-12)
+    blocked = new_lifetime(empty, BodyPose(0.500001, 2.0, np.pi), orientation_enabled=True)
+    turn_only = transition(blocked, empty, action=(0.4, 1.0))
+    assert turn_only.observer.bodily_motion.forward == pytest.approx(0.0, abs=1e-9)
+    assert turn_only.state.orientation.x == pytest.approx(0.0, abs=1e-9)
+    assert turn_only.state.orientation.heading_rad == pytest.approx(0.4, abs=1e-12)
+    food_config = _config(_food(x=2.0, y=2.0, yield_=0.5), metabolic_cost=0.1)
+    fed = transition(new_lifetime(food_config, BodyPose(2.0, 2.0, 0.0), orientation_enabled=True),
+                     food_config, action=(0.0, 0.0))
+    assert fed.state.orientation == OrientationState()
+    assert new_lifetime(food_config, BodyPose(3.0, 2.0, 1.0), orientation_enabled=True).orientation == OrientationState()
+    assert wrap_angle(3.0 * np.pi) == pytest.approx(-np.pi, abs=1e-12)
+    rotated = integrate(OrientationState(heading_rad=np.pi / 2.0), BodilyMotion(1.0, 0.0, 0.0))
+    assert rotated.x == pytest.approx(0.0, abs=1e-12) and rotated.y == pytest.approx(1.0, abs=1e-12)

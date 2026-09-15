@@ -13,6 +13,9 @@ authorization for an experiment or campaign. The reserved directory layout is
 **How does the utility of different memory configurations change with the organism's innate
 dispositions and the conditions of its environment, considering their costs?**
 
+The staged orientation and future food-place-memory direction is recorded in
+[Orientation and food-place memory](ORIENTATION_AND_FOOD_PLACE_MEMORY.md).
+
 ## Future presentation direction
 
 Seed Model is intended to become a public experimental laboratory with inspectable simulations,
