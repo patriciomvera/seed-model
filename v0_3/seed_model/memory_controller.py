@@ -49,7 +49,7 @@ class AssociativeController:
 
     def new_memory_state(self) -> AssociativeMemoryState:
         """Create empty bounded learner state for one independent lifetime."""
-        return new_memory_state()
+        return new_memory_state(self.memory_config)
 
     @staticmethod
     def _candidates(ray_profiles: Sequence[np.ndarray]) -> Tuple[Segment, ...]:

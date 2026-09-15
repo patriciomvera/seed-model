@@ -17,6 +17,10 @@ from .instinct import Segment
 
 AssociationKey = Tuple[int, ...]
 
+SCENE_CONTEXT_V1 = "scene_context_v1"
+CANDIDATE_LOCAL_V1 = "candidate_local_v1"
+SUPPORTED_REPRESENTATIONS = (SCENE_CONTEXT_V1, CANDIDATE_LOCAL_V1)
+
 
 @dataclass(frozen=True)
 class AssociativeMemoryConfig:
@@ -33,6 +37,7 @@ class AssociativeMemoryConfig:
     trace_horizon: int = 3
     trace_decay: float = 0.5
     retention_max_age: int = 12
+    representation: str = SCENE_CONTEXT_V1
 
     def __post_init__(self) -> None:
         if self.capacity < 1 or self.pooling_bins_per_eye < 1:
@@ -43,6 +48,8 @@ class AssociativeMemoryConfig:
             raise ValueError("learning rate and trace decay must be in (0, 1]")
         if self.trace_horizon < 1 or self.retention_max_age < 0:
             raise ValueError("trace horizon must be positive and retention age non-negative")
+        if self.representation not in SUPPORTED_REPRESENTATIONS:
+            raise ValueError(f"unsupported associative representation: {self.representation!r}")
 
 
 DEFAULT_ASSOCIATIVE_CONFIG = AssociativeMemoryConfig()
@@ -74,6 +81,7 @@ class AssociativeMemoryState:
     completed_transitions: int = 0
     query_count: int = 0
     update_count: int = 0
+    representation: str = SCENE_CONTEXT_V1
 
 
 @dataclass(frozen=True)
@@ -86,9 +94,15 @@ class MemoryUpdate:
     evicted_key: Optional[AssociationKey]
 
 
-def new_memory_state() -> AssociativeMemoryState:
+def new_memory_state(config: AssociativeMemoryConfig = DEFAULT_ASSOCIATIVE_CONFIG) -> AssociativeMemoryState:
     """Return empty, independently owned acquired memory for a newborn lifetime."""
-    return AssociativeMemoryState()
+    return AssociativeMemoryState(representation=config.representation)
+
+
+def _validate_state_representation(state: AssociativeMemoryState, config: AssociativeMemoryConfig) -> None:
+    """Reject state from a different key format rather than reinterpreting its entries."""
+    if state.representation != config.representation:
+        raise ValueError("associative memory state representation does not match configuration")
 
 
 def _quantize(value: float, low: float, high: float, bins: int) -> int:
@@ -119,8 +133,6 @@ def association_key(ray_profiles: Sequence[np.ndarray], energy: float, candidate
     """
     if len(ray_profiles) != 2:
         raise ValueError("an association key requires exactly two ordered eye profiles")
-    left = _pool_profile(ray_profiles[0], config)
-    right = _pool_profile(ray_profiles[1], config)
     geometry = (
         _quantize(candidate.center_bearing_rad, -np.pi / 2.0, np.pi / 2.0, config.bearing_bins),
         _quantize(candidate.min_distance, 0.0, config.distance_max, config.distance_bins),
@@ -129,18 +141,24 @@ def association_key(ray_profiles: Sequence[np.ndarray], energy: float, candidate
         _quantize(action[1], 0.0, 1.0, config.energy_bins),
         _quantize(energy, 0.0, 1.0, config.energy_bins),
     )
-    return left + right + geometry
+    if config.representation == SCENE_CONTEXT_V1:
+        left = _pool_profile(ray_profiles[0], config)
+        right = _pool_profile(ray_profiles[1], config)
+        return left + right + geometry
+    return geometry
 
 
 def score(state: AssociativeMemoryState, key: AssociationKey,
           config: AssociativeMemoryConfig = DEFAULT_ASSOCIATIVE_CONFIG) -> tuple[float, AssociativeMemoryState]:
     """Return a neutral score for absent/expired entries; retrieval never refreshes retention."""
+    _validate_state_representation(state, config)
     entry = next((item for item in state.entries if item.key == key), None)
     expired = entry is None or state.completed_transitions - entry.last_update_transition > config.retention_max_age
     return (0.0 if expired else float(entry.value),
             AssociativeMemoryState(entries=state.entries, trace=state.trace,
                                    completed_transitions=state.completed_transitions,
-                                   query_count=state.query_count + 1, update_count=state.update_count))
+                                   query_count=state.query_count + 1, update_count=state.update_count,
+                                   representation=state.representation))
 
 
 def _expired(entries: Iterable[AssociationEntry], transition: int, config: AssociativeMemoryConfig
@@ -158,6 +176,7 @@ def update_after_transition(state: AssociativeMemoryState, *, issued_approach_ke
     is then appended at age zero.  Duplicate keys receive the summed lambda**age weight divided
     by the total trace weight, and each distinct key is updated once.
     """
+    _validate_state_representation(state, config)
     transition = state.completed_transitions + 1
     entries = list(_expired(state.entries, transition, config))
     trace = [TraceOccurrence(item.key, item.age + 1) for item in state.trace
@@ -186,12 +205,14 @@ def update_after_transition(state: AssociativeMemoryState, *, issued_approach_ke
     next_state = AssociativeMemoryState(entries=entries_out, trace=tuple(trace),
                                         completed_transitions=transition,
                                         query_count=state.query_count,
-                                        update_count=state.update_count + (1 if fractions else 0))
+                                        update_count=state.update_count + (1 if fractions else 0),
+                                        representation=state.representation)
     return next_state, MemoryUpdate(reward=reward, credited_keys=tuple(sorted(fractions)),
                                     credit_fractions=tuple(fractions[key] for key in sorted(fractions)),
                                     evicted_key=evicted)
 
 
-__all__ = ["AssociationKey", "AssociativeMemoryConfig", "DEFAULT_ASSOCIATIVE_CONFIG",
+__all__ = ["AssociationKey", "SCENE_CONTEXT_V1", "CANDIDATE_LOCAL_V1", "SUPPORTED_REPRESENTATIONS",
+           "AssociativeMemoryConfig", "DEFAULT_ASSOCIATIVE_CONFIG",
            "AssociationEntry", "TraceOccurrence", "AssociativeMemoryState", "MemoryUpdate",
            "new_memory_state", "association_key", "score", "update_after_transition"]

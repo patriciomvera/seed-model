@@ -8,7 +8,8 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from seed_model.associative_memory import (AssociativeMemoryConfig, association_key, new_memory_state,
+from seed_model.associative_memory import (CANDIDATE_LOCAL_V1, SCENE_CONTEXT_V1,
+                                           AssociativeMemoryConfig, association_key, new_memory_state,
                                            score, update_after_transition)
 from seed_model.food import Food
 from seed_model.geometry import World
@@ -107,8 +108,10 @@ def test_retention_revision_expiry_and_capacity_eviction_are_bounded():
     assert value == 0.0 and reread.entries == expired.entries, "expired retrieval is neutral and read-only"
 
 
-def test_neutral_controller_matches_rom_modes_state_and_rng():
-    controller = AssociativeController(enabled=False)
+@pytest.mark.parametrize("representation", (SCENE_CONTEXT_V1, CANDIDATE_LOCAL_V1))
+def test_neutral_controller_matches_rom_modes_state_and_rng(representation):
+    controller = AssociativeController(enabled=False,
+                                       memory_config=AssociativeMemoryConfig(representation=representation))
     fixtures = [("one", new_state()), ("avoid", new_state()), ("explore", new_state()),
                 ("persist", InstinctState(mode="persist", cue_offset_rad=0.3, lost_age=0)),
                 ("expire", InstinctState(mode="persist", cue_offset_rad=0.3, lost_age=4))]
@@ -122,6 +125,74 @@ def test_neutral_controller_matches_rom_modes_state_and_rng():
         assert result.decision.mode == reference.mode
         assert result.decision.state == reference.state
         assert first_rng.bit_generator.state == second_rng.bit_generator.state
+
+
+def test_historical_default_key_and_quantization_reference_are_frozen():
+    profiles = (np.linspace(0.0, 20.0, 77), np.linspace(20.0, 0.0, 77))
+    from seed_model.instinct import Segment
+    candidate = Segment(0, 1, -0.2, 0.3, 4.9, False)
+    action = _directed_action(candidate.center_bearing_rad)
+    # Independently recorded legacy output: four ordered pools per eye plus six local fields.
+    assert association_key(profiles, 0.75, candidate, action) == (1, 3, 5, 7, 7, 4, 2, 0, 6, 1, 1, 6, 2, 3)
+    assert AssociativeMemoryConfig().representation == SCENE_CONTEXT_V1
+    with pytest.raises(ValueError, match="unsupported associative representation"):
+        AssociativeMemoryConfig(representation="unknown")
+
+
+def test_candidate_local_key_reuses_local_experience_across_context_and_rejects_mixed_state():
+    profiles = _profiles()
+    changed_context = tuple(np.array(profile, copy=True) for profile in profiles)
+    # Alter a pooled surrounding ray while leaving the selected compact patch untouched.
+    changed_context[0][0:10] = 12.0
+    controller = AssociativeController(memory_config=AssociativeMemoryConfig(
+        representation=CANDIDATE_LOCAL_V1, trace_horizon=1))
+    candidates = controller._candidates(profiles)
+    changed_candidates = controller._candidates(changed_context)
+    assert candidates and changed_candidates
+    candidate, changed_candidate = candidates[-1], changed_candidates[-1]
+    action, changed_action = _directed_action(candidate.center_bearing_rad), _directed_action(changed_candidate.center_bearing_rad)
+    local_key = association_key(profiles, 0.75, candidate, action, controller.memory_config)
+    changed_local_key = association_key(changed_context, 0.75, changed_candidate, changed_action, controller.memory_config)
+    historical = AssociativeMemoryConfig()
+    scene_key = association_key(profiles, 0.75, candidate, action, historical)
+    changed_scene_key = association_key(changed_context, 0.75, changed_candidate, changed_action, historical)
+    assert len(local_key) == 6 and len(scene_key) == 14
+    assert local_key == changed_local_key and scene_key != changed_scene_key
+    state, _ = update_after_transition(controller.new_memory_state(), issued_approach_key=local_key,
+                                       energy_before=0.75, energy_after=1.0, config=controller.memory_config)
+    value, _ = score(state, changed_local_key, controller.memory_config)
+    assert value > 0.0
+    historical_state, _ = update_after_transition(new_memory_state(historical), issued_approach_key=scene_key,
+                                                  energy_before=0.75, energy_after=1.0, config=historical)
+    historical_value, _ = score(historical_state, changed_scene_key, historical)
+    assert historical_value == 0.0
+    with pytest.raises(ValueError, match="representation"):
+        score(state, local_key, historical)
+
+
+def test_candidate_local_contrary_and_later_favorable_experience_revise_selection():
+    config = AssociativeMemoryConfig(representation=CANDIDATE_LOCAL_V1, learning_rate=1.0,
+                                     trace_horizon=1, retention_max_age=12)
+    controller = AssociativeController(memory_config=config)
+    profiles, energy = _profiles(), 0.75
+    initial = controller.decide(ray_profiles=profiles, energy=energy, instinct_state=new_state(),
+                                rng=np.random.default_rng(2), memory_state=controller.new_memory_state())
+    alternative = initial.candidate_scores[-1].key
+    memory, _ = controller.complete(initial.memory_state, selected_key=alternative, mode=MODE_APPROACH,
+                                    energy_before=energy, energy_after=1.0)
+    positive = controller.decide(ray_profiles=profiles, energy=energy, instinct_state=new_state(),
+                                 rng=np.random.default_rng(2), memory_state=memory)
+    assert positive.selection_source == "memory" and positive.decision.action != positive.rom_decision.action
+    memory, _ = controller.complete(positive.memory_state, selected_key=alternative, mode=MODE_APPROACH,
+                                    energy_before=energy, energy_after=0.25)
+    revised = controller.decide(ray_profiles=profiles, energy=energy, instinct_state=new_state(),
+                                rng=np.random.default_rng(2), memory_state=memory)
+    assert revised.selection_source == "rom_tie"
+    memory, _ = controller.complete(revised.memory_state, selected_key=alternative, mode=MODE_APPROACH,
+                                    energy_before=energy, energy_after=1.0)
+    restored = controller.decide(ray_profiles=profiles, energy=energy, instinct_state=new_state(),
+                                 rng=np.random.default_rng(2), memory_state=memory)
+    assert restored.selection_source == "memory"
 
 
 def test_acquired_history_changes_only_a_permitted_approach_choice():

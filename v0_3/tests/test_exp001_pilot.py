@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 
@@ -21,7 +22,10 @@ def _runner():
 def test_exp001_manifest_has_independent_paired_starts_and_structural_opportunity():
     runner = _runner()
     config = runner.read_config()
-    manifest = runner.prepare(config)
+    # The frozen runner's prepare path writes the frozen manifest. Read the committed artifact
+    # for this structural check so normal engineering tests cannot rewrite historical bytes.
+    manifest = json.loads((RUNNER.parent / "frozen_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["config_hash"] == runner.canonical_hash(config)
     assert len(manifest["cases"]) == 32
     assert sum(case["reflection"] for case in manifest["cases"]) == 16
     assert len({case["controller_seed"] for case in manifest["cases"]}) == 32
@@ -30,7 +34,8 @@ def test_exp001_manifest_has_independent_paired_starts_and_structural_opportunit
 
 def test_exp001_horizon_accounting_is_restricted_to_completed_transitions():
     runner = _runner()
-    config = runner.read_config(); manifest = runner.prepare(config)
+    config = runner.read_config()
+    manifest = json.loads((RUNNER.parent / "frozen_manifest.json").read_text(encoding="utf-8"))
     record = runner.run_life(config, manifest["cases"][0], enabled=False, horizon=1)
     assert record["T"] == 1
     assert record["horizon_survivor"] is True
