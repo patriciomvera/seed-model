@@ -57,7 +57,12 @@ def run_life(config,case,arm,horizon, instrument=True):
         state=result.state
         if state.terminal: break
     return {'experiment_id':config['experiment_id'],'phase':case['phase'],'case_id':case['case_id'],'arm':arm,'reflection':case['reflection'],'T':step,'terminal':state.terminal,'horizon_survivor':not state.terminal and step==horizon,'R':sum(x['energy'] for x in trace)/horizon,'final_energy':state.organism.energy,'first_feed':first_feed,'feeding_transitions':sum(x['fed']>0 for x in trace),'food_instances':sum(x['fed'] for x in trace),'metrics':metrics,'trace':trace}
-def execute(config,manifest,horizon): return [run_life(config,c,arm,horizon) for c in manifest['cases'] for arm in manifest['arms']]
+def execute(config,manifest,horizon):
+ records=[]
+ for case in manifest['cases']:
+  for arm in manifest['arms']: records.append(run_life(config,case,arm,horizon))
+  print(f"completed {manifest['phase']} case {case['case_id']}",flush=True)
+ return records
 def main():
     p=argparse.ArgumentParser();p.add_argument('--prepare',action='store_true');p.add_argument('--smoke',action='store_true');p.add_argument('--evaluate',action='store_true');a=p.parse_args(); config=read_config(); results=HERE/'results'; results.mkdir(exist_ok=True)
     if a.prepare:
