@@ -25,3 +25,8 @@ draw, neutral-controller equality with ROM modes and RNG state, approach-only le
 influence from internally consistent controlled experience, avoidance/persist authority, and
 integrated post-outcome update/reset for both key formats using reference settings. They do not
 demonstrate preference, survival improvement, navigation, or any hypothesis result.
+
+`test_exp003_verification_closure.py` adds controller-path regressions for recovery/return
+precedence, associative-credit suppression, the exact return budget, lifecycle, and RNG
+neutrality. `test_spatial_memory.py` retains the autonomous acquisition-and-return fixture.
+These are mechanism checks, not EXP-003 evaluation results.
