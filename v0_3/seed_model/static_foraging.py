@@ -122,6 +122,7 @@ class ObserverTransition:
     bodily_motion: Optional[BodilyMotion] = None
     motor_authority: str = "proposal"
     proposed_associative_key: Optional[tuple] = None
+    ordinary_proposal_action: Optional[Tuple[float, float]] = None
 
 
 @dataclass(frozen=True)
@@ -226,6 +227,7 @@ def transition(state: StaticForagingState, config: StaticForagingConfig, *,
     controller_decision = None
     motor_authority = "proposal"
     used_return = False
+    ordinary_proposal_action: Optional[Tuple[float, float]] = None
     memory_state = current.memory_state
     if action is None:
         if controller_rng is None:
@@ -243,11 +245,14 @@ def transition(state: StaticForagingState, config: StaticForagingConfig, *,
             issued_action = decision.action
             instinct_state = decision.state
             memory_state = controller_decision.memory_state
+            ordinary_proposal_action = decision.action
     else:
         if controller is not None:
             raise ValueError("an associative controller cannot use the external-action path")
         issued_action = (float(action[0]), float(action[1]))
         instinct_state = current.organism.instinct_state
+    if action is None and controller is None:
+        ordinary_proposal_action = decision.action
     if action is None and current.recovery is not None and recovery_active(current.recovery):
         issued_action = recovery_action(current.recovery)
         instinct_state = new_state()
@@ -305,7 +310,8 @@ def transition(state: StaticForagingState, config: StaticForagingConfig, *,
                                                   else controller_decision.retrieval_hits),
                                   memory_update=memory_update, bodily_motion=motion, motor_authority=motor_authority,
                                   proposed_associative_key=(None if controller_decision is None
-                                                            else controller_decision.selected_key))
+                                                            else controller_decision.selected_key),
+                                  ordinary_proposal_action=ordinary_proposal_action)
     return TransitionResult(state=next_state, observation=next_observation, observer=observer,
                             decision=decision)
 
