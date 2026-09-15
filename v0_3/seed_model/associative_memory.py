@@ -99,7 +99,7 @@ def new_memory_state(config: AssociativeMemoryConfig = DEFAULT_ASSOCIATIVE_CONFI
     return AssociativeMemoryState(representation=config.representation)
 
 
-def _validate_state_representation(state: AssociativeMemoryState, config: AssociativeMemoryConfig) -> None:
+def validate_state_representation(state: AssociativeMemoryState, config: AssociativeMemoryConfig) -> None:
     """Reject state from a different key format rather than reinterpreting its entries."""
     if state.representation != config.representation:
         raise ValueError("associative memory state representation does not match configuration")
@@ -151,7 +151,7 @@ def association_key(ray_profiles: Sequence[np.ndarray], energy: float, candidate
 def score(state: AssociativeMemoryState, key: AssociationKey,
           config: AssociativeMemoryConfig = DEFAULT_ASSOCIATIVE_CONFIG) -> tuple[float, AssociativeMemoryState]:
     """Return a neutral score for absent/expired entries; retrieval never refreshes retention."""
-    _validate_state_representation(state, config)
+    validate_state_representation(state, config)
     entry = next((item for item in state.entries if item.key == key), None)
     expired = entry is None or state.completed_transitions - entry.last_update_transition > config.retention_max_age
     return (0.0 if expired else float(entry.value),
@@ -176,7 +176,7 @@ def update_after_transition(state: AssociativeMemoryState, *, issued_approach_ke
     is then appended at age zero.  Duplicate keys receive the summed lambda**age weight divided
     by the total trace weight, and each distinct key is updated once.
     """
-    _validate_state_representation(state, config)
+    validate_state_representation(state, config)
     transition = state.completed_transitions + 1
     entries = list(_expired(state.entries, transition, config))
     trace = [TraceOccurrence(item.key, item.age + 1) for item in state.trace
@@ -215,4 +215,5 @@ def update_after_transition(state: AssociativeMemoryState, *, issued_approach_ke
 __all__ = ["AssociationKey", "SCENE_CONTEXT_V1", "CANDIDATE_LOCAL_V1", "SUPPORTED_REPRESENTATIONS",
            "AssociativeMemoryConfig", "DEFAULT_ASSOCIATIVE_CONFIG",
            "AssociationEntry", "TraceOccurrence", "AssociativeMemoryState", "MemoryUpdate",
-           "new_memory_state", "association_key", "score", "update_after_transition"]
+           "new_memory_state", "validate_state_representation", "association_key", "score",
+           "update_after_transition"]

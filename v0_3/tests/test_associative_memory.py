@@ -29,6 +29,9 @@ def _profiles(kind="two"):
     if kind == "one":
         one = far.copy(); one[35:40] = 5.0
         return one, one
+    if kind == "right":
+        right = far.copy(); right[52:58] = 6.0
+        return right, right
     two = far.copy(); two[18:24] = 5.0; two[52:58] = 6.0
     return two, two
 
@@ -170,29 +173,100 @@ def test_candidate_local_key_reuses_local_experience_across_context_and_rejects_
         score(state, local_key, historical)
 
 
-def test_candidate_local_contrary_and_later_favorable_experience_revise_selection():
-    config = AssociativeMemoryConfig(representation=CANDIDATE_LOCAL_V1, learning_rate=1.0,
-                                     trace_horizon=1, retention_max_age=12)
+@pytest.mark.parametrize("kind,instinct_state", (
+    ("two", new_state()), ("avoid", new_state()), ("explore", new_state()),
+    ("persist", InstinctState(mode="persist", cue_offset_rad=0.3, lost_age=0)),
+))
+def test_controller_rejects_mismatched_state_before_all_decision_paths(kind, instinct_state):
+    controller = AssociativeController(memory_config=AssociativeMemoryConfig(representation=CANDIDATE_LOCAL_V1))
+    supplied = new_memory_state(AssociativeMemoryConfig(representation=SCENE_CONTEXT_V1))
+    generator = np.random.default_rng(23)
+    before_rng = generator.bit_generator.state
+    with pytest.raises(ValueError, match="representation"):
+        controller.decide(ray_profiles=_profiles(kind), energy=0.75, instinct_state=instinct_state,
+                          rng=generator, memory_state=supplied)
+    assert generator.bit_generator.state == before_rng
+    assert supplied == new_memory_state(AssociativeMemoryConfig(representation=SCENE_CONTEXT_V1))
+
+
+def test_controller_rejects_mismatched_state_for_disabled_decision_and_completion():
+    controller = AssociativeController(enabled=False,
+                                       memory_config=AssociativeMemoryConfig(representation=CANDIDATE_LOCAL_V1))
+    supplied = new_memory_state(AssociativeMemoryConfig(representation=SCENE_CONTEXT_V1))
+    generator = np.random.default_rng(29)
+    before_rng = generator.bit_generator.state
+    with pytest.raises(ValueError, match="representation"):
+        controller.decide(ray_profiles=_profiles(), energy=0.75, instinct_state=new_state(),
+                          rng=generator, memory_state=supplied)
+    with pytest.raises(ValueError, match="representation"):
+        controller.complete(supplied, selected_key=None, mode="explore", energy_before=0.75, energy_after=0.7)
+    assert generator.bit_generator.state == before_rng and supplied.representation == SCENE_CONTEXT_V1
+    valid = controller.decide(ray_profiles=_profiles("avoid"), energy=0.75, instinct_state=new_state(),
+                              rng=np.random.default_rng(29))
+    assert valid.memory_state.representation == CANDIDATE_LOCAL_V1
+
+
+def test_candidate_local_executed_experience_revises_and_reacquires_selection():
+    """Controlled probes inspect a history built only from immediately selected keys."""
+    config = AssociativeMemoryConfig(representation=CANDIDATE_LOCAL_V1)
     controller = AssociativeController(memory_config=config)
-    profiles, energy = _profiles(), 0.75
-    initial = controller.decide(ray_profiles=profiles, energy=energy, instinct_state=new_state(),
-                                rng=np.random.default_rng(2), memory_state=controller.new_memory_state())
-    alternative = initial.candidate_scores[-1].key
-    memory, _ = controller.complete(initial.memory_state, selected_key=alternative, mode=MODE_APPROACH,
-                                    energy_before=energy, energy_after=1.0)
-    positive = controller.decide(ray_profiles=profiles, energy=energy, instinct_state=new_state(),
+    energy, instinct_state, memory = 0.75, new_state(), controller.new_memory_state()
+
+    # Controlled exposure: the right compact candidate is the only permitted approach choice.
+    acquired = controller.decide(ray_profiles=_profiles("right"), energy=energy,
+                                 instinct_state=instinct_state, rng=np.random.default_rng(2), memory_state=memory)
+    assert acquired.selected_key is not None and acquired.decision.mode == MODE_APPROACH
+    memory, update = controller.complete(acquired.memory_state, selected_key=acquired.selected_key,
+                                         mode=acquired.decision.mode, energy_before=energy, energy_after=0.9)
+    assert update is not None and update.credited_keys == (acquired.selected_key,)
+    assert memory.entries[0].value == pytest.approx(0.075)  # 0 + 0.5 * (0.15 - 0)
+    energy, instinct_state = 0.9, acquired.decision.state
+
+    # Fixed-input probe, not another training transition: positive retained experience changes
+    # the actual issued two-candidate command relative to the same ROM proposal.
+    positive_probe = controller.decide(ray_profiles=_profiles(), energy=energy, instinct_state=new_state(),
+                                       rng=np.random.default_rng(2), memory_state=memory)
+    assert positive_probe.selected_key == acquired.selected_key
+    assert positive_probe.decision.action != positive_probe.rom_decision.action
+
+    # This executed selected choice receives contrary bodily evidence; no rejected key is credited.
+    contrary = controller.decide(ray_profiles=_profiles(), energy=energy, instinct_state=instinct_state,
                                  rng=np.random.default_rng(2), memory_state=memory)
-    assert positive.selection_source == "memory" and positive.decision.action != positive.rom_decision.action
-    memory, _ = controller.complete(positive.memory_state, selected_key=alternative, mode=MODE_APPROACH,
-                                    energy_before=energy, energy_after=0.25)
-    revised = controller.decide(ray_profiles=profiles, energy=energy, instinct_state=new_state(),
-                                rng=np.random.default_rng(2), memory_state=memory)
-    assert revised.selection_source == "rom_tie"
-    memory, _ = controller.complete(revised.memory_state, selected_key=alternative, mode=MODE_APPROACH,
-                                    energy_before=energy, energy_after=1.0)
-    restored = controller.decide(ray_profiles=profiles, energy=energy, instinct_state=new_state(),
-                                 rng=np.random.default_rng(2), memory_state=memory)
-    assert restored.selection_source == "memory"
+    assert contrary.selected_key == acquired.selected_key
+    memory, update = controller.complete(contrary.memory_state, selected_key=contrary.selected_key,
+                                         mode=contrary.decision.mode, energy_before=energy, energy_after=0.823)
+    assert update is not None and update.credited_keys == (contrary.selected_key,)
+    value = next(entry.value for entry in memory.entries if entry.key == contrary.selected_key)
+    assert value == pytest.approx(-0.001)  # 0.075 + 0.5 * (-0.077 - 0.075)
+    energy, instinct_state = 0.823, contrary.decision.state
+
+    revised_probe = controller.decide(ray_profiles=_profiles(), energy=energy, instinct_state=new_state(),
+                                      rng=np.random.default_rng(2), memory_state=memory)
+    assert revised_probe.decision.action == revised_probe.rom_decision.action
+
+    # A controlled encounter gives the now-selected competing visible candidate a negative
+    # consequence. This is again the actual selected key, never a substituted credit.
+    competitor = controller.decide(ray_profiles=_profiles("right"), energy=energy,
+                                   instinct_state=instinct_state, rng=np.random.default_rng(2), memory_state=memory)
+    assert competitor.selected_key != acquired.selected_key
+    memory, update = controller.complete(competitor.memory_state, selected_key=competitor.selected_key,
+                                         mode=competitor.decision.mode, energy_before=energy, energy_after=0.76)
+    assert update is not None and update.credited_keys == tuple(sorted((acquired.selected_key, competitor.selected_key)))
+    energy, instinct_state = 0.76, competitor.decision.state
+
+    # A later controlled re-encounter actually selects the previously revised right candidate.
+    favorable = controller.decide(ray_profiles=_profiles("right"), energy=energy,
+                                  instinct_state=instinct_state, rng=np.random.default_rng(2), memory_state=memory)
+    assert favorable.selected_key == acquired.selected_key
+    memory, update = controller.complete(favorable.memory_state, selected_key=favorable.selected_key,
+                                         mode=favorable.decision.mode, energy_before=energy, energy_after=0.86)
+    assert update is not None and favorable.selected_key in update.credited_keys
+    value = next(entry.value for entry in memory.entries if entry.key == favorable.selected_key)
+    assert value > 0.0
+
+    restored_probe = controller.decide(ray_profiles=_profiles(), energy=0.86, instinct_state=new_state(),
+                                       rng=np.random.default_rng(2), memory_state=memory)
+    assert restored_probe.decision.action != restored_probe.rom_decision.action
 
 
 def test_acquired_history_changes_only_a_permitted_approach_choice():
@@ -240,8 +314,10 @@ def test_memory_decision_api_excludes_outcomes_and_observer_metadata():
         "self", "memory_state", "selected_key", "mode", "energy_before", "energy_after")
 
 
-def test_integrated_outcome_updates_once_and_lifetimes_are_independent():
-    controller = AssociativeController(enabled=True)
+@pytest.mark.parametrize("representation", (SCENE_CONTEXT_V1, CANDIDATE_LOCAL_V1))
+def test_integrated_outcome_updates_once_and_lifetimes_are_independent(representation):
+    controller = AssociativeController(enabled=True,
+                                       memory_config=AssociativeMemoryConfig(representation=representation))
     food = StaticFood(Food(2.9, 5.0, 0.4, "site"), energy_yield=0.5)
     config = StaticForagingConfig(World(12.0, 10.0), (food,), metabolic_cost=0.1)
     first = new_lifetime(config, BodyPose(2.0, 5.0, 0.0), energy=0.5, controller=controller)
@@ -249,6 +325,8 @@ def test_integrated_outcome_updates_once_and_lifetimes_are_independent():
     assert result.observer.memory_update is not None
     assert result.observer.memory_update.reward == pytest.approx(result.observer.final_energy - 0.5)
     assert result.state.memory_state is not None and result.state.memory_state.entries
+    assert result.state.memory_state.representation == representation
+    assert result.observer.memory_update.credited_keys == (result.state.memory_state.trace[-1].key,)
     before_diagnostic = result.state.memory_state
     # Reading a new observation has no update side effect.
     observe(result.state, config)

@@ -9,7 +9,8 @@ import numpy as np
 
 from .associative_memory import (AssociativeMemoryConfig, AssociativeMemoryState, AssociationKey,
                                  DEFAULT_ASSOCIATIVE_CONFIG, MemoryUpdate, association_key,
-                                 new_memory_state, score, update_after_transition)
+                                 new_memory_state, score, update_after_transition,
+                                 validate_state_representation)
 from .instinct import (InstinctDecision, InstinctState, MODE_APPROACH, Segment, _directed_action,
                        decide, read_local_field)
 
@@ -61,6 +62,7 @@ class AssociativeController:
                rng: Any, memory_state: Optional[AssociativeMemoryState] = None) -> ControllerDecision:
         """Evaluate the ROM first, then only rank visible compact candidates in approach mode."""
         memory = self.new_memory_state() if memory_state is None else memory_state
+        validate_state_representation(memory, self.memory_config)
         rom = decide(rng=rng, energy=energy, ray_profiles=ray_profiles, state=instinct_state)
         if rom.mode != MODE_APPROACH:
             return ControllerDecision(rom, rom, None, "rom", (), 0, memory)
@@ -110,6 +112,7 @@ class AssociativeController:
                  mode: str, energy_before: float, energy_after: float
                  ) -> tuple[AssociativeMemoryState, Optional[MemoryUpdate]]:
         """Apply one post-resolution update only for this controller's issued approach action."""
+        validate_state_representation(memory_state, self.memory_config)
         if not self.enabled:
             return memory_state, None
         key = selected_key if mode == MODE_APPROACH else None
