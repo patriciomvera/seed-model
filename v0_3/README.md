@@ -1,6 +1,6 @@
 # Seed Model v0.3 — instinct and limited memory
 
-**Status: inherited technical foundation, bounded associative/navigation mechanisms, an exploratory S0 pilot, and a frozen pre-run EXP-003 definition.**
+**Status: inherited technical foundation, bounded associative/navigation mechanisms, historical pilots, and completed EXP-004 fixed-source food-value evaluation.**
 
 v0.3 studies the future design space of explicit instinct and limited acquired memory. Its
 central question remains how memory utility changes with innate dispositions and environment,
@@ -49,5 +49,7 @@ S1–S3 and scientific comparisons beyond the completed historical pilot remain 
 
 Start with the [canonical design record](../docs/v0_3/README.md), then the [v0.2 closeout](../v0_2/README.md), the [instinct design law](../docs/INSTINCT.md), the [food-memory result](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md), and the [innate-foraging closure](../docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md).
 
-The next work item is a controlled S0 comparison with a perceptible decision opportunity and
-independent lifetimes. It is not run here.
+EXP-004 is a separate completed 64-case, three-condition, three-arm S0 evaluation of response
+to swapped fixed-source food yields across 1,024-transition continuous lives. Its protocol,
+payload, analysis, figures, and limitations are in
+[`experiments/exp_004_s0_food_value_response/`](experiments/exp_004_s0_food_value_response/README.md).

@@ -42,9 +42,10 @@ def analysis(records,seed):
       for condition in CONDITIONS:
        for name,left,right in [('spatial_minus_local','recovery_local_spatial','recovery_local'),('spatial_minus_recovery','recovery_local_spatial','recovery_rom'),('local_minus_recovery','recovery_local','recovery_rom')]:
         vals=[metric(p['cells'][(condition,left)],win)['R']-metric(p['cells'][(condition,right)],win)['R'] for p in pairs]; out['reserve_contrasts'][f'{win}/{condition}/{left}']=boot(vals,refl,seed+13)
-      for arm in ARMS:
-       key=f'{win}/{condition}/{arm}'; ms=[metric(p['cells'][(condition,arm)],win) for p in pairs]; totals=np.array([[m['near'],m['far'],m['feed_total'],m['R'],m['offered'],m['absorbed'],m['net'],m['capped']] for m in ms]); shares=[m['far_share'] for m in ms if m['far_share'] is not None]
-       out['source_use'][key]={'mean_near_events':float(totals[:,0].mean()),'mean_far_events':float(totals[:,1].mean()),'no_feeding_lives':int(sum(m['feed_total']==0 for m in ms)),'far_share_mean_positive_denominator':None if not shares else float(np.mean(shares)),'far_share_denominator':len(shares),'mean_R':float(totals[:,3].mean()),'mean_offered':float(totals[:,4].mean()),'mean_absorbed':float(totals[:,5].mean()),'mean_net':float(totals[:,6].mean()),'mean_capped':float(totals[:,7].mean())}
+      for source_condition in CONDITIONS:
+       for arm in ARMS:
+        key=f'{win}/{source_condition}/{arm}'; ms=[metric(p['cells'][(source_condition,arm)],win) for p in pairs]; totals=np.array([[m['near'],m['far'],m['feed_total'],m['R'],m['offered'],m['absorbed'],m['net'],m['capped']] for m in ms]); shares=[m['far_share'] for m in ms if m['far_share'] is not None]
+        out['source_use'][key]={'mean_near_events':float(totals[:,0].mean()),'mean_far_events':float(totals[:,1].mean()),'no_feeding_lives':int(sum(m['feed_total']==0 for m in ms)),'far_share_mean_positive_denominator':None if not shares else float(np.mean(shares)),'far_share_denominator':len(shares),'mean_R':float(totals[:,3].mean()),'mean_offered':float(totals[:,4].mean()),'mean_absorbed':float(totals[:,5].mean()),'mean_net':float(totals[:,6].mean()),'mean_capped':float(totals[:,7].mean())}
     for condition in CONDITIONS:
      for arm in ARMS:
       rs=[p['cells'][(condition,arm)] for p in pairs]; out['survival'][f'{condition}/{arm}']={'at_512':int(sum(r['T']>=512 and not (r['terminal'] and r['T']<512) for r in rs)),'at_1024':int(sum(r['horizon_survivor'] for r in rs)),'mean_restricted_lifetime':float(np.mean([r['T'] for r in rs])),'mean_final_reserve':float(np.mean([r['final_energy'] for r in rs]))}
