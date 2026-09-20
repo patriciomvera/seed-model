@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp_004_s0_food_value_response",
+  "phase": "smoke",
+  "config_hash": "55d311886e5c3b8aa4940fbcbbb10c47fe1b5666b126d7e167ff37915f4469ae",
+  "arms": [
+    "recovery_rom",
+    "recovery_local",
+    "recovery_local_spatial"
+  ],
+  "conditions": [
+    "uniform",
+    "far_high",
+    "near_high"
+  ],
+  "cases": [
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "smoke",
+      "case_id": "000",
+      "case_index": 0,
+      "reflection": false,
+      "pose": {
+        "x": 2.1536291587087195,
+        "y": 4.8515317145345636,
+        "heading": -0.16060736039322968
+      },
+      "initial_seed": 5219346334662500611,
+      "controller_seed": 10332841678046893422
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "smoke",
+      "case_id": "001",
+      "case_index": 1,
+      "reflection": true,
+      "pose": {
+        "x": 2.1575437953980567,
+        "y": 4.920474193656296,
+        "heading": -0.08677959098803864
+      },
+      "initial_seed": 9138700206107162659,
+      "controller_seed": 17514313128699679727
+    }
+  ],
+  "manifest_hash": "a46b3ce4a4359a21a6c3776a239d1532b46b74060237e7c291299f68a5ba27d0"
+}

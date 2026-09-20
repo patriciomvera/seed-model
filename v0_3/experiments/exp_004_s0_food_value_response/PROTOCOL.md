@@ -1,0 +1,13 @@
+# EXP-004 protocol
+
+This prospective experiment uses 64 fresh bundles (32 original layout and 32 independently sampled reflected layout), three food conditions, and three arms: `recovery_rom`, `recovery_local`, and `recovery_local_spatial`. Every case/condition/arm cell is a new life; cells within a case share the initial pose and controller seed but have independent RNG generators and newborn state. Root seed is `2026092004`, with `exp004/evaluation/...` and disjoint `exp004/smoke/...` namespaces.
+
+The physical S0 world is 12 by 10 with the inherited inert triangle at (4, 5), radius 0.45. `site-0` is (5, 3.5), initially nearer, and `site-1` is (6, 6.5), initially farther; reflection preserves identities. Foods have radius 0.4 and fixed reappearance delay 8. Initial energy is 0.75 and inherited metabolic decrement is 1/256. The initial pose ranges and all installed recovery, association, orientation, energy, anchor age (256), return budget (64), arrival tolerance (0.5), and local-search handedness are inherited unchanged.
+
+Yields are `uniform` (0.25, 0.25), `far_high` (0.0625, 0.4375), and `near_high` (0.4375, 0.0625), ordered site-0/site-1. Every nominal sum is 0.5. A life ends at exhaustion or after 1,024 completed transitions; it is never reset at 512. Terminal remainder contributes zero energy and events to the fixed 1..512, 513..1024, and 1..1024 denominators.
+
+The primary endpoint is paired Q in the spatial arm in transitions 513..1024: B = (N_far - N_near) / window length and Q = B_far_high - B_near_high. Positive Q is an allocation-rate shift toward the source assigned the greater yield, not proof of preference or recognition. Secondary descriptive contrasts include Q in other arms, Q differences by arm, uniform contrasts, halves, restricted reserve, survival, discovery, source use, energy accounting, and passive navigation diagnostics.
+
+Uncertainty uses 10,000 whole-case bootstrap resamples, sampling 32 cases inside each reflection stratum and equally weighting strata; seed `202609200401`; NumPy linear percentile 95% intervals. No transitions or related cells are treated as independent organisms. First source discovery, both-source discovery, consumption sequences, source switches, inter-meal intervals, authority, return/search, anchor changes, and trajectories remain observer diagnostics. A missing discovery is censored, never a zero time.
+
+Smoke has two disjoint cases, one per stratum, 128 transitions, all nine cells. It checks instrumentation neutrality and prefix continuity at 32 transitions. Completed per-cell checkpoint records contain identity and frozen inputs; only matching records are reused. A deterministic replay of evaluation case 000/uniform/recovery_local_spatial is required after evaluation.

@@ -1,0 +1,914 @@
+{
+  "experiment_id": "exp_004_s0_food_value_response",
+  "phase": "evaluation",
+  "config_hash": "55d311886e5c3b8aa4940fbcbbb10c47fe1b5666b126d7e167ff37915f4469ae",
+  "arms": [
+    "recovery_rom",
+    "recovery_local",
+    "recovery_local_spatial"
+  ],
+  "conditions": [
+    "uniform",
+    "far_high",
+    "near_high"
+  ],
+  "cases": [
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "000",
+      "case_index": 0,
+      "reflection": false,
+      "pose": {
+        "x": 2.0448916574524665,
+        "y": 5.079707217321846,
+        "heading": 0.13275732066960244
+      },
+      "initial_seed": 4263878478855146318,
+      "controller_seed": 2083034841686765495
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "001",
+      "case_index": 1,
+      "reflection": true,
+      "pose": {
+        "x": 1.8052970438078126,
+        "y": 5.138443963378495,
+        "heading": 0.15102675612869815
+      },
+      "initial_seed": 10910805626630032482,
+      "controller_seed": 4522694327096499083
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "002",
+      "case_index": 2,
+      "reflection": false,
+      "pose": {
+        "x": 1.8948082481850264,
+        "y": 5.052939966430178,
+        "heading": -0.07835685017564466
+      },
+      "initial_seed": 16742460435043862799,
+      "controller_seed": 6982188554433633834
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "003",
+      "case_index": 3,
+      "reflection": true,
+      "pose": {
+        "x": 2.1373140238126926,
+        "y": 5.186294009941946,
+        "heading": -0.014420048592967485
+      },
+      "initial_seed": 12200433541065349629,
+      "controller_seed": 2144435529993853942
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "004",
+      "case_index": 4,
+      "reflection": false,
+      "pose": {
+        "x": 1.8364721866516096,
+        "y": 4.970906427138402,
+        "heading": -0.053911882534284555
+      },
+      "initial_seed": 11772668164281476952,
+      "controller_seed": 18371280070598897358
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "005",
+      "case_index": 5,
+      "reflection": true,
+      "pose": {
+        "x": 2.14064407485355,
+        "y": 5.050233470554956,
+        "heading": -0.037558482853072686
+      },
+      "initial_seed": 789821946161317960,
+      "controller_seed": 5827969151982463096
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "006",
+      "case_index": 6,
+      "reflection": false,
+      "pose": {
+        "x": 1.9441244342790147,
+        "y": 4.958395490890396,
+        "heading": 0.09541438216846873
+      },
+      "initial_seed": 9403643302695111419,
+      "controller_seed": 1669298940448150462
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "007",
+      "case_index": 7,
+      "reflection": true,
+      "pose": {
+        "x": 1.9153377925873527,
+        "y": 5.1516753499924,
+        "heading": 0.059344317689362575
+      },
+      "initial_seed": 1925015328228469036,
+      "controller_seed": 8920529007317022035
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "008",
+      "case_index": 8,
+      "reflection": false,
+      "pose": {
+        "x": 2.096936544230748,
+        "y": 4.95573731368,
+        "heading": 0.1513757164393628
+      },
+      "initial_seed": 12844067787523671902,
+      "controller_seed": 5396060905342782528
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "009",
+      "case_index": 9,
+      "reflection": true,
+      "pose": {
+        "x": 2.010422626240724,
+        "y": 4.83646870529449,
+        "heading": -0.12674871719971315
+      },
+      "initial_seed": 9627337608708080123,
+      "controller_seed": 3244813952106075769
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "010",
+      "case_index": 10,
+      "reflection": false,
+      "pose": {
+        "x": 2.1015087595510713,
+        "y": 5.193367112487447,
+        "heading": 0.17205612592507263
+      },
+      "initial_seed": 8960966583861060113,
+      "controller_seed": 16575110662339937329
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "011",
+      "case_index": 11,
+      "reflection": true,
+      "pose": {
+        "x": 1.8031042447848824,
+        "y": 4.809472867715556,
+        "heading": -0.07182152714105978
+      },
+      "initial_seed": 6068985031231557968,
+      "controller_seed": 4506089702562881461
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "012",
+      "case_index": 12,
+      "reflection": false,
+      "pose": {
+        "x": 1.9834091345832885,
+        "y": 4.876637569565244,
+        "heading": 0.028758303013520867
+      },
+      "initial_seed": 933399864382162632,
+      "controller_seed": 3222230461362569929
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "013",
+      "case_index": 13,
+      "reflection": true,
+      "pose": {
+        "x": 1.9511965071308939,
+        "y": 5.042493016505892,
+        "heading": -0.17037489733710304
+      },
+      "initial_seed": 6921136810744109142,
+      "controller_seed": 1777608283065408524
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "014",
+      "case_index": 14,
+      "reflection": false,
+      "pose": {
+        "x": 2.103566581885895,
+        "y": 4.875508198089506,
+        "heading": -0.04418871502540144
+      },
+      "initial_seed": 8563840426204010144,
+      "controller_seed": 3247302531758881267
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "015",
+      "case_index": 15,
+      "reflection": true,
+      "pose": {
+        "x": 1.8589555302174439,
+        "y": 4.807017875436866,
+        "heading": 0.011006211977543668
+      },
+      "initial_seed": 11317939577751999485,
+      "controller_seed": 6851086976988722443
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "016",
+      "case_index": 16,
+      "reflection": false,
+      "pose": {
+        "x": 1.8218608274449877,
+        "y": 5.17618245301759,
+        "heading": 0.12257172150632353
+      },
+      "initial_seed": 9089521963875143243,
+      "controller_seed": 14071861966456490735
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "017",
+      "case_index": 17,
+      "reflection": true,
+      "pose": {
+        "x": 2.120801289594467,
+        "y": 4.839536038188756,
+        "heading": -0.018826772445394154
+      },
+      "initial_seed": 13317284448565470974,
+      "controller_seed": 13558974664053910642
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "018",
+      "case_index": 18,
+      "reflection": false,
+      "pose": {
+        "x": 2.170683975502334,
+        "y": 5.087121761934128,
+        "heading": -0.13070456459734278
+      },
+      "initial_seed": 184753467838098609,
+      "controller_seed": 6121647873928231913
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "019",
+      "case_index": 19,
+      "reflection": true,
+      "pose": {
+        "x": 1.8504263484861767,
+        "y": 4.922680067475041,
+        "heading": -0.08999272666785013
+      },
+      "initial_seed": 2791619555290847734,
+      "controller_seed": 17734259613365151252
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "020",
+      "case_index": 20,
+      "reflection": false,
+      "pose": {
+        "x": 2.026029112068798,
+        "y": 5.118073176451857,
+        "heading": 0.027583449438379346
+      },
+      "initial_seed": 13467192324117486009,
+      "controller_seed": 8261252857023338398
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "021",
+      "case_index": 21,
+      "reflection": true,
+      "pose": {
+        "x": 2.028985134381556,
+        "y": 4.943188741306843,
+        "heading": 0.073792503257938
+      },
+      "initial_seed": 7436654509168927387,
+      "controller_seed": 3561270823400990038
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "022",
+      "case_index": 22,
+      "reflection": false,
+      "pose": {
+        "x": 2.12116563119529,
+        "y": 4.957698602888695,
+        "heading": 0.14656218070027757
+      },
+      "initial_seed": 2544091277690779665,
+      "controller_seed": 966903119017202102
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "023",
+      "case_index": 23,
+      "reflection": true,
+      "pose": {
+        "x": 1.8697471600310016,
+        "y": 4.807462266010914,
+        "heading": 0.16101948822396836
+      },
+      "initial_seed": 14133436832097985955,
+      "controller_seed": 2958150525199804528
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "024",
+      "case_index": 24,
+      "reflection": false,
+      "pose": {
+        "x": 2.13194421384756,
+        "y": 4.804394214422354,
+        "heading": 0.02881742734274142
+      },
+      "initial_seed": 17180751649230364007,
+      "controller_seed": 6683567354767035130
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "025",
+      "case_index": 25,
+      "reflection": true,
+      "pose": {
+        "x": 2.043638873002949,
+        "y": 4.841968138588316,
+        "heading": -0.06512922852078362
+      },
+      "initial_seed": 3143815047767886400,
+      "controller_seed": 2501457398519188026
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "026",
+      "case_index": 26,
+      "reflection": false,
+      "pose": {
+        "x": 1.9571064327432397,
+        "y": 5.104078153888006,
+        "heading": 0.06215884037018642
+      },
+      "initial_seed": 2146098479635381397,
+      "controller_seed": 903214910109557605
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "027",
+      "case_index": 27,
+      "reflection": true,
+      "pose": {
+        "x": 1.819896599979206,
+        "y": 5.080944818659999,
+        "heading": 0.041150083360827
+      },
+      "initial_seed": 17761825416843486134,
+      "controller_seed": 1311710166774049990
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "028",
+      "case_index": 28,
+      "reflection": false,
+      "pose": {
+        "x": 2.0257464271853474,
+        "y": 5.083358917384099,
+        "heading": -0.06050691255714204
+      },
+      "initial_seed": 567265435752804041,
+      "controller_seed": 15534417220717048787
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "029",
+      "case_index": 29,
+      "reflection": true,
+      "pose": {
+        "x": 1.9590077217481623,
+        "y": 5.031229066364294,
+        "heading": 0.07271569577008585
+      },
+      "initial_seed": 12277135666922032899,
+      "controller_seed": 5959992342951222237
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "030",
+      "case_index": 30,
+      "reflection": false,
+      "pose": {
+        "x": 2.0921700693072336,
+        "y": 5.164439236773664,
+        "heading": 0.08653743982298366
+      },
+      "initial_seed": 10871776506480280506,
+      "controller_seed": 9087457606268863189
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "031",
+      "case_index": 31,
+      "reflection": true,
+      "pose": {
+        "x": 2.065948820332973,
+        "y": 4.8000388858842244,
+        "heading": -0.041700698192543274
+      },
+      "initial_seed": 13753483694757306212,
+      "controller_seed": 5295208463113229471
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "032",
+      "case_index": 32,
+      "reflection": false,
+      "pose": {
+        "x": 2.065593852946571,
+        "y": 4.981367051176153,
+        "heading": -0.057036725962966564
+      },
+      "initial_seed": 4165429999453451814,
+      "controller_seed": 1886020891849674842
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "033",
+      "case_index": 33,
+      "reflection": true,
+      "pose": {
+        "x": 1.9028386131779624,
+        "y": 5.130869401639652,
+        "heading": 0.12180459749955369
+      },
+      "initial_seed": 16460566840792359275,
+      "controller_seed": 5190508112850017026
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "034",
+      "case_index": 34,
+      "reflection": false,
+      "pose": {
+        "x": 2.149198708847349,
+        "y": 5.185615955001113,
+        "heading": -0.031007759894605042
+      },
+      "initial_seed": 17624990432431068695,
+      "controller_seed": 8508803927603509161
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "035",
+      "case_index": 35,
+      "reflection": true,
+      "pose": {
+        "x": 2.163008348307828,
+        "y": 5.191959105694645,
+        "heading": 0.02599451164225804
+      },
+      "initial_seed": 8045430784696665982,
+      "controller_seed": 6804851281803567958
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "036",
+      "case_index": 36,
+      "reflection": false,
+      "pose": {
+        "x": 1.9681960014320987,
+        "y": 5.0053953865175,
+        "heading": 0.1646314987043492
+      },
+      "initial_seed": 17669768120369093001,
+      "controller_seed": 8069545997935689790
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "037",
+      "case_index": 37,
+      "reflection": true,
+      "pose": {
+        "x": 2.00812836982448,
+        "y": 5.034428922345677,
+        "heading": 0.10852981758079834
+      },
+      "initial_seed": 13955735365155650408,
+      "controller_seed": 5643363016647811094
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "038",
+      "case_index": 38,
+      "reflection": false,
+      "pose": {
+        "x": 2.0388639455498034,
+        "y": 5.03869234051313,
+        "heading": 0.020347079325303184
+      },
+      "initial_seed": 7269986389707420849,
+      "controller_seed": 3719987871266465593
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "039",
+      "case_index": 39,
+      "reflection": true,
+      "pose": {
+        "x": 2.194338799911778,
+        "y": 4.984745902245166,
+        "heading": 0.07920004975192918
+      },
+      "initial_seed": 14499989359506037129,
+      "controller_seed": 1082770314976460960
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "040",
+      "case_index": 40,
+      "reflection": false,
+      "pose": {
+        "x": 2.185165841779095,
+        "y": 4.953993577975615,
+        "heading": -0.11611209051670252
+      },
+      "initial_seed": 5977318955685365507,
+      "controller_seed": 13207132515299843491
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "041",
+      "case_index": 41,
+      "reflection": true,
+      "pose": {
+        "x": 1.8636337269137133,
+        "y": 4.890163486070824,
+        "heading": -0.1622137944992645
+      },
+      "initial_seed": 2805833997157278137,
+      "controller_seed": 3325461901268353215
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "042",
+      "case_index": 42,
+      "reflection": false,
+      "pose": {
+        "x": 2.0181019754288703,
+        "y": 4.8108274581168775,
+        "heading": 0.1387783342384199
+      },
+      "initial_seed": 15445883792745659972,
+      "controller_seed": 6504304698369122883
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "043",
+      "case_index": 43,
+      "reflection": true,
+      "pose": {
+        "x": 2.129346083103224,
+        "y": 4.880183965144833,
+        "heading": -0.15020287973963178
+      },
+      "initial_seed": 15102567125671932908,
+      "controller_seed": 2581019270077136662
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "044",
+      "case_index": 44,
+      "reflection": false,
+      "pose": {
+        "x": 1.93920972658358,
+        "y": 5.1576525436419285,
+        "heading": 0.05425332382031881
+      },
+      "initial_seed": 6767596391901953182,
+      "controller_seed": 11293344978889478177
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "045",
+      "case_index": 45,
+      "reflection": true,
+      "pose": {
+        "x": 2.01896637288392,
+        "y": 4.800970533605104,
+        "heading": -0.005336946172501661
+      },
+      "initial_seed": 1383071713625881250,
+      "controller_seed": 5983446595079246641
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "046",
+      "case_index": 46,
+      "reflection": false,
+      "pose": {
+        "x": 2.118690735601302,
+        "y": 5.114664076878008,
+        "heading": 0.11961423058208615
+      },
+      "initial_seed": 7668967902094617212,
+      "controller_seed": 10575877636740207245
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "047",
+      "case_index": 47,
+      "reflection": true,
+      "pose": {
+        "x": 2.175145483597507,
+        "y": 4.860283471347577,
+        "heading": 0.13122910332057922
+      },
+      "initial_seed": 16588335320693371604,
+      "controller_seed": 9484351174171632541
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "048",
+      "case_index": 48,
+      "reflection": false,
+      "pose": {
+        "x": 2.009295130583314,
+        "y": 5.188266650621186,
+        "heading": 0.1626261750772462
+      },
+      "initial_seed": 7215716512793233382,
+      "controller_seed": 18056476399661121758
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "049",
+      "case_index": 49,
+      "reflection": true,
+      "pose": {
+        "x": 1.8943104341101957,
+        "y": 4.89727037804485,
+        "heading": 0.1423358252729281
+      },
+      "initial_seed": 6929503456879289137,
+      "controller_seed": 10136243766681740685
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "050",
+      "case_index": 50,
+      "reflection": false,
+      "pose": {
+        "x": 1.946059815619205,
+        "y": 4.891812223939213,
+        "heading": -0.04629354288155992
+      },
+      "initial_seed": 5495628071708020638,
+      "controller_seed": 6328440335740727268
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "051",
+      "case_index": 51,
+      "reflection": true,
+      "pose": {
+        "x": 1.806154996557847,
+        "y": 5.093375812210947,
+        "heading": 0.1604508851161853
+      },
+      "initial_seed": 1938643192873660613,
+      "controller_seed": 61299550372358010
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "052",
+      "case_index": 52,
+      "reflection": false,
+      "pose": {
+        "x": 1.810426037132376,
+        "y": 4.999629154153319,
+        "heading": 0.02841768016224028
+      },
+      "initial_seed": 2194114848462325930,
+      "controller_seed": 4198507032211836016
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "053",
+      "case_index": 53,
+      "reflection": true,
+      "pose": {
+        "x": 1.94775070927095,
+        "y": 5.1878660485586385,
+        "heading": -0.10459916919997687
+      },
+      "initial_seed": 17183022333223292088,
+      "controller_seed": 12069977261816137359
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "054",
+      "case_index": 54,
+      "reflection": false,
+      "pose": {
+        "x": 1.9933285801493088,
+        "y": 5.0354359632546455,
+        "heading": -0.1155356947536835
+      },
+      "initial_seed": 9741903522058720886,
+      "controller_seed": 13860060856092527624
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "055",
+      "case_index": 55,
+      "reflection": true,
+      "pose": {
+        "x": 2.1444219005280374,
+        "y": 4.842463682955081,
+        "heading": 0.1264113991328803
+      },
+      "initial_seed": 13965799762960883858,
+      "controller_seed": 10069216627504550668
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "056",
+      "case_index": 56,
+      "reflection": false,
+      "pose": {
+        "x": 2.1335587314593867,
+        "y": 4.965766726873046,
+        "heading": -0.11353708723944594
+      },
+      "initial_seed": 12196861102603319670,
+      "controller_seed": 10946660633723320983
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "057",
+      "case_index": 57,
+      "reflection": true,
+      "pose": {
+        "x": 2.163178306302632,
+        "y": 5.067034761048188,
+        "heading": 0.14752100242763197
+      },
+      "initial_seed": 3074093695905168399,
+      "controller_seed": 16891036993579659884
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "058",
+      "case_index": 58,
+      "reflection": false,
+      "pose": {
+        "x": 2.0320724941466968,
+        "y": 4.900736453744056,
+        "heading": -0.06525085704558595
+      },
+      "initial_seed": 16167984807796366845,
+      "controller_seed": 5640984170412770504
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "059",
+      "case_index": 59,
+      "reflection": true,
+      "pose": {
+        "x": 2.003994084739906,
+        "y": 4.868365903654493,
+        "heading": -0.04151151005873388
+      },
+      "initial_seed": 15293609237949828696,
+      "controller_seed": 18141771395968236468
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "060",
+      "case_index": 60,
+      "reflection": false,
+      "pose": {
+        "x": 2.0630577240915904,
+        "y": 4.9384015061208615,
+        "heading": -0.10987505833238684
+      },
+      "initial_seed": 4436387356234501775,
+      "controller_seed": 7022283461474597394
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "061",
+      "case_index": 61,
+      "reflection": true,
+      "pose": {
+        "x": 2.020056017205325,
+        "y": 5.127749789595043,
+        "heading": 0.0504917906148844
+      },
+      "initial_seed": 17482941218220650157,
+      "controller_seed": 10125036633242735246
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "062",
+      "case_index": 62,
+      "reflection": false,
+      "pose": {
+        "x": 1.839951084318772,
+        "y": 4.879551517007823,
+        "heading": 0.13668271280722946
+      },
+      "initial_seed": 9440571331281805275,
+      "controller_seed": 15328814921099572744
+    },
+    {
+      "experiment_id": "exp_004_s0_food_value_response",
+      "phase": "evaluation",
+      "case_id": "063",
+      "case_index": 63,
+      "reflection": true,
+      "pose": {
+        "x": 2.1175859013846865,
+        "y": 4.878603435296832,
+        "heading": 0.0522560085033177
+      },
+      "initial_seed": 8919285896159408603,
+      "controller_seed": 3976131835160148686
+    }
+  ],
+  "manifest_hash": "a3266784013debe44db44428bb2c9b9baeb0bb80e0c1020244c541f2b93196e4"
+}

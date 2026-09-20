@@ -18,6 +18,8 @@ identified after the frozen report; frozen experiment artifacts remain unchanged
 contains the prospective three-arm S0 representation comparison, its frozen configuration and
 manifests, runner, passive observer records, analysis, and report.
 
-[`exp_003_s0_navigation/`](exp_003_s0_navigation/README.md) contains the frozen pre-run
-four-arm navigation definition. Its smoke records are engineering verification only; the
-64-case evaluation has not been run.
+[`exp_003_s0_navigation/`](exp_003_s0_navigation/README.md) preserves the historical navigation experiment.
+
+[`exp_004_s0_food_value_response/`](exp_004_s0_food_value_response/README.md) is the separate
+prospective fixed-source food-value response experiment, with a three-condition, three-arm,
+1,024-transition continuous-life evaluation and its own freeze, analysis, figures, and report.
