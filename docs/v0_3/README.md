@@ -1,6 +1,6 @@
 # Seed Model v0.3 — canonical design draft
 
-**Status: DESIGN DRAFT — hypotheses provisional; one exploratory S0 pilot has been executed.**
+**Status: DESIGN DRAFT — hypotheses remain provisional; EXP-001 through EXP-004 provide bounded S0 evidence.**
 
 This is the canonical source for v0.3's provisional hypotheses, scientific foundations, open
 questions, and references. It is a design record, not a frozen preregistration and not an
@@ -15,6 +15,10 @@ dispositions and the conditions of its environment, considering their costs?**
 
 The staged orientation and future food-place-memory direction is recorded in
 [Orientation and food-place memory](ORIENTATION_AND_FOOD_PLACE_MEMORY.md).
+
+The implemented architecture and observed S0 findings are synthesized in
+[Architecture and observed behavior](ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md). This is not a
+retroactive preregistration or confirmation of V03-H1–H4.
 
 ## Future presentation direction
 

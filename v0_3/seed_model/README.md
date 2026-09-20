@@ -1,6 +1,7 @@
 # v0.3 seed model technical foundation
 
-**Status: engineering foundation with one bounded associative candidate. No scientific experiment, campaign, or result is implemented.**
+**Status: engineering foundation for bounded associative, orientation, recovery, and spatial
+mechanisms used by completed S0 experiments. The package itself does not interpret scientific results.**
 
 `seed_model` is an independently installable, version-owned package. It inherits the embodied
 technical baseline required for later memory and decision work without importing `v0_2`, adding

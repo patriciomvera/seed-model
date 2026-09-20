@@ -1,5 +1,16 @@
 # Orientation and food-place memory direction
 
+## Current status
+
+The stages below are historical design notes written before implementation and evaluation.
+Orientation, bounded recovery, and the one-anchor spatial package are now implemented. EXP-003
+and EXP-004 have completed their declared evaluations; see [the architecture and findings
+synthesis](ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md), [EXP-003](../../v0_3/experiments/exp_003_s0_navigation/REPORT.md),
+and [EXP-004](../../v0_3/experiments/exp_004_s0_food_value_response/REPORT.md). These later
+results do not turn the stage notes into a retroactive protocol or establish a learned route.
+
+## Historical stage notes
+
 EXP-002 recorded substantially more candidate-local retrieval and action influence without an
 aggregate restricted-reserve advantage in its fixed S0 condition; each arm had 62 of 64 lives at
 the horizon. Its associative keys contain no remembered place and can rank only visible compact

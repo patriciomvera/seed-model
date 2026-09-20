@@ -11,8 +11,9 @@ once costs are declared. Historical v0.1 and v0.2 records remain intact.
 [`seed_model/`](seed_model/README.md) is now an executable, independently installable package.
 It ports the v0.2 body geometry, collision, binocular rays, rendering, local survival ROM, and
 minimal bodily energy/food-contact lifecycle required for subsequent work. It now includes a
-bounded tabular associative candidate and matched disabled controller, but not a predictor,
-integrator, campaign, or scientific comparison.
+bounded tabular associative candidate, matched disabled controller, ideal newborn-relative
+orientation, bounded recovery, and one-anchor spatial return/search package. It does not include
+the inherited neural predictor/integrator, a real encoder validation, or a general campaign platform.
 
 The package implements `full_strip_v1` pixel preprocessing: full-strip bicubic resize to
 224×224, disabled centre crop, RGB conversion, rescaling, and inherited Bit normalization.
@@ -33,7 +34,7 @@ It specifies the implemented associative mechanism, its restricted authority, an
 The static S0 foraging transition is now implemented as engineering infrastructure: visible,
 non-colliding food, contact/consumption, additive capped energy, and optional deterministic
 fixed-site reappearance. See the [scenario comparison plan](../docs/v0_3/SCENARIO_COMPARISON_PLAN.md).
-S1–S3 and scientific comparisons beyond the completed historical pilot remain pending. EXP-003 has an executable pre-run definition but its evaluation has not yet been executed.
+S1–S3 remain pending. EXP-003 and EXP-004 are completed bounded S0 evaluations; their findings are synthesized in [the architecture and observed behavior record](../docs/v0_3/ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md).
 
 ## Directory index
 
@@ -41,7 +42,7 @@ S1–S3 and scientific comparisons beyond the completed historical pilot remain 
 |---|---|
 | [`seed_model/`](seed_model/README.md) | Implemented version-owned embodied foundation and provenance inventory. |
 | [`configs/`](configs/README.md) | Future memory and experiment configuration decisions. |
-| [`experiments/`](experiments/README.md) | Frozen historical experiments and the executable, not-yet-evaluated EXP-003 definition. |
+| [`experiments/`](experiments/README.md) | Frozen S0 experiments, including completed EXP-003 and EXP-004 evaluations. |
 | [`tests/`](tests/README.md) | Engineering inheritance checks only. |
 | [`tools/`](tools/README.md) | Reserved future utilities; no experiment runner exists. |
 
