@@ -7,7 +7,8 @@ HERE=Path(__file__).resolve().parent; sys.path.insert(0,str(HERE.parents[1]))
 from seed_model.associative_memory import AssociativeMemoryConfig,CANDIDATE_LOCAL_V1
 from seed_model.geometry import World,equilateral_triangle
 from seed_model.memory_controller import AssociativeController
-from seed_model.moving_prey import MovingPrey,MovingPreyConfig,new_lifetime,transition
+from seed_model.instinct import read_local_field
+from seed_model.moving_prey import MovingPrey,MovingPreyConfig,new_lifetime,observe,transition
 from seed_model.pose import BodyPose
 from seed_model.randomness import rng
 from seed_model.static_foraging import StaticForagingConfig
@@ -22,18 +23,22 @@ def make_case(c,n,phase):
 def manifest(c,phase,count):
  m={'experiment_id':c['experiment_id'],'phase':phase,'config_hash':sha(c),'arms':c['arms'],'conditions':CONDITIONS,'cases':[make_case(c,n,phase) for n in range(count)]};m['manifest_hash']=sha(m);return m
 def scene(c,k,q):
- w=c['world'];rf=k['reflection'];cy=w['height']-w['triangle_center'][1] if rf else w['triangle_center'][1];world=World(w['width'],w['height'],(equilateral_triangle((w['triangle_center'][0],cy),w['triangle_circumradius'],kind='inert_triangle'),));p=c['prey']; centers=[(x,w['height']-y) if rf else (x,y) for x,y in p['centers']];signs=[-s if rf else s for s in k['signs']]; prey=tuple(MovingPrey(f'prey-{i}',centers[i],p['orbit_radius'],k['phases'][i],signs[i],p['speed'],p['energy_yield'],p['reappearance_delay']) for i in range(2));return MovingPreyConfig(world,prey,StaticForagingConfig(world,()),q=='moving_slow',p['mouth_radius'],p['mouth_forward'])
+ w=c['world'];rf=k['reflection'];cy=w['height']-w['triangle_center'][1] if rf else w['triangle_center'][1];world=World(w['width'],w['height'],(equilateral_triangle((w['triangle_center'][0],cy),w['triangle_circumradius'],kind='inert_triangle'),));p=c['prey']; centers=[(x,w['height']-y) if rf else (x,y) for x,y in p['centers']]
+ prey=tuple(MovingPrey(f'prey-{i}',centers[i],p['orbit_radius'],-k['phases'][i] if rf else k['phases'][i],-k['signs'][i] if rf else k['signs'][i],p['speed'],p['energy_yield'],prey_radius=p['radius'],reappearance_delay=p['reappearance_delay']) for i in range(2))
+ return MovingPreyConfig(world,prey,StaticForagingConfig(world,()),q=='moving_slow',p['mouth_radius'],p['mouth_forward'])
 RECORD_SCHEMA = 2
 
 def life(c,k,q,a,horizon,trace=True):
  local=a!='recovery_rom'; controller=AssociativeController(enabled=True,memory_config=AssociativeMemoryConfig(**c['memory'],representation=CANDIDATE_LOCAL_V1)) if local else None;sc=scene(c,k,q);st=new_lifetime(sc,BodyPose(**k['pose']),energy=c['initial']['energy'],controller=controller,spatial_memory_enabled=a=='recovery_local_spatial');g=np.random.default_rng(k['controller_seed']); rows=[];total=0
  for z in range(horizon):
   before=st;r=transition(st,sc,controller_rng=g,controller=controller);st=r.state;total+=r.observer.final_energy
-  if trace: rows.append({'step':st.step_index,'energy':r.observer.final_energy,'fed_ids':list(r.observer.consumed_identifiers),'terminal':r.observer.terminal,'motor_authority':r.observer.motor_authority,'issued_action':r.observer.issued_action,'retrieval_hits':r.observer.retrieval_hits,'association_update':None if r.observer.memory_update is None else {'reward':r.observer.memory_update.reward},'anchor':None if st.anchor is None else [st.anchor.x,st.anchor.y],'pose':[st.organism.physical_pose.x,st.organism.physical_pose.y,st.organism.physical_pose.heading],'prey_before':[{'id':item.identifier,'position':item.position(before.step_index,sc.moving),'available':item.available} for item in before.prey],'prey_after':[{'id':item.identifier,'position':item.position(st.step_index,sc.moving),'available':item.available} for item in st.prey]})
+  if trace:
+   _nearest,_obstacle,segments=read_local_field(observe(before,sc).ray_profiles)
+   rows.append({'step':st.step_index,'energy':r.observer.final_energy,'fed_ids':list(r.observer.consumed_identifiers),'terminal':r.observer.terminal,'motor_authority':r.observer.motor_authority,'issued_action':r.observer.issued_action,'effective_action':r.observer.effective_action,'decision_mode':r.decision.mode,'selection_source':r.observer.selection_source,'compact_candidate_count':sum(s.is_compact for s in segments),'retrieval_hits':r.observer.retrieval_hits,'offered_energy':r.observer.offered_food_energy,'absorbed_energy':r.observer.absorbed_food_energy,'net_energy':r.observer.final_energy-before.organism.energy,'association_update':None if r.observer.memory_update is None else {'reward':r.observer.memory_update.reward,'credited_key_count':len(r.observer.memory_update.credited_keys),'evicted':r.observer.memory_update.evicted_key is not None},'anchor':None if st.anchor is None else [st.anchor.x,st.anchor.y],'pose':[st.organism.physical_pose.x,st.organism.physical_pose.y,st.organism.physical_pose.heading],'prey_before':[{'id':item.identifier,'position':item.position(before.step_index,sc.moving),'available':item.available} for item in before.prey],'prey_after':[{'id':item.identifier,'position':item.position(st.step_index,sc.moving),'available':item.available} for item in st.prey]})
   if st.terminal:break
  return {'case_id':k['case_id'],'reflection':k['reflection'],'condition':q,'arm':a,'T':st.step_index,'R':total/horizon,'terminal':st.terminal,'horizon_survivor':not st.terminal and st.step_index==horizon,'final_energy':st.organism.energy,'trace':rows}
 def executable_identity(c,m):
- files=('config.json','evaluation_manifest.json','smoke_manifest.json','run.py')
+ files=('config.json','evaluation_manifest.json','smoke_manifest.json','run.py','analyze.py')
  hashes={f:hashlib.sha256((HERE/f).read_bytes()).hexdigest() for f in files}
  return sha({'config_hash':sha(c),'manifest_hash':m['manifest_hash'],'files':hashes}),hashes
 def atomic(path,value):

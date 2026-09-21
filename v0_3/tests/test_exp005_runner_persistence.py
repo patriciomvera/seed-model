@@ -24,6 +24,20 @@ def test_manifests_have_declared_coverage_and_disjoint_controller_seeds():
     assert evaluation["config_hash"] == run.sha(config) == smoke["config_hash"]
 
 
+def test_scene_uses_configured_prey_radius_and_complete_reflection():
+    config = run.cfg()
+    case = run.make_case(config, 1, "smoke")
+    reflected = run.scene(config, case, "moving_slow")
+    original = run.scene(config, {**case, "reflection": False}, "moving_slow")
+    assert all(item.prey_radius == config["prey"]["radius"] for item in reflected.prey)
+    for original_item, reflected_item in zip(original.prey, reflected.prey):
+        for step in (0, 1, 17):
+            x, y = original_item.position(step)
+            rx, ry = reflected_item.position(step)
+            assert rx == pytest.approx(x)
+            assert ry == pytest.approx(config["world"]["height"] - y)
+
+
 def test_atomic_records_resume_reject_corruption_and_ignore_orphan_temp(tmp_path):
     config = run.cfg()
     manifest = run.manifest(config, "smoke", 2)
