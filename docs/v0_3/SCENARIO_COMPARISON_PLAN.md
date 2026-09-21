@@ -4,6 +4,11 @@
 
 This document organizes future environment and memory comparisons. The canonical hypotheses remain in [the v0.3 design record](README.md), and the causal boundary remains in the [experience-memory-decision contract](EXPERIENCE_MEMORY_DECISION_CONTRACT.md).
 
+**2026-09-21 forward-looking note.** The [biological benchmark direction](BIOLOGICAL_BENCHMARK_DIRECTION.md)
+adds larval zebrafish behavioral references and a separate computational comparator to guide
+future question selection. S0–S3 remain the same scenario definitions; no biological benchmark
+protocol, acceptance criterion, or EXP-005 design is selected here.
+
 ## Planned scenario progression
 
 | Scenario | World behavior | Implementation status |

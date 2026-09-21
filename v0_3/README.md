@@ -36,6 +36,10 @@ non-colliding food, contact/consumption, additive capped energy, and optional de
 fixed-site reappearance. See the [scenario comparison plan](../docs/v0_3/SCENARIO_COMPARISON_PLAN.md).
 S1–S3 remain pending. EXP-003 and EXP-004 are completed bounded S0 evaluations; their findings are synthesized in [the architecture and observed behavior record](../docs/v0_3/ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md).
 
+From EXP-005 planning onward, the dated [biological benchmark direction](../docs/v0_3/BIOLOGICAL_BENCHMARK_DIRECTION.md)
+guides external behavioral references while retaining this architecture as the development
+foundation. It does not make the completed S0 evaluations biological validation.
+
 ## Directory index
 
 | Directory | Role |

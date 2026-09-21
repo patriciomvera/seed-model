@@ -20,6 +20,11 @@ The implemented architecture and observed S0 findings are synthesized in
 [Architecture and observed behavior](ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md). This is not a
 retroactive preregistration or confirmation of V03-H1–H4.
 
+**2026-09-21 forward-looking decision.** From EXP-005 planning onward, the
+[biological benchmark direction](BIOLOGICAL_BENCHMARK_DIRECTION.md) selects larval zebrafish
+behavior as a reference family and Malik's model as a separate computational comparator. It does
+not define an operational benchmark, biological validation, or an EXP-005 protocol.
+
 ## Future presentation direction
 
 Seed Model is intended to become a public experimental laboratory with inspectable simulations,

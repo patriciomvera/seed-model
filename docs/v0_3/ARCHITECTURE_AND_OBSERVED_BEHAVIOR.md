@@ -5,6 +5,11 @@ implemented organism and the behavior observed in the evaluated S0 worlds. It
 does not amend frozen protocols, define a new experiment or replace the
 canonical V03-H1–H4 hypotheses.
 
+**2026-09-21 forward-looking note.** The [biological benchmark direction](BIOLOGICAL_BENCHMARK_DIRECTION.md)
+uses this implemented architecture and evidence snapshot as a development foundation while
+selecting larval zebrafish behavioral references and a separate computational comparator for
+future evaluation. It does not recast the S0 experiments as biological validation.
+
 The central result is architectural: explicit innate rules, a small internal
 frame of reference and bounded acquired information can work together to
 improve reserve maintenance and sustained feeding in the conditions tested.

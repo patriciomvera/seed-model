@@ -23,3 +23,7 @@ manifests, runner, passive observer records, analysis, and report.
 [`exp_004_s0_food_value_response/`](exp_004_s0_food_value_response/README.md) is the separate
 prospective fixed-source food-value response experiment, with a three-condition, three-arm,
 1,024-transition continuous-life evaluation and its own freeze, analysis, figures, and report.
+
+**2026-09-21 forward-looking note.** The [biological benchmark direction](../../docs/v0_3/BIOLOGICAL_BENCHMARK_DIRECTION.md)
+applies from EXP-005 planning onward. It records a selected reference family and comparator, not
+an EXP-005 protocol or a relabeling of EXP-001–EXP-004 as biological validation experiments.
