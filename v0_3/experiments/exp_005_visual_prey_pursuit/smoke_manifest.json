@@ -1,0 +1,53 @@
+{
+  "experiment_id": "exp_005_visual_prey_pursuit",
+  "phase": "smoke",
+  "config_hash": "d33827b9c449fd7967289a8edcced6f7ac76061e754c920476df97d77d7317dd",
+  "arms": [
+    "recovery_rom",
+    "recovery_local",
+    "recovery_local_spatial"
+  ],
+  "conditions": [
+    "static_small",
+    "moving_slow"
+  ],
+  "cases": [
+    {
+      "case_id": "000",
+      "reflection": false,
+      "pose": {
+        "x": 2.0625417737908105,
+        "y": 5.159884171330618,
+        "heading": -0.09062233822904128
+      },
+      "phases": [
+        0.31273762260017895,
+        3.187006294126624
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "controller_seed": 6126352469079496583
+    },
+    {
+      "case_id": "001",
+      "reflection": true,
+      "pose": {
+        "x": 2.115863048189324,
+        "y": 5.114489712184894,
+        "heading": 0.1354363048118291
+      },
+      "phases": [
+        3.045326651382997,
+        5.220393413092393
+      ],
+      "signs": [
+        -1,
+        1
+      ],
+      "controller_seed": 8053793359772896501
+    }
+  ],
+  "manifest_hash": "a7c27fbe8f416186643a56dacde1b934f7330b183971034e457cd560f4e2ffbf"
+}
