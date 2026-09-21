@@ -1,0 +1,23 @@
+{
+  "experiment_id": "exp_005_visual_prey_pursuit",
+  "stage": "step_6_scientific_execution",
+  "status": "complete_pending_analysis",
+  "frozen_executable_commit": "e090753800d40ac90189357daa967de6edc546fe",
+  "input_identity": "ab45e4e42ac0d4a92d9cf42a7848def14025c632ee0e80bd4416acc6d230116f",
+  "config_hash": "d33827b9c449fd7967289a8edcced6f7ac76061e754c920476df97d77d7317dd",
+  "manifest_hash": "1b1ceb3b4b69b32c72f9906c9cdd875bc9fbc392ff509817ae296215dcb12e44",
+  "planned_lifetimes": 384,
+  "completed_lifetimes": 384,
+  "unique_case_condition_arm_records": 384,
+  "checkpoint_records": 384,
+  "horizon": 1024,
+  "early_terminal_lifetimes": 257,
+  "horizon_survivors": 127,
+  "evaluation_payload": "evaluation.json.gz",
+  "evaluation_payload_sha256": "e777f6c8a9907cd6f109ebe851d3d27246d750e9da91d5d6a88094c37887986d",
+  "smoke_records_included": false,
+  "aborted_pre_freeze_records_included": false,
+  "analysis_performed": false,
+  "figures_generated": false,
+  "execution_failures": []
+}
