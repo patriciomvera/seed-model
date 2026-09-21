@@ -138,7 +138,11 @@ def new_lifetime(config: MovingPreyConfig, pose: BodyPose, *, energy: float = IN
         recovery=new_recovery_state() if recovery_enabled else None, return_state=ReturnState() if spatial_memory_enabled else None)
 
 
-def _mouth(pose: BodyPose, forward: float) -> tuple[float, float]:
+MOUTH_CONTACT_SUBSTEPS = 32
+
+
+def mouth_center(pose: BodyPose, forward: float = 0.5) -> tuple[float, float]:
+    """Return the body-fixed centre of the frontal circular mouth region."""
     return (pose.x + forward * math.cos(pose.heading), pose.y + forward * math.sin(pose.heading))
 
 
@@ -146,6 +150,21 @@ def _segment_distance(a: tuple[float,float], b: tuple[float,float], c: tuple[flo
     """Deterministic 32-slice swept approximation; no additional decision or update occurs."""
     return min(math.hypot((a[0]+(b[0]-a[0])*q/32)-(c[0]+(d[0]-c[0])*q/32),
                           (a[1]+(b[1]-a[1])*q/32)-(c[1]+(d[1]-c[1])*q/32)) for q in range(33))
+
+
+def swept_mouth_contact(start_pose: BodyPose, end_pose: BodyPose,
+                        prey_start: tuple[float, float], prey_end: tuple[float, float],
+                        prey_radius: float, *, mouth_radius: float = 0.1,
+                        mouth_forward: float = 0.5) -> bool:
+    """Test synchronous swept mouth/prey contact with 32 deterministic substeps.
+
+    The body path is supplied by collision resolution, not reconstructed from an action.
+    Substeps are observation-free: they add no decisions, energy charges, or memory updates.
+    """
+    if prey_radius <= 0 or mouth_radius <= 0:
+        raise ValueError("prey and mouth radii must be positive")
+    return _segment_distance(mouth_center(start_pose, mouth_forward),
+                             mouth_center(end_pose, mouth_forward), prey_start, prey_end) <= mouth_radius + prey_radius
 
 
 def transition(state: MovingPreyState, config: MovingPreyConfig, *, controller_rng: np.random.Generator,
@@ -163,9 +182,9 @@ def transition(state: MovingPreyState, config: MovingPreyConfig, *, controller_r
     elif current.return_state is not None and current.orientation is not None and decision.mode in ('explore','persist') and anchor_eligible(current.anchor,current.step_index):
         issued,_=return_action(current.anchor,current.orientation); instinct=new_state(); decision=replace(decision,turn_rad=issued[0],forward=issued[1],mode='return',state=instinct); authority='return'; used_return=True
     effective=effective_action(issued,current.organism.energy); turned=current.organism.physical_pose.turned(effective[0]); moved=swept_forward(config.base_world,turned,effective[1],config.static_config.morphology)
-    before_mouth=_mouth(turned,config.mouth_forward); after_mouth=_mouth(moved,config.mouth_forward); prey=[]; consumed=[]; offered=0.0
+    prey=[]; consumed=[]; offered=0.0
     for p in current.prey:
-        if p.available and _segment_distance(before_mouth,after_mouth,p.position(current.step_index,config.moving),p.position(current.step_index+1,config.moving)) <= config.mouth_radius+0.05:
+        if p.available and swept_mouth_contact(turned, moved, p.position(current.step_index,config.moving), p.position(current.step_index+1,config.moving), p.prey_radius, mouth_radius=config.mouth_radius, mouth_forward=config.mouth_forward):
             prey.append(replace(p,available=False,reappears_at_step=current.step_index+p.reappearance_delay+1)); consumed.append(p.identifier); offered+=p.energy_yield
         else: prey.append(p)
     after_cost=max(ENERGY_MIN,current.organism.energy-config.static_config.metabolic_cost); final=min(ENERGY_MAX,after_cost+offered); absorbed=final-after_cost; terminal=final<=ENERGY_MIN
