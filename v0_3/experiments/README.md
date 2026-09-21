@@ -24,6 +24,10 @@ manifests, runner, passive observer records, analysis, and report.
 prospective fixed-source food-value response experiment, with a three-condition, three-arm,
 1,024-transition continuous-life evaluation and its own freeze, analysis, figures, and report.
 
+[`exp_005_visual_prey_pursuit/`](exp_005_visual_prey_pursuit/README.md) is the completed
+two-condition, three-arm visual small-prey evaluation. Its report keeps evaluated-world utility
+distinct from biological validation and learned food recognition.
+
 **2026-09-21 forward-looking note.** The [biological benchmark direction](../../docs/v0_3/BIOLOGICAL_BENCHMARK_DIRECTION.md)
 applies from EXP-005 planning onward. It records a selected reference family and comparator, not
 an EXP-005 protocol or a relabeling of EXP-001–EXP-004 as biological validation experiments.

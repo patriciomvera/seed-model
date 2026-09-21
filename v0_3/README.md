@@ -1,6 +1,6 @@
 # Seed Model v0.3 — instinct and limited memory
 
-**Status: inherited technical foundation, bounded associative/navigation mechanisms, historical pilots, and completed EXP-004 fixed-source food-value evaluation.**
+**Status: inherited technical foundation, bounded associative/navigation mechanisms, historical pilots, completed EXP-004 fixed-source evaluation, and completed EXP-005 visual-prey evaluation.**
 
 v0.3 studies the future design space of explicit instinct and limited acquired memory. Its
 central question remains how memory utility changes with innate dispositions and environment,

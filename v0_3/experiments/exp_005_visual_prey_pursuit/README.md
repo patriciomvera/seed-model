@@ -1,12 +1,13 @@
 # EXP-005: visual pursuit of slow prey
 
-**Status: executable preparation complete; evaluation pending.**
+**Status: completed frozen evaluation and analysis.**
 
 This prospective experiment evaluates two small prey conditions across 64 paired case bundles and
 three inherited controller/memory arms: 384 planned 1,024-transition lifetimes. It measures visual
 food acquisition and the contribution of existing memory packages; it does not establish semantic
 food recognition, predictive interception, or biological equivalence. See the frozen
-[protocol](PROTOCOL.md) and [freeze record](FREEZE_RECORD.md).
+[protocol](PROTOCOL.md), [freeze record](FREEZE_RECORD.md), [report](REPORT.md), and
+[execution metadata](results/execution_metadata.json).
 
 Validate the fixed inputs before execution:
 

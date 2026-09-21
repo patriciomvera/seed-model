@@ -24,6 +24,11 @@ Future comparisons must separate yield-only, availability-only, and combined cha
 
 ## Requirements for later causal comparisons
 
+**2026-09-21 EXP-005 evidence note.** EXP-005 used an opt-in small moving-prey implementation
+while preserving the S0--S3 definitions above. Its frozen comparison supports utility of the
+evaluated local-plus-spatial package in that world; it does not convert this plan into biological
+validation or settle the pending S2/S3 design questions.
+
 - Compare memory conditions within the same world condition while holding body, sensors, instinct, initial resources, action authority, and unrelated learning components constant unless declared as the intervention.
 - Use a matched memory-disabled condition within the eventual decision mechanism. Changing both selector and memory cannot isolate a memory effect.
 - Keep memory architecture, capacity, computational work, and simulated-energy cost distinct. Declare budget matching; equal entry counts are not necessarily equal resources.

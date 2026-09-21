@@ -202,6 +202,12 @@ Sources: [frozen EXP-004 report](https://github.com/patriciomvera/seed-world-mod
 
 ## Current limits and the next horizon
 
+**2026-09-21 EXP-005 update.** The completed frozen visual small-prey evaluation is recorded in
+[`v0_3/experiments/exp_005_visual_prey_pursuit/`](../../v0_3/experiments/exp_005_visual_prey_pursuit/README.md).
+Within its slow-moving-prey world, the local-plus-spatial package exceeded recovery ROM on the
+predeclared restricted-reserve endpoint. This is evidence of utility in that evaluated world; it
+does not establish biological validity, learned food recognition, or predictive interception.
+
 - Food remains stationary with fixed reappearance. Robustness here is
   conditional on these worlds, yields, initial-state distributions and finite
   horizons; 64/64 survival does not mean universal or indefinite survival.

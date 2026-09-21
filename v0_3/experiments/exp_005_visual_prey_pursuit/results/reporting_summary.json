@@ -1,0 +1,119 @@
+{
+  "payload_sha256": "e777f6c8a9907cd6f109ebe851d3d27246d750e9da91d5d6a88094c37887986d",
+  "analysis_source_sha256": "8214d6d7eeb56cbda65374648393b5342fd12c079a235943c2a489301d744f17",
+  "summary": [
+    {
+      "condition": "static_small",
+      "arm": "recovery_rom",
+      "lives": 64,
+      "horizon_survivors": 18,
+      "early_terminal": 46,
+      "mean_restricted_reserve": 0.41614335775375366,
+      "no_capture_lives": 6,
+      "captured_then_terminal_lives": 40,
+      "mean_captures": 9.046875,
+      "capture_rate_per_transition": 0.0088348388671875,
+      "first_capture_observed_lives": 58,
+      "mean_first_capture_observed_only": 32.94827586206897,
+      "mean_absorbed_energy": 1.9517822265625,
+      "mean_reserve_cap_loss": 0.3099365234375
+    },
+    {
+      "condition": "static_small",
+      "arm": "recovery_local",
+      "lives": 64,
+      "horizon_survivors": 14,
+      "early_terminal": 50,
+      "mean_restricted_reserve": 0.39276963472366333,
+      "no_capture_lives": 3,
+      "captured_then_terminal_lives": 47,
+      "mean_captures": 8.46875,
+      "capture_rate_per_transition": 0.008270263671875,
+      "first_capture_observed_lives": 61,
+      "mean_first_capture_observed_only": 37.885245901639344,
+      "mean_absorbed_energy": 1.856689453125,
+      "mean_reserve_cap_loss": 0.260498046875
+    },
+    {
+      "condition": "static_small",
+      "arm": "recovery_local_spatial",
+      "lives": 64,
+      "horizon_survivors": 33,
+      "early_terminal": 31,
+      "mean_restricted_reserve": 0.5932419896125793,
+      "no_capture_lives": 3,
+      "captured_then_terminal_lives": 28,
+      "mean_captures": 18.90625,
+      "capture_rate_per_transition": 0.018463134765625,
+      "first_capture_observed_lives": 61,
+      "mean_first_capture_observed_only": 37.885245901639344,
+      "mean_absorbed_energy": 2.7904052734375,
+      "mean_reserve_cap_loss": 1.9361572265625
+    },
+    {
+      "condition": "moving_slow",
+      "arm": "recovery_rom",
+      "lives": 64,
+      "horizon_survivors": 14,
+      "early_terminal": 50,
+      "mean_restricted_reserve": 0.3860715627670288,
+      "no_capture_lives": 5,
+      "captured_then_terminal_lives": 45,
+      "mean_captures": 8.28125,
+      "capture_rate_per_transition": 0.008087158203125,
+      "first_capture_observed_lives": 59,
+      "mean_first_capture_observed_only": 35.94915254237288,
+      "mean_absorbed_energy": 1.80438232421875,
+      "mean_reserve_cap_loss": 0.26593017578125
+    },
+    {
+      "condition": "moving_slow",
+      "arm": "recovery_local",
+      "lives": 64,
+      "horizon_survivors": 10,
+      "early_terminal": 54,
+      "mean_restricted_reserve": 0.35587364435195923,
+      "no_capture_lives": 3,
+      "captured_then_terminal_lives": 51,
+      "mean_captures": 7.5625,
+      "capture_rate_per_transition": 0.00738525390625,
+      "first_capture_observed_lives": 61,
+      "mean_first_capture_observed_only": 35.73770491803279,
+      "mean_absorbed_energy": 1.70330810546875,
+      "mean_reserve_cap_loss": 0.18731689453125
+    },
+    {
+      "condition": "moving_slow",
+      "arm": "recovery_local_spatial",
+      "lives": 64,
+      "horizon_survivors": 38,
+      "early_terminal": 26,
+      "mean_restricted_reserve": 0.6246112585067749,
+      "no_capture_lives": 3,
+      "captured_then_terminal_lives": 23,
+      "mean_captures": 17.3125,
+      "capture_rate_per_transition": 0.01690673828125,
+      "first_capture_observed_lives": 61,
+      "mean_first_capture_observed_only": 35.73770491803279,
+      "mean_absorbed_energy": 2.97906494140625,
+      "mean_reserve_cap_loss": 1.34906005859375
+    }
+  ],
+  "trajectory_selection": [
+    {
+      "rule": "lowest moving spatial-arm reserve",
+      "case_id": "031",
+      "value": 0.0699462890625
+    },
+    {
+      "rule": "smallest primary paired advantage",
+      "case_id": "049",
+      "value": -0.5783462524414062
+    },
+    {
+      "rule": "median moving spatial-arm reserve",
+      "case_id": "035",
+      "value": 0.7642974853515625
+    }
+  ]
+}
