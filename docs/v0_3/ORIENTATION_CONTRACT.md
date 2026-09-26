@@ -4,6 +4,11 @@
 
 This contract defines a narrow direction for expanding ideal self-orientation with bounded visual tracking and short-horizon motion estimation. It supplies an implementation and later memory integration boundary; it makes no claim that prediction, interception, tracking, or learning has occurred. It does not authorize an experiment, a runner, a manifest, or a change to the current organism.
 
+**Implementation status (EXP-006 Step 1):** `seed_model.visual_orientation` now implements
+current visual-surface geometry and per-ray provenance from permitted binocular inputs. It is not
+used by any organism path. Temporal correspondence, velocity estimation, prediction, learned
+calibration, motor integration, and EXP-006 evaluation remain pending.
+
 ## Inspected baseline
 
 This contract was prepared against commit `f3c545ac46b71500f303c12f6e0004c2c8480836`. Relevant implementation paths inspected were `v0_3/seed_model/orientation.py`, `morphology.py`, `binocular.py`, `instinct.py`, `memory_controller.py`, `associative_memory.py`, `spatial_memory.py`, and `moving_prey.py`, together with the v0.3 orientation, experience, architecture, and EXP-005 documents.

@@ -30,3 +30,8 @@ demonstrate preference, survival improvement, navigation, or any hypothesis resu
 precedence, associative-credit suppression, the exact return budget, lifecycle, and RNG
 neutrality. `test_spatial_memory.py` retains the autonomous acquisition-and-return fixture.
 These are mechanism checks, not EXP-003 evaluation results.
+
+`test_visual_orientation.py` checks the standalone EXP-006 Step 1 visual geometry helper:
+per-ray eye/ray provenance, bin-center reconstruction, newborn-relative transforms, inherited
+compact-segment ordering, no-hit and invalid-input handling, and non-mutation. It does not test
+tracking, prediction, calibration, motor use, or experiment outcomes.

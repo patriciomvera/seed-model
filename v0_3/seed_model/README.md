@@ -39,6 +39,12 @@ Its historical motor authority is preserved as a reference behavior, but this fo
 not choose a future memory-versus-instinct arbitration rule. A future organism-facing memory
 interface also must not receive global pose unless a separate sensory design explicitly permits it.
 
+`visual_orientation.py` is a standalone EXP-006 Step 1 geometry helper. It converts one current
+ordered binocular observation, morphology, and internal orientation into compact-surface samples
+with eye/ray provenance and body/internal locations. It has no world or physical-pose input and
+is not connected to any organism path; tracking, prediction, calibration, and motor integration
+remain pending.
+
 ## Reuse inventory and provenance
 
 Source baseline commit: `c69fa2aca1a5a74aa6441a2f5fb54d92f452fed9` (v0.2 source paths were
