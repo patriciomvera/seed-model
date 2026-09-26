@@ -9,6 +9,11 @@ synthesis](ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md), [EXP-003](../../v0_3/experime
 and [EXP-004](../../v0_3/experiments/exp_004_s0_food_value_response/REPORT.md). These later
 results do not turn the stage notes into a retroactive protocol or establish a learned route.
 
+The proposed EXP-006 expansion from ideal self-orientation to bounded visual tracking and
+short-horizon motion estimation is defined separately in the
+[expanded orientation contract](ORIENTATION_CONTRACT.md). It does not change the implemented
+orientation, ROM persistence, or one-anchor package described here.
+
 ## Historical stage notes
 
 EXP-002 recorded substantially more candidate-local retrieval and action influence without an

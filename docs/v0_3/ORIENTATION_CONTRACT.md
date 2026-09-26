@@ -1,0 +1,121 @@
+# Expanded orientation contract for proposed EXP-006
+
+**Status: DESIGN CONTRACT — proposed EXP-006 extension; not an implemented capability and not a frozen experimental protocol.**
+
+This contract defines a narrow direction for expanding ideal self-orientation with bounded visual tracking and short-horizon motion estimation. It supplies an implementation and later memory integration boundary; it makes no claim that prediction, interception, tracking, or learning has occurred. It does not authorize an experiment, a runner, a manifest, or a change to the current organism.
+
+## Inspected baseline
+
+This contract was prepared against commit `f3c545ac46b71500f303c12f6e0004c2c8480836`. Relevant implementation paths inspected were `v0_3/seed_model/orientation.py`, `morphology.py`, `binocular.py`, `instinct.py`, `memory_controller.py`, `associative_memory.py`, `spatial_memory.py`, and `moving_prey.py`, together with the v0.3 orientation, experience, architecture, and EXP-005 documents.
+
+`orientation.py` currently adapts resolved bodily motion into pre-transition body axes and integrates each permitted completed displacement and signed rotation once into an `(x, y, heading_rad)` frame whose origin and heading are newborn-relative. This integration is ideal. Improving self-localization precision, adding drift, or adding a correction system is not the proposed intervention.
+
+The installed ROM retains only a bounded angular cue offset and loss age. It corrects that cue by its issued turn while a compact cue is briefly absent; it neither establishes object identity nor estimates an independently moving candidate's velocity. Spatial memory stores one acquired positive-energy internal place, not a moving-object model. EXP-005 demonstrated capture and architectural utility in its evaluated `static_small` and `moving_slow` world, but did not establish predictive interception or learned tracking.
+
+## Scope, responsibility, and ownership
+
+The existing self-motion integrator remains the foundation. The proposed orientation subsystem has four separate conceptual responsibilities:
+
+| Responsibility | Installed mechanism and input | Output and owner |
+| --- | --- | --- |
+| Self-orientation | Integrate completed `forward`, `lateral`, and `rotation_rad` body feedback exactly once. | Newborn-relative position `(x, y)` in world-length units and `heading_rad` in radians; orientation owns it for one life. |
+| Perceptual tracking | Maintain at most one bounded hypothesis joining current and recent permitted ray evidence. | A candidate hypothesis with observation provenance, age, and matching status; temporary tracking state owns it. |
+| Motion estimation | Transform reliably matched visual-surface estimates into the newborn-relative frame and compensate completed self-motion. | Estimated candidate displacement and velocity in internal world-length units per completed transition. |
+| Prediction | Apply a bounded short-horizon estimate only while the track is valid. | Estimated future internal position, horizon, validity, and confidence; orientation owns the estimate, not action authority. |
+
+An orientation estimate is not a command. A motor adapter may convert an eligible current visual candidate plus its estimate into a proposal using the existing legal turn/forward repertoire. Existing arbitration alone decides whether that proposal is issued. No generic plugin framework or package refactor is implied.
+
+### Fields, frames, units, and timing
+
+`OrientationState` remains the internal newborn-relative frame: +x is the birth heading, +y is birth-left, and angles are radians counter-clockwise. A proposed observation record contains: `transition_index`; one or more `(eye, ray_index, distance)` samples; each sample's known eye-origin offset and ray bearing in body axes; an estimated visible-surface location in internal coordinates; and a bounded uncertainty description. Distances and positions use inherited world length units; bearings and headings use radians; velocity uses world-length units per completed transition; ages and horizons use completed transitions.
+
+The current observation is interpreted with the already integrated orientation from prior transitions. A record belongs to the current pre-action transition. Completed bodily feedback belongs to the just-resolved transition and is integrated once afterwards. Tracking owns only its temporary hypothesis and recent evidence; calibration, if later added, owns only its acquired parameters; the simulator owns physical truth and diagnostics.
+
+## Permitted observation and geometry boundary
+
+Permitted inputs are the existing ordered `(left, right)` binocular distance profiles; known body-fixed sensor geometry and bin-center sampling conventions; current internal orientation; completed bodily feedback; elapsed transitions; bounded organism-owned tracking state; and a future separately owned calibration state. Permitted derived values include internal coordinates computed from those inputs.
+
+The tracker must not receive simulator object IDs, true prey centers, velocities, trajectories, orbit parameters, availability schedules, capture IDs, global poses, or observer diagnostics.
+
+For an actual finite ray sample, let `o_e` be that eye's body-frame origin, `beta_ei` the known body-frame ray bearing, and `d_ei` its reported first-surface distance. Its estimated surface location in body axes is:
+
+```text
+s_body = o_e + d_ei * (cos(beta_ei), sin(beta_ei))
+```
+
+Rotating `s_body` by the current internal heading and adding current internal position yields an estimated visible surface location in the newborn-relative frame. This uses eye origins, not an invented body-center distance. It is an estimate of a sampled surface, not a true prey center or an object identity.
+
+The inherited merged segments are useful local geometry, but combine samples from both eyes. A segment minimum distance and center bearing must never silently become an exact body-centered observation of one point. An implementation must either retain explicit per-sample provenance (eye, ray index, origin, bearing, distance) for the samples used to form a surface estimate, or state and expose a documented approximation with its uncertainty. Sensor geometry does not confer identity: a compact candidate can be food, an obstacle, or another visible surface.
+
+## Minimal bounded tracking contract
+
+The initial direction is exactly one active candidate hypothesis. It may retain a configurable, bounded recent-evidence ring sufficient for displacement estimation, never an unbounded history. All following configuration values are explicit and bounded: maximum evidence records `N` (records); maximum track age and missing age (completed transitions); spatial, bearing, range, and surface-consistency gates (world-length units or radians as applicable); minimum evidence count; maximum velocity magnitude (world-length units/transition); prediction horizon `H` (completed transitions); and confidence thresholds (unitless engineering scores). Their values must be chosen in a later focused design, not tuned to EXP-005 trajectories or outcomes.
+
+1. Initialize a track only from a current eligible compact local observation with retained sample provenance. Store its estimated surface location, transition, uncertainty, and no velocity.
+2. On a later observation, compare each eligible compact observation with the previous predicted surface region using only permitted continuity: gated internal location, range/bearing change, compatible sample provenance, elapsed age, and declared uncertainty. A segment index is not a correspondence key.
+3. Choose the smallest declared deterministic match key, for example normalized innovation, then range difference, then bearing difference, then stable current observation order. Equal keys take that stable order. If no unique eligible result remains under the declared tie rule, treat the result as ambiguous rather than inventing correspondence.
+4. A reliable match appends bounded evidence, updates the estimated displacement after self-motion compensation, and may produce velocity. Missing, inconsistent, or ambiguous evidence reduces validity/confidence and increments bounded missing age.
+5. On expiry, excessive missing age, or failed consistency, clear velocity history. A later eligible observation can start a new track; replacement is explicit and never carries the old velocity. Reacquisition is a new correspondence unless the declared gates establish the old hypothesis before expiry.
+
+A stationary candidate should estimate approximately zero displacement after self-motion compensation; that is an estimate subject to uncertainty, not a special label. During a self-turning transition, previous evidence must be transformed through the completed internal motion before comparison, so changing body bearings are not treated as target motion. Missing evidence is a valid outcome: it must not create indefinite pursuit or an invented stationary target.
+
+## Timing and prediction semantics
+
+For each transition, the proposed causal order is:
+
+```text
+activate scheduled prey in simulator
+→ obtain current controller observation
+→ interpret it with already-integrated internal orientation
+→ compare it with earlier predictions
+→ update bounded tracking and construct current proposals
+→ select candidates and arbitrate motor authority
+→ resolve one physical transition and consequences
+→ integrate completed bodily movement exactly once
+→ update declared memory and lifecycle state
+```
+
+A future observation cannot influence an earlier action. The initial engineering proposal is short-horizon constant velocity in the newborn-relative frame:
+
+```text
+predicted_position = estimated_position + estimated_velocity * horizon
+```
+
+`horizon` is a configured positive number of completed transitions and must not exceed `H`. The result is an estimated visible-surface destination, with explicit valid/invalid status and unitless confidence; it is not a calibrated probability, true target center, or guaranteed interception point. Sampling gaps, changing visible surfaces, occlusion, and ambiguous matching must remain represented as uncertainty or invalidity.
+
+## Motor authority and associative credit
+
+Recovery, avoidance, energy/weakness rules, collision handling, and the existing legal motor repertoire remain unchanged. In the first integration, anticipation may refine approach to a currently visible eligible candidate only. It introduces no higher-priority pursuit mode. With missing or unreliable visual evidence, normal arbitration and fallback apply; authority to pursue an unseen moving candidate requires a separate documented extension.
+
+The ordering remains:
+
+```text
+recovery > avoidance > visible approach > remembered-place return/search > persist/explore
+```
+
+For visible approach, candidate-specific orientation-refined motor proposals are prepared before associative scoring, so each association key describes the action actually being evaluated. The final issued action is then determined by existing selection and authority. A new associative trace entry is committed only for the eligible approach action actually issued; an overridden orientation or ROM proposal is not recorded as executed. Keep four distinct records where relevant: ROM proposal, orientation-refined proposal, final issued action, and effective physical movement after weakness/collision resolution.
+
+Any pursuit working state must be corrected by the issued turn, not a displaced proposal. Predicted evidence is never written as a new visual observation. With the extension disabled, tracking state is absent/empty, estimates are invalid, confidence is neutral, no orientation proposal is offered, no calibration is read or updated, and the legacy action, state, and RNG path must be equivalent. Distance-dependent braking, new primitives, and longer unseen-target pursuit are separate interventions outside this contract.
+
+## Memory boundary and future calibration
+
+Existing associative memory remains bounded energy-value memory over local candidate/action keys and completed energy change. Existing spatial memory remains one positive-energy place anchor. Neither is a tracker, velocity store, or motion-calibration container. Temporary tracking state is born empty, bounded, and may be reset on loss without erasing acquired calibration.
+
+A later calibration interface should be narrow and separately owned: a bounded scalar velocity-estimate gain, with declared default and allowed range, is the recommended first candidate. On a later reliably matched observation, it may compare the prediction made before the intervening transition with the later estimated surface location and use that observable prediction error to revise the gain. The exact learning rule, eligibility settings, bounds, and experimental conditions remain a separate focused design decision.
+
+Calibration must exclude ambiguous matches, target replacement, expired tracks, and predictions without reliable later correspondence. It corrects a previously issued prediction only after evidence arrives; it does not use energy outcome as prediction error. A meal therefore does not credit an arbitrary visual track. Feeding preserves organism state. Independent newborns start with declared calibration defaults and no inherited experience.
+
+## Hypotheses and verification needs
+
+The testable expectations are deliberately non-directional where appropriate:
+
+- Self-motion compensation should reduce false apparent target motion in controlled geometry checks.
+- Short-horizon prediction may improve, fail to improve, or worsen feeding.
+- A learning claim requires acquired calibration to change from experience; installing a predictor alone is insufficient.
+- Candidate aliasing, sparse rays, and near-mouth visual gaps remain limitations.
+
+Future focused engineering checks should cover geometry and frame consistency; stationary and moving candidates; self-turning; ambiguity, loss, expiry, replacement, and reset; state bounds; prediction timing; unchanged authority; issued-action-only associative credit; and disabled-path action/state/RNG equivalence. These checks are requirements for later work, not implemented or run by this documentation task.
+
+## Planned EXP-006 comparison direction
+
+The planned comparison basis retains EXP-005's `static_small` and `moving_slow` world definitions, morphology, sensing, prey motion, capture rules, energy rules, and 1,024-transition horizon. A later matched comparison should distinguish the legacy organism, installed anticipation, and any subsequent acquired calibration. It does not freeze arm counts, seeds, manifests, analysis, or a scientific protocol here. EXP-005 cases have already been examined; any reuse must be called a known-case comparison, not unseen validation. Historical experiments and artifacts remain intact. Olfaction remains a future v0.4 direction.

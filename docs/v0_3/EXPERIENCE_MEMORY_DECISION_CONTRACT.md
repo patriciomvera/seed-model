@@ -6,6 +6,10 @@ The canonical provisional V03-H1–H4 record remains [the v0.3 design record](RE
 
 ## Established S0 substrate
 
+The proposed EXP-006 tracking, prediction, authority, and calibration boundary is defined in the
+[expanded orientation contract](ORIENTATION_CONTRACT.md); it does not alter this implemented
+associative-memory contract.
+
 S0 now has a complete environment-owned transition. Available static food is visible as local raycast geometry but remains outside the collision world. The transition activates due sources, constructs the local observation, selects an action, resolves movement/collision/contact, consumes each contacted source once, applies finite additive energy restoration after metabolic cost, and constructs the post-resolution observation. A consumed fixed-site source can deterministically reappear at a later transition start. Food identity, yield, availability, schedule, global pose, realized displacement, and observer accounting do not enter the controller.
 
 The physical simulator holds global pose to resolve movement and contact; this does not make it an organism input. The controller receives only ordered binocular ray profiles, own energy and hunger, bounded ROM working state, its RNG, and retained acquired memory. The memory module itself accepts only rays, energy, a locally segmented candidate and issued action, then an energy change.
