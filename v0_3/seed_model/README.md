@@ -45,6 +45,13 @@ with eye/ray provenance and body/internal locations. It has no world or physical
 is not connected to any organism path; tracking, prediction, calibration, and motor integration
 remain pending.
 
+`visual_tracking.py` is the standalone EXP-006 Step 2 external-orientation helper. It retains one
+prior compact-surface observation and already-integrated internal orientation, then reports only
+uniquely matched finite-interval external surface motion, self motion, body-axis relative
+translation, range change, and visual bearing change. It has bounded gates, gaps, expiry, and
+deadbands, but no object identity, prediction, calibration, motor authority, or organism-path
+integration.
+
 ## Reuse inventory and provenance
 
 Source baseline commit: `c69fa2aca1a5a74aa6441a2f5fb54d92f452fed9` (v0.2 source paths were

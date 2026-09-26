@@ -35,3 +35,9 @@ These are mechanism checks, not EXP-003 evaluation results.
 per-ray eye/ray provenance, bin-center reconstruction, newborn-relative transforms, inherited
 compact-segment ordering, no-hit and invalid-input handling, and non-mutation. It does not test
 tracking, prediction, calibration, motor use, or experiment outcomes.
+
+`test_visual_tracking.py` checks EXP-006 Step 2's bounded external-orientation estimates for
+first sight, controlled external and self motion, equal translation, elapsed-time/angular wrap,
+reordering, ambiguity, misses, expiry, replacement, reset, timestamp rejection, and a Step 1
+reconstruction input. These controlled surface records do not identify objects or validate an
+interception mechanism.

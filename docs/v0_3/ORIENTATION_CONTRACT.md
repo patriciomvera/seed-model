@@ -9,6 +9,13 @@ current visual-surface geometry and per-ray provenance from permitted binocular 
 used by any organism path. Temporal correspondence, velocity estimation, prediction, learned
 calibration, motor integration, and EXP-006 evaluation remain pending.
 
+The Step 1 status above is historical and is superseded by this Step 2 update.
+
+**Implementation update (EXP-006 Step 2):** `seed_model.visual_tracking` now independently
+implements one bounded temporal correspondence hypothesis and egocentric external-orientation
+estimates over Step 1 records. No organism path uses either module. Prediction for interception,
+motor integration, learned calibration, and EXP-006 evaluation remain pending.
+
 ## Inspected baseline
 
 This contract was prepared against commit `f3c545ac46b71500f303c12f6e0004c2c8480836`. Relevant implementation paths inspected were `v0_3/seed_model/orientation.py`, `morphology.py`, `binocular.py`, `instinct.py`, `memory_controller.py`, `associative_memory.py`, `spatial_memory.py`, and `moving_prey.py`, together with the v0.3 orientation, experience, architecture, and EXP-005 documents.
@@ -35,6 +42,43 @@ An orientation estimate is not a command. A motor adapter may convert an eligibl
 `OrientationState` remains the internal newborn-relative frame: +x is the birth heading, +y is birth-left, and angles are radians counter-clockwise. A proposed observation record contains: `transition_index`; one or more `(eye, ray_index, distance)` samples; each sample's known eye-origin offset and ray bearing in body axes; an estimated visible-surface location in internal coordinates; and a bounded uncertainty description. Distances and positions use inherited world length units; bearings and headings use radians; velocity uses world-length units per completed transition; ages and horizons use completed transitions.
 
 The current observation is interpreted with the already integrated orientation from prior transitions. A record belongs to the current pre-action transition. Completed bodily feedback belongs to the just-resolved transition and is integrated once afterwards. Tracking owns only its temporary hypothesis and recent evidence; calibration, if later added, owns only its acquired parameters; the simulator owns physical truth and diagnostics.
+
+### Implemented egocentric external orientation
+
+Step 2 retains at most one prior compact-surface observation and its already-integrated internal
+orientation. For a uniquely matched current observation separated by `dt` completed transitions,
+it reports the current body-relative representative, range, bearing, and these distinct
+finite-interval quantities:
+
+```text
+v_surface = (s_t - s_previous) / dt
+v_self = (p_t - p_previous) / dt
+relative_translation_body = rotate(-theta_t, v_surface - v_self)
+range_rate = (range_t - range_previous) / dt
+bearing_rate = wrap_angle(bearing_t - bearing_previous) / dt
+```
+
+`v_surface` is external sampled-surface motion in the newborn-relative frame. It determines the
+stationary/moving classification. `relative_translation_body` is only translational relative
+velocity expressed in current body axes; it is not a complete derivative in a rotating body
+frame. Range and bearing are derived from the current body-relative representative. Positive
+bearing rate is left/counter-clockwise and negative is right/clockwise. Bearing rate includes the
+organism's own rotation: a stationary surface can shift right visually while the organism turns
+left. A degenerate near-zero range has no bearing or bearing rate.
+
+The reference engineering configuration is deliberately small and provisional: continuity base
+distance 0.25 world units, maximum surface speed 2.0 world units/transition, ambiguity separation
+0.05 world units, maximum velocity observation gap 4 transitions, expiry 8 transitions, maximum
+accepted patch spread 2.0 world units, motion/range deadbands 0.05 world units/transition, and
+bearing deadband 2 degrees/transition. Patch spread expands a continuity gate but is neither a
+calibrated positional error nor an identity probability. Angular wrap uses `[-pi, pi)`; intervals
+near the wrap boundary are finite-interval interpretations, not exact instantaneous motion.
+
+On first sight, ambiguity, a missing observation, or an expired/replaced track, unavailable
+motion fields remain explicit. Timestamp order is strict and uses actual transition indices;
+skipped transitions count toward matching gaps and expiry. A replacement starts a fresh track and
+does not carry prior velocity. Candidate ordinal, eye, ray index, and segment order are current
+observation structure only, never persistent identity.
 
 ## Permitted observation and geometry boundary
 
