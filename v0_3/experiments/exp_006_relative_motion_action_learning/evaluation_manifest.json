@@ -1,0 +1,915 @@
+{
+  "experiment_id": "EXP-006",
+  "phase": "evaluation",
+  "config_hash": "773af965287662501fc89e1dce9205783a51fb91b53e34613317940de52ae4d4",
+  "arms": [
+    "legacy_local_spatial",
+    "guided_local_spatial",
+    "relative_frozen",
+    "relative_adaptive"
+  ],
+  "conditions": [
+    "static_small",
+    "moving_slow"
+  ],
+  "horizon": 1024,
+  "cases": [
+    {
+      "case_id": "e000",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 7459032984387196543,
+      "phases": [
+        6.105329317375104,
+        4.43603986644439
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e001",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 7953957439794197866,
+      "phases": [
+        0.11413042283746463,
+        5.328672594808366
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e002",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 8161933285072479733,
+      "phases": [
+        4.54718913391446,
+        4.792239412057162
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e003",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 8823586610773094932,
+      "phases": [
+        0.4722119492187061,
+        6.199648526940667
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e004",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 7541457813363517313,
+      "phases": [
+        3.7621699005847007,
+        3.4518140772646264
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e005",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 5818127459486833613,
+      "phases": [
+        6.21094624601046,
+        2.7474837891640136
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e006",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 7888687966938772738,
+      "phases": [
+        3.2352556879340844,
+        2.1964323120704585
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e007",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 7439796430457390146,
+      "phases": [
+        3.0953658635765473,
+        2.6933773951442266
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e008",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 4845542183995120343,
+      "phases": [
+        0.6842499062461959,
+        6.014565625833239
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e009",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 8847071561778601496,
+      "phases": [
+        4.106180347346261,
+        4.301464329130173
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e010",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 4985213153834565131,
+      "phases": [
+        2.8944757209754894,
+        2.549505536839544
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e011",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 1225704447254007912,
+      "phases": [
+        5.658878476816615,
+        5.41002077414973
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e012",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 7810160950564165964,
+      "phases": [
+        4.606911288355857,
+        2.3259946971817187
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e013",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 7456235112916325002,
+      "phases": [
+        4.8978352591783985,
+        4.488355402825515
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e014",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 8169657864110259526,
+      "phases": [
+        2.822940975149839,
+        6.189787163585246
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e015",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 4228904385881756673,
+      "phases": [
+        4.201075495883548,
+        0.6942073061959587
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e016",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 407881451643500039,
+      "phases": [
+        6.094400639423792,
+        1.005363525260149
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e017",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 2096835363846333026,
+      "phases": [
+        1.4407539636248377,
+        4.41694002059643
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e018",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 9125993923459051238,
+      "phases": [
+        5.440413201760004,
+        5.419375720335807
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e019",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 6722936874660908955,
+      "phases": [
+        3.1532268855408434,
+        2.0429684464145645
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e020",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 3507051571082662838,
+      "phases": [
+        5.745927422801037,
+        6.004375097916464
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e021",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 3452910620797660499,
+      "phases": [
+        0.21509865609580917,
+        1.1567393115295042
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e022",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 5096909459343092234,
+      "phases": [
+        2.0828415565610663,
+        0.6969551016790149
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e023",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 2596608077714110567,
+      "phases": [
+        5.416749512145343,
+        1.1815085013091717
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e024",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 836272508320410370,
+      "phases": [
+        3.35944002580903,
+        5.704124647321373
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e025",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 5068448959513492857,
+      "phases": [
+        4.161639243042134,
+        3.4617446912264653
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e026",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 8740897002867073330,
+      "phases": [
+        2.1770526151741088,
+        1.368919084174252
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e027",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 8083052099577921061,
+      "phases": [
+        5.439285595070577,
+        0.10176386744726208
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e028",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 5362264198309301594,
+      "phases": [
+        3.984529521615281,
+        5.910255998106328
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e029",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 5803872893888480282,
+      "phases": [
+        0.049824874761241,
+        0.4127821524259209
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e030",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 8769900762125791258,
+      "phases": [
+        5.214357630010394,
+        1.8589051540198516
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e031",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 7048439722566330669,
+      "phases": [
+        0.7369946786912229,
+        4.2047441285692555
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e032",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 4952312463875847573,
+      "phases": [
+        1.1047135951152967,
+        4.408445406063646
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e033",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 4156995607665373749,
+      "phases": [
+        2.0642072443550057,
+        1.9072029867750322
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e034",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 6625591947371381958,
+      "phases": [
+        5.902633344442987,
+        5.808391601356392
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e035",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 3666269630499304758,
+      "phases": [
+        4.036315678166812,
+        2.6103943613651595
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e036",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 8118012993571082151,
+      "phases": [
+        5.544942861309348,
+        3.6836601486955067
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e037",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 3343486744886372809,
+      "phases": [
+        0.2811686476890184,
+        5.3687430596638075
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e038",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 773361967285233761,
+      "phases": [
+        2.906446785616278,
+        4.989753860619462
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e039",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 3617410150050694423,
+      "phases": [
+        0.5574021095463885,
+        0.8539687822399747
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e040",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 2953998097433633183,
+      "phases": [
+        6.010326365955476,
+        4.30957980224687
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e041",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 3670059838406076321,
+      "phases": [
+        3.536273571736412,
+        0.533032926058274
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e042",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 8666291390217042458,
+      "phases": [
+        2.6436094094379774,
+        5.4852705328378155
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e043",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 6691173580107877753,
+      "phases": [
+        2.7687803690568744,
+        4.487197274827949
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e044",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 2030587428793409873,
+      "phases": [
+        5.138494752987171,
+        5.048504297744273
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e045",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 8687399219940463412,
+      "phases": [
+        1.958663592591769,
+        4.151140070747536
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e046",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 669493062392438191,
+      "phases": [
+        6.025654879557782,
+        5.8926834050291
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e047",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 8679207128757089724,
+      "phases": [
+        2.0283526629241733,
+        4.849125915558834
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e048",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 7842001507598082816,
+      "phases": [
+        1.2442778430241896,
+        5.9885256140684175
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e049",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 373406737887610600,
+      "phases": [
+        3.053357850208948,
+        1.9374786352506503
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e050",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 7801343231813392063,
+      "phases": [
+        0.9975795074708806,
+        0.3855293632040386
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e051",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 6014967256131719769,
+      "phases": [
+        0.21166375749475205,
+        5.937372328158467
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e052",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 5295226223991916358,
+      "phases": [
+        1.919841247905663,
+        2.0809897195957325
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e053",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 8638074626445965696,
+      "phases": [
+        3.6729746810319996,
+        3.173890056132654
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e054",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 1937746701324459210,
+      "phases": [
+        3.637712245945376,
+        2.6009474777712973
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e055",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 6102313908840236763,
+      "phases": [
+        2.346278177256175,
+        1.7245789583371525
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e056",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 5601103646394576590,
+      "phases": [
+        6.070582877627861,
+        1.1388113183715554
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e057",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 3047407406018105210,
+      "phases": [
+        1.0953727431600992,
+        0.04717802523816089
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e058",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 6803069167126150377,
+      "phases": [
+        3.561044720120593,
+        5.144112236908603
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e059",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 1991850867327965251,
+      "phases": [
+        4.888677752723743,
+        5.653475834994638
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e060",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 5998989482054840162,
+      "phases": [
+        5.7521919805959,
+        2.467255715792181
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e061",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 2689864289505824325,
+      "phases": [
+        5.279475527699585,
+        2.359285905700529
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "case_id": "e062",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 7234886808393334606,
+      "phases": [
+        3.197766735938206,
+        5.369758972334339
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "e063",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 1184505896763431055,
+      "phases": [
+        2.485436726479624,
+        4.6290364285773276
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    }
+  ],
+  "manifest_hash": "33e449777a4e555004ebece5360d251228660c91db290aa422c0fe834b54c7ea"
+}

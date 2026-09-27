@@ -1,0 +1,47 @@
+{
+  "experiment_id": "EXP-006",
+  "phase": "smoke",
+  "config_hash": "773af965287662501fc89e1dce9205783a51fb91b53e34613317940de52ae4d4",
+  "arms": [
+    "legacy_local_spatial",
+    "guided_local_spatial",
+    "relative_frozen",
+    "relative_adaptive"
+  ],
+  "conditions": [
+    "static_small",
+    "moving_slow"
+  ],
+  "horizon": 128,
+  "cases": [
+    {
+      "case_id": "s000",
+      "stratum": "original",
+      "reflection": false,
+      "controller_seed": 4217014017552166541,
+      "phases": [
+        4.946487801769917,
+        4.491484844541054
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "s001",
+      "stratum": "reflected",
+      "reflection": true,
+      "controller_seed": 59797679445710474,
+      "phases": [
+        3.0697275391334693,
+        5.862964965600724
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    }
+  ],
+  "manifest_hash": "46127bc50fcd67e4f9c076c7e95babd805becf6b3a636bef6138ca0c801bec52"
+}

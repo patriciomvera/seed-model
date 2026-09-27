@@ -1,0 +1,11 @@
+{
+  "experiment_id": "EXP-006", "status": "prospective_definition_only", "root_seed": 2026092706,
+  "bootstrap_seed": 202609270601, "case_namespace": "exp006/evaluation/cases/v1",
+  "smoke_namespace": "exp006/smoke/cases/v1", "evaluation_cases": 64, "smoke_cases": 2,
+  "horizon": 1024, "smoke_horizon": 128,
+  "conditions": ["static_small", "moving_slow"],
+  "arms": ["legacy_local_spatial", "guided_local_spatial", "relative_frozen", "relative_adaptive"],
+  "provenance": {"world_convention": "EXP-005", "historical_results_used": false},
+  "relative_memory": {"capacity": 16, "trace_horizon": 3, "trace_decay": 0.5, "learning_rate": 0.5, "retention_max_age": 12, "motion_magnitude_bins": 3, "translation_neutral_resolution": 0.025, "range_rate_neutral_resolution": 0.025, "bearing_rate_neutral_resolution": 0.017453292519943295},
+  "relative_selector": {"exploration_probability": 0.10}
+}
