@@ -16,6 +16,11 @@ implements one bounded temporal correspondence hypothesis and egocentric externa
 estimates over Step 1 records. No organism path uses either module. Prediction for interception,
 motor integration, learned calibration, and EXP-006 evaluation remain pending.
 
+**Implementation update (EXP-006 Step 3):** `seed_model.visual_prediction` now provides an
+independent immutable one-transition constant-velocity surface forecast from a current matched
+tracking update. No organism path uses the predictor. Motor integration, acquired calibration,
+and EXP-006 evaluation remain pending.
+
 ## Inspected baseline
 
 This contract was prepared against commit `f3c545ac46b71500f303c12f6e0004c2c8480836`. Relevant implementation paths inspected were `v0_3/seed_model/orientation.py`, `morphology.py`, `binocular.py`, `instinct.py`, `memory_controller.py`, `associative_memory.py`, `spatial_memory.py`, and `moving_prey.py`, together with the v0.3 orientation, experience, architecture, and EXP-005 documents.
@@ -79,6 +84,35 @@ motion fields remain explicit. Timestamp order is strict and uses actual transit
 skipped transitions count toward matching gaps and expiry. A replacement starts a fresh track and
 does not carry prior velocity. Candidate ordinal, eye, ray index, and segment order are current
 observation structure only, never persistent identity.
+
+### Implemented one-step visual prediction
+
+The Step 3 predictor accepts a complete `VisualTrackingUpdate`, preventing independently supplied
+positions and velocities from referring to different observations. Eligibility requires a current
+observed `matched` correspondence, retained evidence consistent with that estimate, a finite
+numeric surface velocity, and the corresponding current internal orientation. Initialization,
+replacement, missing evidence, ambiguity, and unavailable velocity return immutable unavailable
+records with their reason. No stale extrapolation across visual loss is exposed.
+
+The only supported engineering lead is one transition. For evidence at pre-action transition `t`:
+
+```text
+predicted_surface_internal = current_surface_internal + surface_velocity_internal
+future_surface_in_current_body = rotate(-current_heading,
+                                        predicted_surface_internal - current_internal_position)
+```
+
+The target timestamp is `t + 1`. The second point is expressed relative to the organism's
+**current** position and heading, not its unknown future pose after an action. It is therefore not
+an interception solution and does not subtract self motion. Predicted range and bearing use that
+current-body frame; a near-zero range has no meaningful bearing.
+
+Prediction uses the numeric velocity, including nonzero values inside the tracking motion
+deadband. The approximately-stationary classification does not zero a measured velocity, while a
+measured zero vector remains valid. The predicted point continues a sampled surface
+representative; it is not a prey center, object identity, guaranteed meeting point, real
+observation, or learning signal. Prediction history, error learning, calibration, energy, food,
+capture, and observer labels remain outside the operation.
 
 ## Permitted observation and geometry boundary
 

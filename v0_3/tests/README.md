@@ -41,3 +41,8 @@ first sight, controlled external and self motion, equal translation, elapsed-tim
 reordering, ambiguity, misses, expiry, replacement, reset, timestamp rejection, and a Step 1
 reconstruction input. These controlled surface records do not identify objects or validate an
 interception mechanism.
+
+`test_visual_prediction.py` checks EXP-006 Step 3's one-transition extrapolation, zero and
+sub-deadband numeric velocity, current-body coordinates, unavailable tracking states, timestamps,
+input consistency, immutability, and a forecast created before its later controlled observation.
+These are installed-mechanism checks, not evidence of pursuit, interception, or learning.

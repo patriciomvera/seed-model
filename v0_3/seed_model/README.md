@@ -52,6 +52,13 @@ translation, range change, and visual bearing change. It has bounded gates, gaps
 deadbands, but no object identity, prediction, calibration, motor authority, or organism-path
 integration.
 
+`visual_prediction.py` is the standalone EXP-006 Step 3 predictor. It accepts a complete current
+matched tracking update and extrapolates its numeric sampled-surface velocity exactly one
+transition in the internal frame. It also reports that point relative to the current body frame,
+not a future body pose. Unmatched, stale, initialized, replaced, or ambiguous evidence returns an
+explicit unavailable record. It has no motor, interception, calibration, learning, or organism
+path integration.
+
 ## Reuse inventory and provenance
 
 Source baseline commit: `c69fa2aca1a5a74aa6441a2f5fb54d92f452fed9` (v0.2 source paths were
