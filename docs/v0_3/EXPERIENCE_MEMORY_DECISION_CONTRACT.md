@@ -118,12 +118,15 @@ they are not persistent identity or key fields.
 
 Reference settings are capacity 16, trace horizon 3, decay 0.5, learning rate 0.5, and retention
 age 12. Geometry retains the inherited 0--20 ray-distance scale with 8 distance and width bins
-and 12 bearing bins. Translation and range rate use 8 bins clipped to +/-2 body-lengths per
-completed transition, matching the tracking speed convention; bearing rate uses 8 bins clipped to
-+/-pi/2 radians per completed transition. Bins are equal-width, lower inclusive and upper
-exclusive except that the clipped upper boundary is in the final bin. Settings are configurable
-engineering references and are carried as an encoding signature in state; incompatible retained
-state is rejected before query or update rather than reinterpreted.
+and 12 bearing bins. Step 6B replaces the asymmetric uniform motion bins with seven ordered
+signed-neutral-magnitude categories per motion field: three negative magnitudes, observed rest,
+and three positive magnitudes. Translation and range rate clip to +/-2 body-lengths per completed
+transition and have a +/-0.025 measurement-resolution neutral band; bearing rate clips to +/-pi/2
+radians per completed transition and has a +/-1 degree neutral band. Values outside neutral are
+binned by absolute magnitude over the open resolution boundary through the clipped maximum.
+This is a measurement encoding, not an action rule. Its format marker, magnitude count, and
+neutral resolutions are in the encoding signature, so Step 6A states are incompatible and reject
+rather than silently changing interpretation.
 
 An action is a typed alternative plus an exact legal inherited motor command. Positive-forward
 approach, zero-forward nonzero-turn reorientation, and zero-turn/zero-forward wait are
@@ -135,6 +138,30 @@ controller and are superseded only for this proposed extension's representation 
 Acquired action values are learning in the limited engineering sense of retained, revisable
 energy-consequence associations even if tracking calibration is unchanged or imperfect. They do
 not by themselves choose an action or claim successful hunting.
+
+### Implemented Step 6B standalone selector
+
+`seed_model.relative_motion_selector.select_relative_motion_action()` accepts one current compact
+candidate, its `VisualGuidanceInput`, current ray profiles, energy, action-memory state and
+configuration, selector configuration, and caller-owned RNG. It validates the same reconstruction
+and tracking provenance used by guidance before any selector RNG draw. A current observed, valid,
+uniquely matched estimate and available consistent one-step prediction are eligible; initialized,
+missing, ambiguous, replaced, or unavailable evidence returns an explicit fallback. Stationary
+matched evidence remains eligible.
+
+For an eligible candidate it prepares the inherited guidance-adjusted approach command (or the
+unchanged inherited command), its zero-forward reorientation command, and zero-turn/zero-forward
+wait. Exact duplicate physical commands are removed; zero-turn reorientation is canonicalized as
+wait. Keys are constructed before values are retrieved. Greatest value wins; ties retain approach.
+The reference exploration probability is 0.10. On eligible calls only, positive exploration first
+draws `rng.random()` and, if below the probability, draws `rng.integers(n_unique_alternatives)`.
+Disabled exploration and fallback consume no selector RNG. `frozen_values=True` runs the same
+alternatives, tie rule, and exploration procedure with neutral scores and no acquired-value query.
+
+The immutable result records eligibility, candidate transition/ordinal provenance, alternatives,
+exact commands, keys, scores, selected key, exploration use, and returned memory state. It does
+not append a trace or reinforce a value. Selection, controller/lifetime integration, final
+authority arbitration, and completion after physical resolution remain separate steps.
 
 One key represents a quantized current candidate/action situation:
 
@@ -215,8 +242,9 @@ perception through acquired state and executed action to matched outcomes.
 
 1. **Implemented in Step 6A:** define and unit-test `relative_motion_action_v1` key validation,
    state-version rejection, and bounded trace/update behavior independently of the controller.
-2. Add alternative construction and issued-action-only credit behind a disabled-by-default
-   controller option, preserving legacy action/state/RNG behavior.
+2. **Partly implemented in Step 6B:** standalone alternative construction, value selection, and
+   exploration are available; issued-action-only credit behind a disabled-by-default controller
+   option remains pending.
 3. Integrate passive diagnostics and lifecycle checks for wait, reorientation, authority override,
    feeding, reset, and terminal handling.
 4. Freeze declared settings and create a separate prospective matched evaluation protocol.

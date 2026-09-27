@@ -97,6 +97,14 @@ exploration, lifecycle integration, or default-path change. The established auth
 remains recovery > avoidance > visible-target interaction > remembered-place return/search >
 persist/explore.
 
+**Implementation update (EXP-006 Step 6B):** `seed_model.relative_motion_selector` now supplies
+an opt-in standalone selector for exactly one already-considered visible candidate. It validates
+the current guidance/reconstruction evidence, constructs and deduplicates approach,
+reorientation, and wait commands, retrieves bounded action values, and can use caller-owned
+exploration. It does not call the ROM, select between candidates, advance a lifetime, append a
+trace, or bypass recovery, avoidance, or return. Integration remains pending at the visible-target
+interaction boundary.
+
 ## Inspected baseline
 
 This contract was prepared against commit `f3c545ac46b71500f303c12f6e0004c2c8480836`. Relevant implementation paths inspected were `v0_3/seed_model/orientation.py`, `morphology.py`, `binocular.py`, `instinct.py`, `memory_controller.py`, `associative_memory.py`, `spatial_memory.py`, and `moving_prey.py`, together with the v0.3 orientation, experience, architecture, and EXP-005 documents.

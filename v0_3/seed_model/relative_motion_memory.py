@@ -28,8 +28,9 @@ class RelativeMotionActionConfig:
 
     Geometry uses inherited ray-distance units: range is clipped to 0--20 and bearing to
     +/-pi/2.  Translation and range rate use body-lengths per completed transition and clip to
-    +/-2; bearing rate uses radians per completed transition and clips to +/-pi/2.  Eight equal
-    half-open bins cover each numeric interval; the upper boundary belongs to the final bin.
+    +/-2; bearing rate uses radians per completed transition and clips to +/-pi/2. Motion fields
+    use a symmetric signed-neutral-magnitude encoding: three magnitude bands on either side of a
+    neutral measurement-resolution band. The upper saturation boundary belongs to the final band.
     These modest reference limits match the 0--20 ray horizon and tracking's 2 units/transition
     matching bound.  They are engineering defaults, not tuned evaluation parameters.
     """
@@ -41,11 +42,12 @@ class RelativeMotionActionConfig:
     width_bins: int = 8
     energy_bins: int = 4
     translation_max: float = 2.0
-    translation_bins: int = 8
     range_rate_max: float = 2.0
-    range_rate_bins: int = 8
     bearing_rate_max: float = math.pi / 2.0
-    bearing_rate_bins: int = 8
+    motion_magnitude_bins: int = 3
+    translation_neutral_resolution: float = 0.025
+    range_rate_neutral_resolution: float = 0.025
+    bearing_rate_neutral_resolution: float = math.radians(1.0)
     learning_rate: float = 0.5
     trace_horizon: int = 3
     trace_decay: float = 0.5
@@ -53,15 +55,20 @@ class RelativeMotionActionConfig:
 
     def __post_init__(self) -> None:
         numeric = (self.distance_max, self.translation_max, self.range_rate_max,
-                   self.bearing_rate_max, self.learning_rate, self.trace_decay)
+                   self.bearing_rate_max, self.translation_neutral_resolution,
+                   self.range_rate_neutral_resolution, self.bearing_rate_neutral_resolution,
+                   self.learning_rate, self.trace_decay)
         if not all(math.isfinite(float(value)) for value in numeric):
             raise ValueError("relative-motion configuration values must be finite")
         if min(self.capacity, self.distance_bins, self.bearing_bins, self.width_bins,
-               self.energy_bins, self.translation_bins, self.range_rate_bins,
-               self.bearing_rate_bins, self.trace_horizon) < 1:
+               self.energy_bins, self.motion_magnitude_bins, self.trace_horizon) < 1:
             raise ValueError("relative-motion capacity, bins, and trace horizon must be positive")
         if min(self.distance_max, self.translation_max, self.range_rate_max, self.bearing_rate_max) <= 0:
             raise ValueError("relative-motion quantization maxima must be positive")
+        if (self.translation_neutral_resolution >= self.translation_max
+                or self.range_rate_neutral_resolution >= self.range_rate_max
+                or self.bearing_rate_neutral_resolution >= self.bearing_rate_max):
+            raise ValueError("relative-motion neutral resolutions must be below their maxima")
         if not 0 < self.learning_rate <= 1 or not 0 < self.trace_decay <= 1:
             raise ValueError("relative-motion learning rate and trace decay must be in (0, 1]")
         if self.retention_max_age < 0:
@@ -69,10 +76,12 @@ class RelativeMotionActionConfig:
 
     def encoding_signature(self) -> Tuple[object, ...]:
         """Stable interpretation identity stored with acquired values, excluding retention policy."""
-        return (RELATIVE_MOTION_ACTION_V1, self.distance_max, self.distance_bins, self.bearing_bins,
-                self.width_bins, self.energy_bins, self.translation_max, self.translation_bins,
-                self.range_rate_max, self.range_rate_bins, self.bearing_rate_max,
-                self.bearing_rate_bins, tuple(TURN_SUPPORT_DEG), tuple(FORWARD_SUPPORT))
+        return (RELATIVE_MOTION_ACTION_V1, "signed_neutral_magnitude_v1", self.distance_max,
+                self.distance_bins, self.bearing_bins, self.width_bins, self.energy_bins,
+                self.translation_max, self.range_rate_max, self.bearing_rate_max,
+                self.motion_magnitude_bins, self.translation_neutral_resolution,
+                self.range_rate_neutral_resolution, self.bearing_rate_neutral_resolution,
+                tuple(TURN_SUPPORT_DEG), tuple(FORWARD_SUPPORT))
 
 
 DEFAULT_RELATIVE_MOTION_ACTION_CONFIG = RelativeMotionActionConfig()
@@ -129,6 +138,25 @@ def _quantize(value: float, low: float, high: float, bins: int) -> int:
         raise ValueError("relative-motion numeric evidence must be finite")
     clipped = min(high, max(low, float(value)))
     return bins - 1 if clipped == high else int((clipped - low) * bins / (high - low))
+
+
+def _motion_category(value: float, maximum: float, neutral_resolution: float,
+                     magnitude_bins: int) -> int:
+    """Encode signed motion in ascending order: negative, neutral, then positive.
+
+    Values in ``[-resolution, resolution]`` are observed rest. Outside that interval, the
+    absolute magnitude is binned over ``(resolution, maximum]`` and clipped at ``maximum``.
+    With three magnitude bins this yields seven categories: far-negative through far-positive.
+    """
+    if not math.isfinite(float(value)):
+        raise ValueError("relative-motion numeric evidence must be finite")
+    magnitude = abs(float(value))
+    if magnitude <= neutral_resolution:
+        return magnitude_bins
+    magnitude = min(maximum, magnitude)
+    index = min(magnitude_bins - 1, int((magnitude - neutral_resolution) * magnitude_bins
+                                        / (maximum - neutral_resolution)))
+    return magnitude_bins - 1 - index if value < 0.0 else magnitude_bins + 1 + index
 
 
 def _command_fields(action: RelativeMotionAction) -> Tuple[int, int, int]:
@@ -226,10 +254,14 @@ def relative_motion_action_key(*, candidate: CompactSurfaceObservation, tracking
                 _quantize(segment.width_rad, 0.0, math.pi, config.width_bins))
     if motion_available:
         assert translation is not None and range_rate is not None and bearing_rate is not None
-        motion = (_quantize(translation[0], -config.translation_max, config.translation_max, config.translation_bins),
-                  _quantize(translation[1], -config.translation_max, config.translation_max, config.translation_bins),
-                  _quantize(range_rate, -config.range_rate_max, config.range_rate_max, config.range_rate_bins),
-                  _quantize(bearing_rate, -config.bearing_rate_max, config.bearing_rate_max, config.bearing_rate_bins))
+        motion = (_motion_category(translation[0], config.translation_max,
+                                   config.translation_neutral_resolution, config.motion_magnitude_bins),
+                  _motion_category(translation[1], config.translation_max,
+                                   config.translation_neutral_resolution, config.motion_magnitude_bins),
+                  _motion_category(range_rate, config.range_rate_max,
+                                   config.range_rate_neutral_resolution, config.motion_magnitude_bins),
+                  _motion_category(bearing_rate, config.bearing_rate_max,
+                                   config.bearing_rate_neutral_resolution, config.motion_magnitude_bins))
     else:
         motion = (0, 0, 0, 0)
     return geometry + (correspondence, prediction_availability, motion_available) + motion + (

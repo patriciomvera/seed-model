@@ -89,6 +89,21 @@ def test_unknown_motion_never_aliases_observed_zero_and_commands_stay_exact():
     assert key_for(wait) == key_for(zero_reorient)
 
 
+def test_symmetric_slow_motion_encoding_changes_only_preceding_evidence():
+    current = (4.0, 0.0)
+    stationary, stationary_candidate = _matched(old=current, new=current)
+    positive, positive_candidate = _matched(old=(3.95, 0.0), new=current)
+    negative, negative_candidate = _matched(old=(4.05, 0.0), new=current)
+    key_for = lambda update, candidate: relative_motion_action_key(
+        candidate=candidate, tracking=update, prediction=predict_one_step(update=update),
+        energy=.5, action=_approach())
+    zero_key = key_for(stationary, stationary_candidate)
+    positive_key = key_for(positive, positive_candidate)
+    negative_key = key_for(negative, negative_candidate)
+    assert stationary_candidate == positive_candidate == negative_candidate
+    assert zero_key != positive_key != negative_key
+
+
 def test_stale_mismatched_and_incompatible_evidence_is_rejected_without_state_change():
     update, candidate = _matched()
     with pytest.raises(ValueError, match="same current observation"):
@@ -99,7 +114,7 @@ def test_stale_mismatched_and_incompatible_evidence_is_rejected_without_state_ch
         relative_motion_action_key(candidate=candidate, tracking=update, prediction=stale_prediction,
                                    energy=.5, action=_approach())
     state = new_relative_motion_action_state()
-    incompatible = RelativeMotionActionConfig(translation_bins=7)
+    incompatible = RelativeMotionActionConfig(motion_magnitude_bins=4)
     with pytest.raises(ValueError, match="encoding configuration"):
         complete_relative_motion_action_transition(state, executed_action_key=_key(1), energy_before=0,
                                                    energy_after=1, config=incompatible)

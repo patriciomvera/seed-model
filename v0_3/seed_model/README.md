@@ -34,6 +34,12 @@ optional prediction evidence, energy, and a typed exact legal motor command. Its
 action-value state reuses energy-delta delayed credit, expiry, and deterministic eviction, but it
 does not construct alternatives, select actions, change the controller, or alter the default path.
 
+`relative_motion_selector.py` is the standalone EXP-006 Step 6B selector for one eligible current
+candidate. It uses the shared guidance validation, builds deduplicated exact approach,
+reorientation, and wait commands, and retrieves action values with an explicit caller-owned
+exploration draw. It neither invokes the ROM nor integrates movement, authority arbitration, or
+memory completion.
+
 Feeding is a within-life physical event: it restores energy and leaves physical pose and instinct
 working state intact. `birth()` starts a new simulator lifetime, restoring inherited energy and
 empty instinct working state without mutating the preceding lifetime. The associative controller

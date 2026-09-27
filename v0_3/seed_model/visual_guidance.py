@@ -103,6 +103,21 @@ def _validate_current(guidance: VisualGuidanceInput, candidates: Sequence[Segmen
     return current
 
 
+def validate_current_candidate(*, guidance: VisualGuidanceInput, candidate: CompactSurfaceObservation,
+                               ray_profiles: Sequence[np.ndarray]) -> Optional[CompactSurfaceObservation]:
+    """Validate one caller-selected current candidate using the shared guidance boundary.
+
+    ``None`` is an ordinary unavailable correspondence fallback. A different or stale candidate
+    is malformed evidence and raises before any caller can consume RNG.
+    """
+    if not isinstance(candidate, CompactSurfaceObservation):
+        raise TypeError("guidance candidate must be a CompactSurfaceObservation")
+    current = _validate_current(guidance, (candidate.segment,), ray_profiles)
+    if current is not None and current != candidate:
+        raise ValueError("guidance candidate does not match retained current evidence")
+    return current
+
+
 def proposal_for_current_candidate(*, guidance: VisualGuidanceInput,
                                    candidates: Sequence[Segment], ray_profiles: Sequence[np.ndarray]
                                    ) -> Optional[GuidanceProposal]:
@@ -141,4 +156,4 @@ def proposal_for_current_candidate(*, guidance: VisualGuidanceInput,
 
 
 __all__ = ["ANGULAR_CORRECTION_TOLERANCE_RAD", "VisualGuidanceInput", "GuidanceProposal",
-           "proposal_for_current_candidate"]
+           "validate_current_candidate", "proposal_for_current_candidate"]
