@@ -7,8 +7,11 @@ The canonical provisional V03-H1–H4 record remains [the v0.3 design record](RE
 ## Established S0 substrate
 
 The proposed EXP-006 tracking, prediction, authority, and calibration boundary is defined in the
-[expanded orientation contract](ORIENTATION_CONTRACT.md); it does not alter this implemented
-associative-memory contract.
+[expanded orientation contract](ORIENTATION_CONTRACT.md). EXP-006 Steps 1â€“5 now implement
+opt-in reconstruction, tracking, one-step prediction, guidance, and lifetime timing. They can
+change an inherited approach proposal, but they do not learn whether approaching, reorienting, or
+waiting is useful. The action-learning extension below is proposed and does not alter this
+implemented associative-memory contract.
 
 S0 now has a complete environment-owned transition. Available static food is visible as local raycast geometry but remains outside the collision world. The transition activates due sources, constructs the local observation, selects an action, resolves movement/collision/contact, consumes each contacted source once, applies finite additive energy restoration after metabolic cost, and constructs the post-resolution observation. A consumed fixed-site source can deterministically reappear at a later transition start. Food identity, yield, availability, schedule, global pose, realized displacement, and observer accounting do not enter the controller.
 
@@ -52,6 +55,133 @@ The historical ROM is unchanged and remains a standalone reference. The new cont
 The selected candidate is converted to a command by the inherited directed-approach motor support. If it differs from the ROM target, the result is explicitly labeled an associative selection; its pursuit trace uses that selected cue and issued turn. Negative values cannot veto approach, create idling, disable feeding, alter body physics, or rewrite survival priorities. This opening neither learns places/routes nor chooses an out-of-sight target or abandonment of approach.
 
 `AssociativeController(enabled=False)` is the matched memory-disabled condition. It uses the same ROM call, candidate enumeration, action generation, ties, body, sensing, and transition path, but returns neutral scores and retains neither associations nor a trace. With no effective evidence, the enabled controller returns the ROM action, mode, next working state, and RNG consumption exactly. Observer diagnostics may record ROM proposal, final action, source, scores, and applied update; they are never controller inputs.
+
+## Proposed relative-motion action-learning extension
+
+**Status: proposed design only.** This section does not install a controller rule, a new motor
+combination, a memory representation, calibration, or an experiment. The current controller only
+ranks visible candidates' approach proposals. This extension would instead compare alternative
+actions for the same currently visible candidate, while preserving the current default path when
+it is absent or disabled.
+
+### Objective and component responsibilities
+
+The objective is an organism that can acquire different action preferences in different perceived
+relative-motion situations. It must not encode a rule such as “wait when a target approaches” or
+otherwise hand-author the answer. Instinct supplies survival priorities and a functional initial
+behavior; orientation supplies bounded self/world-relative estimates; acquired memory retains
+consequences associated with perceptual situations and actually executed actions; action
+selection retrieves those values; and motor control executes only physically permitted commands.
+
+The relevant current perceptual situation may include a candidate's ray-measured range and
+bearing, tracking correspondence/availability, body-frame estimated relative translation, range
+rate, bearing rate, one-step prediction availability, and current energy. Each field is an
+organism-accessible estimate with explicit unavailable categories, never true prey state or
+observer metadata. Learned calibration of the estimate is a different capability: a velocity
+gain can improve a forecast, but alone cannot represent separate preferences or select among
+approach, reorientation, and wait.
+
+Larval zebrafish hunting supplies a behavioral reference for examining visually guided action
+sequences and experience-dependent coordination. In particular, Lagogiannis et al. (2020),
+recorded in [the biological benchmark direction](BIOLOGICAL_BENCHMARK_DIRECTION.md), reports
+experience-dependent changes in components of larval hunting and capture success. It does not
+validate Seed, prescribe its sensing, timing, units, state categories, or waiting behavior. A
+useful learned pause in this organism remains a hypothesis, not a biological finding or required
+outcome.
+
+### Minimal bounded mechanism
+
+The recommended first mechanism is a third, explicitly versioned associative representation:
+`relative_motion_action_v1`. It should reuse the existing bounded tabular storage, delayed-credit
+arithmetic, expiry, deterministic eviction, and energy-delta reinforcement semantics only after
+the representation boundary is implemented and independently reviewed. State must carry this
+representation identity and reject `scene_context_v1`, `candidate_local_v1`, or any other
+incompatible supplied state rather than reinterpreting entries.
+
+One key represents a quantized current candidate/action situation:
+
+```text
+relative_motion_action_v1 key =
+  current local candidate geometry
+  + current tracking/prediction availability category
+  + quantized relative translation, range rate, and bearing rate when available
+  + current energy category
+  + proposed action category and its exact discrete command
+```
+
+Unavailable or ambiguous estimates use explicit categories; they must not be filled with zero
+motion. The implementation may reuse current geometry/action/energy quantizers where their units
+fit, but must version and declare all additional category/bound/bin choices. It must not encode
+preferences through thresholds such as a particular approaching-rate-to-wait mapping. Reference
+settings are implementation choices to freeze before evaluation, not biological measurements
+copied into simulation units without a mapping.
+
+For an eligible visible matched candidate, construct and key all alternatives before scoring:
+
+1. The existing guidance-adjusted approach action.
+2. A reorientation action using an existing legal discrete turn and zero forward translation.
+3. A one-transition wait command with zero turn and zero forward translation.
+
+Reorientation and wait are extensions to the prior motor contract. The initial selection can use
+neutral values with deterministic ties favoring the inherited guided approach, preserving a
+functional initial policy. A declared bounded exploration probability may choose among eligible
+alternatives using the controller RNG only at this action-choice point; its draw order, action set,
+and disabled-control behavior must be tested. Exploration is an opportunity to learn, not a
+privileged rule favoring waiting.
+
+After physical resolution, append exactly the key for the action actually issued under the final
+authority to a bounded action trace. Use the existing internal energetic consequence
+`energy_(t+1) - energy_t` as the initial reinforcement signal and the existing normalized
+delayed-credit update form for eligible preceding approaches, reorientations, and waits. Do not
+reward proximity, an expectation of capture, waiting, or pursuit merely because any was expected
+to help. Contrary energetic evidence revises the relevant value through the same update rule.
+Recovery, avoidance, and return overrides append no displaced alternative; they may still age and
+credit prior eligible trace entries under the inherited rule. Feeding preserves action values and
+trace within the life. Capacity, trace horizon, decay, learning rate, retention age, exploration
+probability, availability categories, quantization bounds, and tie rules are required explicit
+configuration parameters. Birth creates empty action-value state; expiry/forgetting and bounded
+capacity follow the declared representation-specific configuration.
+
+### Timing, fallback, and accounting
+
+The proposed decision point is the installed pre-action boundary: due activation, current local
+observation, reconstruction/tracking/prediction, alternative construction and scoring, then
+existing authority arbitration. A chosen wait consumes one ordinary transition; the next
+post-activation current observation supplies the next decision. Prey movement, contact, and
+capture continue while waiting. The current metabolic cost is charged regardless of zero requested
+translation, so the design makes no energy-saving claim. No extra observation, action, or update
+is manufactured on terminal exhaustion.
+
+When tracking is unavailable, ambiguous, or no longer refers to a current visible candidate, the
+extension offers no new relative-motion alternatives and the installed approach fallback applies.
+When the candidate disappears, existing persist/explore behavior applies. These fallbacks avoid
+turning retained evidence into unseen-target pursuit.
+
+### Later matched evaluation
+
+A future evaluation must compare an adaptive `relative_motion_action_v1` organism with a matched
+frozen-learning control using identical perceptual inputs, action set (including wait and
+reorientation), initial policy, body/world physics, energy accounting, and opportunity to explore
+alternatives. The frozen control may execute the same declared exploration schedule if needed to
+separate altered experience from value updates; it must retain no adaptive action values. EXP-005
+is a historical reference, not an evaluation case or source of selected trajectories.
+
+Report capture outcomes, energy maintenance and survival; action choices conditioned on perceived
+relative-motion categories; acquired values and their demonstrated influence on selections;
+timing of pauses and later outcomes; and counterexamples, failures, and unsuccessful strategies.
+Additional pauses or captures alone do not establish learning. Waiting need not emerge, and
+adaptive values need not improve performance. Claims require the auditable chain from permitted
+perception through acquired state and executed action to matched outcomes.
+
+### Small implementation sequence
+
+1. Define and unit-test `relative_motion_action_v1` key validation, state-version rejection, and
+   bounded trace/update behavior independently of the controller.
+2. Add alternative construction and issued-action-only credit behind a disabled-by-default
+   controller option, preserving legacy action/state/RNG behavior.
+3. Integrate passive diagnostics and lifecycle checks for wait, reorientation, authority override,
+   feeding, reset, and terminal handling.
+4. Freeze declared settings and create a separate prospective matched evaluation protocol.
 
 ## Engineering verification and future boundary
 

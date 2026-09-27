@@ -1,6 +1,8 @@
 # Expanded orientation contract for proposed EXP-006
 
-**Status: DESIGN CONTRACT — proposed EXP-006 extension; not an implemented capability and not a frozen experimental protocol.**
+**Status: ARCHITECTURE CONTRACT — EXP-006 Steps 1–5 are implemented as opt-in engineering
+capabilities; relative-motion action learning remains proposed; this is not a frozen experimental
+protocol.**
 
 This contract defines a narrow direction for expanding ideal self-orientation with bounded visual tracking and short-horizon motion estimation. It supplies an implementation and later memory integration boundary; it makes no claim that prediction, interception, tracking, or learning has occurred. It does not authorize an experiment, a runner, a manifest, or a change to the current organism.
 
@@ -75,6 +77,14 @@ timestamps and estimates, prediction availability, proposals, selection change, 
 proposal was actually issued after authority arbitration. Recovery or return never records a
 displaced guided approach as newly executed. Acquired calibration and EXP-006 evaluation remain
 pending.
+
+**Proposed next boundary â€” relative-motion action learning:** The installed predictor can alter an
+inherited visible-approach proposal, but it does not learn whether to approach, reorient, or wait.
+That missing action-choice capability is specified in the
+[experience-memory-decision contract](EXPERIENCE_MEMORY_DECISION_CONTRACT.md). It is not
+implemented by EXP-006 Steps 1â€“5. In particular, learned calibration of a velocity multiplier
+would revise an estimate but would not supply separate acquired action values, exploration, or
+consequence-based selection among approach, reorientation, and wait.
 
 ## Inspected baseline
 
@@ -234,6 +244,50 @@ recovery > avoidance > visible approach > remembered-place return/search > persi
 For visible approach, candidate-specific orientation-refined motor proposals are prepared before associative scoring, so each association key describes the action actually being evaluated. The final issued action is then determined by existing selection and authority. A new associative trace entry is committed only for the eligible approach action actually issued; an overridden orientation or ROM proposal is not recorded as executed. Keep four distinct records where relevant: ROM proposal, orientation-refined proposal, final issued action, and effective physical movement after weakness/collision resolution.
 
 Any pursuit working state must be corrected by the issued turn, not a displaced proposal. Predicted evidence is never written as a new visual observation. With the extension disabled, tracking state is absent/empty, estimates are invalid, confidence is neutral, no orientation proposal is offered, no calibration is read or updated, and the legacy action, state, and RNG path must be equivalent. Distance-dependent braking, new primitives, and longer unseen-target pursuit are separate interventions outside this contract.
+
+## Proposed relative-motion action-choice extension
+
+This section is a design boundary, not installed controller behavior. Its behavioral objective is
+to let an organism acquire different preferences for different **perceived** relative-motion
+situations. Available information is limited to current visible compact-surface geometry, tracking
+availability/correspondence, estimated body-frame relative translation, range and bearing change,
+one-step prediction availability, and current internal energy. These remain finite-interval visual
+estimates; they are not prey identity, true prey velocity, a trajectory, availability, capture
+metadata, or simulator pose.
+
+Larval zebrafish hunting is a behavioral reference, not an implementation template. Lagogiannis
+et al. (2020), cited in the [biological benchmark direction](BIOLOGICAL_BENCHMARK_DIRECTION.md),
+documents experience-dependent changes in components of larval hunting sequences and capture
+success. That finding motivates inspecting visually guided action sequences and coordination. It
+does **not** demonstrate that this organism should wait, identify a matching state
+representation, validate this simulator, or prescribe a situation-to-action rule. The hypothesis
+that a Seed organism may acquire useful brief waits is therefore empirical and may fail.
+
+### Proposed action set and authority
+
+For one currently visible candidate with a current reliable matched track, action selection would
+compare these physically permitted alternatives before associative scoring:
+
+| Alternative | Proposed command | Status |
+| --- | --- | --- |
+| Guided approach | Existing one-step bearing-corrected `_directed_action` result. | Installed proposal generator; learned selection among alternatives is proposed. |
+| Reorientation | The selected existing discrete turn with `forward=0.0`. | New motor combination and proposed action alternative. |
+| Brief wait | `(turn=0.0, forward=0.0)` for exactly one normal transition. | New motor combination and proposed action alternative. |
+
+Neither new alternative introduces a continuous turn support, new forward magnitude, distance
+braking, unseen pursuit, or an interception solver. A wait expires after its one normal transition:
+the next transition senses and decides again. World time, prey motion, sensing, metabolic
+accounting, collision/contact processing, and possible physical capture continue. Requesting zero
+translation is intentional and is not evidence of blocked locomotion for recovery. Under the
+current engine, metabolic cost is charged on every completed transition; there is no separate
+movement-energy charge and no assumption that waiting saves energy.
+
+Recovery and avoidance retain their existing priority. A return/search decision retains its
+existing priority over persist/explore. The proposed alternative set is available only after those
+authorities and only for a currently visible candidate with reliable current tracking. Missing,
+ambiguous, replaced, overspread, degenerate, or unavailable prediction evidence falls back to the
+installed visible approach proposal; target disappearance falls back to existing persist/explore.
+No inferred target is pursued through loss.
 
 ## Memory boundary and future calibration
 

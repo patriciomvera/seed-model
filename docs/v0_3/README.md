@@ -16,9 +16,11 @@ dispositions and the conditions of its environment, considering their costs?**
 The staged orientation and future food-place-memory direction is recorded in
 [Orientation and food-place memory](ORIENTATION_AND_FOOD_PLACE_MEMORY.md).
 
-The proposed EXP-006 extension boundary for bounded visual tracking and short-horizon motion
-estimation is recorded in the [expanded orientation contract](ORIENTATION_CONTRACT.md). It is a
-design contract, not an implemented capability or frozen protocol.
+The EXP-006 boundary for opt-in bounded visual tracking, one-step guidance, and lifetime timing is
+recorded in the [expanded orientation contract](ORIENTATION_CONTRACT.md). Relative-motion action
+learning (including wait/reorientation choice) remains a proposed design in the
+[experience-memory-decision contract](EXPERIENCE_MEMORY_DECISION_CONTRACT.md); neither record is
+a frozen protocol.
 
 The implemented architecture and observed S0 findings are synthesized in
 [Architecture and observed behavior](ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md). This is not a
