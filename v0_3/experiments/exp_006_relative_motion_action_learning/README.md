@@ -1,6 +1,6 @@
 # EXP-006: relative-motion action learning
 
-**Status: prospective definition prepared; runner, freeze, smoke, evaluation, and analysis remain pending.**
+**Status: runner exists; the earlier smoke used superseded preparation inputs. Corrected-input smoke, passive records, adaptive integration fixtures, analysis, freeze, and evaluation remain pending.**
 
 The protocol declares four matched arms: legacy local/spatial, guided local/spatial, relative
 frozen, and relative adaptive. It does not execute lifetimes or report results. Generate and

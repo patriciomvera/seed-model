@@ -12,6 +12,7 @@ from seed_model.pose import BodyPose
 from seed_model.relative_motion_memory import RelativeMotionActionConfig
 from seed_model.relative_motion_selector import RelativeMotionSelectorConfig
 from seed_model.static_foraging import StaticForagingConfig
+RECORD_SCHEMA=1
 def sha(v): return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def cfg(): return json.loads((HERE/'config.json').read_text())
 def scene(c,k,condition):
@@ -33,6 +34,19 @@ def atomic(path,value):
  path.parent.mkdir(parents=True,exist_ok=True); temp=path.with_suffix('.tmp')
  with temp.open('w',encoding='utf-8',newline='\n') as f: json.dump(value,f,separators=(',',':')); f.flush(); os.fsync(f.fileno())
  temp.replace(path)
+def environment(): return {'python':platform.python_version(),'numpy':np.__version__}
+def validate_checkpoint(saved, required):
+ if saved.get('complete') is not True or saved.get('record_schema') != RECORD_SCHEMA: raise RuntimeError('incomplete or unsupported checkpoint')
+ if any(saved.get(key)!=value for key,value in required.items()): raise RuntimeError('incompatible checkpoint envelope')
+ record=saved.get('record')
+ if not isinstance(record,dict) or saved.get('integrity') != sha(record): raise RuntimeError('corrupt checkpoint payload')
+ if any(record.get(key)!=required[key] for key in ('case_id','condition','arm')): raise RuntimeError('checkpoint payload identifiers differ')
+ horizon=required['horizon']; steps=record.get('trace'); total=record.get('T')
+ if isinstance(total,bool) or not isinstance(total,int) or not 0 <= total <= horizon or not isinstance(steps,list) or len(steps)!=total: raise RuntimeError('truncated checkpoint payload')
+ if any(item.get('step') != index + 1 for index,item in enumerate(steps)): raise RuntimeError('unordered checkpoint transitions')
+ if bool(record.get('terminal')) != (total < horizon): raise RuntimeError('invalid checkpoint terminal status')
+ if saved.get('provenance',{}).get('environment') != environment(): raise RuntimeError('incompatible checkpoint environment')
+ return record
 def main():
  p=argparse.ArgumentParser(); p.add_argument('--verify-manifests',action='store_true'); p.add_argument('--smoke',action='store_true'); p.add_argument('--evaluate',action='store_true'); p.add_argument('--max-lifetimes',type=int); a=p.parse_args(); c=cfg()
  if a.smoke and a.evaluate: p.error('--smoke and --evaluate are mutually exclusive')
@@ -45,11 +59,10 @@ def main():
  for k in m['cases']:
   for condition in m['conditions']:
    for arm in m['arms']:
-    path=root/f'{k["case_id"]}_{condition}_{arm}.json'; required={'experiment_id':'EXP-006','mode':mode,'case_id':k['case_id'],'condition':condition,'arm':arm,'horizon':m['horizon'],'input_identity':ident}
+    path=root/f'{k["case_id"]}_{condition}_{arm}.json'; required={'experiment_id':'EXP-006','mode':mode,'case_id':k['case_id'],'condition':condition,'arm':arm,'horizon':m['horizon'],'input_identity':ident,'config_hash':sha(c),'manifest_hash':m['manifest_hash']}
     if path.exists():
-     saved=json.loads(path.read_text());
-     if any(saved.get(x)!=y for x,y in required.items()) or saved.get('integrity')!=sha(saved.get('record')): raise RuntimeError(f'incompatible record {path}')
+     validate_checkpoint(json.loads(path.read_text()),required)
      continue
     if a.max_lifetimes is not None and done>=a.max_lifetimes: return
-    record=life(c,k,condition,arm,m['horizon']); atomic(path,{**required,'complete':True,'record':record,'integrity':sha(record),'provenance':{'python':platform.python_version(),'numpy':np.__version__}}); done+=1; print(f'completed {mode} {k["case_id"]}/{condition}/{arm}',flush=True)
+    record=life(c,k,condition,arm,m['horizon']); atomic(path,{**required,'record_schema':RECORD_SCHEMA,'complete':True,'record':record,'integrity':sha(record),'provenance':{'environment':environment(),'git':os.popen('git rev-parse HEAD').read().strip()}}); done+=1; print(f'completed {mode} {k["case_id"]}/{condition}/{arm}',flush=True)
 if __name__=='__main__': main()
