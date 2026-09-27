@@ -1,6 +1,7 @@
 # EXP-006: relative-motion action learning
 
-**Status: runner exists; the earlier smoke used superseded preparation inputs. Corrected-input smoke, passive records, adaptive integration fixtures, analysis, freeze, and evaluation remain pending.**
+**Status: completed fixed-input evaluation.** The compatible 512-cell evaluation payload,
+prospective analysis, figures, and limitations are recorded in [REPORT.md](REPORT.md).
 
 The protocol declares four matched arms: legacy local/spatial, guided local/spatial, relative
 frozen, and relative adaptive. It does not execute lifetimes or report results. Generate and
