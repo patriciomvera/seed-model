@@ -10,6 +10,8 @@ from seed_model.geometry import World
 from seed_model.memory_controller import AssociativeController
 from seed_model.moving_prey import MovingPrey, MovingPreyConfig, new_lifetime, observe, transition
 from seed_model.pose import BodyPose
+from seed_model.relative_motion_memory import RelativeMotionActionConfig
+from seed_model.relative_motion_selector import RelativeMotionSelectorConfig
 from seed_model.static_foraging import StaticForagingConfig
 
 
@@ -106,3 +108,25 @@ def test_terminal_lifetime_cannot_transition_again():
     assert terminal.terminal
     with pytest.raises(RuntimeError, match="terminal lifetime"):
         transition(terminal, scenario, controller_rng=np.random.default_rng(6))
+
+
+def test_relative_motion_path_is_opt_in_and_frozen_state_is_lifetime_owned():
+    scenario = config([prey("prey-0", (3.2, 5.0))], moving=False)
+    policy, _ = controller_for("recovery_local")
+    plain = new_lifetime(scenario, BodyPose(2.0, 5.0, 0.0), controller=policy,
+                         guidance_enabled=True)
+    frozen = new_lifetime(scenario, BodyPose(2.0, 5.0, 0.0), controller=policy,
+                          guidance_enabled=True, relative_motion_enabled=True,
+                          relative_memory_config=RelativeMotionActionConfig(trace_horizon=1),
+                          relative_selector_config=RelativeMotionSelectorConfig(
+                              exploration_probability=0.0, frozen_values=True))
+    assert plain.relative_memory_state is None
+    assert frozen.relative_memory_state is not None and frozen.relative_memory_state.entries == ()
+    first = transition(frozen, scenario, controller_rng=np.random.default_rng(23), controller=policy)
+    second = transition(first.state, scenario, controller_rng=np.random.default_rng(24), controller=policy)
+    assert second.state.relative_memory_state.entries == ()
+    assert second.state.relative_memory_state.trace == ()
+    assert second.state.relative_memory_state.update_count == 0
+    reset = new_lifetime(scenario, BodyPose(2.0, 5.0, 0.0), controller=policy,
+                         guidance_enabled=True, relative_motion_enabled=True)
+    assert reset.relative_memory_state is not second.state.relative_memory_state

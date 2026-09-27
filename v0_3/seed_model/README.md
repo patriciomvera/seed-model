@@ -40,6 +40,12 @@ reorientation, and wait commands, and retrieves action values with an explicit c
 exploration draw. It neither invokes the ROM nor integrates movement, authority arbitration, or
 memory completion.
 
+The moving-prey engine can activate this selector only with explicit `relative_motion_enabled=True`
+plus orientation, guidance/tracking, and an `AssociativeController`. It retains separate
+relative-action state for the lifetime and credits it after physical resolution; recovery, return,
+or another selected candidate leave the selector inactive. This integration is engineering support,
+not an evaluation of learned hunting.
+
 Feeding is a within-life physical event: it restores energy and leaves physical pose and instinct
 working state intact. `birth()` starts a new simulator lifetime, restoring inherited energy and
 empty instinct working state without mutating the preceding lifetime. The associative controller

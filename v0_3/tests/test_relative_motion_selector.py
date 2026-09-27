@@ -51,9 +51,9 @@ def _envelope(*, old=(4.0, 0.0), new=(3.0, .5)):
 
 
 def _select(candidate, guidance, state, rng, *, selector=RelativeMotionSelectorConfig(exploration_probability=0.0),
-            memory=RelativeMotionActionConfig(trace_horizon=1, learning_rate=1.0)):
+            memory=RelativeMotionActionConfig(trace_horizon=1, learning_rate=1.0), energy=.5):
     return select_relative_motion_action(candidate=candidate, guidance=guidance,
-                                         ray_profiles=([20.0] * 77, [20.0] * 77), energy=.5,
+                                         ray_profiles=([20.0] * 77, [20.0] * 77), energy=energy,
                                          memory_state=state, memory_config=memory, rng=rng,
                                          selector_config=selector)
 
@@ -122,19 +122,21 @@ def test_acquired_consequences_change_and_revise_actual_selector_choices():
     selector = RelativeMotionSelectorConfig(exploration_probability=1.0)
     state = new_relative_motion_action_state(memory)
     # Controlled exploration obtains experience with reorientation and wait through actual calls.
-    reorient = _select(candidate, guidance, state, ScriptedRng([0.0], [1]), selector=selector, memory=memory)
+    reorient = _select(candidate, guidance, state, ScriptedRng([0.0], [1]), selector=selector,
+                        memory=memory, energy=.50)
     assert reorient.selected_action.alternative == "reorientation"
-    state, _ = complete_relative_motion_action_transition(state, executed_action_key=reorient.selected_key,
-                                                           energy_before=.50, energy_after=.90, config=memory)
-    wait = _select(candidate, guidance, state, ScriptedRng([0.0], [2]), selector=selector, memory=memory)
+    state, _ = complete_relative_motion_action_transition(reorient.memory_state, executed_action_key=reorient.selected_key,
+                                                           energy_before=.50, energy_after=.55, config=memory)
+    wait = _select(candidate, guidance, state, ScriptedRng([0.0], [2]), selector=selector,
+                   memory=memory, energy=.55)
     assert wait.selected_action.alternative == "wait"
-    state, _ = complete_relative_motion_action_transition(state, executed_action_key=wait.selected_key,
-                                                           energy_before=.90, energy_after=.95, config=memory)
-    learned = _select(candidate, guidance, state, ScriptedRng(), memory=memory)
+    state, _ = complete_relative_motion_action_transition(wait.memory_state, executed_action_key=wait.selected_key,
+                                                           energy_before=.55, energy_after=.58, config=memory)
+    learned = _select(candidate, guidance, state, ScriptedRng(), memory=memory, energy=.58)
     assert learned.selected_action.alternative == "reorientation"
     # Contrary completed energy revises only the selected reorientation key, then wait leads.
     state, _ = complete_relative_motion_action_transition(learned.memory_state,
                                                            executed_action_key=learned.selected_key,
-                                                           energy_before=.95, energy_after=.30, config=memory)
-    revised = _select(candidate, guidance, state, ScriptedRng(), memory=memory)
+                                                           energy_before=.58, energy_after=.50, config=memory)
+    revised = _select(candidate, guidance, state, ScriptedRng(), memory=memory, energy=.50)
     assert revised.selected_action.alternative == "wait"

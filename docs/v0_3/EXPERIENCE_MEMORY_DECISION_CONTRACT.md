@@ -163,6 +163,31 @@ exact commands, keys, scores, selected key, exploration use, and returned memory
 not append a trace or reinforce a value. Selection, controller/lifetime integration, final
 authority arbitration, and completion after physical resolution remain separate steps.
 
+### Implemented Step 6C lifetime integration
+
+`moving_prey.new_lifetime(..., relative_motion_enabled=True)` activates the action-memory path
+only when orientation, visual guidance/tracking, and an explicit `AssociativeController` are also
+supplied. It owns separate relative-memory state and retains its memory/selector configurations
+for that lifetime; birth creates a fresh state and feeding preserves it. Frozen selector values
+retain the same alternatives and exploration procedure but do not query, trace, or update action
+values.
+
+The legacy controller still selects the visible candidate. After recovery and return have
+preempted ordinary proposals, the relative selector is eligible only when that selected candidate
+is the same current observation as the uniquely matched tracker evidence. A different selected
+candidate is an ordinary fallback with no selector RNG draw. Recovery, avoidance, return, and
+persist/explore do not invoke it. The exact selected command becomes the issued command and
+updates pursuit state using its actual turn.
+
+After physical resolution, adaptive relative memory completes once on every transition. It
+appends a selected key only when that exact selector command survived final authority; otherwise
+it only ages and may credit older trace occurrences. Legacy associative completion still runs
+separately, but an overridden wait or reorientation cannot append the displaced legacy approach
+key. An executed eligible approach may legitimately update both independently owned stores.
+Diagnostics retain candidate/proposal attribution, selector result, relative update, authority,
+and issued command outside organism inputs. These engineering checks demonstrate executable
+credit and arbitration timing, not learned hunting success or a scientific comparison.
+
 One key represents a quantized current candidate/action situation:
 
 ```text

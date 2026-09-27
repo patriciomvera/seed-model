@@ -105,6 +105,13 @@ exploration. It does not call the ROM, select between candidates, advance a life
 trace, or bypass recovery, avoidance, or return. Integration remains pending at the visible-target
 interaction boundary.
 
+**Implementation update (EXP-006 Step 6C):** The moving-prey lifetime engine now exposes an
+explicit disabled-by-default relative-action option. It preserves the existing tracking pass and
+legacy candidate choice, then permits action selection only for the same currently matched
+candidate after recovery and return authority checks. Relative values complete after resolved
+energy consequences in separately owned state. Default lifetimes and controller behavior remain
+unchanged; evaluation remains pending.
+
 ## Inspected baseline
 
 This contract was prepared against commit `f3c545ac46b71500f303c12f6e0004c2c8480836`. Relevant implementation paths inspected were `v0_3/seed_model/orientation.py`, `morphology.py`, `binocular.py`, `instinct.py`, `memory_controller.py`, `associative_memory.py`, `spatial_memory.py`, and `moving_prey.py`, together with the v0.3 orientation, experience, architecture, and EXP-005 documents.

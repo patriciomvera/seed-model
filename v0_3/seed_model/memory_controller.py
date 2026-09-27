@@ -46,6 +46,7 @@ class ControllerDecision:
     retrieval_hits: int
     memory_state: AssociativeMemoryState
     candidate_proposals: Tuple[CandidateProposal, ...] = ()
+    selected_candidate: Optional[Segment] = None
 
 
 @dataclass(frozen=True)
@@ -142,7 +143,7 @@ class AssociativeController:
             and memory.completed_transitions - entry.last_update_transition <= self.memory_config.retention_max_age
             for entry in retained)) if self.enabled else 0
         return ControllerDecision(rom, final, key, source, diagnostics, hits, memory,
-                                  tuple(attribution) if guidance is not None else ())
+                                  tuple(attribution) if guidance is not None else (), segment)
 
     def complete(self, memory_state: AssociativeMemoryState, *, selected_key: Optional[AssociationKey],
                  mode: str, energy_before: float, energy_after: float

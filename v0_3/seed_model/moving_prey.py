@@ -17,7 +17,12 @@ from .memory_controller import AssociativeController, CandidateProposal, Candida
 from .orientation import OrientationState, bodily_motion, integrate
 from .pose import BodyPose
 from .recovery import active as recovery_active, action as recovery_action, new_recovery_state, update as update_recovery
-from .instinct import new_state
+from .instinct import InstinctState, MODE_APPROACH, new_state
+from .relative_motion_memory import (DEFAULT_RELATIVE_MOTION_ACTION_CONFIG,
+    RelativeMotionActionConfig, RelativeMotionActionState, complete_relative_motion_action_transition,
+    new_relative_motion_action_state, validate_relative_motion_action_state)
+from .relative_motion_selector import (DEFAULT_RELATIVE_MOTION_SELECTOR_CONFIG,
+    RelativeMotionSelection, RelativeMotionSelectorConfig, select_relative_motion_action)
 from .spatial_memory import ReturnState, FoodPlaceAnchor, eligible as anchor_eligible, directed_action as return_action, update as update_anchor
 from .static_foraging import (ControllerObservation, ObserverTransition, StaticFood,
     StaticForagingConfig, StaticForagingState, TransitionResult, _food_polygon)
@@ -114,6 +119,10 @@ class VisualGuidanceDiagnostics:
     issued_guidance_action: bool
     motor_authority: str
     issued_action: Tuple[float, float]
+    relative_selection: Optional[RelativeMotionSelection] = None
+    relative_memory_update: Optional[MemoryUpdate] = None
+    relative_frozen_values: bool = False
+    legacy_selected_candidate: Optional[object] = None
 
 
 @dataclass(frozen=True)
@@ -130,6 +139,9 @@ class MovingPreyState:
     tracking: Optional[VisualTrackingState] = None
     tracking_config: Optional[VisualTrackingConfig] = None
     guidance_diagnostics: Optional[VisualGuidanceDiagnostics] = None
+    relative_memory_state: Optional[RelativeMotionActionState] = None
+    relative_memory_config: Optional[RelativeMotionActionConfig] = None
+    relative_selector_config: Optional[RelativeMotionSelectorConfig] = None
 
 
 def _active(state: MovingPreyState) -> MovingPreyState:
@@ -157,19 +169,33 @@ def new_lifetime(config: MovingPreyConfig, pose: BodyPose, *, energy: float = IN
                  controller: Optional[AssociativeController] = None, orientation_enabled: bool = True,
                  recovery_enabled: bool = True, spatial_memory_enabled: bool = False,
                  guidance_enabled: bool = False,
-                 tracking_config: VisualTrackingConfig = DEFAULT_VISUAL_TRACKING_CONFIG) -> MovingPreyState:
+                 tracking_config: VisualTrackingConfig = DEFAULT_VISUAL_TRACKING_CONFIG,
+                 relative_motion_enabled: bool = False,
+                 relative_memory_config: RelativeMotionActionConfig = DEFAULT_RELATIVE_MOTION_ACTION_CONFIG,
+                 relative_selector_config: RelativeMotionSelectorConfig = DEFAULT_RELATIVE_MOTION_SELECTOR_CONFIG) -> MovingPreyState:
     if (recovery_enabled or spatial_memory_enabled) and not orientation_enabled: raise ValueError('orientation required')
     if guidance_enabled and not orientation_enabled:
         raise ValueError('visual guidance requires orientation')
     if guidance_enabled and controller is None:
         raise ValueError('visual guidance requires an explicit AssociativeController')
+    if relative_motion_enabled and not guidance_enabled:
+        raise ValueError('relative-motion action learning requires visual guidance')
+    if relative_motion_enabled and (controller is None or not orientation_enabled):
+        raise ValueError('relative-motion action learning requires orientation and an AssociativeController')
     if not isinstance(tracking_config, VisualTrackingConfig):
         raise TypeError('tracking_config must be a VisualTrackingConfig')
+    if relative_motion_enabled:
+        validate_relative_motion_action_state(new_relative_motion_action_state(relative_memory_config), relative_memory_config)
+        if not isinstance(relative_selector_config, RelativeMotionSelectorConfig):
+            raise TypeError('relative_selector_config must be a RelativeMotionSelectorConfig')
     return MovingPreyState(replace(birth(pose), energy=min(ENERGY_MAX, max(ENERGY_MIN, energy))), config.prey,
         memory_state=None if controller is None else controller.new_memory_state(), orientation=OrientationState() if orientation_enabled else None,
         recovery=new_recovery_state() if recovery_enabled else None, return_state=ReturnState() if spatial_memory_enabled else None,
         tracking=new_tracking_state() if guidance_enabled else None,
-        tracking_config=tracking_config if guidance_enabled else None)
+        tracking_config=tracking_config if guidance_enabled else None,
+        relative_memory_state=new_relative_motion_action_state(relative_memory_config) if relative_motion_enabled else None,
+        relative_memory_config=relative_memory_config if relative_motion_enabled else None,
+        relative_selector_config=relative_selector_config if relative_motion_enabled else None)
 
 
 MOUTH_CONTACT_SUBSTEPS = 32
@@ -205,6 +231,9 @@ def transition(state: MovingPreyState, config: MovingPreyConfig, *, controller_r
                controller: Optional[AssociativeController] = None) -> TransitionResult:
     if state.terminal: raise RuntimeError('terminal lifetime')
     current=_active(state); obs=observe(current,config); cd=None; decision=None; memory=current.memory_state; authority='proposal'; used_return=False
+    relative_memory = current.relative_memory_state
+    relative_selection = None
+    relative_update = None
     tracking = current.tracking
     tracking_update = None
     guidance = None
@@ -241,6 +270,23 @@ def transition(state: MovingPreyState, config: MovingPreyConfig, *, controller_r
         issued=recovery_action(current.recovery); instinct=new_state(); decision=replace(decision,turn_rad=issued[0],forward=issued[1],mode='recovery',state=instinct); authority='recovery'
     elif current.return_state is not None and current.orientation is not None and decision.mode in ('explore','persist') and anchor_eligible(current.anchor,current.step_index):
         issued,_=return_action(current.anchor,current.orientation); instinct=new_state(); decision=replace(decision,turn_rad=issued[0],forward=issued[1],mode='return',state=instinct); authority='return'; used_return=True
+    elif (relative_memory is not None and current.relative_memory_config is not None
+          and current.relative_selector_config is not None and cd is not None and guidance is not None
+          and cd.selected_candidate is not None and decision.mode == MODE_APPROACH):
+        tracked = tracking_update.state.evidence.observation if tracking_update is not None and tracking_update.state.evidence is not None else None
+        if tracked is not None and tracked.segment == cd.selected_candidate:
+            relative_selection = select_relative_motion_action(candidate=tracked, guidance=guidance,
+                ray_profiles=obs.ray_profiles, energy=obs.energy, memory_state=relative_memory,
+                memory_config=current.relative_memory_config, selector_config=current.relative_selector_config,
+                rng=controller_rng)
+            relative_memory = relative_selection.memory_state
+            if relative_selection.eligible and relative_selection.selected_action is not None:
+                issued = relative_selection.selected_action.command
+                alternative = relative_selection.selected_action.alternative
+                mode = MODE_APPROACH if alternative == 'approach' else 'relative_motion_' + alternative
+                instinct = InstinctState(mode=MODE_APPROACH,
+                    cue_offset_rad=float(tracked.segment.center_bearing_rad - issued[0]), lost_age=0)
+                decision = replace(decision, turn_rad=issued[0], forward=issued[1], mode=mode, state=instinct)
     effective=effective_action(issued,current.organism.energy); turned=current.organism.physical_pose.turned(effective[0]); moved=swept_forward(config.base_world,turned,effective[1],config.static_config.morphology)
     prey=[]; consumed=[]; offered=0.0
     for p in current.prey:
@@ -249,17 +295,36 @@ def transition(state: MovingPreyState, config: MovingPreyConfig, *, controller_r
         else: prey.append(p)
     after_cost=max(ENERGY_MIN,current.organism.energy-config.static_config.metabolic_cost); final=min(ENERGY_MAX,after_cost+offered); absorbed=final-after_cost; terminal=final<=ENERGY_MIN
     update=None
-    if controller is not None and cd is not None: memory,update=controller.complete(memory if memory is not None else controller.new_memory_state(),selected_key=cd.selected_key,mode=decision.mode,energy_before=current.organism.energy,energy_after=final)
+    if controller is not None and cd is not None:
+        legacy_mode = MODE_APPROACH if authority == 'proposal' and issued == ordinary else decision.mode
+        memory,update=controller.complete(memory if memory is not None else controller.new_memory_state(),selected_key=cd.selected_key,mode=legacy_mode,energy_before=current.organism.energy,energy_after=final)
+    if relative_memory is not None and current.relative_memory_config is not None:
+        selector_config = current.relative_selector_config
+        if selector_config is None:
+            raise ValueError('relative-motion memory requires a selector configuration')
+        if not selector_config.frozen_values:
+            executed_key = (None if relative_selection is None or not relative_selection.eligible
+                            or authority != 'proposal' or relative_selection.selected_key is None
+                            or issued != relative_selection.selected_action.command
+                            else relative_selection.selected_key)
+            relative_memory, relative_update = complete_relative_motion_action_transition(relative_memory,
+                executed_action_key=executed_key, energy_before=current.organism.energy, energy_after=final,
+                config=current.relative_memory_config)
     motion=bodily_motion(current.organism.physical_pose,moved); orientation=None if current.orientation is None else integrate(current.orientation,motion); recovery=None if current.recovery is None else update_recovery(current.recovery,expected_forward=effective[1],issued_turn=issued[0],motion=motion)
     anchor,ret=(None,None) if current.return_state is None else update_anchor(current.anchor,current.return_state,orientation=orientation,transition=current.step_index+1,gain=final-current.organism.energy,used_return=used_return)
     diagnostics = None
     if tracking_update is not None and prediction is not None:
-        proposed_changed = any(item.guidance_eligible and item.original_action != item.proposed_action
-                               for item in cd.candidate_proposals) if cd is not None else False
-        issued_guidance = authority == 'proposal' and proposed_changed and decision.action == ordinary
+        selected_proposal = (next((item for item in cd.candidate_proposals
+                             if item.segment == cd.selected_candidate), None) if cd is not None else None)
+        proposed_changed = bool(selected_proposal is not None and selected_proposal.guidance_eligible
+                                and selected_proposal.original_action != selected_proposal.proposed_action)
+        issued_guidance = authority == 'proposal' and proposed_changed and issued == ordinary
         diagnostics = VisualGuidanceDiagnostics(tracking_update, len(guidance.observations), rejected_ordinals,
                                                 prediction, () if cd is None else cd.candidate_proposals,
-                                                proposed_changed, issued_guidance, authority, issued)
-    next_state=MovingPreyState(SimulationState(moved,final,instinct),tuple(prey),current.step_index+1,terminal,memory,orientation,recovery,anchor,ret,tracking,current.tracking_config,diagnostics)
+                                                proposed_changed, issued_guidance, authority, issued,
+                                                relative_selection, relative_update,
+                                                False if current.relative_selector_config is None else current.relative_selector_config.frozen_values,
+                                                None if cd is None else cd.selected_candidate)
+    next_state=MovingPreyState(SimulationState(moved,final,instinct),tuple(prey),current.step_index+1,terminal,memory,orientation,recovery,anchor,ret,tracking,current.tracking_config,diagnostics,relative_memory,current.relative_memory_config,current.relative_selector_config)
     o=ObserverTransition(current.step_index,issued,effective,config.static_config.metabolic_cost,offered,absorbed,final,tuple(consumed),terminal,(moved.x-current.organism.physical_pose.x,moved.y-current.organism.physical_pose.y),rom_action=None if cd is None else cd.rom_decision.action,selection_source=None if cd is None else cd.selection_source,candidate_scores=() if cd is None else cd.candidate_scores,retrieval_hits=0 if cd is None else cd.retrieval_hits,memory_update=update,bodily_motion=motion,motor_authority=authority,proposed_associative_key=None if cd is None else cd.selected_key,ordinary_proposal_action=ordinary)
     return TransitionResult(next_state,observe(next_state,config),o,decision)
