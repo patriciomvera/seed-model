@@ -6,6 +6,10 @@
   "conditions": ["static_small", "moving_slow"],
   "arms": ["legacy_local_spatial", "guided_local_spatial", "relative_frozen", "relative_adaptive"],
   "provenance": {"world_convention": "EXP-005", "historical_results_used": false},
+  "world": {"width": 12.0, "height": 10.0, "triangle_center": [4.0, 5.0], "triangle_circumradius": 0.45},
+  "initial": {"energy": 0.75, "x_range": [1.5, 3.0], "y_range": [2.0, 8.0], "heading_degrees_range": [-30.0, 30.0]},
+  "prey": {"centers": [[5.0, 3.5], [6.0, 6.5]], "orbit_radius": 0.75, "speed": 0.05, "radius": 0.05, "energy_yield": 0.25, "reappearance_delay": 8, "mouth_radius": 0.10, "mouth_forward": 0.50},
+  "legacy_memory": {"capacity": 16, "pooling_bins_per_eye": 4, "distance_max": 20.0, "distance_bins": 8, "bearing_bins": 12, "width_bins": 8, "energy_bins": 4, "learning_rate": 0.5, "trace_horizon": 3, "trace_decay": 0.5, "retention_max_age": 12},
   "relative_memory": {"capacity": 16, "trace_horizon": 3, "trace_decay": 0.5, "learning_rate": 0.5, "retention_max_age": 12, "motion_magnitude_bins": 3, "translation_neutral_resolution": 0.025, "range_rate_neutral_resolution": 0.025, "bearing_rate_neutral_resolution": 0.017453292519943295},
   "relative_selector": {"exploration_probability": 0.10}
 }
