@@ -1,7 +1,7 @@
 {
   "experiment_id": "EXP-006",
   "phase": "smoke",
-  "config_hash": "1c5079e9d834721ab236974e9d32e973429ddb65620bb41737f53caa3826440e",
+  "config_hash": "6c6e32a323efbe58dc128b81c3bfe2ed97c85fb1f75e3dcf158d2cb7ee6a2f7e",
   "arms": [
     "legacy_local_spatial",
     "guided_local_spatial",
@@ -19,9 +19,9 @@
       "stratum": "original",
       "reflection": false,
       "pose": {
-        "x": 1.6934609998942285,
-        "y": 4.473429371005045,
-        "heading": 0.12297909236213463
+        "x": 1.8515895999717944,
+        "y": 4.964895291400336,
+        "heading": 0.04099303078737822
       },
       "controller_seed": 4217014017552166541,
       "phases": [
@@ -38,9 +38,9 @@
       "stratum": "reflected",
       "reflection": true,
       "pose": {
-        "x": 1.8428671438166149,
-        "y": 6.407554681146934,
-        "heading": 0.3872229096134775
+        "x": 1.8914312383510974,
+        "y": 5.093836978743129,
+        "heading": 0.1290743032044925
       },
       "controller_seed": 59797679445710474,
       "phases": [
@@ -53,5 +53,5 @@
       ]
     }
   ],
-  "manifest_hash": "d47358d1503a86f0cb963888470bb18171605a94fbc9d1602a62097355b16cca"
+  "manifest_hash": "9872748fc4fb7e474465f00ad84c804b4bc637588be6ae81674163a53468cbbd"
 }

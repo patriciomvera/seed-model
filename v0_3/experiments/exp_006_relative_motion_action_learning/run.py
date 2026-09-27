@@ -26,14 +26,20 @@ def life(c,k,condition,arm,horizon):
   rows.append({'step':st.step_index,'energy_after':result.observer.final_energy,'captures':list(result.observer.consumed_identifiers),'issued_action':result.observer.issued_action,'authority':result.observer.motor_authority,'mode':result.decision.mode,'relative':None if diagnostic is None or diagnostic.relative_selection is None else {'eligible':diagnostic.relative_selection.eligible,'fallback':diagnostic.relative_selection.fallback_reason,'selected_key':diagnostic.relative_selection.selected_key,'exploration':diagnostic.relative_selection.used_exploration},'relative_update':None if diagnostic is None or diagnostic.relative_memory_update is None else {'new_keys':list(diagnostic.relative_memory_update.credited_keys),'reward':diagnostic.relative_memory_update.reward}})
   if st.terminal: break
  return {'case_id':k['case_id'],'condition':condition,'arm':arm,'T':st.step_index,'R':total/horizon,'terminal':st.terminal,'trace':rows}
-def identity(c,m): return sha({'config':sha(c),'manifest':m['manifest_hash'],'runner':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'git':os.popen('git rev-parse HEAD').read().strip()})
+def source_digest():
+ root=HERE.parents[1]/'seed_model'; files=sorted(path for path in root.rglob('*.py')); return sha([(str(path.relative_to(root)),hashlib.sha256(path.read_bytes()).hexdigest()) for path in files])
+def identity(c,m): return sha({'config':sha(c),'manifest':m['manifest_hash'],'runner':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'manifest_tool':hashlib.sha256((HERE/'manifest_tool.py').read_bytes()).hexdigest(),'seed_model':source_digest()})
 def atomic(path,value):
  path.parent.mkdir(parents=True,exist_ok=True); temp=path.with_suffix('.tmp')
  with temp.open('w',encoding='utf-8',newline='\n') as f: json.dump(value,f,separators=(',',':')); f.flush(); os.fsync(f.fileno())
  temp.replace(path)
 def main():
  p=argparse.ArgumentParser(); p.add_argument('--verify-manifests',action='store_true'); p.add_argument('--smoke',action='store_true'); p.add_argument('--evaluate',action='store_true'); p.add_argument('--max-lifetimes',type=int); a=p.parse_args(); c=cfg()
- if a.verify_manifests: os.system(f'"{sys.executable}" "{HERE / "manifest_tool.py"}" --validate')
+ if a.smoke and a.evaluate: p.error('--smoke and --evaluate are mutually exclusive')
+ if a.max_lifetimes is not None and a.max_lifetimes < 1: p.error('--max-lifetimes must be positive')
+ if a.verify_manifests or a.smoke or a.evaluate:
+  from manifest_tool import validate
+  for phase in ('evaluation','smoke'): validate(c,json.loads((HERE/f'{phase}_manifest.json').read_text()),phase)
  if not (a.smoke or a.evaluate): return
  mode='smoke' if a.smoke else 'evaluation'; m=json.loads((HERE/f'{mode}_manifest.json').read_text()); ident=identity(c,m); root=HERE/'results'/f'{mode}_attempts'/ident/'checkpoints'; done=0
  for k in m['cases']:
