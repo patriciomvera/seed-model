@@ -59,6 +59,18 @@ not a future body pose. Unmatched, stale, initialized, replaced, or ambiguous ev
 explicit unavailable record. It has no motor, interception, calibration, learning, or organism
 path integration.
 
+`visual_guidance.py` is the EXP-006 Step 4 opt-in motor adapter. Supplying a
+`VisualGuidanceInput` to `AssociativeController.decide()` validates the complete current tracking
+update, expected transition, reconstruction provenance, and current ray evidence before deriving
+the existing one-step forecast. It changes at most its exactly matched visible compact candidate:
+it adds the forecast-versus-observed sampled-surface bearing difference to the observed segment
+centre, then calls the inherited discrete `_directed_action` mapping. Missing or normally
+unavailable evidence retains the legacy proposal; stale or malformed supplied evidence is rejected
+before ROM/RNG use. Candidate keys describe their actual proposed actions before scoring, and
+delayed credit remains limited to the selected issued approach key. This is installed predictive
+behaviour, not acquired associative memory; it works with either memory setting. No simulation
+tracking lifecycle connection, calibration, or EXP-006 evaluation is implemented yet.
+
 ## Reuse inventory and provenance
 
 Source baseline commit: `c69fa2aca1a5a74aa6441a2f5fb54d92f452fed9` (v0.2 source paths were

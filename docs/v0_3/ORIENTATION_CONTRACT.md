@@ -21,6 +21,37 @@ independent immutable one-transition constant-velocity surface forecast from a c
 tracking update. No organism path uses the predictor. Motor integration, acquired calibration,
 and EXP-006 evaluation remain pending.
 
+**Implementation update (EXP-006 Step 4):** `seed_model.visual_guidance` and the optional
+`AssociativeController.decide(..., guidance=...)` input now connect a complete current tracking
+update to one visible compact-candidate proposal. The adapter validates the caller's expected
+transition, retained reconstruction provenance, current ray sample distances, tracking evidence,
+and finite geometry before any ROM/RNG use. Missing, initialized, ambiguous, replaced, zero-motion,
+degenerate, or unavailable prediction evidence leaves the inherited proposal unchanged; stale or
+inconsistent supplied evidence raises without mutating caller state or consuming controller RNG.
+
+For a uniquely matched current candidate, the installed rule is motion-only:
+
+```text
+observed_surface_bearing = atan2(representative_body.y, representative_body.x)
+lead_correction = wrap_angle(predicted_bearing - observed_surface_bearing)
+guided_bearing = wrap_angle(segment.center_bearing_rad + lead_correction)
+guided_action = inherited _directed_action(guided_bearing)
+```
+
+This deliberately retains the inherited segment-centre approach convention: the forecast adds
+angular lead but never replaces measured segment geometry, adds distance braking, waits, new motor
+primitives, an interception solution, or pursuit after visual loss. A zero vector and an angular
+correction at or below `1e-12` radians retain the original action; discrete motor quantization may
+also make an eligible guided proposal identical. Candidate keys are built from each actual proposal
+before associative scoring, and only the selected issued approach key enters inherited delayed
+credit. Guidance is installed behaviour, not acquired memory, and remains available whether the
+associative learner is enabled or disabled. Avoid, persist, explore, recovery, and remembered-place
+authority remain unchanged. When selected, pursuit state stores observed segment bearing minus the
+issued turn, never a predicted bearing.
+
+Simulation tracking-lifecycle integration, acquired calibration, and EXP-006 evaluation remain
+pending.
+
 ## Inspected baseline
 
 This contract was prepared against commit `f3c545ac46b71500f303c12f6e0004c2c8480836`. Relevant implementation paths inspected were `v0_3/seed_model/orientation.py`, `morphology.py`, `binocular.py`, `instinct.py`, `memory_controller.py`, `associative_memory.py`, `spatial_memory.py`, and `moving_prey.py`, together with the v0.3 orientation, experience, architecture, and EXP-005 documents.

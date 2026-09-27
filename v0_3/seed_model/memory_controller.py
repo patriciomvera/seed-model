@@ -13,6 +13,7 @@ from .associative_memory import (AssociativeMemoryConfig, AssociativeMemoryState
                                  validate_state_representation)
 from .instinct import (InstinctDecision, InstinctState, MODE_APPROACH, Segment, _directed_action,
                        decide, read_local_field)
+from .visual_guidance import GuidanceProposal, VisualGuidanceInput, proposal_for_current_candidate
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,16 @@ class CandidateScore:
 
     key: AssociationKey
     score: float
+
+
+@dataclass(frozen=True)
+class CandidateProposal:
+    """Observer attribution for an inherited candidate before associative scoring."""
+
+    segment: Segment
+    original_action: Tuple[float, float]
+    proposed_action: Tuple[float, float]
+    guidance_eligible: bool
 
 
 @dataclass(frozen=True)
@@ -34,6 +45,7 @@ class ControllerDecision:
     candidate_scores: Tuple[CandidateScore, ...]
     retrieval_hits: int
     memory_state: AssociativeMemoryState
+    candidate_proposals: Tuple[CandidateProposal, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -59,10 +71,16 @@ class AssociativeController:
         return tuple(segment for segment in segments if segment.is_compact)
 
     def decide(self, *, ray_profiles: Sequence[np.ndarray], energy: float, instinct_state: InstinctState,
-               rng: Any, memory_state: Optional[AssociativeMemoryState] = None) -> ControllerDecision:
+               rng: Any, memory_state: Optional[AssociativeMemoryState] = None,
+               guidance: Optional[VisualGuidanceInput] = None) -> ControllerDecision:
         """Evaluate the ROM first, then only rank visible compact candidates in approach mode."""
         memory = self.new_memory_state() if memory_state is None else memory_state
         validate_state_representation(memory, self.memory_config)
+        # Validate external evidence before the ROM could consume exploration RNG.
+        guidance_proposal: Optional[GuidanceProposal] = None
+        if guidance is not None:
+            guidance_proposal = proposal_for_current_candidate(
+                guidance=guidance, candidates=self._candidates(ray_profiles), ray_profiles=ray_profiles)
         rom = decide(rng=rng, energy=energy, ray_profiles=ray_profiles, state=instinct_state)
         if rom.mode != MODE_APPROACH:
             return ControllerDecision(rom, rom, None, "rom", (), 0, memory)
@@ -71,7 +89,17 @@ class AssociativeController:
         # because the controller must never invent a candidate when local segmentation changes.
         if not candidates:
             return ControllerDecision(rom, rom, None, "rom", (), 0, memory)
-        prepared = tuple((segment, _directed_action(segment.center_bearing_rad)) for segment in candidates)
+        prepared = []
+        attribution = []
+        for segment in candidates:
+            original = _directed_action(segment.center_bearing_rad)
+            proposed = (guidance_proposal.guided_action if guidance_proposal is not None
+                        and segment == guidance_proposal.segment else original)
+            prepared.append((segment, proposed))
+            attribution.append(CandidateProposal(segment, original, proposed,
+                                                  guidance_proposal is not None
+                                                  and segment == guidance_proposal.segment))
+        prepared = tuple(prepared)
         if self.enabled:
             scored = []
             for segment, action in prepared:
@@ -99,14 +127,20 @@ class AssociativeController:
                             cue_offset_rad=float(segment.center_bearing_rad),
                             cue_distance=float(segment.min_distance), cue_width_rad=float(segment.width_rad),
                             state=next_state)
-            source = "memory" if self.enabled else "rom_neutral"
+            selected_guided = any(item.segment == segment and item.guidance_eligible
+                                  and item.original_action != item.proposed_action for item in attribution)
+            selected_by_memory = segment != min(candidates, key=lambda item: item.min_distance)
+            source = ("memory_guidance" if self.enabled and selected_by_memory and selected_guided
+                      else "memory" if self.enabled and selected_by_memory
+                      else "guidance" if selected_guided else "rom_neutral")
         diagnostics = tuple(CandidateScore(item[2], float(item[3])) for item in scored)
         retained = memory.entries
         hits = sum(1 for item in diagnostics if any(
             entry.key == item.key
             and memory.completed_transitions - entry.last_update_transition <= self.memory_config.retention_max_age
             for entry in retained)) if self.enabled else 0
-        return ControllerDecision(rom, final, key, source, diagnostics, hits, memory)
+        return ControllerDecision(rom, final, key, source, diagnostics, hits, memory,
+                                  tuple(attribution) if guidance is not None else ())
 
     def complete(self, memory_state: AssociativeMemoryState, *, selected_key: Optional[AssociationKey],
                  mode: str, energy_before: float, energy_after: float
@@ -121,4 +155,4 @@ class AssociativeController:
                                        config=self.memory_config)
 
 
-__all__ = ["CandidateScore", "ControllerDecision", "AssociativeController"]
+__all__ = ["CandidateScore", "CandidateProposal", "ControllerDecision", "AssociativeController"]

@@ -309,7 +309,7 @@ def test_acquired_history_changes_only_a_permitted_approach_choice():
 
 def test_memory_decision_api_excludes_outcomes_and_observer_metadata():
     assert tuple(inspect.signature(AssociativeController.decide).parameters) == (
-        "self", "ray_profiles", "energy", "instinct_state", "rng", "memory_state")
+        "self", "ray_profiles", "energy", "instinct_state", "rng", "memory_state", "guidance")
     assert tuple(inspect.signature(AssociativeController.complete).parameters) == (
         "self", "memory_state", "selected_key", "mode", "energy_before", "energy_after")
 

@@ -46,3 +46,9 @@ interception mechanism.
 sub-deadband numeric velocity, current-body coordinates, unavailable tracking states, timestamps,
 input consistency, immutability, and a forecast created before its later controlled observation.
 These are installed-mechanism checks, not evidence of pursuit, interception, or learning.
+
+`test_visual_guidance.py` checks EXP-006 Step 4's opt-in reconstruction/tracking/prediction input,
+motion-only segment-bearing correction, zero and quantized fallbacks, one-candidate scope,
+issued-action key/credit semantics, enabled and disabled associative settings, non-approach
+neutrality, stale-evidence rejection before RNG use, and observed-cue working-state correction.
+They do not integrate a tracking lifecycle into a simulator or evaluate predictive behaviour.
