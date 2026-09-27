@@ -28,6 +28,12 @@ checked-out v0.2 source as a historical comparison reference; they do not run ca
 | Physical simulation state | Global body pose, surfaces, food positions/radii, collision resolution, and contact detection. It is held by `SimulationState` to resolve the environment, not forwarded to the controller. |
 | Observer-reserved information | Food identities, global coordinates, routes, world layouts, records, manifests, and any future experiment data. |
 
+`relative_motion_memory.py` is the standalone EXP-006 Step 6A foundation. It constructs
+`relative_motion_action_v1` keys only from one current compact observation, matching tracking and
+optional prediction evidence, energy, and a typed exact legal motor command. Its bounded
+action-value state reuses energy-delta delayed credit, expiry, and deterministic eviction, but it
+does not construct alternatives, select actions, change the controller, or alter the default path.
+
 Feeding is a within-life physical event: it restores energy and leaves physical pose and instinct
 working state intact. `birth()` starts a new simulator lifetime, restoring inherited energy and
 empty instinct working state without mutating the preceding lifetime. The associative controller

@@ -19,7 +19,11 @@ AssociationKey = Tuple[int, ...]
 
 SCENE_CONTEXT_V1 = "scene_context_v1"
 CANDIDATE_LOCAL_V1 = "candidate_local_v1"
-SUPPORTED_REPRESENTATIONS = (SCENE_CONTEXT_V1, CANDIDATE_LOCAL_V1)
+RELATIVE_MOTION_ACTION_V1 = "relative_motion_action_v1"
+# The third name is accepted at this configuration boundary so that attempts to route it
+# through the historical controller fail explicitly there, before ROM or RNG use.  Its keys
+# and state live in ``relative_motion_memory`` and are never interpreted here.
+SUPPORTED_REPRESENTATIONS = (SCENE_CONTEXT_V1, CANDIDATE_LOCAL_V1, RELATIVE_MOTION_ACTION_V1)
 
 
 @dataclass(frozen=True)
@@ -131,6 +135,8 @@ def association_key(ray_profiles: Sequence[np.ndarray], energy: float, candidate
     bearings cover [-pi/2, pi/2], widths [0, pi], turn [-pi/2, pi/2], forward [0, 1], and
     energy [0, 1].  No scene-wide quantity, food attribute, or simulator value is accepted.
     """
+    if config.representation == RELATIVE_MOTION_ACTION_V1:
+        raise ValueError("relative_motion_action_v1 requires the dedicated relative-motion key boundary")
     if len(ray_profiles) != 2:
         raise ValueError("an association key requires exactly two ordered eye profiles")
     geometry = (
@@ -212,7 +218,7 @@ def update_after_transition(state: AssociativeMemoryState, *, issued_approach_ke
                                     evicted_key=evicted)
 
 
-__all__ = ["AssociationKey", "SCENE_CONTEXT_V1", "CANDIDATE_LOCAL_V1", "SUPPORTED_REPRESENTATIONS",
+__all__ = ["AssociationKey", "SCENE_CONTEXT_V1", "CANDIDATE_LOCAL_V1", "RELATIVE_MOTION_ACTION_V1", "SUPPORTED_REPRESENTATIONS",
            "AssociativeMemoryConfig", "DEFAULT_ASSOCIATIVE_CONFIG",
            "AssociationEntry", "TraceOccurrence", "AssociativeMemoryState", "MemoryUpdate",
            "new_memory_state", "validate_state_representation", "association_key", "score",

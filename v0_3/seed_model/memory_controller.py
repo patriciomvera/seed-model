@@ -10,7 +10,7 @@ import numpy as np
 from .associative_memory import (AssociativeMemoryConfig, AssociativeMemoryState, AssociationKey,
                                  DEFAULT_ASSOCIATIVE_CONFIG, MemoryUpdate, association_key,
                                  new_memory_state, score, update_after_transition,
-                                 validate_state_representation)
+                                 validate_state_representation, RELATIVE_MOTION_ACTION_V1)
 from .instinct import (InstinctDecision, InstinctState, MODE_APPROACH, Segment, _directed_action,
                        decide, read_local_field)
 from .visual_guidance import GuidanceProposal, VisualGuidanceInput, proposal_for_current_candidate
@@ -74,6 +74,8 @@ class AssociativeController:
                rng: Any, memory_state: Optional[AssociativeMemoryState] = None,
                guidance: Optional[VisualGuidanceInput] = None) -> ControllerDecision:
         """Evaluate the ROM first, then only rank visible compact candidates in approach mode."""
+        if self.memory_config.representation == RELATIVE_MOTION_ACTION_V1:
+            raise ValueError("AssociativeController does not support relative_motion_action_v1 integration")
         memory = self.new_memory_state() if memory_state is None else memory_state
         validate_state_representation(memory, self.memory_config)
         # Validate external evidence before the ROM could consume exploration RNG.
@@ -146,6 +148,8 @@ class AssociativeController:
                  mode: str, energy_before: float, energy_after: float
                  ) -> tuple[AssociativeMemoryState, Optional[MemoryUpdate]]:
         """Apply one post-resolution update only for this controller's issued approach action."""
+        if self.memory_config.representation == RELATIVE_MOTION_ACTION_V1:
+            raise ValueError("AssociativeController does not support relative_motion_action_v1 integration")
         validate_state_representation(memory_state, self.memory_config)
         if not self.enabled:
             return memory_state, None

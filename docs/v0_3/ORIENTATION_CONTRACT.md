@@ -1,7 +1,8 @@
 # Expanded orientation contract for proposed EXP-006
 
 **Status: ARCHITECTURE CONTRACT — EXP-006 Steps 1–5 are implemented as opt-in engineering
-capabilities; relative-motion action learning remains proposed; this is not a frozen experimental
+capabilities; the relative-motion action-memory foundation is implemented but action selection
+remains proposed; this is not a frozen experimental
 protocol.**
 
 This contract defines a narrow direction for expanding ideal self-orientation with bounded visual tracking and short-horizon motion estimation. It supplies an implementation and later memory integration boundary; it makes no claim that prediction, interception, tracking, or learning has occurred. It does not authorize an experiment, a runner, a manifest, or a change to the current organism.
@@ -85,6 +86,16 @@ That missing action-choice capability is specified in the
 implemented by EXP-006 Steps 1â€“5. In particular, learned calibration of a velocity multiplier
 would revise an estimate but would not supply separate acquired action values, exploration, or
 consequence-based selection among approach, reorientation, and wait.
+
+**Implementation update (EXP-006 Step 6A):** `seed_model.relative_motion_memory` now provides
+the standalone `relative_motion_action_v1` typed key boundary and immutable bounded acquired
+action-value state. It validates that candidate, tracking, and optional prediction evidence refer
+to the same current compact observation; unknown motion remains distinct from observed zero.
+Its values use the existing completed energy-delta delayed-credit arithmetic, expiry, and
+deterministic eviction. It performs no alternative construction, controller selection,
+exploration, lifecycle integration, or default-path change. The established authority ordering
+remains recovery > avoidance > visible-target interaction > remembered-place return/search >
+persist/explore.
 
 ## Inspected baseline
 

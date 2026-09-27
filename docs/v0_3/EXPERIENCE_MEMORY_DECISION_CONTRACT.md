@@ -58,8 +58,9 @@ The selected candidate is converted to a command by the inherited directed-appro
 
 ## Proposed relative-motion action-learning extension
 
-**Status: proposed design only.** This section does not install a controller rule, a new motor
-combination, a memory representation, calibration, or an experiment. The current controller only
+**Status: foundation implemented; controller integration remains proposed.** Step 6A installs the
+typed `relative_motion_action_v1` representation and independent bounded acquired state. It does
+not install a controller rule, a new motor combination, calibration, or an experiment. The current controller only
 ranks visible candidates' approach proposals. This extension would instead compare alternative
 actions for the same currently visible candidate, while preserving the current default path when
 it is absent or disabled.
@@ -97,6 +98,43 @@ arithmetic, expiry, deterministic eviction, and energy-delta reinforcement seman
 the representation boundary is implemented and independently reviewed. State must carry this
 representation identity and reject `scene_context_v1`, `candidate_local_v1`, or any other
 incompatible supplied state rather than reinterpreting entries.
+
+### Implemented Step 6A API and encoding
+
+`seed_model.relative_motion_memory` provides `RelativeMotionActionConfig`, immutable
+`RelativeMotionActionState`, `new_relative_motion_action_state()`,
+`relative_motion_action_key()`, `relative_motion_action_score()`, and
+`complete_relative_motion_action_transition()`. Completion reuses the existing energy-delta
+reward and normalized delayed-credit arithmetic: it ages the trace every completed transition
+and appends only an optional actually executed eligible key. Retrieval never refreshes retention;
+newborn states and earlier snapshots remain independent.
+
+The key fields, in order, are candidate bearing, ray range, angular width; tracking
+correspondence; prediction availability; motion availability; body-relative translation x/y,
+range rate, bearing rate; energy; physical action category; and exact inherited turn and forward
+support indices. Unknown motion has its own availability category and cannot alias measured zero
+motion. Timestamps and ordinals validate only that all evidence belongs to one current observation;
+they are not persistent identity or key fields.
+
+Reference settings are capacity 16, trace horizon 3, decay 0.5, learning rate 0.5, and retention
+age 12. Geometry retains the inherited 0--20 ray-distance scale with 8 distance and width bins
+and 12 bearing bins. Translation and range rate use 8 bins clipped to +/-2 body-lengths per
+completed transition, matching the tracking speed convention; bearing rate uses 8 bins clipped to
++/-pi/2 radians per completed transition. Bins are equal-width, lower inclusive and upper
+exclusive except that the clipped upper boundary is in the final bin. Settings are configurable
+engineering references and are carried as an encoding signature in state; incompatible retained
+state is rejected before query or update rather than reinterpreted.
+
+An action is a typed alternative plus an exact legal inherited motor command. Positive-forward
+approach, zero-forward nonzero-turn reorientation, and zero-turn/zero-forward wait are
+representable without selection logic. Distinct legal commands stay distinct; a zero-turn,
+zero-forward reorientation intentionally has the same physical encoding as wait, avoiding a
+contradictory label-only association. Earlier exclusions of waiting apply to the historical
+controller and are superseded only for this proposed extension's representation boundary.
+
+Acquired action values are learning in the limited engineering sense of retained, revisable
+energy-consequence associations even if tracking calibration is unchanged or imperfect. They do
+not by themselves choose an action or claim successful hunting.
 
 One key represents a quantized current candidate/action situation:
 
@@ -175,8 +213,8 @@ perception through acquired state and executed action to matched outcomes.
 
 ### Small implementation sequence
 
-1. Define and unit-test `relative_motion_action_v1` key validation, state-version rejection, and
-   bounded trace/update behavior independently of the controller.
+1. **Implemented in Step 6A:** define and unit-test `relative_motion_action_v1` key validation,
+   state-version rejection, and bounded trace/update behavior independently of the controller.
 2. Add alternative construction and issued-action-only credit behind a disabled-by-default
    controller option, preserving legacy action/state/RNG behavior.
 3. Integrate passive diagnostics and lifecycle checks for wait, reorientation, authority override,
