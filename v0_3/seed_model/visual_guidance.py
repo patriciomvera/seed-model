@@ -63,17 +63,21 @@ def _validate_current(guidance: VisualGuidanceInput, candidates: Sequence[Segmen
     evidence = state.evidence
     if state.last_processed_transition != transition:
         raise ValueError("guidance processing timestamps do not match the expected current transition")
-    if evidence is None:
-        return None  # Missing or initialized tracking is a normal fallback.
-    if (estimate.current_evidence_transition != transition
-            or evidence.observation.transition_index != transition):
-        raise ValueError("guidance tracking timestamps do not match the expected current transition")
     observations = tuple(guidance.observations)
     for observation in observations:
         if not isinstance(observation, CompactSurfaceObservation):
             raise TypeError("guidance observations must be CompactSurfaceObservation records")
         if observation.transition_index != transition:
             raise ValueError("guidance observations must belong to the expected current transition")
+    if evidence is None:
+        return None  # Missing or initialized tracking is a normal fallback.
+    # These current envelopes intentionally retain older bounded evidence. They have no current
+    # correspondence and must fall back normally rather than treating that retained record as stale.
+    if not estimate.observed and estimate.correspondence in ("missing", "ambiguous"):
+        return None
+    if (estimate.current_evidence_transition != transition
+            or evidence.observation.transition_index != transition):
+        raise ValueError("guidance tracking timestamps do not match the expected current transition")
     current = evidence.observation
     if current not in observations:
         raise ValueError("guidance retained evidence is not present in the current reconstruction")

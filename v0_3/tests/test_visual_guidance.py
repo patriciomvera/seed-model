@@ -122,3 +122,24 @@ def test_stale_or_mismatched_guidance_rejects_before_rng_or_state_change_and_non
     guided = controller.decide(ray_profiles=avoid, energy=.75, instinct_state=new_state(), rng=np.random.default_rng(2),
                                guidance=VisualGuidanceInput(missing, (), 1))
     assert guided.decision == plain.decision and guided.selected_key is None
+
+
+def test_retained_evidence_after_real_missing_or_ambiguous_tracker_updates_falls_back_normally():
+    rays, guidance = reconstructed_guidance()
+    controller = AssociativeController(enabled=False)
+    missing = update_tracking(observations=(), orientation=OrientationState(), transition_index=2,
+                              state=guidance.update.state, config=TRACKING)
+    retained = guidance.update.state.evidence.observation
+    ambiguous = update_tracking(observations=(replace(retained, transition_index=2, ordinal=0),
+                                              replace(retained, transition_index=2, ordinal=1)),
+                                orientation=OrientationState(), transition_index=2,
+                                state=guidance.update.state, config=TRACKING)
+    assert missing.state.evidence is not None and ambiguous.state.evidence is not None
+    assert missing.estimate.correspondence == "missing"
+    assert ambiguous.estimate.correspondence == "ambiguous"
+    for update in (missing, ambiguous):
+        left, right = np.random.default_rng(31), np.random.default_rng(31)
+        result = controller.decide(ray_profiles=rays, energy=.75, instinct_state=new_state(), rng=left,
+                                   guidance=VisualGuidanceInput(update, (), 2))
+        plain = controller.decide(ray_profiles=rays, energy=.75, instinct_state=new_state(), rng=right)
+        assert result.decision == plain.decision and left.bit_generator.state == right.bit_generator.state

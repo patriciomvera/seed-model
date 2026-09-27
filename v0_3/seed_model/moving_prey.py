@@ -13,7 +13,7 @@ from .energy import ENERGY_MAX, ENERGY_MIN, INITIAL_ENERGY, effective_action, hu
 from .food import Food
 from .geometry import World, point_segment_distances
 from .lifecycle import SimulationState, birth, decide_locally
-from .memory_controller import AssociativeController, CandidateScore
+from .memory_controller import AssociativeController, CandidateProposal, CandidateScore
 from .orientation import OrientationState, bodily_motion, integrate
 from .pose import BodyPose
 from .recovery import active as recovery_active, action as recovery_action, new_recovery_state, update as update_recovery
@@ -22,6 +22,12 @@ from .spatial_memory import ReturnState, FoodPlaceAnchor, eligible as anchor_eli
 from .static_foraging import (ControllerObservation, ObserverTransition, StaticFood,
     StaticForagingConfig, StaticForagingState, TransitionResult, _food_polygon)
 from .binocular import sample_binocular
+from .visual_guidance import VisualGuidanceInput
+from .visual_orientation import CompactSurfaceObservation, observe_compact_surfaces
+from .visual_prediction import VisualSurfacePrediction, predict_one_step
+from .visual_tracking import (DEFAULT_VISUAL_TRACKING_CONFIG, ExternalOrientationEstimate,
+                              VisualTrackingConfig, VisualTrackingState, VisualTrackingUpdate,
+                              new_tracking_state, update_tracking)
 
 
 @dataclass(frozen=True)
@@ -96,6 +102,21 @@ class MovingPreyConfig:
 
 
 @dataclass(frozen=True)
+class VisualGuidanceDiagnostics:
+    """Passive opt-in record of one pre-action tracking/guidance pass."""
+
+    tracking_update: VisualTrackingUpdate
+    tracking_observation_count: int
+    rejected_tracking_ordinals: Tuple[int, ...]
+    prediction: VisualSurfacePrediction
+    candidate_proposals: Tuple[CandidateProposal, ...]
+    selected_proposal_changed: bool
+    issued_guidance_action: bool
+    motor_authority: str
+    issued_action: Tuple[float, float]
+
+
+@dataclass(frozen=True)
 class MovingPreyState:
     organism: SimulationState
     prey: Tuple[MovingPrey, ...]
@@ -106,6 +127,9 @@ class MovingPreyState:
     recovery: object | None = None
     anchor: Optional[FoodPlaceAnchor] = None
     return_state: Optional[ReturnState] = None
+    tracking: Optional[VisualTrackingState] = None
+    tracking_config: Optional[VisualTrackingConfig] = None
+    guidance_diagnostics: Optional[VisualGuidanceDiagnostics] = None
 
 
 def _active(state: MovingPreyState) -> MovingPreyState:
@@ -131,11 +155,21 @@ def observe(state: MovingPreyState, config: MovingPreyConfig) -> ControllerObser
 
 def new_lifetime(config: MovingPreyConfig, pose: BodyPose, *, energy: float = INITIAL_ENERGY,
                  controller: Optional[AssociativeController] = None, orientation_enabled: bool = True,
-                 recovery_enabled: bool = True, spatial_memory_enabled: bool = False) -> MovingPreyState:
+                 recovery_enabled: bool = True, spatial_memory_enabled: bool = False,
+                 guidance_enabled: bool = False,
+                 tracking_config: VisualTrackingConfig = DEFAULT_VISUAL_TRACKING_CONFIG) -> MovingPreyState:
     if (recovery_enabled or spatial_memory_enabled) and not orientation_enabled: raise ValueError('orientation required')
+    if guidance_enabled and not orientation_enabled:
+        raise ValueError('visual guidance requires orientation')
+    if guidance_enabled and controller is None:
+        raise ValueError('visual guidance requires an explicit AssociativeController')
+    if not isinstance(tracking_config, VisualTrackingConfig):
+        raise TypeError('tracking_config must be a VisualTrackingConfig')
     return MovingPreyState(replace(birth(pose), energy=min(ENERGY_MAX, max(ENERGY_MIN, energy))), config.prey,
         memory_state=None if controller is None else controller.new_memory_state(), orientation=OrientationState() if orientation_enabled else None,
-        recovery=new_recovery_state() if recovery_enabled else None, return_state=ReturnState() if spatial_memory_enabled else None)
+        recovery=new_recovery_state() if recovery_enabled else None, return_state=ReturnState() if spatial_memory_enabled else None,
+        tracking=new_tracking_state() if guidance_enabled else None,
+        tracking_config=tracking_config if guidance_enabled else None)
 
 
 MOUTH_CONTACT_SUBSTEPS = 32
@@ -171,10 +205,36 @@ def transition(state: MovingPreyState, config: MovingPreyConfig, *, controller_r
                controller: Optional[AssociativeController] = None) -> TransitionResult:
     if state.terminal: raise RuntimeError('terminal lifetime')
     current=_active(state); obs=observe(current,config); cd=None; decision=None; memory=current.memory_state; authority='proposal'; used_return=False
+    tracking = current.tracking
+    tracking_update = None
+    guidance = None
+    rejected_ordinals: Tuple[int, ...] = ()
+    prediction = None
+    if tracking is not None:
+        if controller is None or current.orientation is None:
+            raise ValueError('active visual guidance requires orientation and an AssociativeController')
+        observations = observe_compact_surfaces(ray_profiles=obs.ray_profiles,
+                                                morphology=config.static_config.morphology,
+                                                orientation=current.orientation,
+                                                transition_index=current.step_index)
+        tracking_config = current.tracking_config
+        if tracking_config is None:
+            raise ValueError('active visual guidance requires a tracking configuration')
+        for item in observations:
+            if not math.isfinite(float(item.spread)):
+                raise ValueError('reconstructed tracking candidate spread must be finite')
+        eligible = tuple(item for item in observations if item.spread <= tracking_config.max_patch_spread)
+        rejected_ordinals = tuple(item.ordinal for item in observations if item not in eligible)
+        tracking_update = update_tracking(observations=eligible, orientation=current.orientation,
+                                          transition_index=current.step_index, state=tracking,
+                                          config=tracking_config)
+        tracking = tracking_update.state
+        guidance = VisualGuidanceInput(tracking_update, eligible, current.step_index)
+        prediction = predict_one_step(update=tracking_update)
     if controller is None:
         decision=decide_locally(current.organism,obs.ray_profiles,controller_rng); issued=decision.action; instinct=decision.state
     else:
-        cd=controller.decide(ray_profiles=obs.ray_profiles,energy=obs.energy,instinct_state=current.organism.instinct_state,rng=controller_rng,memory_state=memory)
+        cd=controller.decide(ray_profiles=obs.ray_profiles,energy=obs.energy,instinct_state=current.organism.instinct_state,rng=controller_rng,memory_state=memory,guidance=guidance)
         decision=cd.decision; issued=decision.action; instinct=decision.state; memory=cd.memory_state
     ordinary=issued
     if current.recovery is not None and recovery_active(current.recovery):
@@ -192,6 +252,14 @@ def transition(state: MovingPreyState, config: MovingPreyConfig, *, controller_r
     if controller is not None and cd is not None: memory,update=controller.complete(memory if memory is not None else controller.new_memory_state(),selected_key=cd.selected_key,mode=decision.mode,energy_before=current.organism.energy,energy_after=final)
     motion=bodily_motion(current.organism.physical_pose,moved); orientation=None if current.orientation is None else integrate(current.orientation,motion); recovery=None if current.recovery is None else update_recovery(current.recovery,expected_forward=effective[1],issued_turn=issued[0],motion=motion)
     anchor,ret=(None,None) if current.return_state is None else update_anchor(current.anchor,current.return_state,orientation=orientation,transition=current.step_index+1,gain=final-current.organism.energy,used_return=used_return)
-    next_state=MovingPreyState(SimulationState(moved,final,instinct),tuple(prey),current.step_index+1,terminal,memory,orientation,recovery,anchor,ret)
+    diagnostics = None
+    if tracking_update is not None and prediction is not None:
+        proposed_changed = any(item.guidance_eligible and item.original_action != item.proposed_action
+                               for item in cd.candidate_proposals) if cd is not None else False
+        issued_guidance = authority == 'proposal' and proposed_changed and decision.action == ordinary
+        diagnostics = VisualGuidanceDiagnostics(tracking_update, len(guidance.observations), rejected_ordinals,
+                                                prediction, () if cd is None else cd.candidate_proposals,
+                                                proposed_changed, issued_guidance, authority, issued)
+    next_state=MovingPreyState(SimulationState(moved,final,instinct),tuple(prey),current.step_index+1,terminal,memory,orientation,recovery,anchor,ret,tracking,current.tracking_config,diagnostics)
     o=ObserverTransition(current.step_index,issued,effective,config.static_config.metabolic_cost,offered,absorbed,final,tuple(consumed),terminal,(moved.x-current.organism.physical_pose.x,moved.y-current.organism.physical_pose.y),rom_action=None if cd is None else cd.rom_decision.action,selection_source=None if cd is None else cd.selection_source,candidate_scores=() if cd is None else cd.candidate_scores,retrieval_hits=0 if cd is None else cd.retrieval_hits,memory_update=update,bodily_motion=motion,motor_authority=authority,proposed_associative_key=None if cd is None else cd.selected_key,ordinary_proposal_action=ordinary)
     return TransitionResult(next_state,observe(next_state,config),o,decision)

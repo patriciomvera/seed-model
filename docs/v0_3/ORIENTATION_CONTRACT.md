@@ -21,7 +21,7 @@ independent immutable one-transition constant-velocity surface forecast from a c
 tracking update. No organism path uses the predictor. Motor integration, acquired calibration,
 and EXP-006 evaluation remain pending.
 
-**Implementation update (EXP-006 Step 4):** `seed_model.visual_guidance` and the optional
+**Historical standalone update (EXP-006 Step 4):** `seed_model.visual_guidance` and the optional
 `AssociativeController.decide(..., guidance=...)` input now connect a complete current tracking
 update to one visible compact-candidate proposal. The adapter validates the caller's expected
 transition, retained reconstruction provenance, current ray sample distances, tracking evidence,
@@ -49,7 +49,31 @@ associative learner is enabled or disabled. Avoid, persist, explore, recovery, a
 authority remain unchanged. When selected, pursuit state stores observed segment bearing minus the
 issued turn, never a predicted bearing.
 
-Simulation tracking-lifecycle integration, acquired calibration, and EXP-006 evaluation remain
+At that standalone stage, simulation tracking-lifecycle integration, acquired calibration, and
+EXP-006 evaluation remained pending.
+
+**Implementation update (EXP-006 Step 5):** The Step 4 adapter is now connected, opt-in, to the
+`moving_prey` lifetime engine (for both `moving=True` and `moving=False`). Activate it only with
+`new_lifetime(..., guidance_enabled=True, controller=AssociativeController(...))`; bodily
+orientation and an explicit controller are required, and controller `enabled=False` keeps
+associative learning disabled while allowing installed guidance. The default remains disabled.
+
+At each actual pre-action transition `t`, the engine activates due prey, obtains the current ray
+observation, reconstructs compact surfaces using the already-integrated orientation, updates the
+bounded tracker once, passes its current input to the controller, and then runs existing
+recovery/return arbitration and physical resolution. The returned `t + 1` state carries the
+tracker processed at `t`; the result's next observation is never processed a second time. Feeding
+and terminal body updates retain their inherited lifecycle semantics.
+
+Missing or ambiguous updates can retain older tracker evidence as bounded history, but offer no
+guidance; their current envelope is validated without requiring that older evidence to masquerade
+as a current candidate. Stale updates and inconsistent current matched evidence still raise.
+Reconstructed compact patches above the explicit tracking spread bound are excluded only from
+tracking, with passive rejected-ordinal diagnostics; the same ray observation remains available to
+ordinary ROM and associative candidate selection. Passive lifetime diagnostics retain tracking
+timestamps and estimates, prediction availability, proposals, selection change, and whether the
+proposal was actually issued after authority arbitration. Recovery or return never records a
+displaced guided approach as newly executed. Acquired calibration and EXP-006 evaluation remain
 pending.
 
 ## Inspected baseline

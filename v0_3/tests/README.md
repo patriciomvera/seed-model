@@ -52,3 +52,8 @@ motion-only segment-bearing correction, zero and quantized fallbacks, one-candid
 issued-action key/credit semantics, enabled and disabled associative settings, non-approach
 neutrality, stale-evidence rejection before RNG use, and observed-cue working-state correction.
 They do not integrate a tracking lifecycle into a simulator or evaluate predictive behaviour.
+
+`test_moving_prey_visual_guidance.py` checks EXP-006 Step 5's disabled-path equivalence, activation
+requirements, real lifetime reconstruction/tracking/guidance action influence, static and moving
+engine variants, exactly-once tracking timing, oversized-patch fallback, and newborn reset. These
+are controlled engineering integrations, not an EXP-006 runner or scientific evaluation.

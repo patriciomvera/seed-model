@@ -68,8 +68,20 @@ centre, then calls the inherited discrete `_directed_action` mapping. Missing or
 unavailable evidence retains the legacy proposal; stale or malformed supplied evidence is rejected
 before ROM/RNG use. Candidate keys describe their actual proposed actions before scoring, and
 delayed credit remains limited to the selected issued approach key. This is installed predictive
-behaviour, not acquired associative memory; it works with either memory setting. No simulation
-tracking lifecycle connection, calibration, or EXP-006 evaluation is implemented yet.
+behaviour, not acquired associative memory; it works with either memory setting. At that
+standalone Step 4 stage, no simulation tracking lifecycle connection, calibration, or EXP-006
+evaluation was implemented.
+
+EXP-006 Step 5 connects that adapter to `moving_prey.py` only. Pass
+`guidance_enabled=True` and an explicit `AssociativeController` to `moving_prey.new_lifetime()`;
+orientation is required and the default remains disabled. The lifetime reconstructs and updates
+tracking exactly once from each post-activation pre-action observation, then carries that state to
+the next transition without processing the returned next observation. Missing/ambiguous updates
+may retain older evidence but provide ordinary fallback. Overspread compact patches are excluded
+from tracking only, while remaining ordinary visible candidates. `MovingPreyState.guidance_diagnostics`
+is passive opt-in attribution for tracking, prediction, candidate proposals, and final authority.
+Recovery/return arbitration and issued-action-only associative credit remain unchanged. Calibration
+and EXP-006 evaluation are still pending.
 
 ## Reuse inventory and provenance
 
