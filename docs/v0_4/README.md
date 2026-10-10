@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-10 (America/Santiago)
 
-**Revision:** D0 — first design and preregistration draft
+**Revision:** D1 — interpretation and spatial-outcome review
 
 **Status:** Open to revision. No v0.4 implementation or experiment has been run
 as part of this draft.
@@ -78,19 +78,38 @@ In C, rendering a companion must use the same physical body in the ordinary
 ray/occlusion process. There is no privileged social channel. Whether this
 changes behavior through approach, avoidance, occlusion of food, or another
 existing mechanism is something to inspect; C minus B is initially the total
-effect of the visibility intervention.
+effect of the visibility intervention. This includes compact-body approach or
+avoidance, food occlusion, and any resulting changes in the partner's behavior.
+It does not isolate reciprocal responsiveness, social recognition, or the
+contribution of each visual mechanism. Those mechanisms are part of the total
+intervention being measured, not separate effects identified by C minus B.
 
 B and C must share initial states, world/resource settings, and the declared
-randomness scheme within each case bundle. Use a fixed total resource supply
-across the initial conditions. A versus B therefore measures the combined
-consequences of sharing that supply and physical space; it does not isolate
-resource depletion from collisions.
+randomness scheme within each case bundle. Keep the same world-level resource
+configuration across A, B, and C, without automatically doubling it for two
+organisms. This fixes resource rules, not a guaranteed total amount of food
+delivered during a life: in the inherited moving-prey profile, reappearance is
+scheduled after capture, so encounter history can change realized availability.
+
+A versus B describes the combined consequences of sharing those resources and
+physical space. It does not isolate depletion from collisions or quantify an
+effect beyond a pure-depletion null. Per-organism acquisition need not fall by
+arithmetic alone: realized capture, replenishment, unused food, and reserve
+capping depend on trajectories.
 
 Where the two paired organisms start from different poses or seeds, obtain
 matched solitary counterparts for both roles in separate A worlds and average
 them within the case. Role labels must not create unintended priority in
 movement or food allocation. Exact start sampling and pairing remain to be
 specified before evaluation.
+
+**Proposed food-claim tie rule:** a genuine simultaneous claim on the same
+prey is allocated uniformly among eligible organisms, once for that prey.
+Exclusive claims need no allocation draw. Use a dedicated simulator allocation
+RNG, separate from organism/controller RNG, and record the allocation. A focused
+role-exchange check must preserve the rule's symmetry: renamed roles must not
+systematically win. Stochastic symmetry concerns matched randomness or the
+distribution under relabeling, not identical outcomes from one arbitrary draw.
 
 **Initial environment proposal:** reuse the EXP-005 `moving_slow` profile and
 its 1,024-transition horizon as a starting reference, with changes required
@@ -100,15 +119,16 @@ with a speed/distance/resource sweep.
 
 ## 4. Expectations to test
 
-| ID | Provisional expectation | What would limit or contradict it |
+| ID | Role and provisional question | Interpretation |
 |---|---|---|
-| V04-H1 — shared-world consequences | Adding another organism changes per-organism energy acquisition and/or behavior relative to matched solitary lives. A reduction due to competition is plausible; no beneficial direction is required. | No resolved difference on the declared measures. This does not prove the organisms are independent in every respect. |
-| V04-H2 — visual contribution | Mutual visibility changes behavior and/or reserve maintenance beyond shared resources and contact alone. The direction is open. | An unresolved reserve contrast and no supported behavioral difference on the declared measures. Visual access may have little useful influence under this controller. |
+| V04-RQ1 — shared-world consequences | Descriptive comparison of B with matched solitary A lives, including energy and behavior. Replaces D0's broad V04-H1. | Characterize shared-world effects without claiming a departure from a pure-depletion model. A depletion-only null is not part of the initial design. |
+| V04-H2 — total visual effect on reserve | Does C minus B differ from zero in case-level mean restricted reserve? No beneficial direction is required. | Supports a total visual-access effect under the declared analysis, not reciprocal recognition or an isolated mechanism. |
+| V04-H3 — spatial organization | Does C minus B differ in mean inter-organism separation over the matched joint-alive observation period defined below? Direction is open. | A measured spacing difference can coexist with unresolved reserve differences. It does not by itself establish affiliation, avoidance intent, or cooperation. |
 
-These are draft expectations, not established facts. Each operational claim
-must name its measure. A trajectory difference does not substitute for a
-failed reserve prediction, and a reserve difference does not prove recognition,
-cooperation, learning, or a particular behavioral mechanism.
+These are draft questions, not established facts. Reserve and spacing receive
+separate interpretations. A spatial result does not rescue an unsupported
+reserve hypothesis, and an unresolved reserve contrast does not make a planned
+spatial analysis post hoc. Neither result alone establishes learning.
 
 Acquired memory remains active in the reference profile, but this comparison
 does not isolate its contribution. A separate memory ablation would be needed
@@ -124,6 +144,33 @@ Average the two organisms within each paired case.
 **Proposed primary contrast:** C minus B in case-level mean restricted reserve.
 This asks whether mutual visibility improves or worsens reserve maintenance;
 both signs are informative.
+
+**Predeclared key spatial outcome:** mean body-center separation in body-length
+units, compared as C minus B within each case. The initial proposal uses the
+same post-transition timestamps in both conditions, restricted to the prefix
+during which both organisms are alive in both B and C. This avoids treating
+stationary terminal bodies as social proximity or comparing unequal periods
+within a case. Report that prefix duration, the number of contributing cases,
+and time-resolved separation alongside the mean. Missing eligible observations
+remain missing, not zero.
+
+This is a joint-survival-limited spatial summary, not a full-horizon behavioral
+effect independent of mortality. Survival differences and unequal exposure
+across cases remain interpretive limits. The final time convention and any
+planned fixed early window must be recorded before evaluation.
+
+Reserve remains the primary endpoint; spacing is a key secondary outcome with
+its own stated question and planned reporting. There is no composite rule that
+declares the phase successful whenever either measure changes. Any later
+formal joint claim must specify its multiple-outcome interpretation in advance.
+
+Matched A trajectories from the two solitary roles may also be overlaid to
+describe independent-path spacing under the same initial world profile.
+They do not share depletion or contact, so contrasts with B or C include those
+differences. Arbitrary cross-case pseudo-pairs can additionally mismatch prey
+phase, layout, initial geometry, or survival exposure. Do not interpret such
+a shuffle as evidence of social organization without an exchangeability
+justification. The main spatial comparison uses the existing B control.
 
 **Secondary comparison:** B minus the matched A mean for shared-world effects.
 C minus A may be reported as the combined change. These are contemporaneous
@@ -165,7 +212,7 @@ are distinct decisions.
 | Functional implementation | Two organisms retain separate states and local inputs, act in a shared physical world, and consume each resource only according to the declared allocation rule. The visibility switch changes the intended visual access while preserving other configuration. |
 | Inheritance and interpretability | Focused checks establish the inherited single-organism behavior and the new state/visibility/resource boundaries. Transition ordering, simultaneous claims on food, and terminal-body handling are explicit. Installed mechanisms and acquired state are distinguishable in the report. |
 | Comparison delivered | The declared evaluation is completed or its shortfall is disclosed; compatible records, source/configuration identity, paired analysis, and planned trajectory views are available. Early termination through energy exhaustion is an outcome, not an execution failure. |
-| Scientific interpretation | Report effect estimates, uncertainty, individual failures, and counterexamples. An interval excluding zero supports a directional reserve difference under the declared analysis; an interval spanning zero leaves the difference unresolved. Evidence for practical similarity requires a margin and rule chosen before evaluation. |
+| Scientific interpretation | Report effect estimates, uncertainty, individual failures, and counterexamples. Interpret reserve and spacing separately under their declared analyses. An interval excluding zero supports a directional difference for that measure; an interval spanning zero leaves that difference unresolved. Evidence for practical similarity requires a margin and rule chosen before evaluation. |
 | Phase closure | The implemented comparison and its limits can be explained and shared, with a reproducible reference configuration and a dated disposition of open questions. Positive, unfavorable, or unresolved findings can all support closure. |
 
 An incomplete campaign remains labeled partial; disclosing its shortfall does
@@ -213,6 +260,21 @@ The next step is a small implementation of the shared-world and visibility
 conditions, followed by bounded exploration of all three conditions. This
 draft does not start those runs.
 
+Use a small number of case bundles at the proposed evaluation horizon for
+this pilot, rather than relying only on a short smoke horizon to assess a
+possible floor. Inspect early exhaustion, joint-alive duration, first capture,
+reserve variation, and spatial-measure coverage, especially in B. This is a
+feasibility check before setting evaluation size, not a search for a favorable
+effect. Keep exploratory cases separate from subsequent evaluation.
+
+The EXP-005 reference in moving_slow survived 38/64 lives (59.375%) at 1,024
+transitions, as recorded in the v0.3 closure. The approximately 37% pooled
+figure across several experimental profiles is not this organism's baseline.
+The risk of a two-organism floor remains open; it cannot be inferred from
+that pooled survival percentage alone. If the pilot is uninformative, record a
+prospective change to the horizon or resource setting across the comparison,
+or report that limitation, rather than silently retuning one condition.
+
 Before the first evaluated comparison, resolve:
 
 - World/resource profile, starting poses and role pairing, and lifetime horizon.
@@ -220,8 +282,8 @@ Before the first evaluated comparison, resolve:
   happens to a terminal organism's body.
 - Number of independent case bundles, seed domains, execution identity, and
   resumable collection.
-- Final outcome definitions, uncertainty procedure, any practical-effect
-  margin, and deterministic trajectory selection.
+- Final reserve and spatial definitions, joint-alive time handling, uncertainty
+  procedure, any practical-effect margin, and deterministic trajectory selection.
 
 Resolve these as the implementation becomes concrete. Use targeted engineering
 checks for the new boundaries; a catalogue of hypothetical failures or a broad
@@ -231,8 +293,13 @@ parameter search is not an entry requirement.
 
 A responsive partner versus a non-contingent moving body is a possible later
 extension. It would require a declared movement/replay construction and matched
-appearance, contact, and resource semantics. It is not a fourth mandatory arm
-of the initial shared-world question.
+appearance, contact, and resource semantics. Replaying a partner's recorded
+world trajectory does not guarantee the same relative visual input or food
+occlusion once the focal organism takes a different path. A consuming versus
+non-consuming replay body also changes resource competition; contact may
+conflict with a forced path. These choices must be specified before interpreting
+a live-versus-replay contrast as responsiveness. The initial total-visibility
+question does not require this fourth arm.
 
 Also deferred: learned recognition of another agent; self/world attribution
 through a learned predictor; learned food/non-food discrimination; new social
@@ -245,3 +312,8 @@ claim of equivalence for this dyadic model.
 | Date | Revision | Decision and evidence status |
 |---|---|---|
 | 2026-10-10 | D0 | Open v0.4 planning around shared-world effects and mutual visibility, using the closed EXP-005 organism as reference. Define revisable success criteria and proposed paired reserve/trajectory reporting. No v0.4 evidence inspected; no implementation or runs performed for this draft. |
+| 2026-10-10 | D1 | Review before implementation or v0.4 data: make RQ1 descriptive; clarify the total visual-access estimand; add planned spatial separation and its joint-survival limits; correct the reference survival figure and resource-supply wording; propose symmetric food-claim allocation and a small pilot at the planned horizon. Keep the three-condition scope and defer reciprocal-partner attribution. |
+
+D0 remains available in [its original commit](https://github.com/patriciomvera/seed-world-model/blob/c7dcc25eb8da0922eb7464809aae3a4adc172674/docs/v0_4/README.md).
+D1 changes the draft before any v0.4 run; it does not change v0.3 evidence or
+declare any of these proposed settings experimentally validated.
