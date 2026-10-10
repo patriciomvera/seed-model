@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-10 (America/Santiago)
 
-**Revision:** D1 — interpretation and spatial-outcome review
+**Revision:** D2 — morphology and biological comparison
 
 **Status:** Open to revision. No v0.4 implementation or experiment has been run
 as part of this draft.
@@ -35,7 +35,9 @@ a dyadic comparison; they do not establish behavior in larger groups.
 Use the EXP-005 `recovery_local_spatial` organism as the behavioral reference,
 with historical executable
 `e090753800d40ac90189357daa967de6edc546fe`. The closure contains its immutable
-configuration, provenance, and interpretation.
+configuration, provenance, and interpretation. The v0.4 morphology adaptation
+below changes the embodiment of this inherited controller and must receive its
+own configuration identity; it is not an exact reproduction of EXP-005.
 
 Initially retain its local survival instinct, recovery, ideal bodily
 self-orientation, bounded candidate-local associations, and acquired food-place
@@ -46,8 +48,9 @@ Simulator and observer identifiers remain available for accounting only.
 
 The initial comparison does not add social incentives, cooperative rewards,
 new approach/avoidance rules, visual-motion guidance, or the relative-action
-selector. A compact companion might already elicit inherited approach behavior;
-that would not establish recognition of a conspecific or a learned social act.
+selector. Depending on its projected geometry, a companion might already elicit inherited
+approach or avoidance behavior; that would not establish recognition of a
+conspecific or a learned social act.
 
 Integrating the inherited encoder and learned latent predictor is an optional
 future architectural investigation, not a prerequisite for this question.
@@ -58,6 +61,89 @@ and the distinction between installed and acquired behavior.
 Implement the shared-world extension separately from frozen v0.3 records.
 Record inherited components and any necessary simulator adaptations, rather
 than silently modifying the historical reference.
+
+## 2.1. A parameterized morphological reference
+
+**Decision, 2026-10-10:** begin v0.4 with a simple dorsal-plane body inspired by
+an early zebrafish larva: a rounded anterior region and an elongated, tapering
+posterior region. Geometry is part of the physical and sensory experiment.
+The contour used for contact and the contour visible through ordinary rays
+must agree; a fish-shaped drawing over the historical collision disc is not
+this adaptation. A rigid 2D approximation is sufficient initially. Tail
+articulation, suction feeding, and hydrodynamics remain future mechanisms.
+
+[Westphal and O'Malley (2013)](https://doi.org/10.3389/fncir.2013.00108)
+describe approximately 4 mm larvae at 5 days post-fertilization capturing
+approximately 200 micrometre-long paramecia. Adopt **prey length / organism
+total length = 0.05** as the initial nominal ratio: organism length `L = 1`,
+prey major-axis length `0.05 L`, with `L = 4 mm` as reference metadata.
+This is a representative modeling choice, not a universal size or an empirical
+distribution. Prey length is not its width or radius. An elongated prey proxy
+needs a separately declared width and orientation; any circular simplification
+must explicitly state which dimension it preserves.
+
+Store body contour/width, eye origins and axes, mouth location and capture
+aperture, prey dimensions, and the body reference point in an explicit
+morphology profile. Express lengths relative to `L`, retaining units, source,
+developmental stage, and whether each value is measured or an approximation.
+The cited length ratio does not establish head width, eye spacing, or mouth
+gape: those dimensions still need a documented source or a labeled approximation
+before the pilot. Separate geometry parameters from sensing and movement
+parameters so later organisms can vary without species-specific policy code.
+Species names describe morphological references, not installed instinct families.
+
+Use the same profile in A, B, and C. Preserve the historical disc configuration
+for inheritance checks, and obtain new solitary controls with the new geometry.
+These conditions estimate sharing/visibility effects under that profile; they
+do not estimate the causal effect of changing morphology. Record the mapping
+from legacy diameter units to body-length units for world size, movement, sensing,
+capture, and controller thresholds. Resizing a prey does not establish its energy
+yield, speed, or replenishment schedule; retain or revise those choices explicitly.
+
+The inherited sensor samples 77 rays over 120 degrees per eye, approximately
+1.56 degrees between rays. Smaller prey can be missed between rays. Before the
+pilot, check projected prey coverage versus distance and orientation, including
+what survives candidate extraction and memory encoding. Record necessary sensor
+adaptations across all conditions rather than enlarging an invisible target
+without disclosure.
+
+## 2.2. Discrimination questions and biological comparison
+
+This phase now includes food/non-food discrimination and responses to
+similar-bodied organisms as research questions. Distinguish detecting a shape,
+acquiring its significance through consequences, and recognizing a conspecific.
+A new sense is a hypothesis to investigate, not a prerequisite established by
+the absence of a self-image. A richer representation of existing visual input
+may also be required. No sensor returns `food`, `same_species`, or simulator IDs.
+
+The initial A/B/C comparison does not isolate learned discrimination. A later
+discrimination probe should include non-food controls matched for apparent size
+and motion, and an appropriate learning control before attributing an effect to
+experience. Failure of two cues to remain distinguishable in the controller's
+input calls for a representation check before a learning claim.
+
+Plan an external behavioral comparison at closure using selected observables:
+distance and angular error during approaches, turning, captures and failed
+approaches under explicit event definitions. Report distances in body lengths.
+[Trivedi and Bollmann (2013)](https://doi.org/10.3389/fncir.2013.00086) provide
+measured approach sequences; [Bianco et al. (2011)](https://doi.org/10.3389/fnsys.2011.00101)
+show different responses to small and large moving visual stimuli. Choose the
+comparable assay and definitions before evaluation; these observations are
+references to compare against, not target behaviors to install. Without a time
+calibration, simulation transitions cannot be compared to biological seconds.
+
+Developmental stage matters for the companion comparison.
+[Dreosti et al. (2015)](https://doi.org/10.3389/fncir.2015.00039) found no
+significant preference for a single visible companion at one week in their
+assay, with stronger preference at two and three weeks; early movement coupling
+was nevertheless present. Do not use older-fish social preference as the expected
+outcome of the approximately 5-day morphological reference. Their partitioned
+visual assay also differs from our shared resources/contact.
+
+At closure, report agreements, discrepancies, and unmodeled mechanisms separately.
+Matching length ratios makes comparisons better specified; it does not establish
+matching sensory resolution, locomotion, energy physiology, or biological validity.
+Reserve remains the primary A/B/C outcome and spacing its key secondary outcome.
 
 ## 3. Initial comparison conditions
 
@@ -78,8 +164,7 @@ In C, rendering a companion must use the same physical body in the ordinary
 ray/occlusion process. There is no privileged social channel. Whether this
 changes behavior through approach, avoidance, occlusion of food, or another
 existing mechanism is something to inspect; C minus B is initially the total
-effect of the visibility intervention. This includes compact-body approach or
-avoidance, food occlusion, and any resulting changes in the partner's behavior.
+effect of the visibility intervention. This includes approach or avoidance driven by projected body geometry, food occlusion, and any resulting changes in the partner's behavior.
 It does not isolate reciprocal responsiveness, social recognition, or the
 contribution of each visual mechanism. Those mechanisms are part of the total
 intervention being measured, not separate effects identified by C minus B.
@@ -113,7 +198,8 @@ distribution under relabeling, not identical outcomes from one arbitrary draw.
 
 **Initial environment proposal:** reuse the EXP-005 `moving_slow` profile and
 its 1,024-transition horizon as a starting reference, with changes required
-only for the additional organism and declared shared-world semantics. These
+for the additional organism, declared shared-world semantics, and the common
+morphology adaptation in section 2.1. These
 are provisional design choices, not newly validated settings. Do not begin
 with a speed/distance/resource sweep.
 
@@ -256,8 +342,9 @@ requires inventing outputs or erasing the development history.
 
 ## 8. Open choices and immediate next step
 
-The next step is a small implementation of the shared-world and visibility
-conditions, followed by bounded exploration of all three conditions. This
+The next step is a small implementation of the common morphology profile and
+the shared-world/visibility conditions, followed by bounded exploration of all
+three conditions. This
 draft does not start those runs.
 
 Use a small number of case bundles at the proposed evaluation horizon for
@@ -277,6 +364,8 @@ or report that limitation, rather than silently retuning one condition.
 
 Before the first evaluated comparison, resolve:
 
+- Morphology profile and remaining anatomical approximations, legacy-unit mapping,
+  sensor coverage, and the selected biological comparison observables.
 - World/resource profile, starting poses and role pairing, and lifetime horizon.
 - Shared transition ordering, physical contact, food contention, and what
   happens to a terminal organism's body.
@@ -301,11 +390,12 @@ conflict with a forced path. These choices must be specified before interpreting
 a live-versus-replay contrast as responsiveness. The initial total-visibility
 question does not require this fourth arm.
 
-Also deferred: learned recognition of another agent; self/world attribution
-through a learned predictor; learned food/non-food discrimination; new social
-drives; larger groups; formal biological benchmark alignment; and full Seed 1.0
-parameterization. The larval zebrafish remains a biological reference, not a
-claim of equivalence for this dyadic model.
+Deferred from the initial A/B/C evaluation: causal tests of learned recognition
+and food/non-food discrimination (section 2.2), self/world attribution through
+a learned predictor, new social drives, larger groups, full biological
+validation, and full Seed 1.0 parameterization. The morphology profile and
+planned external comparison begin that longer-term benchmark direction; they
+do not establish biological equivalence for this dyadic model.
 
 ## 10. Dated decision log
 
@@ -313,7 +403,9 @@ claim of equivalence for this dyadic model.
 |---|---|---|
 | 2026-10-10 | D0 | Open v0.4 planning around shared-world effects and mutual visibility, using the closed EXP-005 organism as reference. Define revisable success criteria and proposed paired reserve/trajectory reporting. No v0.4 evidence inspected; no implementation or runs performed for this draft. |
 | 2026-10-10 | D1 | Review before implementation or v0.4 data: make RQ1 descriptive; clarify the total visual-access estimand; add planned spatial separation and its joint-survival limits; correct the reference survival figure and resource-supply wording; propose symmetric food-claim allocation and a small pilot at the planned horizon. Keep the three-condition scope and defer reciprocal-partner attribution. |
+| 2026-10-10 | D2 | Incorporate the author's request for a parameterized larval body and biologically grounded prey/body size ratio; choose nominal 0.05 from published lengths, distinguish unresolved anatomical dimensions, and require consistent physical/sensory geometry across A/B/C. Add prospective discrimination questions and an age/assay-specific behavioral comparison at closure. Historical source/configuration and published studies inspected; no v0.4 implementation or outcomes inspected for this revision. |
 
 D0 remains available in [its original commit](https://github.com/patriciomvera/seed-world-model/blob/c7dcc25eb8da0922eb7464809aae3a4adc172674/docs/v0_4/README.md).
-D1 changes the draft before any v0.4 run; it does not change v0.3 evidence or
-declare any of these proposed settings experimentally validated.
+D1 and D2 revise the design before the planned v0.4 implementation and runs.
+They do not change v0.3 evidence or declare the proposed settings experimentally
+validated.
