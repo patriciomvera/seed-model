@@ -6,6 +6,11 @@
 > Learned hunting and biological equivalence are not demonstrated. No v0.4
 > implementation is part of this handoff.
 
+> **Project evolution (2026-10-10).** The original roadmap is preserved below.
+> Read the [dated evolution note](docs/PROJECT_EVOLUTION.md) for the actual
+> development through v0.3, open research questions, and the configurable-tool
+> horizon toward Seed 1.0.
+
 > **Historical v0.3 navigation and status (2026-09-14).** The historical roadmap below is preserved as
 > written. At that time, the next design record was [v0.3](v0_3/README.md): **DESIGN DRAFT —
 > hypotheses provisional; no experiments implemented or executed; no results.**
@@ -258,6 +263,10 @@ inspected here.
 ---
 
 ## Roadmap (horizon, not promises)
+
+> **Historical roadmap.** These entries record the original research horizon,
+> not the delivered scope of each version. See the
+> [2026-10-10 addition](docs/PROJECT_EVOLUTION.md) for the subsequent development.
 
 Each step inherits the previous machinery and breaks exactly one assumption.
 

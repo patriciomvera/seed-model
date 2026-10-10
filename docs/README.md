@@ -17,6 +17,13 @@ This map is navigation only: it introduces no new scope, claim or scientific aut
 Read dated amendments with their original entries. Program direction, design law,
 preregistration and measured results have different roles; none substitutes for another.
 
+## Project evolution
+
+The [dated project evolution note](PROJECT_EVOLUTION.md) connects the preserved
+original roadmap to the actual development through v0.3 and the prospective
+Seed 1.0 research-tool direction. It supplements the history without amending
+frozen protocols, results, or version closures.
+
 ## Version records
 
 | Version | Where to start |
