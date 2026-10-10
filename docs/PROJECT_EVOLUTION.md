@@ -129,3 +129,17 @@ The original questions about individuation, lexical transfer, and shared
 reference remain visible. Their timing is open. v0.3 remains closed, and this
 note neither starts v0.4 nor commits its next experiment. Future scope decisions
 can be recorded in further dated additions.
+
+## 2026-10-10 — v0.4 planning opened after this retrospective
+
+The [first v0.4 draft](v0_4/README.md) now selects shared-world effects and the
+additional contribution of mutual visibility as the initial question. It uses
+two independent instances of the EXP-005 reference organism, with a matched
+solitary condition and a paired condition without mutual visibility.
+The earlier account above remains a record of the project at closure.
+
+The draft records provisional success criteria and a dated amendment process.
+It does not require beneficial group behavior, a learned social policy, or
+integration of the inherited latent predictor. Reciprocal-partner discrimination
+remains a possible extension. No v0.4 implementation or experiment is introduced
+by this planning addition.
