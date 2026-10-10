@@ -1,7 +1,13 @@
 # Seed Model
 
-> **v0.3 navigation and status (2026-09-14).** The historical roadmap below is preserved as
-> written. The current next design record is [v0.3](v0_3/README.md): **DESIGN DRAFT —
+> **Current status (2026-10-10): v0.3 development stage CLOSED.** See the
+> [canonical closure](docs/v0_3/V0_3_CLOSURE.md) for scoped findings, the historical
+> EXP-005 reference organism, and supplementary EXP-007 provenance limits.
+> Learned hunting and biological equivalence are not demonstrated. No v0.4
+> implementation is part of this handoff.
+
+> **Historical v0.3 navigation and status (2026-09-14).** The historical roadmap below is preserved as
+> written. At that time, the next design record was [v0.3](v0_3/README.md): **DESIGN DRAFT —
 > hypotheses provisional; no experiments implemented or executed; no results.**
 > Its canonical scientific design is [docs/v0_3](docs/v0_3/README.md).
 
@@ -24,7 +30,7 @@ the agent's own movement sweeps through.
 **Status:** **v0.1 substrate + predictor phase — CLOSED (2026-07-19).** Pre-registration frozen;
 substrate diagnostics complete; predictor trained, validated, and evaluated once on the locked
 test split. See **[v0.1 — closed](#v01--closed-2026-07-19)** below and the full learnings in
-**[V0_1_CLOSING.md](V0_1_CLOSING.md)**. **v0.2 (the moving world) is next.**
+**[V0_1_CLOSING.md](docs/V0_1_CLOSING.md)**. **v0.2 (the moving world) is next.**
 **Compute:** local-first. Colab only when sweeps/seeds demand it.
 **Predecessor:** [Lexical Consensus](#relationship-to-lexical-consensus) (the frozen
 perceptual encoder is inherited, not retrained).
@@ -34,7 +40,7 @@ perceptual encoder is inherited, not retrained).
 ## v0.1 — closed (2026-07-19)
 
 The v0.1 substrate + predictor phase is **closed**. The test split was opened once, blind, and is
-not reopened. In brief (full account in **[V0_1_CLOSING.md](V0_1_CLOSING.md)**):
+not reopened. In brief (full account in **[V0_1_CLOSING.md](docs/V0_1_CLOSING.md)**):
 
 - **The seed's self-prediction works and generalizes.** On the locked test split the predictor
   reaches **PSS 0.61** (validation 0.63; generalization gap 0.02) with materially load-bearing
@@ -108,7 +114,7 @@ reversed. A failed admissibility gate yields `inconclusive`, never support for H
 
 H1 may be false, and that is a publishable result, not a failure of the line. The full
 hypothesis set, controls, quality gates, metrics, and the mechanical decision table live in
-**[PREREGISTRATION.md](PREREGISTRATION.md)** — the only place success is defined.
+**[PREREGISTRATION.md](docs/PREREGISTRATION.md)** — the only place success is defined.
 
 ---
 

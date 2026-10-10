@@ -1,6 +1,12 @@
 # Experience-memory-decision contract
 
-**Status: DESIGN DRAFT — implemented first associative candidate; not a frozen experimental protocol.**
+**Status: historical design contract; v0.3 development stage CLOSED — 2026-10-10.**
+
+The [canonical closure](V0_3_CLOSURE.md) records completed EXP-006 relative-action
+evaluation and supplementary EXP-007 provenance limits. The proposed/stage
+language below preserves decisions at their original stage; it is not pending
+closure work or a frozen experimental protocol. Acquired values, updates, and
+non-exploratory selection do not alone demonstrate learned-policy superiority.
 
 The canonical provisional V03-H1–H4 record remains [the v0.3 design record](README.md). This document specifies an engineering mechanism, not a scientific conclusion about those hypotheses.
 

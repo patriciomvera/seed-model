@@ -1,8 +1,13 @@
 # v0.3 experiments
 
-**Status: EXP-001 is a completed exploratory S0 pilot; no broader experimental campaign exists.**
+**Status: v0.3 development stage CLOSED — 2026-10-10.**
 
-This directory is reserved for future experiment designs and their auditable records. It is
+The [canonical closure](../../docs/v0_3/V0_3_CLOSURE.md) separates the earlier
+S0 evidence from central EXP-005/006 moving-prey evaluations (896 lives) and
+supplementary EXP-007 (384 lives). These counts are not the total for all v0.3
+experiments. Historical protocols and reports remain unchanged.
+
+This directory preserves experiment designs and their auditable records. It is
 not an authorization to run a campaign. Any future design must derive from the provisional
 hypotheses and operational decisions in [the canonical v0.3 record](../../docs/v0_3/README.md),
 declare the organism-accessible signals and action rule, and preserve passive observer records
@@ -27,6 +32,17 @@ prospective fixed-source food-value response experiment, with a three-condition,
 [`exp_005_visual_prey_pursuit/`](exp_005_visual_prey_pursuit/README.md) is the completed
 two-condition, three-arm visual small-prey evaluation. Its report keeps evaluated-world utility
 distinct from biological validation and learned food recognition.
+
+[`exp_006_relative_motion_action_learning/`](exp_006_relative_motion_action_learning/REPORT.md)
+records the completed four-arm evaluation. Its intended adaptive-minus-frozen
+reserve advantage was not demonstrated; the tested guidance implementation was
+unfavorable in moving_slow. Frozen refers only to relative-action value learning.
+
+[`exp_007_delayed_energy_return/`](exp_007_delayed_energy_return/REPORT.md)
+preserves supplementary delayed-versus-short results. Read its
+[provenance archive](exp_007_delayed_energy_return/PROVENANCE_ARCHIVE.md): the
+available source matches the recorded input identity, but the historical Git
+label does not identify a complete EXP-007 executable freeze.
 
 **2026-09-21 forward-looking note.** The [biological benchmark direction](../../docs/v0_3/BIOLOGICAL_BENCHMARK_DIRECTION.md)
 applies from EXP-005 planning onward. It records a selected reference family and comparator, not

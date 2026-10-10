@@ -1,6 +1,12 @@
 # Seed Model v0.3 — instinct, orientation, memory and observed behavior
 
-**Evidence snapshot: 2026-09-20, through EXP-004.** This document describes the
+**Current status: v0.3 development stage CLOSED — 2026-10-10.** Read the
+[canonical closure](V0_3_CLOSURE.md) for the immutable reference organism,
+central EXP-005/006 findings, and supplementary EXP-007 provenance limits.
+
+**Historical evidence snapshot: 2026-09-20, through EXP-004.** The component
+diagram and earlier synthesis below describe that snapshot, not the later
+guidance/relative-selector profiles. This document describes the
 implemented organism and the behavior observed in the evaluated S0 worlds. It
 does not amend frozen protocols, define a new experiment or replace the
 canonical V03-H1–H4 hypotheses.
@@ -200,7 +206,22 @@ Sources: [frozen EXP-004 report](https://github.com/patriciomvera/seed-world-mod
 [protocol](https://github.com/patriciomvera/seed-world-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/PROTOCOL.md),
 [analysis](https://github.com/patriciomvera/seed-world-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/results/analysis.json).
 
-## Current limits and the next horizon
+## Closure update and current limits
+
+**2026-10-10 closure update.** In moving_slow, EXP-005 local-plus-spatial minus
+ROM reserve was +0.23854 [+0.15559, +0.31801]; adding the spatial package to local
+association gave +0.26874 [+0.19794, +0.33913]. Storage and installed steering
+were not separately ablated. EXP-006 adaptive-minus-frozen was -0.009091
+[-0.067395, +0.052980], which did not demonstrate the intended reserve advantage.
+Tested guidance-minus-legacy was unfavorable: -0.145416 [-0.233300, -0.056783].
+These are restricted-reserve contrasts, not survival differences or general
+verdicts about learning. The [closure](V0_3_CLOSURE.md) pins reports, protocols,
+and full-precision analyses and preserves counterexamples.
+
+EXP-005 and EXP-006 are the central moving-prey evidence (896 lives); EXP-007
+is supplementary (384 lives) with an explicit executable-provenance limitation.
+Motion detection, capture, acquired updates, or later improvement alone do not
+demonstrate learned food significance, hunting, or biological equivalence.
 
 **2026-09-21 EXP-005 update.** The completed frozen visual small-prey evaluation is recorded in
 [`v0_3/experiments/exp_005_visual_prey_pursuit/`](../../v0_3/experiments/exp_005_visual_prey_pursuit/README.md).
@@ -208,9 +229,10 @@ Within its slow-moving-prey world, the local-plus-spatial package exceeded recov
 predeclared restricted-reserve endpoint. This is evidence of utility in that evaluated world; it
 does not establish biological validity, learned food recognition, or predictive interception.
 
-- Food remains stationary with fixed reappearance. Robustness here is
-  conditional on these worlds, yields, initial-state distributions and finite
-  horizons; 64/64 survival does not mean universal or indefinite survival.
+- EXP-003/004 food is stationary with fixed reappearance; EXP-005 onward adds
+  controlled static/slow-moving prey. Robustness is conditional on the evaluated
+  worlds, yields, initial-state distributions and finite horizons; 64/64 survival
+  in a static cohort does not mean universal or indefinite survival.
 - Recovery and spatial return are different mechanisms. A return turn may
   temporarily increase distance to its anchor; neither optimal paths nor
   learned route improvements have been demonstrated.
@@ -223,10 +245,11 @@ does not establish biological validity, learned food recognition, or predictive 
 - The inherited neural predictor/integrator and real encoder validation are
   outside the evaluated controller path. The orientation integrator described
   here is the implemented motion-state update, not that neural component.
-- Full circadian dynamics, moving food, another autonomous prey agent and
+- Full circadian dynamics, another autonomous prey agent and
   public website/API/MCP infrastructure remain future work.
 
-The agreed direction is to continue locally for this phase and reserve Colab
+**Historical direction, superseded by the 2026-10-10 closure.** The agreed
+direction at the earlier stage was to continue locally and reserve Colab
 for consideration in the final moving-food experiment. That prospective food
 object can follow a researcher-controlled trajectory without receiving its
 own agent policy. The trajectory must not be supplied to the seed. This is a

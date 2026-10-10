@@ -2,6 +2,12 @@
 
 ## Current status
 
+**2026-10-10 closure update.** v0.3 is closed; the
+[canonical closure](V0_3_CLOSURE.md) identifies the EXP-005 reference organism,
+central moving-prey results, and unresolved storage-versus-steering question.
+EXP-006 completed evaluation; its historical expansion proposal and stage notes
+below are preserved, not an authorization for further work.
+
 The stages below are historical design notes written before implementation and evaluation.
 Orientation, bounded recovery, and the one-anchor spatial package are now implemented. EXP-003
 and EXP-004 have completed their declared evaluations; see [the architecture and findings
@@ -9,7 +15,7 @@ synthesis](ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md), [EXP-003](../../v0_3/experime
 and [EXP-004](../../v0_3/experiments/exp_004_s0_food_value_response/REPORT.md). These later
 results do not turn the stage notes into a retroactive protocol or establish a learned route.
 
-The proposed EXP-006 expansion from ideal self-orientation to bounded visual tracking and
+The historical EXP-006 expansion from ideal self-orientation to bounded visual tracking and
 short-horizon motion estimation is defined separately in the
 [expanded orientation contract](ORIENTATION_CONTRACT.md). It does not change the implemented
 orientation, ROM persistence, or one-anchor package described here.

@@ -23,7 +23,7 @@ preregistration and measured results have different roles; none substitutes for 
 |---|---|
 | v0.1 | [Preregistration and closing record](v0_1/README.md) |
 | v0.2 | [Version documentation map](v0_2/README.md) · [Implemented organism and final closeout](../v0_2/README.md) |
-| v0.3 | [Design draft: instinct, limited memory, and environment](v0_3/README.md) · [Reserved implementation layout](../v0_3/README.md) |
+| v0.3 | [Canonical closure](v0_3/V0_3_CLOSURE.md) · [Provisional design record](v0_3/README.md) · [Implementation and evidence index](../v0_3/README.md) |
 
 For v0.2, use [design and contracts](v0_2/design/README.md) to reconstruct decisions,
 [reports and closeouts](v0_2/reports/README.md) to inspect what happened, and
@@ -40,6 +40,8 @@ The frozen v0.1 records and the `v0.2.0` tag are not modified.
 
 ## v0.3 status
 
-**DESIGN DRAFT — hypotheses provisional; no experiments implemented or executed; no
-results.** The v0.3 record defines candidate hypotheses and open design questions only. It
-does not authorize an experiment, a campaign, or a result claim.
+**Development stage CLOSED — 2026-10-10.** The [closure record](v0_3/V0_3_CLOSURE.md)
+documents scoped positive, unfavorable, and inconclusive findings, an immutable
+EXP-005 reference, and supplementary EXP-007 provenance limits. The canonical
+V03-H1–H4 design remains provisional; closing the stage does not confirm all
+hypotheses, demonstrate learned hunting, or authorize another campaign.

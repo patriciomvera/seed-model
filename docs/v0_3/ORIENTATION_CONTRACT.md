@@ -1,9 +1,11 @@
-# Expanded orientation contract for proposed EXP-006
+# Expanded orientation contract for EXP-006
 
-**Status: ARCHITECTURE CONTRACT — EXP-006 Steps 1–5 are implemented as opt-in engineering
-capabilities; the relative-motion action-memory foundation is implemented but action selection
-remains proposed; this is not a frozen experimental
-protocol.**
+**Status: historical architecture contract; v0.3 development stage CLOSED — 2026-10-10.**
+
+EXP-006 completed its declared evaluation, including relative-action selection.
+See the [closure](V0_3_CLOSURE.md) for outcomes and attribution limits. The stage
+updates below retain their historical implementation-time status; they do not
+describe pending closure work or constitute a frozen experimental protocol.
 
 This contract defines a narrow direction for expanding ideal self-orientation with bounded visual tracking and short-horizon motion estimation. It supplies an implementation and later memory integration boundary; it makes no claim that prediction, interception, tracking, or learning has occurred. It does not authorize an experiment, a runner, a manifest, or a change to the current organism.
 

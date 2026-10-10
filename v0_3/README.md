@@ -1,8 +1,13 @@
 # Seed Model v0.3 — instinct and limited memory
 
-**Status: inherited technical foundation, bounded associative/navigation mechanisms, historical pilots, completed EXP-004 fixed-source evaluation, and completed EXP-005 visual-prey evaluation.**
+**Status: development stage CLOSED — 2026-10-10.**
 
-v0.3 studies the future design space of explicit instinct and limited acquired memory. Its
+The [canonical closure record](../docs/v0_3/V0_3_CLOSURE.md) consolidates earlier
+experiments, central EXP-005/006 moving-prey evidence, supplementary EXP-007 with
+provenance limits, and the immutable EXP-005 reference organism. Positive package
+effects do not establish learned hunting or biological equivalence.
+
+v0.3 studied the design space of explicit instinct and limited acquired memory. Its
 central question remains how memory utility changes with innate dispositions and environment,
 once costs are declared. Historical v0.1 and v0.2 records remain intact.
 
@@ -46,13 +51,13 @@ foundation. It does not make the completed S0 evaluations biological validation.
 |---|---|
 | [`seed_model/`](seed_model/README.md) | Implemented version-owned embodied foundation and provenance inventory. |
 | [`configs/`](configs/README.md) | Future memory and experiment configuration decisions. |
-| [`experiments/`](experiments/README.md) | Frozen S0 experiments, including completed EXP-003 and EXP-004 evaluations. |
+| [`experiments/`](experiments/README.md) | Historical S0 and moving-prey experiments; central EXP-005/006 and separately qualified EXP-007 archive. |
 | [`tests/`](tests/README.md) | Engineering inheritance checks only. |
-| [`tools/`](tools/README.md) | Reserved future utilities; no experiment runner exists. |
+| [`tools/`](tools/README.md) | Reserved utility directory; experiment-owned runners are under experiments/. |
 
 ## Reading path
 
-Start with the [canonical design record](../docs/v0_3/README.md), then the [v0.2 closeout](../v0_2/README.md), the [instinct design law](../docs/INSTINCT.md), the [food-memory result](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md), and the [innate-foraging closure](../docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md).
+Start with the [closure](../docs/v0_3/V0_3_CLOSURE.md) and [canonical design record](../docs/v0_3/README.md), then the [v0.2 closeout](../v0_2/README.md), the [instinct design law](../docs/INSTINCT.md), the [food-memory result](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md), and the [innate-foraging closure](../docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md).
 
 EXP-004 is a separate completed 64-case, three-condition, three-arm S0 evaluation of response
 to swapped fixed-source food yields across 1,024-transition continuous lives. Its protocol,

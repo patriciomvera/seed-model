@@ -1,6 +1,11 @@
 # Seed Model v0.3 — canonical design draft
 
-**Status: DESIGN DRAFT — hypotheses remain provisional; EXP-001 through EXP-004 provide bounded S0 evidence.**
+**Status: v0.3 development stage CLOSED — 2026-10-10. Hypotheses remain provisional.**
+
+Start with the [canonical closure record](V0_3_CLOSURE.md) for scoped findings,
+the immutable EXP-005 reference organism, central EXP-005/006 evidence, and
+supplementary EXP-007 provenance limits. The design draft below remains a
+historical provisional record, not a retroactive confirmation of V03-H1–H4.
 
 This is the canonical source for v0.3's provisional hypotheses, scientific foundations, open
 questions, and references. It is a design record, not a frozen preregistration and not an
@@ -17,10 +22,11 @@ The staged orientation and future food-place-memory direction is recorded in
 [Orientation and food-place memory](ORIENTATION_AND_FOOD_PLACE_MEMORY.md).
 
 The EXP-006 boundary for opt-in bounded visual tracking, one-step guidance, and lifetime timing is
-recorded in the [expanded orientation contract](ORIENTATION_CONTRACT.md). Relative-motion action
-learning (including wait/reorientation choice) remains a proposed design in the
-[experience-memory-decision contract](EXPERIENCE_MEMORY_DECISION_CONTRACT.md); neither record is
-a frozen protocol.
+recorded in the [expanded orientation contract](ORIENTATION_CONTRACT.md). The
+[experience-memory-decision contract](EXPERIENCE_MEMORY_DECISION_CONTRACT.md)
+preserves the relative-motion action-learning design and historical stage notes.
+EXP-006 has completed evaluation; neither contract is a frozen protocol or proof
+of useful waiting, learned hunting, or learned-policy superiority.
 
 The implemented architecture and observed S0 findings are synthesized in
 [Architecture and observed behavior](ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md). This is not a
