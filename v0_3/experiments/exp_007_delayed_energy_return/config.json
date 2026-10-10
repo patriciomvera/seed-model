@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP-007", "root_seed": 2026100307, "bootstrap_seed": 202610030701,
+  "case_namespace": "exp007/evaluation/cases/v1", "smoke_namespace": "exp007/smoke/cases/v1",
+  "evaluation_cases": 64, "smoke_cases": 2, "horizon": 1024, "smoke_horizon": 128,
+  "conditions": ["static_small", "moving_slow"],
+  "arms": ["relative_short", "relative_delayed", "relative_frozen"],
+  "world": {"width": 12.0, "height": 10.0, "triangle_center": [4.0, 5.0], "triangle_circumradius": 0.45},
+  "initial": {"energy": 0.75, "x_range": [1.8, 2.2], "y_range": [4.8, 5.2], "heading_degrees_range": [-10.0, 10.0]},
+  "prey": {"centers": [[5.0, 3.5], [6.0, 6.5]], "orbit_radius": 0.75, "speed": 0.05, "radius": 0.05, "energy_yield": 0.25, "reappearance_delay": 8, "mouth_radius": 0.10, "mouth_forward": 0.50},
+  "legacy_memory": {"capacity": 16, "pooling_bins_per_eye": 4, "distance_max": 20.0, "distance_bins": 8, "bearing_bins": 12, "width_bins": 8, "energy_bins": 4, "learning_rate": 0.5, "trace_horizon": 3, "trace_decay": 0.5, "retention_max_age": 12},
+  "relative_short": {"capacity": 16, "trace_horizon": 3, "trace_decay": 0.5, "learning_rate": 0.5, "retention_max_age": 12, "motion_magnitude_bins": 3, "translation_neutral_resolution": 0.025, "range_rate_neutral_resolution": 0.025, "bearing_rate_neutral_resolution": 0.017453292519943295},
+  "relative_delayed": {"capacity": 16, "learning_rate": 0.5, "retention_max_age": 256, "learning_semantics": "delayed_return_v1", "return_window": 64, "motion_magnitude_bins": 3, "translation_neutral_resolution": 0.025, "range_rate_neutral_resolution": 0.025, "bearing_rate_neutral_resolution": 0.017453292519943295},
+  "relative_selector": {"exploration_probability": 0.10}
+}

@@ -1,0 +1,54 @@
+{
+  "experiment_id": "EXP-007",
+  "phase": "smoke",
+  "config_hash": "c60b05a23b36bda1a45b40215b483a8441fe507ed5e41396cb2bd1689e41e0d6",
+  "arms": [
+    "relative_short",
+    "relative_delayed",
+    "relative_frozen"
+  ],
+  "conditions": [
+    "static_small",
+    "moving_slow"
+  ],
+  "horizon": 128,
+  "cases": [
+    {
+      "case_id": "s000",
+      "reflection": false,
+      "pose": {
+        "x": 1.8412524018690362,
+        "y": 4.96644454957912,
+        "heading": 0.045165687656794566
+      },
+      "controller_seed": 1228981845064074015,
+      "phases": [
+        6.137916917523029,
+        1.5780313334784715
+      ],
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "case_id": "s001",
+      "reflection": true,
+      "pose": {
+        "x": 1.8962286793538705,
+        "y": 4.930121404998628,
+        "heading": 0.06126870890884673
+      },
+      "controller_seed": 5460100829155208902,
+      "phases": [
+        2.1730126546365867,
+        2.066019379399707
+      ],
+      "signs": [
+        -1,
+        1
+      ]
+    }
+  ],
+  "manifest_hash": "b8e80deb7a189d58b604d38476601215c274656c7ac30c0ad999d80f27f58521"
+}

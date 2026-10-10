@@ -1,0 +1,294 @@
+{
+  "coverage": 384,
+  "primary": {
+    "estimate": -0.04981052875518799,
+    "descriptive_95": [
+      -0.11032441109418868,
+      0.008844342827796928
+    ],
+    "positive": 18,
+    "tied": 17,
+    "negative": 29,
+    "bootstrap_seed": 202610030701
+  },
+  "secondary": {
+    "relative_delayed-relative_frozen|static_small|full": {
+      "estimate": 0.03413599729537964,
+      "descriptive_95": [
+        -0.022144292294979096,
+        0.09016492515802382
+      ],
+      "positive": 28,
+      "tied": 18,
+      "negative": 18,
+      "bootstrap_seed": 202610030702
+    },
+    "relative_delayed-relative_frozen|static_small|w1": {
+      "estimate": -0.001560211181640625,
+      "descriptive_95": [
+        -0.009577912092208863,
+        0.006297856569290161
+      ],
+      "positive": 12,
+      "tied": 37,
+      "negative": 15,
+      "bootstrap_seed": 202610030703
+    },
+    "relative_delayed-relative_frozen|static_small|w2": {
+      "estimate": 0.011181831359863281,
+      "descriptive_95": [
+        -0.03725854158401489,
+        0.06162468194961548
+      ],
+      "positive": 19,
+      "tied": 23,
+      "negative": 22,
+      "bootstrap_seed": 202610030704
+    },
+    "relative_delayed-relative_frozen|static_small|w3": {
+      "estimate": 0.054764747619628906,
+      "descriptive_95": [
+        -0.0345777153968811,
+        0.14731879830360411
+      ],
+      "positive": 26,
+      "tied": 22,
+      "negative": 16,
+      "bootstrap_seed": 202610030705
+    },
+    "relative_delayed-relative_frozen|static_small|w4": {
+      "estimate": 0.07215762138366699,
+      "descriptive_95": [
+        -0.03824139833450317,
+        0.18493977189064023
+      ],
+      "positive": 24,
+      "tied": 25,
+      "negative": 15,
+      "bootstrap_seed": 202610030706
+    },
+    "relative_delayed-relative_short|static_small|full": {
+      "estimate": 0.002010822296142578,
+      "descriptive_95": [
+        -0.06664938628673553,
+        0.07255019396543502
+      ],
+      "positive": 27,
+      "tied": 10,
+      "negative": 27,
+      "bootstrap_seed": 202610030707
+    },
+    "relative_delayed-relative_short|static_small|w1": {
+      "estimate": -0.010354042053222656,
+      "descriptive_95": [
+        -0.02840956449508667,
+        0.006152528524398801
+      ],
+      "positive": 16,
+      "tied": 27,
+      "negative": 21,
+      "bootstrap_seed": 202610030708
+    },
+    "relative_delayed-relative_short|static_small|w2": {
+      "estimate": -0.011250734329223633,
+      "descriptive_95": [
+        -0.08035895824432372,
+        0.05455343127250669
+      ],
+      "positive": 27,
+      "tied": 13,
+      "negative": 24,
+      "bootstrap_seed": 202610030709
+    },
+    "relative_delayed-relative_short|static_small|w3": {
+      "estimate": 0.013562440872192383,
+      "descriptive_95": [
+        -0.09398773312568665,
+        0.12202173471450802
+      ],
+      "positive": 27,
+      "tied": 16,
+      "negative": 21,
+      "bootstrap_seed": 202610030710
+    },
+    "relative_delayed-relative_short|static_small|w4": {
+      "estimate": 0.01608562469482422,
+      "descriptive_95": [
+        -0.10471037626266479,
+        0.13681389689445494
+      ],
+      "positive": 21,
+      "tied": 19,
+      "negative": 24,
+      "bootstrap_seed": 202610030711
+    },
+    "relative_delayed-relative_frozen|moving_slow|full": {
+      "estimate": -0.019961893558502197,
+      "descriptive_95": [
+        -0.06714089512825012,
+        0.02530860006809232
+      ],
+      "positive": 16,
+      "tied": 32,
+      "negative": 16,
+      "bootstrap_seed": 202610030712
+    },
+    "relative_delayed-relative_frozen|moving_slow|w1": {
+      "estimate": -0.004950046539306641,
+      "descriptive_95": [
+        -0.010987883806228638,
+        0.0010888934135437007
+      ],
+      "positive": 4,
+      "tied": 50,
+      "negative": 10,
+      "bootstrap_seed": 202610030713
+    },
+    "relative_delayed-relative_frozen|moving_slow|w2": {
+      "estimate": -0.02017974853515625,
+      "descriptive_95": [
+        -0.06178396344184875,
+        0.01857211589813232
+      ],
+      "positive": 14,
+      "tied": 36,
+      "negative": 14,
+      "bootstrap_seed": 202610030714
+    },
+    "relative_delayed-relative_frozen|moving_slow|w3": {
+      "estimate": -0.024116992950439453,
+      "descriptive_95": [
+        -0.10187992453575134,
+        0.05172913074493408
+      ],
+      "positive": 15,
+      "tied": 33,
+      "negative": 16,
+      "bootstrap_seed": 202610030715
+    },
+    "relative_delayed-relative_frozen|moving_slow|w4": {
+      "estimate": -0.030600786209106445,
+      "descriptive_95": [
+        -0.12226118445396424,
+        0.057259380817413295
+      ],
+      "positive": 16,
+      "tied": 34,
+      "negative": 14,
+      "bootstrap_seed": 202610030716
+    },
+    "relative_delayed-relative_short|moving_slow|full": {
+      "estimate": -0.04981052875518799,
+      "descriptive_95": [
+        -0.11008069217205048,
+        0.011342728137969962
+      ],
+      "positive": 18,
+      "tied": 17,
+      "negative": 29,
+      "bootstrap_seed": 202610030717
+    },
+    "relative_delayed-relative_short|moving_slow|w1": {
+      "estimate": -0.013366460800170898,
+      "descriptive_95": [
+        -0.03281500339508057,
+        0.006294351816177367
+      ],
+      "positive": 10,
+      "tied": 36,
+      "negative": 18,
+      "bootstrap_seed": 202610030718
+    },
+    "relative_delayed-relative_short|moving_slow|w2": {
+      "estimate": -0.06887173652648926,
+      "descriptive_95": [
+        -0.13876227140426636,
+        -0.0023242056369781896
+      ],
+      "positive": 20,
+      "tied": 20,
+      "negative": 24,
+      "bootstrap_seed": 202610030719
+    },
+    "relative_delayed-relative_short|moving_slow|w3": {
+      "estimate": -0.08239030838012695,
+      "descriptive_95": [
+        -0.17506082653999328,
+        0.009116601943969713
+      ],
+      "positive": 16,
+      "tied": 24,
+      "negative": 24,
+      "bootstrap_seed": 202610030720
+    },
+    "relative_delayed-relative_short|moving_slow|w4": {
+      "estimate": -0.034613609313964844,
+      "descriptive_95": [
+        -0.13463765978813172,
+        0.06495138406753538
+      ],
+      "positive": 14,
+      "tied": 28,
+      "negative": 22,
+      "bootstrap_seed": 202610030721
+    }
+  },
+  "outcomes": {
+    "static_small|relative_short": {
+      "reserve": 0.5124639272689819,
+      "survivors": 26,
+      "captures": 863,
+      "no_capture": 5,
+      "mean_first_capture": 40.57627118644068,
+      "mean_pending_censored": 0.0
+    },
+    "static_small|relative_delayed": {
+      "reserve": 0.5144747495651245,
+      "survivors": 26,
+      "captures": 865,
+      "no_capture": 6,
+      "mean_first_capture": 39.206896551724135,
+      "mean_pending_censored": 5.671875
+    },
+    "static_small|relative_frozen": {
+      "reserve": 0.4803387522697449,
+      "survivors": 23,
+      "captures": 807,
+      "no_capture": 6,
+      "mean_first_capture": 39.206896551724135,
+      "mean_pending_censored": 0.0
+    },
+    "moving_slow|relative_short": {
+      "reserve": 0.4499970078468323,
+      "survivors": 18,
+      "captures": 686,
+      "no_capture": 7,
+      "mean_first_capture": 38.473684210526315,
+      "mean_pending_censored": 0.0
+    },
+    "moving_slow|relative_delayed": {
+      "reserve": 0.4001864790916443,
+      "survivors": 16,
+      "captures": 578,
+      "no_capture": 6,
+      "mean_first_capture": 39.60344827586207,
+      "mean_pending_censored": 3.578125
+    },
+    "moving_slow|relative_frozen": {
+      "reserve": 0.4201483726501465,
+      "survivors": 19,
+      "captures": 624,
+      "no_capture": 6,
+      "mean_first_capture": 39.60344827586207,
+      "mean_pending_censored": 0.0
+    }
+  },
+  "input_identity": "76a1ee93b924253260739c0973f4cd46683e3b9cf0e33b6b6e20d02874cfe46b",
+  "config_hash": "c60b05a23b36bda1a45b40215b483a8441fe507ed5e41396cb2bd1689e41e0d6",
+  "manifest_hash": "59a3c85136420a7d82fc40a4d0f3b6170e3659d9f45e380873fc959b953f6f0a",
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.3.3"
+  },
+  "executable_commit": "4d60120a9ad53855fb6aad90d55f1a69b708d485"
+}
