@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-10 (America/Santiago)
 
-**Revision:** D2 — morphology and biological comparison
+**Revision:** D3 — minimal Flatland geometry scope
 
 **Status:** Open to revision. No v0.4 implementation or experiment has been run
 as part of this draft.
@@ -48,8 +48,8 @@ Simulator and observer identifiers remain available for accounting only.
 
 The initial comparison does not add social incentives, cooperative rewards,
 new approach/avoidance rules, visual-motion guidance, or the relative-action
-selector. Depending on its projected geometry, a companion might already elicit inherited
-approach or avoidance behavior; that would not establish recognition of a
+selector. Depending on its projected geometry, a companion might already elicit
+inherited approach or avoidance behavior; that would not establish recognition of a
 conspecific or a learned social act.
 
 Integrating the inherited encoder and learned latent predictor is an optional
@@ -62,59 +62,52 @@ Implement the shared-world extension separately from frozen v0.3 records.
 Record inherited components and any necessary simulator adaptations, rather
 than silently modifying the historical reference.
 
-## 2.1. A parameterized morphological reference
+## 2.1. Minimal size parameterization in Flatland
 
-**Decision, 2026-10-10:** begin v0.4 with a simple dorsal-plane body inspired by
-an early zebrafish larva: a rounded anterior region and an elongated, tapering
-posterior region. Geometry is part of the physical and sensory experiment.
-The contour used for contact and the contour visible through ordinary rays
-must agree; a fish-shaped drawing over the historical collision disc is not
-this adaptation. A rigid 2D approximation is sufficient initially. Tail
-articulation, suction feeding, and hydrodynamics remain future mechanisms.
+**Decision clarified, 2026-10-10:** for v0.4, parameterized morphology means
+only simple geometric sizes and proportions: organism length/width and prey
+dimensions relative to the organism. Use a simple fixed 2D larva-like outline
+with a rounded front and tapering rear, scaled by those dimensions. The question
+is how this embodied organism perceives and acts in its Flatland world.
+The geometry used for contact and ordinary visual occlusion must be consistent.
 
 [Westphal and O'Malley (2013)](https://doi.org/10.3389/fncir.2013.00108)
 describe approximately 4 mm larvae at 5 days post-fertilization capturing
 approximately 200 micrometre-long paramecia. Adopt **prey length / organism
-total length = 0.05** as the initial nominal ratio: organism length `L = 1`,
-prey major-axis length `0.05 L`, with `L = 4 mm` as reference metadata.
-This is a representative modeling choice, not a universal size or an empirical
-distribution. Prey length is not its width or radius. An elongated prey proxy
-needs a separately declared width and orientation; any circular simplification
-must explicitly state which dimension it preserves.
+total length = 0.05** as the nominal starting ratio: organism length `L = 1`,
+prey length `0.05 L`. The 4 mm value is reference metadata. Record any chosen
+width as a simple approximation unless sourced; prey length is not its radius.
+A detailed anatomical measurement campaign is not required to begin.
 
-Store body contour/width, eye origins and axes, mouth location and capture
-aperture, prey dimensions, and the body reference point in an explicit
-morphology profile. Express lengths relative to `L`, retaining units, source,
-developmental stage, and whether each value is measured or an approximation.
-The cited length ratio does not establish head width, eye spacing, or mouth
-gape: those dimensions still need a documented source or a labeled approximation
-before the pilot. Separate geometry parameters from sensing and movement
-parameters so later organisms can vary without species-specific policy code.
-Species names describe morphological references, not installed instinct families.
+Retain the abstract sensing, movement, capture, and energy mechanisms. Eye and
+capture locations need only remain geometrically coherent with the simple
+outline; reconstructing biological eyes or a mouth is not an additional task.
+There is no digestive anatomy, skeleton, tissue, tail articulation, swimming
+mechanism, hydrodynamics, water density/viscosity, daylight cycle, or illumination
+model in this extension. Parameterizing sensory organs, species physiology,
+locomotion, or environmental media belongs to later work; no general framework
+for those mechanisms is required in v0.4.
 
-Use the same profile in A, B, and C. Preserve the historical disc configuration
-for inheritance checks, and obtain new solitary controls with the new geometry.
-These conditions estimate sharing/visibility effects under that profile; they
-do not estimate the causal effect of changing morphology. Record the mapping
-from legacy diameter units to body-length units for world size, movement, sensing,
-capture, and controller thresholds. Resizing a prey does not establish its energy
-yield, speed, or replenishment schedule; retain or revise those choices explicitly.
+Use the same size profile in A, B, and C, including new solitary controls.
+Keep the historical disc reference for inheritance checks. Record the conversion
+from legacy diameter units to body-length units so the geometric change is
+explicit. Prey size does not automatically change energy yield, movement, or
+replenishment. Check that the smaller prey is represented by the existing ray
+sampling and downstream inputs; this is an implementation check, not a demand
+for biological retinal calibration.
 
-The inherited sensor samples 77 rays over 120 degrees per eye, approximately
-1.56 degrees between rays. Smaller prey can be missed between rays. Before the
-pilot, check projected prey coverage versus distance and orientation, including
-what survives candidate extraction and memory encoding. Record necessary sensor
-adaptations across all conditions rather than enlarging an invisible target
-without disclosure.
+The larva provides relevant proportions and a point of comparison. It does not
+supply a requirement to reconstruct the animal. Subsequent versions or other
+researchers may add mechanisms when their questions require them.
 
 ## 2.2. Discrimination questions and biological comparison
 
 This phase now includes food/non-food discrimination and responses to
 similar-bodied organisms as research questions. Distinguish detecting a shape,
 acquiring its significance through consequences, and recognizing a conspecific.
-A new sense is a hypothesis to investigate, not a prerequisite established by
-the absence of a self-image. A richer representation of existing visual input
-may also be required. No sensor returns `food`, `same_species`, or simulator IDs.
+Additional senses and representations remain possible later investigations;
+these questions do not require adding them to the initial implementation.
+No sensor returns `food`, `same_species`, or simulator IDs.
 
 The initial A/B/C comparison does not isolate learned discrimination. A later
 discrimination probe should include non-food controls matched for apparent size
@@ -122,7 +115,7 @@ and motion, and an appropriate learning control before attributing an effect to
 experience. Failure of two cues to remain distinguishable in the controller's
 input calls for a representation check before a learning claim.
 
-Plan an external behavioral comparison at closure using selected observables:
+Plan a scoped external behavioral comparison at closure using available observables:
 distance and angular error during approaches, turning, captures and failed
 approaches under explicit event definitions. Report distances in body lengths.
 [Trivedi and Bollmann (2013)](https://doi.org/10.3389/fncir.2013.00086) provide
@@ -140,7 +133,10 @@ was nevertheless present. Do not use older-fish social preference as the expecte
 outcome of the approximately 5-day morphological reference. Their partitioned
 visual assay also differs from our shared resources/contact.
 
-At closure, report agreements, discrepancies, and unmodeled mechanisms separately.
+The comparison concerns selected observable behavior in this abstraction; it
+requires neither replicating the biological environment nor adding missing
+mechanisms to obtain a match. At closure, report agreements, discrepancies,
+and unmodeled mechanisms separately.
 Matching length ratios makes comparisons better specified; it does not establish
 matching sensory resolution, locomotion, energy physiology, or biological validity.
 Reserve remains the primary A/B/C outcome and spacing its key secondary outcome.
@@ -164,7 +160,9 @@ In C, rendering a companion must use the same physical body in the ordinary
 ray/occlusion process. There is no privileged social channel. Whether this
 changes behavior through approach, avoidance, occlusion of food, or another
 existing mechanism is something to inspect; C minus B is initially the total
-effect of the visibility intervention. This includes approach or avoidance driven by projected body geometry, food occlusion, and any resulting changes in the partner's behavior.
+effect of the visibility intervention. This includes approach or avoidance driven
+by projected body geometry, food occlusion, and any resulting changes in the
+partner's behavior.
 It does not isolate reciprocal responsiveness, social recognition, or the
 contribution of each visual mechanism. Those mechanisms are part of the total
 intervention being measured, not separate effects identified by C minus B.
@@ -199,8 +197,8 @@ distribution under relabeling, not identical outcomes from one arbitrary draw.
 **Initial environment proposal:** reuse the EXP-005 `moving_slow` profile and
 its 1,024-transition horizon as a starting reference, with changes required
 for the additional organism, declared shared-world semantics, and the common
-morphology adaptation in section 2.1. These
-are provisional design choices, not newly validated settings. Do not begin
+morphology adaptation in section 2.1. These are provisional design choices,
+not newly validated settings. Do not begin
 with a speed/distance/resource sweep.
 
 ## 4. Expectations to test
@@ -344,8 +342,7 @@ requires inventing outputs or erasing the development history.
 
 The next step is a small implementation of the common morphology profile and
 the shared-world/visibility conditions, followed by bounded exploration of all
-three conditions. This
-draft does not start those runs.
+three conditions. This draft does not start those runs.
 
 Use a small number of case bundles at the proposed evaluation horizon for
 this pilot, rather than relying only on a short smoke horizon to assess a
@@ -364,8 +361,8 @@ or report that limitation, rather than silently retuning one condition.
 
 Before the first evaluated comparison, resolve:
 
-- Morphology profile and remaining anatomical approximations, legacy-unit mapping,
-  sensor coverage, and the selected biological comparison observables.
+- Minimal body/prey sizes and proportions, legacy-unit mapping, sensor coverage,
+  and the selected biological comparison observables.
 - World/resource profile, starting poses and role pairing, and lifetime horizon.
 - Shared transition ordering, physical contact, food contention, and what
   happens to a terminal organism's body.
@@ -404,8 +401,9 @@ do not establish biological equivalence for this dyadic model.
 | 2026-10-10 | D0 | Open v0.4 planning around shared-world effects and mutual visibility, using the closed EXP-005 organism as reference. Define revisable success criteria and proposed paired reserve/trajectory reporting. No v0.4 evidence inspected; no implementation or runs performed for this draft. |
 | 2026-10-10 | D1 | Review before implementation or v0.4 data: make RQ1 descriptive; clarify the total visual-access estimand; add planned spatial separation and its joint-survival limits; correct the reference survival figure and resource-supply wording; propose symmetric food-claim allocation and a small pilot at the planned horizon. Keep the three-condition scope and defer reciprocal-partner attribution. |
 | 2026-10-10 | D2 | Incorporate the author's request for a parameterized larval body and biologically grounded prey/body size ratio; choose nominal 0.05 from published lengths, distinguish unresolved anatomical dimensions, and require consistent physical/sensory geometry across A/B/C. Add prospective discrimination questions and an age/assay-specific behavioral comparison at closure. Historical source/configuration and published studies inspected; no v0.4 implementation or outcomes inspected for this revision. |
+| 2026-10-10 | D3 | Clarify the author's intended minimal scope: parameterize only geometric sizes/proportions within a simple Flatland outline. Retain abstract sensing, movement, capture, and energy; defer anatomy, locomotor mechanisms, environmental media, and lighting. Remove anatomical reconstruction and a general species-parameterization framework as entry requirements. Preserve the nominal 0.05 ratio and scoped behavioral comparison. Documentation clarification only; no implementation or runs performed. |
 
 D0 remains available in [its original commit](https://github.com/patriciomvera/seed-world-model/blob/c7dcc25eb8da0922eb7464809aae3a4adc172674/docs/v0_4/README.md).
-D1 and D2 revise the design before the planned v0.4 implementation and runs.
+D1–D3 revise the design before the planned v0.4 implementation and runs.
 They do not change v0.3 evidence or declare the proposed settings experimentally
 validated.
