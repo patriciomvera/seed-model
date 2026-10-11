@@ -1,0 +1,10 @@
+{
+  "experiment_id": "exp_001_shared_world_pilot",
+  "root_seed": 2026101101,
+  "pilot_cases": 8,
+  "horizon": 1024,
+  "world": {"width": 12.0, "height": 10.0, "profile": "moving_slow"},
+  "energy": {"initial": 0.75, "drain": 0.0018, "prey_yield": 0.25},
+  "prey": {"count": 2, "length_body_lengths": 0.05, "width_body_lengths": 0.03, "orbit_radius": 0.75, "speed": 0.05, "reappearance_delay": 8},
+  "cases": ["A1", "A2", "B", "C"]
+}
