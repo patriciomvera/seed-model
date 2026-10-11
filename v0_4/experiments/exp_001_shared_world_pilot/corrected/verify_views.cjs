@@ -18,8 +18,7 @@ const {chromium} = require('playwright');
     if (cases.length !== (name==='synchronized'?8:3)) throw new Error('incorrect case view count');
     for (const id of (name==='representatives'?cases:[cases[0]])) {
       await page.locator('#case').selectOption(id);
-      await page.locator('#time').fill('256');
-      await page.locator('#time').dispatchEvent('input');
+      await page.locator('#time').evaluate(input=>{input.value='256';input.dispatchEvent(new Event('input',{bubbles:true}));});
       const panels=await page.locator('.panel').evaluateAll(nodes=>nodes.map(node=>({
         condition:node.dataset.condition, width:node.getBoundingClientRect().width,
         height:node.getBoundingClientRect().height, text:node.querySelector('pre').textContent,

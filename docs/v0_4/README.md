@@ -422,3 +422,10 @@ commits. The D3 text above is restored from `9e2aa637b99ef36db4c4de56aef230d1ef8
 Correction uses a version-owned historical source port, explicit embodiment and
 synchronous shared-world adaptations, executable boundary tests, and a fresh
 eight-bundle pilot. Original evidence remains separate and unchanged.
+
+The corrected execution snapshot is `db46a6bf96c5d7dcd8a5d443090247a11b0cbd37`.
+On 2026-10-11 the fresh cohort completed 8/8 bundles, 32/32 worlds and 48/48
+lives at a 1,024-transition horizon after 94 engineering checks passed.
+[Results, provenance and limitations](../../v0_4/experiments/exp_001_shared_world_pilot/corrected/RESULTS.md)
+record short joint-alive coverage and exhaustion without changing resources.
+This is exploratory implementation evidence, not a formal D3 hypothesis verdict.

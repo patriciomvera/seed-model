@@ -1,0 +1,113 @@
+{
+  "page_errors": [],
+  "records": [
+    {
+      "name": "synchronized",
+      "case_id": "000",
+      "time": 256,
+      "panels": [
+        {
+          "condition": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "condition": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "condition": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "condition": "C",
+          "width": 672,
+          "height": 669.859375
+        }
+      ]
+    },
+    {
+      "name": "representatives",
+      "case_id": "000",
+      "time": 256,
+      "panels": [
+        {
+          "condition": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "condition": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "condition": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "condition": "C",
+          "width": 672,
+          "height": 669.859375
+        }
+      ]
+    },
+    {
+      "name": "representatives",
+      "case_id": "004",
+      "time": 256,
+      "panels": [
+        {
+          "condition": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "condition": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "condition": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "condition": "C",
+          "width": 672,
+          "height": 669.859375
+        }
+      ]
+    },
+    {
+      "name": "representatives",
+      "case_id": "007",
+      "time": 256,
+      "panels": [
+        {
+          "condition": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "condition": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "condition": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "condition": "C",
+          "width": 672,
+          "height": 669.859375
+        }
+      ]
+    }
+  ]
+}

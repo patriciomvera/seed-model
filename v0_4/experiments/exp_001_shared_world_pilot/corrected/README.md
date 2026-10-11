@@ -4,6 +4,10 @@ Date: 2026-10-11. This is an eight-bundle exploratory feasibility pilot, separat
 from the original simplified pilot. Read the canonical D3 design and dated deviation
 record in `docs/v0_4/README.md` before interpreting either cohort.
 
+Collection is complete. See [results and limitations](RESULTS.md) for the sealed
+snapshot, all individual outcomes, joint-alive coverage, feeding/energy accounting
+and exact reproduction commands. The engineering evidence is in [ENGINEERING.md](ENGINEERING.md).
+
 ## Inherited components
 
 `v0_4/reference/*.py` ports all 23 historical Python modules from EXP-005 executable

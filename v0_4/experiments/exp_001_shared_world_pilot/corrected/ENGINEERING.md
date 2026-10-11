@@ -25,3 +25,11 @@ report receives a qualification, not replacement scientific findings.
 No corrected pilot outcomes were available when these checks and the new execution
 snapshot were prepared. The corrected seed domain and representative-case rule
 were fixed before execution. View QA runs on completed output only.
+
+After restoring the inherited birth-reserve clamp, all five focused historical
+parity/locality checks passed again. Browser QA of both HTML pages and four case
+views found zero JavaScript errors and no panel overflow; screenshots and
+`visual_qa.json` accompany the views. The full cohort's 32 integrity-validated
+checkpoints contain 48 complete lives. The energy ledger residual is zero for
+every life. The first completed checkpoint remained byte-identical across resume
+(SHA-256 `B9672ED23EA260ABA6FED9C00C17892519DBF56008163935F7F1018D5DBA8ECA`).
