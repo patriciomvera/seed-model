@@ -1,9 +1,10 @@
 # Seed Model
 
-> **v0.4 planning opened (2026-10-10).** The
+> **v0.4 correction in progress (2026-10-11).** The
 > [first design and preregistration draft](docs/v0_4/README.md) studies shared
 > resources and space, with and without mutual visibility. Scope and success
-> criteria are provisional; no v0.4 implementation or results are reported.
+> criteria are provisional. [EXP-001 correction and provenance](v0_4/experiments/exp_001_shared_world_pilot/corrected/README.md)
+> documents the inherited implementation and its bounded exploratory pilot.
 
 > **Current status (2026-10-10): v0.3 development stage CLOSED.** See the
 > [canonical closure](docs/v0_3/V0_3_CLOSURE.md) for scoped findings, the historical

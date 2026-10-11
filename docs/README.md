@@ -31,7 +31,7 @@ frozen protocols, results, or version closures.
 | v0.1 | [Preregistration and closing record](v0_1/README.md) |
 | v0.2 | [Version documentation map](v0_2/README.md) · [Implemented organism and final closeout](../v0_2/README.md) |
 | v0.3 | [Canonical closure](v0_3/V0_3_CLOSURE.md) · [Provisional design record](v0_3/README.md) · [Implementation and evidence index](../v0_3/README.md) |
-| v0.4 | [Initial scope, revisable preregistration, and success criteria](v0_4/README.md) — D1 planning draft; no implementation or results. |
+| v0.4 | [Canonical D3 design and deviation record](v0_4/README.md) · [Corrected EXP-001 implementation and pilot](../v0_4/experiments/exp_001_shared_world_pilot/corrected/README.md) |
 
 For v0.2, use [design and contracts](v0_2/design/README.md) to reconstruct decisions,
 [reports and closeouts](v0_2/reports/README.md) to inspect what happened, and

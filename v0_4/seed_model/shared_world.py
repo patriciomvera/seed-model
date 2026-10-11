@@ -1,8 +1,8 @@
-"""Minimal synchronous two-organism world for v0.4 EXP-001.
+"""Archived simplified synchronous world from the original invalid inheritance pilot.
 
-The controller path receives only its own ray distances, energy, bounded working
-state, bounded associative memory, anchor, and private RNG.  Global pose, IDs and
-other-organism state are observer-only fields and never enter ``choose_action``.
+This historical implementation uses global pose in the controller and does not
+inherit EXP-005 semantics. The current runner uses controller.py, embodiment.py
+and world.py instead. Retained here only for inspection of the original pilot.
 """
 from __future__ import annotations
 

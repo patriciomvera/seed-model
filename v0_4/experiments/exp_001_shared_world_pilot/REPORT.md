@@ -1,5 +1,11 @@
 # EXP-001 shared-world feasibility pilot — exploratory report
 
+> **Implementation deviation, 2026-10-11:** This report and its original results
+> belong to the simplified implementation at `0485929`, not the intended inherited
+> EXP-005 organism. The inheritance claims and the 64-case recommendation below are
+> superseded. Preserve these observations as historical evidence only. See
+> [the correction record](corrected/README.md) for the corrected pilot and its checks.
+
 The fixed pilot completed **8/8 case bundles**, **32/32 worlds**, and **48/48
 organism lives** at 1,024 transitions. It is exploratory: case bundles are the
 independent units; neither organisms in a pair nor transitions are replicates.
