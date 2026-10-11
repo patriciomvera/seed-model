@@ -429,3 +429,17 @@ lives at a 1,024-transition horizon after 94 engineering checks passed.
 [Results, provenance and limitations](../../v0_4/experiments/exp_001_shared_world_pilot/corrected/RESULTS.md)
 record short joint-alive coverage and exhaustion without changing resources.
 This is exploratory implementation evidence, not a formal D3 hypothesis verdict.
+
+## 12. First exploratory joint-movement finding — 2026-10-11
+
+[V04-OBS-001 — joint movement without coordination rules](V04_OBS_001_JOINT_MOVEMENT.md)
+records the author's qualitative observation that paired trajectories can look
+like accompaniment or stalking without an explicit coordination rule in the
+individual controller. It links the corrected pilot evidence and opens questions
+about common environmental causes, interaction, temporal structure, recognition
+and larger groups.
+
+This interpretation was recorded after inspection. It is a candidate emergent
+collective pattern, not a formal coordination result or a revision of the original
+reserve/spacing comparison. The note changes documentation only; the sealed
+execution, results and D3 design remain intact.
