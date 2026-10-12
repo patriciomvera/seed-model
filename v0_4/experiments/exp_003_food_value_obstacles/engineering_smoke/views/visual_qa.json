@@ -1,0 +1,126 @@
+{
+  "all_case_count": 2,
+  "page_errors": [],
+  "records": [
+    {
+      "name": "case_000.html",
+      "food": "U",
+      "obstacles": "O0",
+      "t": 1,
+      "panel_heights": [
+        1018.84375,
+        1018.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "U",
+      "obstacles": "O0",
+      "t": 128,
+      "panel_heights": [
+        1032.84375,
+        1032.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "U",
+      "obstacles": "O2",
+      "t": 1,
+      "panel_heights": [
+        1144.84375,
+        1144.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "U",
+      "obstacles": "O2",
+      "t": 128,
+      "panel_heights": [
+        1144.84375,
+        1144.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "H0",
+      "obstacles": "O0",
+      "t": 1,
+      "panel_heights": [
+        1018.84375,
+        1018.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "H0",
+      "obstacles": "O0",
+      "t": 128,
+      "panel_heights": [
+        1032.84375,
+        1032.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "H0",
+      "obstacles": "O2",
+      "t": 1,
+      "panel_heights": [
+        1144.84375,
+        1144.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "H0",
+      "obstacles": "O2",
+      "t": 128,
+      "panel_heights": [
+        1144.84375,
+        1144.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "H1",
+      "obstacles": "O0",
+      "t": 1,
+      "panel_heights": [
+        1018.84375,
+        1018.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "H1",
+      "obstacles": "O0",
+      "t": 128,
+      "panel_heights": [
+        1032.84375,
+        1032.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "H1",
+      "obstacles": "O2",
+      "t": 1,
+      "panel_heights": [
+        1144.84375,
+        1144.84375
+      ]
+    },
+    {
+      "name": "case_000.html",
+      "food": "H1",
+      "obstacles": "O2",
+      "t": 128,
+      "panel_heights": [
+        1144.84375,
+        1144.84375
+      ]
+    }
+  ]
+}

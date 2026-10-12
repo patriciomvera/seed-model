@@ -582,3 +582,13 @@ and deliverables. These are prospective task decisions, not results or an
 inherited precision guarantee. The task includes implementation, a committed
 execution snapshot, collection, analysis, playback and a normal push to main.
 No EXP-003 implementation or simulation was performed when writing this handoff.
+
+### EXP-003 prospective execution record — 2026-10-12
+
+The [implementation protocol](../../v0_4/experiments/exp_003_food_value_obstacles/PROTOCOL.md)
+fixes the handoff's 64 fresh bundles, exact yield/obstacle factors, principal
+paired reserve contrast, passive observer definitions, stopping rule and
+D-ranked trajectory selection before evaluation execution. The organism and
+all preceding sealed evidence remain unchanged. Nearby blocked motion is not
+attributed to an obstacle without verified collision replay; that attribution
+is explicitly unavailable in this comparison.
