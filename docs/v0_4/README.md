@@ -461,3 +461,25 @@ The declared cohort subsequently completed 44/44 bundles, 176/176 worlds and
 report the unfavorable primary reserve contrast, achieved uncertainty wider
 than planned, unresolved spacing contrasts and exploratory movement limitations.
 The fixed cohort was not extended; historical pilot records remain intact.
+
+## 14. Second exploratory finding: differential survival — 2026-10-12
+
+[V04-OBS-002 — same programming, different survivors](V04_OBS_002_DIFFERENTIAL_SURVIVAL.md)
+records a second observation originating in the author's trajectory inspection,
+followed by analysis of individual EXP-002 capture histories. Organisms with the
+same controller develop unequal feeding and survival outcomes without assigned
+winners or a dominance rule. Randomized starting conditions and different
+encounter histories are part of this result.
+
+In condition C, 26 of 44 pairs have exactly one survivor and 18 have none.
+During coexistence, the eventual survivor captures more than its companion in
+23 of those 26 pairs. Feeding persists after the companion exhausts; the note
+reports exposure-adjusted rates, explicitly post-hoc event-centered windows,
+and examples showing why capture timing and absorbed energy matter as well as
+capture counts.
+
+This individual differentiation complements the apparent joint-movement
+observation in V04-OBS-001. The capture analysis is descriptive and conditions
+on eventual survival; it does not establish a stable ability trait or isolate
+a causal mechanism. It leaves the formal reserve comparison and sealed
+experimental records unchanged.

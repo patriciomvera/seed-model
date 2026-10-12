@@ -269,3 +269,37 @@ that workflow through documented interfaces without continual intervention from
 the author. The laboratory retains its lineage from Lexical Consensus and the
 questions about limited perception, individuation, and shared reference, while
 opening the architecture to uses beyond the original experiments.
+
+## 2026-10-12 — Same programming, different survivors
+
+On the day following the [first joint-movement observation](v0_4/V04_OBS_001_JOINT_MOVEMENT.md),
+Patricio Vera identified a second pattern while inspecting EXP-002 trajectories:
+apparently similar movement can conceal unequal feeding and survival within a
+pair. [V04-OBS-002](v0_4/V04_OBS_002_DIFFERENTIAL_SURVIVAL.md) records the
+observation, its numerical support, and the post-inspection analysis procedure.
+The note includes the synchronized trajectory viewer and a reproducible capture
+figure, keeping the visual origin of the question beside its quantitative record.
+
+The same individual controller produces different realized outcomes without
+assigning a winner, loser, or social rank. In the visible-body condition C,
+26 pairs finish with one survivor and 18 with neither. In 23 of the 26 pairs
+with one survivor, that organism already captured more than its companion
+during coexistence. Subsequent feeding often persists, and capture timing and
+energy absorption explain why a larger capture total alone does not guarantee
+survival.
+
+Random initial advantages and distinct encounter histories are legitimate
+components of the experiment. The emergent interpretation concerns the
+unassigned differentiation between individuals under shared rules. Terms such
+as "winner" or "fitter" describe success in that run; the analysis does not
+demonstrate an intrinsic ability, dominance hierarchy, or evolutionary change.
+
+The two observations now connect complementary scales: apparent group patterns
+seen from outside and unequal outcomes revealed by individual records.
+For the Seed 1.0 laboratory, this demonstrates the value of inspectable
+trajectories, event histories, and energy accounting: observation can open new
+questions that remain traceable to the experiment that produced them.
+
+This addition documents the finding after inspection. It does not change the
+formal evaluation, resource settings, sealed records, or the proposed migration
+and configurable-environment direction, and it does not close v0.4.
