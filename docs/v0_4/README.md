@@ -570,3 +570,15 @@ The exact obstacle geometry, primary contrast, sample size and stopping rule,
 analysis settings and trajectory selection remain to be specified in the new
 prospective execution record. This planning amendment changes no runtime or
 sealed records and starts no simulations.
+
+### Execution handoff — 2026-10-12
+
+The author requested the Codex implementation handoff after agreeing on the
+unchanged organism and two additional obstacles. The
+[EXP-003 task](FOOD_VALUE_OBSTACLES_CODEX_HANDOFF.md) now specifies the obstacle
+geometry, a fixed exploratory cohort of 64 fresh bundles (768 worlds, 1,536
+lives), a principal reserve contrast, observer diagnostics, engineering checks
+and deliverables. These are prospective task decisions, not results or an
+inherited precision guarantee. The task includes implementation, a committed
+execution snapshot, collection, analysis, playback and a normal push to main.
+No EXP-003 implementation or simulation was performed when writing this handoff.
