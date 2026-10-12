@@ -143,3 +143,129 @@ It does not require beneficial group behavior, a learned social policy, or
 integration of the inherited latent predictor. Reciprocal-partner discrimination
 remains a possible extension. No v0.4 implementation or experiment is introduced
 by this planning addition.
+
+## 2026-10-12 — Migration, configurable environments, and the Seed 1.0 laboratory
+
+This addition records the direction clarified after the
+[corrected shared-world pilot](../v0_4/experiments/exp_001_shared_world_pilot/corrected/RESULTS.md)
+and the [first joint-movement observation](v0_4/V04_OBS_001_JOINT_MOVEMENT.md).
+It proposes a closing research horizon for v0.4 and a product direction for
+Seed 1.0. The mechanisms and extension interfaces below remain development
+objectives.
+
+The inspected trajectories suggest a useful question: how much apparent group
+organization can arise from individual rules, shared conditions, and physical
+interaction? The pattern is observable; its mechanism and any functional benefit
+remain to be established. Absence of a coordination-specific rule does not imply
+absence of coupling between organisms.
+
+This observation broadens our questions without changing the experiment to fit
+the finding. The [canonical v0.4 design](v0_4/README.md), reference resources,
+restricted-reserve primary outcome at the 1,024-transition horizon, and sealed
+pilot records retain their scope. Any early spatial window or formal evaluation
+plan must be declared prospectively. Migration belongs to a subsequent, explicit
+experimental profile.
+
+### Migration as a proposed closing study
+
+A candidate goal for the last studies of this phase is sustained travel toward
+a distant area. This would extend two existing components: **instinct**, to
+provide a disposition to depart and persist, and **orientation**, to support
+travel using a declared reference. Their interaction with feeding, energy,
+recovery, and memory would be part of the question.
+
+The proposed progression is:
+
+1. Establish individual travel under a specified departure cue, directional or
+   destination signal, and arrival criterion.
+2. Introduce multiple organisms with the same individual migration mechanism
+   and inspect whether their trajectories acquire persistent relative patterns.
+3. Vary environmental dynamics and body-mediated interactions to test how they
+   change travel, energetic cost, survival, and group geometry.
+
+These are comparisons to specify, not an already fixed protocol. Destination
+access must be explicit: a local gradient, an installed directional reference,
+and an acquired place are different mechanisms. Existing bodily motion
+integration does not by itself supply knowledge of a distant destination.
+Likewise, a heading installed in every organism is a shared input; emergent
+alignment would require evidence beyond that instruction.
+
+Arrival, failed journeys, energy expenditure, and the persistence of relative
+positions can all be informative. A formation, efficiency advantage, or
+biological resemblance is not required for the study to yield a useful result.
+
+### The environment as a separately configurable component
+
+World parameters already exist. The proposed step is to make environmental
+state and dynamics a separately specified, replaceable component, with clear
+interfaces to organisms. Candidate properties include currents, directional
+resistance, resource distributions, and spatial or temporal variation.
+
+The environment determines what exists and how it changes; an organism receives
+only the consequences available through its body, sensors, and internal state.
+A researcher may inspect a global field without giving that field or its map
+to the organism.
+
+Uniform resistance alone does not create a relative-position advantage between
+organisms. A study of formations that reduce travel cost would need an explicit
+interaction, such as a simplified wake or shelter effect, together with a
+mechanism through which individuals can sense or respond to its consequences.
+An energy cost is not automatically a learning rule. These mechanisms should
+be declared and compared with appropriate interaction-off conditions, rather
+than assigning a reward to a desired group shape.
+
+The initial implementation could use a small, inspectable approximation without
+simulating detailed anatomy or fluid dynamics. Its assumptions and limits would
+be part of the experiment. The question is which declared interactions are
+sufficient to produce a pattern, not whether adding resistance guarantees a
+V-shaped formation.
+
+### A modular laboratory for Seed 1.0
+
+The product direction can be stated as **a configurable minimal laboratory for
+exploring organisms and their environments**. The project's own findings would
+provide documented examples; users could bring additional questions, modules,
+and experiments.
+
+Three responsibilities should remain distinguishable:
+
+| Component | Responsibility |
+|---|---|
+| **Organism** | Body, sensors, instinct, orientation, memory, optional prediction mechanisms, and motor control; explicit boundaries between installed rules and acquired state. |
+| **Environment** | Geometry, resources, fields, external dynamics, and physical interactions, including effects organisms have on the medium. |
+| **Experiment** | Population, initial conditions, seeds, interventions, horizon, measurements, analysis, and replay. |
+
+Their integration needs a small, documented common contract: inputs and outputs,
+state ownership, update order, units, random streams, and compatibility rules.
+This would allow a user to replace a sensor or introduce a current model without
+rewriting unrelated components. Stable interfaces should grow from tested use
+cases; a broad extension framework is not a prerequisite for completing the
+current experiments.
+
+Computational affordability is a design objective to measure, alongside runtime,
+memory use, and population scale. Selective detail could make different worlds
+practical to explore. A river-like current and migration study, for example,
+could ask useful questions without a muscle-by-muscle model. Other settings,
+including transport through a vessel, would require suitable entities and
+environmental assumptions; they are possible future applications, not validated
+capabilities of the present organism.
+
+### User contributions and shared experiments
+
+The intended community workflow is to configure, run, inspect, extend, and share.
+A contributed module should document its interface, dependencies, version,
+assumptions, and compatibility checks. A shared experiment should identify its
+module versions, configuration, seeds, protocol, measurements, results, and
+reproduction instructions. Recordings should distinguish observer information
+from organism inputs and make installed behavior inspectable.
+
+This would let others reproduce an existing study, change one component, and
+share a comparable result. Modules and experiment packages could become reusable
+community contributions; no distribution platform or plugin system is claimed
+to exist yet.
+
+A practical Seed 1.0 milestone is that someone outside the project can complete
+that workflow through documented interfaces without continual intervention from
+the author. The laboratory retains its lineage from Lexical Consensus and the
+questions about limited perception, individuation, and shared reference, while
+opening the architecture to uses beyond the original experiments.
