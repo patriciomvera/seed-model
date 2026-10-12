@@ -483,3 +483,90 @@ observation in V04-OBS-001. The capture analysis is descriptive and conditions
 on eventual survival; it does not establish a stable ability trait or isolate
 a causal mechanism. It leaves the formal reserve comparison and sealed
 experimental records unchanged.
+
+## 15. Next comparison: food value and two additional obstacles — 2026-10-12
+
+**Status: agreed design direction, not a frozen protocol or an executed
+experiment.** This addition follows inspection of EXP-002, both observational
+notes and the exploratory feeding graphs. It records the author's decision to
+keep the fundamental organism unchanged while varying food energy, followed by
+the request to add two obstacles to observe responses to food and non-food
+objects.
+
+### Fixed organism and food-value comparison
+
+Retain the current two-organism controller, perception, instinct, associative
+memory, orientation, recovery, food-place anchor and action arbitration.
+Keep the current moving-prey profile, body geometry, metabolism, initial reserve,
+reserve cap, eight-transition replenishment delay and 1,024-transition horizon.
+Three organisms remain a later extension requiring a generalization of physical
+contact resolution.
+
+Use the food-value assignments from the historical
+[v0.3 EXP-004](../../v0_3/experiments/exp_004_s0_food_value_response/PROTOCOL.md),
+applied to the two moving resource identities:
+
+| Food condition | Resource 0 yield | Resource 1 yield |
+|---|---:|---:|
+| Uniform | 0.25 | 0.25 |
+| Resource 0 high | 0.4375 | 0.0625 |
+| Resource 1 high | 0.0625 | 0.4375 |
+
+The swap is between matched worlds, not a mid-life reversal. Match initial
+poses, prey phases and declared RNG initialization within a case, with separate
+newborn states and generators for each cell. The nominal yield sum stays at
+0.5; realized availability and absorbed energy can still differ through
+captures, replenishment and reserve capping. Resource IDs and yields remain
+simulator/observer information, never controller inputs.
+
+### Additional obstacle condition
+
+Compare the inherited world (which already contains the inert triangle) with
+the same world plus **two stationary, inert, solid obstacles**. Keep the original
+triangle in both variants. The additional obstacles participate in ordinary
+visual occlusion and physical collision, provide no energy, cannot be consumed,
+and do not disappear or replenish. They are world geometry, not zero-yield prey.
+
+Use two identical compact obstacles as the initial design proposal. Before
+execution, specify their polygon, dimensions, positions and orientation in the
+configuration. Check sensory representation, valid initial body poses, clearance
+from prey orbits, and accessible routes. Select geometry through these engineering
+checks, not by searching for avoidance, pursuit or a preferred survival result.
+The geometry must be consistent between sensing, contact and playback.
+
+Cross the three food assignments with B/C visibility and the two obstacle
+variants: 12 shared worlds and 24 organism lives per independent case bundle.
+This preserves a contemporary uniform-food reference and permits an
+added-obstacle comparison at each food assignment and visibility setting.
+B still has body contact and shared depletion; C adds the companion's ordinary
+visual contribution. All environmental obstacles remain visible in both.
+New cases are required; historical cases remain reference evidence.
+
+### What to observe
+
+Retain individual and pair restricted reserve, survival, captures by resource,
+offered and absorbed energy, and synchronized trajectories. For the obstacle
+question, add passive observer diagnostics for actual visual exposure, approach
+geometry, issued action versus realized movement, blocking/contact and repeated
+returns. Attribute events to specific objects only when the observer geometry
+supports that attribution; a global approach mode alone does not identify the
+object being approached. State event thresholds and exposure denominators before
+collection, including how ambiguous multi-object scenes are handled.
+
+Obstacle identities, positions and diagnostic labels must never enter the
+controller. Observer instrumentation must preserve actions, RNG consumption and
+world evolution; verify this with a matched instrumentation-on/off check.
+Verify the uniform, no-additional-obstacle path against the existing EXP-002
+runtime on declared engineering cases before collecting new evidence.
+
+Different reactions to stationary obstacles and moving prey would establish a
+behavioral difference under those stimuli. This comparison also changes motion,
+geometry, occlusion and contact opportunities; it does not isolate learned
+edibility recognition. A later discrimination assay would need matched
+appearance/motion and a learning control, as described in section 2.2. Approaching
+an obstacle or returning after unrewarded contact is also an informative outcome.
+
+The exact obstacle geometry, primary contrast, sample size and stopping rule,
+analysis settings and trajectory selection remain to be specified in the new
+prospective execution record. This planning amendment changes no runtime or
+sealed records and starts no simulations.
