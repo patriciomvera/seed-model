@@ -9,6 +9,13 @@ await page.goto(pathToFileURL(path.join(directory,'synchronized.html')).href);
 if(await page.locator('#case option').count()!==expected)throw Error('case count mismatch');
 await page.locator('#case').selectOption(String(expected-1).padStart(3,'0'));
 await page.frameLocator('#player').locator('#stamp').waitFor();
+const frame=page.frameLocator('#player');
+const fullHorizon=Number(await frame.locator('#time').getAttribute('max'));
+if(fullHorizon>128){
+ await frame.locator('#time').evaluate(input=>{input.value='129';input.dispatchEvent(new Event('input',{bubbles:true}));});
+ const labels=await frame.locator('.panel pre').allTextContents();
+ if(labels.some(text=>!text.includes('Visit status unavailable beyond')))throw Error('early visits carried beyond diagnostic coverage');
+}
 const detailed=fs.readdirSync(directory).filter(n=>/^detailed_\d+\.html$/.test(n));
 const names=detailed.length?detailed:['case_000.html'];
 for(const name of names){await page.goto(pathToFileURL(path.join(directory,name)).href);const horizon=Number(await page.locator('#time').getAttribute('max'));

@@ -28,3 +28,28 @@ The exact requested obstacle geometry passed without adaptation or tuning.
 No historical modules, controllers, world transitions, prior configurations,
 seals or experimental records were edited. Nearby blocked motion is a passive
 geometric diagnostic; verified obstacle-contact attribution remains unavailable.
+
+## Completed-cohort verification
+
+All 768 completed-world checkpoints validated; all 1,536 individual energy
+ledgers had maximum residual zero. All early-window lives remained alive with
+energy at least .25. The 36 full representative passive reconstructions agreed
+exactly with their collected early diagnostics. A final focused rerun passed
+12 tests, zero failures/skips, in 28.36 seconds (final_focused_checks.xml).
+These are repeated focused checks, not 12 additional distinct suite tests.
+
+Completed-cohort headless Edge QA checked the 64-case index, ordinary-page
+missing diagnostic coverage after transition 128, three detailed representatives
+and all six food/obstacle combinations at transitions 1, 128 and 1,024:
+54 states, zero JavaScript errors. Visibility, play/pause, timestamps, authority
+and panel bounds passed. The representative screenshot was inspected for readable
+paired panels without overlap. Evidence and screenshots are in views/visual_qa.json
+and views/detailed_*_t128.png.
+
+The sealed renderer's ordinary-page early visit status needed a view-only
+coverage correction. repair_views.cjs applies the declared missingness rule,
+with reversible original/corrected page hashes and atomic artifact replacement.
+The sealed executable and all scientific records remain unchanged. An initial
+overlapping artifact-repair attempt hit a file lock; after stopping those jobs,
+all 64 ordinary pages were audited and the serial browser verification passed.
+This artifact-processing issue did not affect collection or numerical analysis.

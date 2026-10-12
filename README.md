@@ -1,5 +1,11 @@
 # Seed Model
 
+> **v0.4 food-value and inert-obstacle comparison completed (2026-10-12).**
+> [EXP-003 results and reproduction](v0_4/experiments/exp_003_food_value_obstacles/RESULTS.md)
+> cover 64 fresh bundles, 768 worlds and 1,536 lives. The organism and earlier
+> records remain unchanged. This exploratory comparison does not establish
+> learned food recognition or close v0.4.
+
 > **v0.4 formal reserve comparison completed (2026-10-12).**
 > [EXP-002 results and reproducibility](v0_4/experiments/exp_002_shared_world_evaluation/RESULTS.md)
 > cover 44 fresh bundles, paired reserve uncertainty, planned spatial summaries

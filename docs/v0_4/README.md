@@ -592,3 +592,16 @@ D-ranked trajectory selection before evaluation execution. The organism and
 all preceding sealed evidence remain unchanged. Nearby blocked motion is not
 attributed to an obstacle without verified collision replay; that attribution
 is explicitly unavailable in this comparison.
+
+### EXP-003 completed comparison — 2026-10-12
+
+The [completed results](../../v0_4/experiments/exp_003_food_value_obstacles/RESULTS.md)
+record 64/64 fresh bundles, 768/768 worlds and 1,536/1,536 lives, collected
+after execution snapshot `2bb250d8a97f3c1088bff176d30c3f6aa2ce691d`.
+The principal heterogeneous-minus-uniform reserve estimate is -.054701,
+with nominal whole-bundle bootstrap 95% interval [-.071759,-.038298].
+Individual outcomes, contextual contrasts, feeding histories, coverage and
+synchronized playback are retained. The organism, corrected pilot configuration
+and prior records are unchanged. Object contribution and approach geometry do
+not demonstrate learned food recognition; nearby blocked motion is not verified
+obstacle contact. This comparison does not close v0.4.

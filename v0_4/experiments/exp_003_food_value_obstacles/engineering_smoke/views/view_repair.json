@@ -1,0 +1,18 @@
+{
+  "reason": "Artifact-only coverage repair: early censored visit status must not carry beyond t=128.",
+  "scientific_records_changed": false,
+  "sealed_runtime_changed": false,
+  "script_sha256": "410334ad4c57273884f16abdcfe0fe0ff837f0df6c0996d1de25d2ff9555f7f3",
+  "records": [
+    {
+      "file": "case_000.html",
+      "original_sha256": "fe7e4cc544b847fcfe4e2d342fe845948a11baacd2fd0ab420da17f913371548",
+      "corrected_sha256": "5deaf96dbbb3db468900c8d8cfe3c5ebaa8d827647f1fb4d43b81ae9fbfb7991"
+    },
+    {
+      "file": "case_001.html",
+      "original_sha256": "995b097f6922d08460a2bc2486f15ac959c3462e1998edd67e3c0d6a3dd41724",
+      "corrected_sha256": "10cabac42e7a31154ad79ad0c26cd566935f1959e6a396f051b79a67b982ccc9"
+    }
+  ]
+}
