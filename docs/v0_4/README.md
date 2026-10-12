@@ -454,3 +454,10 @@ primary paired reserve uncertainty, a fixed early 128-transition spatial window,
 the retained D3 joint-alive summary, and exploratory observer-only movement
 definitions. These choices follow pilot inspection and precede new evaluation.
 This amendment neither changes historical evidence nor closes v0.4.
+
+The declared cohort subsequently completed 44/44 bundles, 176/176 worlds and
+264/264 lives from execution snapshot `4ff1e18ae7d91733f6d21a4ffab7a37808973bd0`.
+[Completed results](../../v0_4/experiments/exp_002_shared_world_evaluation/RESULTS.md)
+report the unfavorable primary reserve contrast, achieved uncertainty wider
+than planned, unresolved spacing contrasts and exploratory movement limitations.
+The fixed cohort was not extended; historical pilot records remain intact.

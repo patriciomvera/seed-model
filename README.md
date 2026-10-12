@@ -1,5 +1,11 @@
 # Seed Model
 
+> **v0.4 formal reserve comparison completed (2026-10-12).**
+> [EXP-002 results and reproducibility](v0_4/experiments/exp_002_shared_world_evaluation/RESULTS.md)
+> cover 44 fresh bundles, paired reserve uncertainty, planned spatial summaries
+> and exploratory dyadic movement. Resources and both pilots remain unchanged;
+> completing this comparison does not close v0.4.
+
 > **v0.4 corrected exploratory pilot completed (2026-10-11).** The
 > [first design and preregistration draft](docs/v0_4/README.md) studies shared
 > resources and space, with and without mutual visibility. Scope and success

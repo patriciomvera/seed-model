@@ -1,0 +1,438 @@
+{
+  "all_case_count": 44,
+  "page_errors": [],
+  "records": [
+    {
+      "case_id": "000",
+      "time": 1,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "000",
+      "time": 128,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "000",
+      "time": 256,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "000",
+      "time": 1024,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "001",
+      "time": 1,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "001",
+      "time": 128,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "001",
+      "time": 256,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "001",
+      "time": 1024,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "002",
+      "time": 1,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "002",
+      "time": 128,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "002",
+      "time": 256,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    },
+    {
+      "case_id": "002",
+      "time": 1024,
+      "panels": [
+        {
+          "title": "A1",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "A2",
+          "width": 672,
+          "height": 627.859375
+        },
+        {
+          "title": "B",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "C",
+          "width": 672,
+          "height": 669.859375
+        },
+        {
+          "title": "Matched A1/A2 independent-path overlay",
+          "width": 672,
+          "height": 697.859375
+        },
+        {
+          "title": "Observer dyadic traces · B/C",
+          "width": 672,
+          "height": 697.859375
+        }
+      ]
+    }
+  ]
+}

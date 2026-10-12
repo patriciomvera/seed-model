@@ -5,6 +5,9 @@ See [the prospective protocol](PROTOCOL.md), [effective configuration](config.js
 The corrected controller and simulator are reused without modification. This
 experiment has independent configuration, seeds, manifest, seal and checkpoints.
 
+The evaluation is complete. [Results and interpretation](RESULTS.md) link all
+case/individual outcomes, uncertainty, synchronized views and actual runtime.
+
 Prepare and commit the execution snapshot before any evaluation worlds, then
 seal once. Results commits retain that executable reference rather than resealing.
 Run from repository root:
