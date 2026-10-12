@@ -243,3 +243,14 @@ Resources are not tuned, the cohort is not extended, and v0.4 remains open.
 [results]: https://github.com/patriciomvera/seed-world-model/blob/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/RESULTS.md
 [analysis]: https://github.com/patriciomvera/seed-world-model/blob/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/results/c7616a2f68041446eb3e154cd7d2fcd957f903ffc54db778c538289cd18e3185/analysis.json
 [views]: https://github.com/patriciomvera/seed-world-model/tree/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/results/c7616a2f68041446eb3e154cd7d2fcd957f903ffc54db778c538289cd18e3185/views
+
+## Exploratory feeding-graph follow-up — 2026-10-12
+
+At the author's suggestion, a [simple graph probe](exploratory_feeding_graphs/README.md)
+examines recorded organism–prey capture weights and capture succession. It
+includes the complete event extract, per-world matrices, a figure, and
+reproducible analysis. The temporal reference preserves each world's weighted
+resource graph while reordering eligible capturer labels. The results open a
+question about capture alternation; they do not establish social coordination
+or change the formal evaluation. All graph definitions and interpretations are
+post-hoc.
