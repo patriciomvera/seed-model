@@ -443,3 +443,14 @@ This interpretation was recorded after inspection. It is a candidate emergent
 collective pattern, not a formal coordination result or a revision of the original
 reserve/spacing comparison. The note changes documentation only; the sealed
 execution, results and D3 design remain intact.
+
+## 13. Formal reserve evaluation and exploratory movement — 2026-10-12
+
+Following the corrected pilot and V04-OBS-001, the author authorized the
+[formal handoff](FORMAL_EVALUATION_CODEX_HANDOFF.md). The
+[prospective EXP-002 protocol](../../v0_4/experiments/exp_002_shared_world_evaluation/PROTOCOL.md)
+fixes 44 fresh bundles, unchanged resources and a 1,024-transition horizon,
+primary paired reserve uncertainty, a fixed early 128-transition spatial window,
+the retained D3 joint-alive summary, and exploratory observer-only movement
+definitions. These choices follow pilot inspection and precede new evaluation.
+This amendment neither changes historical evidence nor closes v0.4.
