@@ -663,3 +663,22 @@ whole-bundle reserve interval, exposure-aware descriptive contact/feeding rates
 and D-ranked playback selection before evaluation. An experiment-local adapter
 retains the actual organism and inherited transition order; the zero-cost path
 must pass exact trace/state/RNG checks. No controller change or sweep is included.
+
+### EXP-004 completed comparison — 2026-10-17
+
+The [completed results](../../v0_4/experiments/exp_004_contact_cost/RESULTS.md)
+retain 32/32 bundles, 64/64 worlds and 128/128 lives at horizon 1,024 from snapshot
+`ecd58a6df5cd2a3d992ce2a48eca20d2c6bb3e5b`. The principal K1-minus-K0 reserve
+estimate is -.048185885, nominal paired-bundle 95% interval
+[-.090309046,-.009852113]. K0 has one horizon survivor and K1 none. Fewer K1
+captures and contact episodes do not alone demonstrate avoidance or learning;
+active exposure and death/release/censoring remain explicit in the report.
+
+A terminal-tail numeric-type validation defect in the first one-world attempt
+was repaired and disclosed before the completed cohort. Its original record,
+seal and identity are preserved separately, not relabeled or pooled. The actual
+organism, previous experiment records and experimental settings remain unchanged.
+The 137-test pre-execution full suite and 22-test post-repair focused suite passed.
+The report includes individual histories, energy accounting, synchronized playback
+and remaining decision-authority/embodiment limits. No sweep or controller variant
+was added; neither EXP-003 analysis nor v0.4 is closed.

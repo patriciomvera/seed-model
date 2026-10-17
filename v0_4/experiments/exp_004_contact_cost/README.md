@@ -1,5 +1,8 @@
 # EXP-004 local environmental contact cost
 
+The [completed findings, deviations and review artifacts](RESULTS.md) retain
+32 paired bundles, all individual outcomes and reproducibility details.
+
 See [prospective protocol](PROTOCOL.md), [configuration](config.json),
 [adapter provenance](adapter.py), [engineering evidence](ENGINEERING.md) and
 the committed execution snapshot/record. The organism and historical records

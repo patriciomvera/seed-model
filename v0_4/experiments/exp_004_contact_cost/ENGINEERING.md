@@ -51,3 +51,23 @@ nonzero debit, and reuse/corruption of actual cost-bearing engineering episodes.
 The 137-test full suite above preceded this validator-only repair; it is not
 misreported as a full post-repair run. No final-cohort data were collected before
 these repair checks and the new prospective snapshot.
+
+## Completed-cohort checks
+
+All 64 completed worlds passed full geometry/event attribution, source/configuration
+identity, hash, energy and episode-state validation. The measured maximum energy
+ledger residual is zero both per transition and per life, across 128 lives and
+131,072 individual post-transition records (completed_verification.json).
+These observations are not independent replicates; the inferential units are
+the 32 bundles. The first final-cohort checkpoint remained byte-identical after
+resume, and its complete scientific record equals the preserved original attempt
+after actual re-execution. No record was relabeled or silently repaired.
+
+Completed-playback headless Edge QA passed the 32-case index, first/last case
+navigation, all three declared representative cases at transitions 1, 128 and
+1,024 (nine synchronized states), speed selection, play/pause, time, cost/authority
+labels and panel bounds, with zero JavaScript errors. Two representative screenshots
+were inspected directly for readable, nonoverlapping panels and event/energy
+timelines. views/visual_qa.json and three case_*_t128.png files retain evidence.
+All 32 ordinary pages and 32 trajectory atlases are generated from complete records.
+No rendering repair or scientific-source change was needed after the final seal.

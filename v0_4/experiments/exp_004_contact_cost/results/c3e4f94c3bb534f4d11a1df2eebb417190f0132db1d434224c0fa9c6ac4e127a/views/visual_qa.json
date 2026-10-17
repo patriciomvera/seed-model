@@ -1,0 +1,87 @@
+{
+  "cases": 32,
+  "page_errors": [],
+  "records": [
+    {
+      "label": "maximum",
+      "cid": "008",
+      "t": 1,
+      "panel_heights": [
+        1107.40625,
+        1107.40625
+      ]
+    },
+    {
+      "label": "maximum",
+      "cid": "008",
+      "t": 128,
+      "panel_heights": [
+        1079.40625,
+        1079.40625
+      ]
+    },
+    {
+      "label": "maximum",
+      "cid": "008",
+      "t": 1024,
+      "panel_heights": [
+        1023.40625,
+        1023.40625
+      ]
+    },
+    {
+      "label": "minimum",
+      "cid": "001",
+      "t": 1,
+      "panel_heights": [
+        1093.40625,
+        1093.40625
+      ]
+    },
+    {
+      "label": "minimum",
+      "cid": "001",
+      "t": 128,
+      "panel_heights": [
+        1065.40625,
+        1065.40625
+      ]
+    },
+    {
+      "label": "minimum",
+      "cid": "001",
+      "t": 1024,
+      "panel_heights": [
+        1051.40625,
+        1051.40625
+      ]
+    },
+    {
+      "label": "upper_median",
+      "cid": "011",
+      "t": 1,
+      "panel_heights": [
+        1093.40625,
+        1093.40625
+      ]
+    },
+    {
+      "label": "upper_median",
+      "cid": "011",
+      "t": 128,
+      "panel_heights": [
+        1107.40625,
+        1107.40625
+      ]
+    },
+    {
+      "label": "upper_median",
+      "cid": "011",
+      "t": 1024,
+      "panel_heights": [
+        1023.40625,
+        1023.40625
+      ]
+    }
+  ]
+}

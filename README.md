@@ -1,5 +1,11 @@
 # Seed Model
 
+> **v0.4 local contact-cost comparison completed (2026-10-17).**
+> [EXP-004 findings and playback](v0_4/experiments/exp_004_contact_cost/RESULTS.md)
+> cover 32 matched bundles, 64 worlds and 128 lives with the organism unchanged.
+> The fixed energetic-contact profile lowered mean restricted reserve; this is
+> a total environmental effect, not a learned-recognition result or v0.4 closure.
+
 > **v0.4 food-value and inert-obstacle comparison completed (2026-10-12).**
 > [EXP-003 results and reproduction](v0_4/experiments/exp_003_food_value_obstacles/RESULTS.md)
 > cover 64 fresh bundles, 768 worlds and 1,536 lives. The organism and earlier
