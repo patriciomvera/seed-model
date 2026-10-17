@@ -1,0 +1,1 @@
+{"bundles":2,"checks":[{"G_plus_K1_trace_state_rng_parity":true,"case":0,"disabled_color_trace_state_rng_parity":true,"food_hue":"green"},{"G_plus_K1_trace_state_rng_parity":true,"case":1,"disabled_color_trace_state_rng_parity":true,"food_hue":"red"}],"declared_arm_worlds":6,"omitted_control_engineering_worlds":2}

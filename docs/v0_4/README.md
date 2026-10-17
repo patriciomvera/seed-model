@@ -743,3 +743,14 @@ auditable analysis and synchronized playback, followed by a normal push to main.
 This planning addition performs no implementation or simulation and changes no
 sealed evidence. Transparency, individual recognition, recovery repair and
 resource tuning remain separate future questions; v0.4 is not closed.
+
+### EXP-005 prospective implementation — 2026-10-17
+
+The [execution protocol](../../v0_4/experiments/exp_005_color_association/PROTOCOL.md)
+fixes 32 fresh counterbalanced bundles, G+/C+/C0, unchanged contact-cost world,
+first-surface color provenance, the versioned seven-field local key, stratified
+reserve uncertainty, acquisition/retrieval/action diagnostics and synchronized
+representative selection before evaluation. This explicitly changes sensory and
+associative representation, not instinct, consequence rules or decision authority.
+Engineering checks require masked-color and disabled-learning parity; historical
+records remain intact. No outcome-driven extension or blocking repair is included.
