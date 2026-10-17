@@ -653,3 +653,13 @@ the fixed comparison, analysis, animation and a normal push to main. It does not
 authorize a parameter sweep or automatic controller modification. Historical
 records remain intact; this planning addition runs no simulation and closes
 neither EXP-003 analysis nor v0.4.
+
+### EXP-004 prospective implementation — 2026-10-17
+
+The [execution protocol](../../v0_4/experiments/exp_004_contact_cost/PROTOCOL.md)
+fixes the two contact-cost arms, 32 fresh matched bundles, actual polygon-solver
+episode definition, .10 L release hysteresis, separated energy accounting,
+whole-bundle reserve interval, exposure-aware descriptive contact/feeding rates
+and D-ranked playback selection before evaluation. An experiment-local adapter
+retains the actual organism and inherited transition order; the zero-cost path
+must pass exact trace/state/RNG checks. No controller change or sweep is included.

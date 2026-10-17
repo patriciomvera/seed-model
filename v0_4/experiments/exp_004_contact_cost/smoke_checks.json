@@ -1,0 +1,1 @@
+{"checks":[{"arm":"K0","case":0,"transitions":128,"zero_cost_exact_parity":true},{"arm":"K1","case":0,"transitions":128,"zero_cost_exact_parity":null},{"arm":"K0","case":1,"transitions":128,"zero_cost_exact_parity":true},{"arm":"K1","case":1,"transitions":128,"zero_cost_exact_parity":null}],"lives":8,"worlds":4}
