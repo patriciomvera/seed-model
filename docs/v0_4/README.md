@@ -754,3 +754,38 @@ representative selection before evaluation. This explicitly changes sensory and
 associative representation, not instinct, consequence rules or decision authority.
 Engineering checks require masked-color and disabled-learning parity; historical
 records remain intact. No outcome-driven extension or blocking repair is included.
+
+### EXP-005 completed comparison — 2026-10-17
+
+The [completed results](../../v0_4/experiments/exp_005_color_association/RESULTS.md)
+retain 32/32 fresh counterbalanced bundles, 96/96 worlds and 192/192 lives,
+from execution snapshot `70aaabc47d3f7e21229765fd9da18f46941effab`.
+Principal C+−G+ restricted reserve is -.004009902, nominal stratified 95%
+interval [-.036141424,+.025667731]: a functional color benefit is unresolved,
+not established equivalent. Supporting C+−C0 is -.088896990
+[-.136041573,-.043109034]; this includes geometric associative learning, not
+only color. Mapping-stratum results and every individual outcome remain visible.
+
+G+/C+/C0 have zero/zero/seven horizon survivors among 64 lives per arm, with
+140/139/322 captures. All 192 actually survive the early 128-transition window;
+later exhaustion is retained with zero reserve tails. The comparison separates
+detectable cue, acquired values/retrieval, changed proposals/issued commands,
+realized movement and functional acquisition rather than calling fewer contacts
+learned avoidance. The existing decision-authority and pair-blocking limits remain.
+
+Historical files and unrelated local changes are preserved. The applicable
+152-test full suite and 14-test final focused run passed; engineering checks
+prove G+ inheritance and disabled chromatic-ablation parity. The extension changes
+only the declared sensory/key representation, with net-energy learning and all
+other mechanisms retained. The fixed cohort was not extended or tuned; no
+automatic controller variant is run, and v0.4 remains open.
+
+The completed records contain actual acquired conditional values and retrieval:
+C+ has 7,606 retrieved candidates, 2,672 changed rankings and 2,015 changed issued
+commands, with 74 changed proposals overridden. Larger/smaller food-bin fractions
+among changed commands occur 464/493 times, not a consistently favorable pattern.
+Positive inert-cue credit and the inability to veto a sole negative candidate
+remain documented counterexamples to equating acquisition with food recognition.
+OBS-003 pair-blocking diagnostics remain present in all arms. Full cohort energy
+ledgers close exactly; synchronized three-arm playback and positive/negative
+timelines passed browser QA for the declared representatives and both mappings.

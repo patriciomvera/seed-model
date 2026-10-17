@@ -1,5 +1,7 @@
 # EXP-005 color association with retained obstacle contact cost
 
+See [completed findings, evidence levels and review artifacts](RESULTS.md).
+
 See [prospective protocol](PROTOCOL.md), [effective configuration](config.json),
 [sensor](sensor.py), [local controller extension](controller.py), [transition
 adapter](adapter.py), [engineering evidence](ENGINEERING.md) and execution seal.

@@ -1,5 +1,11 @@
 # Seed Model
 
+> **v0.4 color-association comparison completed (2026-10-17).**
+> [EXP-005 findings and playback](v0_4/experiments/exp_005_color_association/RESULTS.md)
+> cover 32 counterbalanced bundles, 96 worlds and 192 lives with retained contact
+> cost. The explicit sensory/key extension did not show a resolved reserve benefit;
+> acquired scoring, action effects and food recognition remain distinct evidence.
+
 > **v0.4 local contact-cost comparison completed (2026-10-17).**
 > [EXP-004 findings and playback](v0_4/experiments/exp_004_contact_cost/RESULTS.md)
 > cover 32 matched bundles, 64 worlds and 128 lives with the organism unchanged.

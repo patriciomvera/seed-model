@@ -51,3 +51,25 @@ The final-source focused rerun passed all 14 tests in 15.41 seconds, zero
 failures/skips (focused_checks.xml). The complete six primary engineering
 checkpoints also passed the strengthened long cue/key/credit/latch validator.
 These checks and both engineering browser mappings precede the execution snapshot.
+
+## Completed-cohort accounting
+
+All 96 declared worlds completed. The independent completed-data audit covers
+192 lives and 196,608 individual post-states; measured maximum transition and
+life energy-ledger residuals are both zero. Every G+ input contrast is zero,
+and every C0 query/credit remains neutral/disabled. Mapping counts are exactly
+16/16, and the first checkpoint remains byte-identical after resume. These real
+checks are retained in results/<identity>/completed_verification.json.
+Independent inferential units remain the 32 bundles, not transitions or lives.
+
+The complete 96-world batch also passed source/configuration/geometry/episode
+and passive sensory/representation/key/retrieval/credit validation. No post-seal
+scientific input changed and no completed record was repaired or relabeled.
+
+Final headless Edge QA passed the 32-case index, first/last navigation, all three
+declared representatives at 1/128/1,024 (nine synchronized states), both mapping
+types, speed/play/time, masking labels, world/neutral-body RGB, cost/authority and
+panel bounds, with zero JavaScript errors. Green-food and red-food screenshots
+were inspected for readable three-panel layout without overlap. Source renderer
+required no post-seal changes. views/visual_qa.json and case_*_t128.png preserve
+evidence; all 32 pages/atlases and three positive/negative memory timelines exist.
