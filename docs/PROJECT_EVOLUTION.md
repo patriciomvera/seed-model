@@ -303,3 +303,25 @@ questions that remain traceable to the experiment that produced them.
 This addition documents the finding after inspection. It does not change the
 formal evaluation, resource settings, sealed records, or the proposed migration
 and configurable-environment direction, and it does not close v0.4.
+
+## 2026-10-17 — Feeding complexity and a functional development boundary
+
+Inspection of EXP-003 brought the food/non-food discrimination question back
+into focus: recurrent approaches to inert obstacles can look like attempts to
+feed. The [feeding scope note](v0_4/FEEDING_DISCRIMINATION_SCOPE.md) preserves this
+observation, the relevant constraints of the current controller, and questions
+about sensory access, bodily consequences, memory, and behavioral control.
+
+The author clarified the product priority: build a functional minimal laboratory,
+document known limits, and continue iterating. Understanding every subtlety of
+feeding is not a prerequisite for the public release. A future improvement can
+target food acquisition and disengagement from unproductive interactions with
+one small, explicit mechanism. Detailed taste, odor, texture, defenses, and
+specialized food handling remain optional extensions rather than mandatory
+studies for this phase.
+
+This reinforces the separation between configurable environmental properties,
+the organism's sensory access, and its response through instinct and experience.
+The research questions remain available when a concrete use case needs them.
+This addition selects no implementation, changes no experimental records, and
+leaves EXP-003 analysis and v0.4 open.

@@ -605,3 +605,23 @@ synchronized playback are retained. The organism, corrected pilot configuration
 and prior records are unchanged. Object contribution and approach geometry do
 not demonstrate learned food recognition; nearby blocked motion is not verified
 obstacle contact. This comparison does not close v0.4.
+
+## 16. Feeding discrimination and development scope — 2026-10-17
+
+Following inspection of recurrent approaches to the additional obstacles, the
+author requested a [record of the feeding limitation and deferred questions](FEEDING_DISCRIMINATION_SCOPE.md).
+The note separates the qualitative observation from architectural constraints
+and possible mechanisms. Geometric perception, short-lived associations, and
+limited authority to reject approach candidates are relevant considerations;
+their contribution to individual returns remains unresolved.
+
+The agreed priority is a functional minimal laboratory that can be released
+and iterated. Food acquisition and disengagement from unproductive interactions
+are a practical direction for a future improvement, not a retroactive endpoint.
+Full sensory discrimination, taste/odor/texture integration, detailed ingestion
+mechanics, and specialized tasks such as opening shells are optional future work.
+Investigating every alternative is not a prerequisite for advancing the phase.
+
+No new mechanism or experiment is selected by this addition. EXP-003 analysis
+remains open; the organism and sealed evidence are unchanged, and v0.4 is not
+closed.
