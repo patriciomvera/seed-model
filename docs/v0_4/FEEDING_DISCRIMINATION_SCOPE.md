@@ -117,3 +117,18 @@ defines properties, sensors determine organism access, and the controller uses
 internal state and experience to act. Specialized modules may later add detail.
 This documentation changes no organism, resources, geometry, sealed execution
 record, results, or historical protocol and starts no new simulations.
+
+## Subsequent decision — 2026-10-17
+
+Following the discussion recorded above, the author selected a bounded
+environment-only experiment and requested the
+[EXP-004 implementation/execution handoff](CONTACT_COST_CODEX_HANDOFF.md).
+This later decision selects a local contact energy cost, delivered through the
+existing bodily energy update, with a matched zero-cost condition. The organism,
+sensory channels, memory and decision authority remain unchanged.
+
+The new handoff supplies the prospective choices and fixed workload. It does
+not turn the deferred questions into a checklist, establish learned rejection,
+or resolve the current analysis by assumption. Further controller or sensory
+changes remain separate future decisions. The earlier scope discussion above
+is preserved as the record that preceded this selection.

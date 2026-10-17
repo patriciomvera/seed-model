@@ -625,3 +625,31 @@ Investigating every alternative is not a prerequisite for advancing the phase.
 No new mechanism or experiment is selected by this addition. EXP-003 analysis
 remains open; the organism and sealed evidence are unchanged, and v0.4 is not
 closed.
+
+## 17. Next bounded experiment: environmental contact cost — 2026-10-17
+
+After the scope discussion above, the author selected local energetic
+consequences as the next minimal extension and requested the
+[EXP-004 Codex handoff](CONTACT_COST_CODEX_HANDOFF.md). The environment owns the
+contact property; the organism experiences its effect through existing reserve
+and consequence updates, without object labels or a new sensory channel.
+
+The task uses two mutually visible organisms, uniform moving food and the
+EXP-003 two-octagon geometry. It compares zero cost with a fixed 1/64 reserve
+cost per solver-detected contact episode, with release hysteresis to prevent
+repeated charges during sustained blocking. The cohort is 32 fresh matched
+bundles, 64 worlds and 128 lives at horizon 1,024. These are practical
+exploratory choices, not an effect-optimized or precision-derived design.
+
+The organism and its decision authority remain unchanged. An experiment-local
+environment adapter must preserve zero-cost behavior and separate metabolism
+from contact costs in the energy ledger. Restricted reserve measures the total
+environmental effect; contact persistence, feeding and synchronized playback
+provide descriptive behavioral evidence. This does not isolate learning or
+guarantee disengagement.
+
+The handoff authorizes implementation, a committed prospective execution snapshot,
+the fixed comparison, analysis, animation and a normal push to main. It does not
+authorize a parameter sweep or automatic controller modification. Historical
+records remain intact; this planning addition runs no simulation and closes
+neither EXP-003 analysis nor v0.4.
