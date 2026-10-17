@@ -682,3 +682,29 @@ The 137-test pre-execution full suite and 22-test post-repair focused suite pass
 The report includes individual histories, energy accounting, synchronized playback
 and remaining decision-authority/embodiment limits. No sweep or controller variant
 was added; neither EXP-003 analysis nor v0.4 is closed.
+
+## 18. Unexpected observation: persistent mutual blocking — 2026-10-17
+
+Patricio Vera identified an apparent attack while watching case 001 of EXP-004.
+[V04-OBS-003](V04_OBS_003_PAIR_BLOCKING.md) verifies the underlying pattern from
+the existing checkpoints: in K1, both organisms experience pair-blocking events
+on 163 of their 188 active transitions, remain exactly stationary in translation
+from 34 through 181, capture no food and exhaust at 188. Rotation remains
+possible on some transitions. During that 148-transition stationary interval,
+the recorded visual exposure to the other body is present for organism 2 and
+absent for organism 1, while the physical interaction constrains both.
+
+The operational finding is persistent mutual blocking with asymmetric visual
+exposure, without an added aggression rule. The conservative simultaneous
+collision resolver contributes to this impasse. Pair contact has no energetic
+charge; earlier octagon debits and continued metabolism explain the exhausted
+reserves exactly. The matched K0 case has only nine pair-blocked transitions
+per organism, and organism 2 obtains 20 captures and survives the horizon.
+
+This selected-case, post-hoc observation is linked from a dated unexpected-results
+addendum to the [EXP-004 report](../../v0_4/experiments/exp_004_contact_cost/RESULTS.md).
+Its extraction script checks source hashes, feeding and energy accounting without
+resimulation. The completed comparison, original report text, sealed evidence
+and organism remain intact. The finding records a concrete limitation and a
+future disengagement question; it does not trigger a new experiment or close v0.4.
+

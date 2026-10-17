@@ -205,3 +205,44 @@ node v0_4/experiments/exp_004_contact_cost/verify_views.cjs v0_4/experiments/exp
 
 On this host NODE_PATH pointed to the bundled Codex runtime's node_modules for
 Playwright; this browser dependency is separate from numerical reproduction.
+
+## Unexpected results addendum — 2026-10-17: persistent mutual blocking
+
+This post-hoc addendum was prompted by Patricio Vera's inspection of the case
+001 animation, where organism 2 appeared to attack or pin organism 1. The
+original completed report above is preserved. The detailed observation and
+reproduction method are in [V04-OBS-003](../../../docs/v0_4/V04_OBS_003_PAIR_BLOCKING.md).
+
+Existing case 001/K1 records confirm that **both organisms undergo pair-blocking
+events in 163 of their 188 active transitions and have exactly zero translation
+for 148 consecutive transitions (34–181 inclusive)**. Some rotation is accepted;
+both keep issuing positive forward commands, and each spends 98 of those 148
+transitions under recovery authority. No static-object or wall blocking event
+is recorded within that interval.
+
+Sensory access is asymmetric: during all 148 stationary transitions, organism 2
+has recorded visual exposure to the other body, while organism 1 has none.
+This describes the recorded ray diagnostic, not an estimate of informational
+benefit or evidence of a deliberate attack. The simultaneous conservative
+resolver rejects conflicting movement for both bodies.
+
+Neither organism feeds, and both exhaust at transition 188. **Pair contact has
+zero energy cost**: each organism previously incurred one 1/64 octagon debit,
+at transition 7 for role 1 and 21 for role 2. Each ledger closes exactly as
+`0.75 - 1/64 - 188/256 = 0`. Their depletion accompanies persistent blocking and
+continued metabolism; it is not direct energetic damage from the other body.
+
+In matched K0, each organism has nine pair-blocked transitions, the longest
+jointly stationary pair-blocking run is two transitions, and role 2 makes
+20 captures and survives to 1,024. Role 1 never feeds and exhausts at 192.
+The comparison documents divergent histories, not an isolated causal estimate
+of blocking or a claim that removing it would rescue both organisms.
+
+The headline 528/334 contact episodes count added-octagon episodes, not pair
+blocking runs. Playback exposed a pattern already present in the raw solver
+and state histories. This observation is specific to an inspected case already
+selected by the declared representative-view rule; its windows and metrics are
+post-hoc and do not establish cohort prevalence. No new simulation, controller
+change, resealing or modification of the scientific records accompanies this
+addendum.
+

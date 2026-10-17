@@ -325,3 +325,31 @@ the organism's sensory access, and its response through instinct and experience.
 The research questions remain available when a concrete use case needs them.
 This addition selects no implementation, changes no experimental records, and
 leaves EXP-003 analysis and v0.4 open.
+
+## 2026-10-17 — Playback reveals an unexpected mutual blocking state
+
+While inspecting EXP-004 case 001, Patricio Vera noticed an interaction that
+looked like organism 2 attacking organism 1 and preventing its movement until
+both exhausted. [V04-OBS-003](v0_4/V04_OBS_003_PAIR_BLOCKING.md) follows that
+observation back to the recorded solver, movement, sensory and energy data.
+
+In the cost condition, both organisms have exactly zero translation for 148
+consecutive transitions despite positive movement commands and repeated recovery.
+During that interval, organism 2 has recorded visual exposure to the other body
+and organism 1 does not. Both are nevertheless physically constrained by the
+pair interaction. Neither feeds during its life, and both exhaust at 188.
+The collision resolver, rather than any aggression or restraint rule, rejects
+conflicting motion; direct pair contact causes no energy debit.
+
+The new observation complements apparent joint movement and differential
+survival: individual rules in a shared environment can also produce a mutually
+harmful impasse. It exposes a limitation of the current embodiment and recovery
+combination without requiring a new mechanism to be implemented immediately.
+The interpretation remains specific to the observed case and implementation.
+
+This is another concrete use of the laboratory's inspectable record: playback
+raises a question that aggregate counts missed, and existing events can answer
+it without resimulation. The finding is added to the unexpected results while
+the completed experiment, its original report and sealed records are preserved.
+No new experimental run is authorized, and v0.4 remains open.
+
