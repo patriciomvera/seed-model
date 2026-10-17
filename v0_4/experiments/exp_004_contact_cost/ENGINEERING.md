@@ -37,3 +37,17 @@ checks, not unconditional pass labels. Discrete conservative rollback remains
 an embodiment limitation; solver encounter is not continuous contact or ingestion.
 Completed-world collection reuse is supported; interrupted partial worlds restart
 from their declared seed, with no mid-world checkpoint claim.
+
+## Disclosed validator repair
+
+The first attempted evaluation checkpoint exposed a terminal-tail JSON numeric
+representation bug; see DEVIATIONS.md and the dated protocol amendment. The
+preserved record passes the corrected validator unchanged. Exact numeric ledger
+comparison replaces numeric-type-sensitive hashing, while full checkpoint/source
+hashes remain strict. No dynamics or experiment setting changed. The final
+post-repair focused suite passed **22 tests**, zero failures/skips, in 56.83
+seconds (repair_checks.xml), including terminal tails and deliberately corrupted
+nonzero debit, and reuse/corruption of actual cost-bearing engineering episodes.
+The 137-test full suite above preceded this validator-only repair; it is not
+misreported as a full post-repair run. No final-cohort data were collected before
+these repair checks and the new prospective snapshot.

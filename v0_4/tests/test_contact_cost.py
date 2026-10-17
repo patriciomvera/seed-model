@@ -209,3 +209,33 @@ def test_atomic_resume_ordering_latches_integrity_and_missing_analysis(tmp_path,
     monkeypatch.setattr(run,'life',lambda *args:pytest.fail('must not simulate missing worlds'))
     monkeypatch.setattr(run,'root_for',lambda _:tmp_path/'missing')
     with pytest.raises(RuntimeError,match='missing'):analyze.analyze()
+
+
+def test_complete_checkpoint_with_terminal_zero_numeric_types(tmp_path):
+    c,case=engineering(256);c['initial']['energy']=1/256
+    m=run.manifest(c);f={'input_identity':'terminal-engineering','executable_commit':'fixture'}
+    for arm in ('K0','K1'):
+        r=run.life(c,case,arm);req=run.required(c,m,f,case,arm);path=tmp_path/(arm+'.json.gz')
+        assert all(o['terminal_step']==1 for o in r['outcomes'])
+        run.atomic(path,{**req,'complete':True,'record_integrity':run.sha(r),'record':r})
+        assert run.validate(path,req,c,case)['final_environment']==r['final_environment']
+        payload=run.read(path);payload['record']['trace'][1]['organisms'][0]['ledger']['contact_applied']=.001
+        payload['record']['outcomes']=run.outcomes(c,payload['record']['trace'])
+        payload['record_integrity']=run.sha(payload['record']);run.atomic(path,payload)
+        with pytest.raises(RuntimeError,match='ledger mismatch'):run.validate(path,req,c,case)
+
+
+def test_actual_cost_episode_checkpoint_reuse_and_latch_corruption(tmp_path):
+    c=run.config();c['horizon']=128;case=run.prior.prior.make_case(c,0,c['engineering_domain'])
+    r=run.read(run.HERE/'engineering_smoke/000_K1.json.gz')
+    assert sum(len(row['episode_starts']) for row in r['trace'])>0
+    m=run.manifest(c);f={'input_identity':'cost-engineering','executable_commit':'fixture'}
+    req=run.required(c,m,f,case,'K1');path=tmp_path/'cost.json.gz'
+    run.atomic(path,{**req,'complete':True,'record_integrity':run.sha(r),'record':r})
+    original=path.read_bytes();run.validate(path,req,c,case);run.validate(path,req,c,case)
+    assert path.read_bytes()==original
+    payload=run.read(path)
+    row=next(row for row in payload['record']['trace'] if row['episode_starts'])
+    row['environment']['counts'][0]['obstacle-0']+=1
+    payload['record_integrity']=run.sha(payload['record']);run.atomic(path,payload)
+    with pytest.raises(RuntimeError,match='latch/release'):run.validate(path,req,c,case)

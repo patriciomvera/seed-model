@@ -132,7 +132,9 @@ def validate(path,expected,c,case):
             if len(set(own['fed_ids']))!=len(own['fed_ids']) or offered!=.25*len(own['fed_ids']): raise RuntimeError('invalid food identity')
             m=0 if terminals[i] else c['metabolic_cost']; contact=sum(e['requested_cost'] for e in requests[i])
             ledger=adapter.ledger(energies[i],m,contact,offered)
-            if sha(ledger)!=sha(own['ledger']) or sha(requests[i])!=sha(own['contact_requests']): raise RuntimeError('energy ledger mismatch')
+            # Exact numeric equality treats JSON 0 and 0.0 identically; no tolerance
+            # or skipped fields. Source and whole-record integrity hashes stay strict.
+            if ledger!=own['ledger'] or sha(requests[i])!=sha(own['contact_requests']): raise RuntimeError('energy ledger mismatch')
             final=min(1,ledger['after_debit']+offered)
             if own['energy']!=final or own['terminal']!=(final<=0) or own['metabolic_cost']!=m or own['offered_energy']!=offered or own['absorbed_energy']!=ledger['food_absorbed']:
                 raise RuntimeError('consequence mismatch')

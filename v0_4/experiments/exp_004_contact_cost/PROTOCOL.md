@@ -127,3 +127,22 @@ Retain committed seal and compatible checkpoints to resume. --max-worlds bounds
 new work per session, not the fixed stopping rule. At results commits never
 prepare/reseal. Report actual counts, runtime/storage, tests, limitations and
 one next development option without implementing it. This does not close v0.4.
+
+## Validator repair before the completed cohort — 2026-10-17
+
+The first attempted K0 checkpoint under snapshot
+`a554ab441cdeaa732af4dd6a052d4aabc6318bef`, identity
+`d343dc8a8a23b704886da9aa11853de6b3e4422741f9ad0f86fbd9702d414c9c`,
+failed validation at transition193: inactive ledger integers 0 and reconstructed
+floats 0.0 hashed differently despite exact numeric equality. This is a validator
+representation bug, not a dynamics/accounting discrepancy. Inspection was limited
+to the failing ledger; no cohort effect was analyzed. The original checkpoint,
+failure record, snapshot and seal are retained in their original identity/archive.
+
+The repair compares every ledger field with exact numeric equality; no tolerance,
+skipped field or relaxed source/checkpoint integrity. A focused completed-checkpoint
+terminal-tail corruption regression is added. The adapter, settings, seeds,
+sampling, analysis definitions and stopping rule do not change. A new prospective
+commit/seal and identity collect all64 worlds; the original one-world attempt is
+excluded and not relabeled. This disclosed technical restart is not optional
+stopping or an outcome-driven setting change. Never overwrite/reseal old evidence.
