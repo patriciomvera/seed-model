@@ -708,3 +708,38 @@ resimulation. The completed comparison, original report text, sealed evidence
 and organism remain intact. The finding records a concrete limitation and a
 future disengagement question; it does not trigger a new experiment or close v0.4.
 
+## 19. Next bounded experiment: color association with contact cost — 2026-10-17
+
+The author selected a visual color cue while retaining EXP-004's K1 obstacle
+cost. The [EXP-005 Codex handoff](COLOR_ASSOCIATION_CODEX_HANDOFF.md) specifies
+the prospective implementation, fixed comparison, analysis and animation.
+The environment owns numeric surface appearance; the organism receives only
+locally visible chromatic measurements and acquires their value through the
+existing net-energy consequence update.
+
+Unlike EXP-004, this explicitly extends the visual representation and memory
+key. It does not install a green-food/red-danger rule. Food and inert polygon
+hues are reversed in half of the fresh bundles, while body and wall reflectance
+remain neutral. All arms retain the same geometry, moving prey, resources and
+1/64 added-octagon cost with the existing episode/release semantics.
+
+The comparison uses 32 fresh bundles, 96 worlds and 192 lives at horizon 1,024:
+color masked with associative learning, color available with associative
+learning, and color available with associative learning disabled. The principal
+contrast isolates color availability within the enabled selector; the disabled
+control supports interpretation of acquired associations. Initial states and
+mappings are matched across arms. These are fixed exploratory choices.
+
+Color is a deliberately predictive sensory cue whose meaning is not supplied
+to the controller. Detectability, acquired values, changed choices and effective
+disengagement must be reported separately. Historical memory capacity, credit
+and retention, instinct, motor repertoire and decision authority remain fixed;
+no new veto or recovery rule is bundled into this comparison. The current
+inability to reject all approach candidates remains an explicit limitation.
+Pair-blocking diagnostics from OBS-003 are included alongside obstacle episodes.
+
+The handoff directs implementation, prospective freezing, the bounded run,
+auditable analysis and synchronized playback, followed by a normal push to main.
+This planning addition performs no implementation or simulation and changes no
+sealed evidence. Transparency, individual recognition, recovery repair and
+resource tuning remain separate future questions; v0.4 is not closed.
