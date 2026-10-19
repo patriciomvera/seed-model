@@ -789,3 +789,21 @@ remain documented counterexamples to equating acquisition with food recognition.
 OBS-003 pair-blocking diagnostics remain present in all arms. Full cohort energy
 ledgers close exactly; synchronized three-arm playback and positive/negative
 timelines passed browser QA for the declared representatives and both mappings.
+
+## 20. Learning authority and larval conditioning — 2026-10-19
+
+The [learning-authority and zebrafish literature note](LEARNING_AUTHORITY_AND_ZEBRAFISH_NOTE.md)
+records the author's requirement that favorable experience strengthen useful
+behavior while sufficiently supported unfavorable experience can inhibit an
+approach and permit another action. Missing usable experience retains instinct
+as the baseline. Negative net reserve alone does not identify an inedible object.
+
+The current EXP-005 selector ranks approaches without an all-candidate veto.
+The note separates this authority restriction from credit assignment and physical
+blocking, and points to the existing v0.3 action-learning work for review before
+a new implementation. Primary larval studies cover appetitive visual association,
+aversive learning and experience-dependent hunting, including replication limits.
+
+The next direction is a bounded functional check that preserves feeding while
+testing meaningful behavioral change. This addition fixes no algorithm or
+execution protocol, changes no runtime or sealed record, and does not close v0.4.
