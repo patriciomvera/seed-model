@@ -807,3 +807,24 @@ aversive learning and experience-dependent hunting, including replication limits
 The next direction is a bounded functional check that preserves feeding while
 testing meaningful behavioral change. This addition fixes no algorithm or
 execution protocol, changes no runtime or sealed record, and does not close v0.4.
+
+## 21. Preregistering feeding closure before migration — 2026-10-18 (America/Santiago)
+
+The author requires functional feeding to be addressed within v0.4 before
+feeding-dependent migration begins. The
+[feeding and conditioning design registration](FEEDING_CONDITIONING_PREREGISTRATION.md)
+records bidirectional learning, autonomous feeding and valid evidence as joint
+requirements. A reduction in contacts due to inactivity or exhaustion cannot
+satisfy them. Solitary success does not resolve the separate shared-world
+blocking limitation.
+
+This is a prospective design registration, not a frozen executable protocol.
+Its finite pre-execution checklist requires exact intervention/control behavior,
+assay, sample size, fresh seeds, metric algorithms, numerical acceptance criteria
+and analysis/provenance before any evaluation. Null or inconclusive findings
+leave the migration gate closed; criteria cannot be softened after inspection.
+
+The first bounded test separates individual feeding from competition and pair
+blocking. Biological conditioning studies provide a behavioral comparison, not
+biological equivalence or a conversion from transitions to time or distance.
+This addition changes no runtime, historical result or seal and starts no run.

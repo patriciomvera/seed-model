@@ -132,3 +132,19 @@ not turn the deferred questions into a checklist, establish learned rejection,
 or resolve the current analysis by assumption. Further controller or sensory
 changes remain separate future decisions. The earlier scope discussion above
 is preserved as the record that preceded this selection.
+
+## Functional closure required before migration — 2026-10-18 (America/Santiago)
+
+The author subsequently made functional feeding a dependency that must be
+resolved within v0.4 before feeding-dependent migration experiments. The
+[prospective design registration](FEEDING_CONDITIONING_PREREGISTRATION.md)
+requires evidence of favorable and unfavorable learning together with autonomous
+feeding adequacy. Failure or inconclusive evidence keeps that dependency open
+and migration blocked; it does not permit changing the criteria after results.
+
+This tightens the development priority recorded above without requiring complete
+food recognition, extra senses or specialized handling. The individual assay,
+controls, numerical closure thresholds and analysis must be frozen before new
+evaluation. The initial single-organism test does not clear the separate pair
+blocking limitation for group migration. Earlier notes and sealed records retain
+their historical scope.

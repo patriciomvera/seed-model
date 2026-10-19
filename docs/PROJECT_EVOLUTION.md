@@ -353,3 +353,29 @@ it without resimulation. The finding is added to the unexpected results while
 the completed experiment, its original report and sealed records are preserved.
 No new experimental run is authorized, and v0.4 remains open.
 
+
+## 2026-10-18 — Feeding becomes an explicit prerequisite for migration
+
+Patricio Vera identified a dependency in the end-of-v0.4 direction: studying
+migration is premature if an organism still cannot use experience to disengage
+from unproductive approaches while continuing to obtain food. Increasing travel
+distance would otherwise carry a basic feeding defect into the interpretation
+of starvation along the route.
+
+The [feeding and conditioning design registration](v0_4/FEEDING_CONDITIONING_PREREGISTRATION.md)
+therefore fixes a joint closure requirement: favorable and unfavorable experience
+must affect behavior, and autonomous feeding must meet prospectively declared
+criteria in the tested profile. Learning and survival remain distinct claims.
+An inconclusive or harmful result blocks this migration dependency rather than
+being treated as closure.
+
+The first bounded assay uses one organism to separate this question from
+competition and mutual blocking. A later group-migration design must additionally
+establish compatibility with its shared-world conditions. Numerical acceptance
+thresholds and the executable protocol still require a prospective freeze before
+evaluation; the present registration starts no simulations.
+
+This strengthens the minimum functional basis of the laboratory while retaining
+its modular scope. Full biological feeding, specialized senses and handling
+remain future extensions. No biological time/distance equivalence is claimed,
+and prior experiments remain unchanged.
