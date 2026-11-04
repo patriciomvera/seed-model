@@ -1,5 +1,10 @@
 # Seed Model
 
+> **Project timeline (2026-11-04).** The
+> [sourced chronology](docs/PROJECT_TIMELINE.md) connects the original questions,
+> measured findings, changes of direction and external influences. It preserves
+> the distinction between proposed capabilities and completed evidence.
+
 > **v0.4 color-association comparison completed (2026-10-17).**
 > [EXP-005 findings and playback](v0_4/experiments/exp_005_color_association/RESULTS.md)
 > cover 32 counterbalanced bundles, 96 worlds and 192 lives with retained contact

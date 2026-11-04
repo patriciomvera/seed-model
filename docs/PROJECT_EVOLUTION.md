@@ -379,3 +379,23 @@ This strengthens the minimum functional basis of the laboratory while retaining
 its modular scope. Full biological feeding, specialized senses and handling
 remain future extensions. No biological time/distance equivalence is claimed,
 and prior experiments remain unchanged.
+
+## 2026-11-04 — A sourced timeline of questions and decisions
+
+The author requested a chronology that makes the project's internal development
+and its use of external ideas inspectable. The
+[project timeline](PROJECT_TIMELINE.md) connects each major stage to its motivating
+question or limitation, recorded response, evidence status and dated source.
+
+Repository history already records local-rule versus learned emergence on
+July 6, a biological benchmark and configurable-profile direction on September 21,
+and migration plus a modular laboratory on October 12. The November 4 discussion
+of Santa Fe's [ABM history](https://www.santafe.edu/abm) supplies historical context
+and related-work directions for questions already under development.
+
+The timeline is a retrospective synthesis. It preserves changed priorities,
+unfavorable results, implementation corrections and the unfinished integration
+between prediction and behavioral control. It establishes a traceable project
+history, not a claim of scientific priority or an unchanged master plan.
+The feeding prerequisite and prospective execution requirements remain in force.
+No runtime, experimental record or prior entry is changed by this addition.

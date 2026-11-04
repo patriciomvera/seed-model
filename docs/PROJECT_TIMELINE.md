@@ -1,0 +1,127 @@
+# Seed Model: timeline of questions, evidence and decisions
+
+**Compiled:** 2026-11-04 (America/Santiago)  
+**Evidence snapshot:** `9a3ed816dd99b5035780048a3687b2d78399423a`  
+**Status:** retrospective synthesis with links to dated records. This is not a
+new preregistration, experimental result or claim of scientific priority.
+
+This timeline explains why the project changed. It preserves the distinction
+between an early ambition, an implemented mechanism, a measured result and a
+future capability. The [evolution record](PROJECT_EVOLUTION.md) retains the
+longer accounts and historical qualifications.
+
+## The continuing question
+
+A useful retrospective formulation is:
+
+**What can a minimal embodied organism distinguish, anticipate and do using
+its own limited perception, internal state and acquired experience?**
+
+This sentence organizes the history; it is not presented as the verbatim
+hypothesis of every version. The original empirical question concerned
+action-conditioned perceptual prediction. Later work developed behavioral
+persistence, feeding and shared-world interaction. These are related research
+tracks whose connections still need to be tested.
+
+Lexical Consensus supplied the predecessor question about learning under
+inherited perceptual geometry. Seed extended the investigation to an organism
+acting through a partial sensor. The subsequent sequence was shaped by what
+the implemented organisms could and could not do.
+
+## Dated timeline
+
+Dates below link to source records. Date ranges describe a development period,
+not one continuous preregistered experiment. Hypotheses and endpoints remain
+those of the original studies.
+
+| Date / record | Question or constraint | Recorded response and status |
+| --- | --- | --- |
+| [2026-07-03 — initial direction](https://github.com/patriciomvera/seed-world-model/blob/3d7b91dd4bb552b4505e40c7c2dfc2c4f9fc1e37/PROTOCOL.md) | How does a passive perceiver become a situated agent, and what would make a first functional model worth sharing? | The program separated policy, motivation and speculative ambition from empirical claims. The accompanying [ethological framing](https://github.com/patriciomvera/seed-world-model/blob/395b460510426223f9fc8ff78c9f80a3aab68397/FRAMING.md) connected inherited structure and experience. **Conceptual direction.** |
+| [2026-07-06–07 — locality and emergence](https://github.com/patriciomvera/seed-world-model/blob/cd7e6f45437ed784cba331c9f24706684e703f2a/PROTOCOL.md) | How could a later collective pattern be distinguished from a globally prescribed outcome or from individual learning? | The record explicitly separated emergence from interacting rules and emergence through learning, discussed boids, and required local instinct rules. Shared inheritance was subsequently distinguished from acquired consensus. **Design constraints and interpretation, before collective experiments.** |
+| [2026-07-14–19 — v0.1 predictor and closure](https://github.com/patriciomvera/seed-world-model/blob/9a3ed816dd99b5035780048a3687b2d78399423a/docs/V0_1_CLOSING.md) | Can an agent predict the perceptual consequences of its actions in unfamiliar static layouts? | Action-conditioned prediction generalized. The registered ordering was only partly supported; absolute prediction difficulty and the utility of action information diverged. Sensor-specific effects were also bounded. **Completed evidence with a partial hypothesis verdict.** |
+| [2026-07-25–08-15 — binocular perception and adaptation](https://github.com/patriciomvera/seed-world-model/blob/bedb95cd6cbe7be250ec76c8adfa91a9a44d3058/v0_2/README.md) | How do morphology, fresh experience and autonomous environmental change affect prediction? | v0.2 added the binocular body and online adaptation work. Exploratory accommodation did not deliver the intended error reduction and exposed limitations in the perception pipeline. **Implemented and scoped results; not demonstrated general adaptation.** |
+| [2026-08-30–31 — innate foraging baseline](https://github.com/patriciomvera/seed-world-model/blob/bedb95cd6cbe7be250ec76c8adfa91a9a44d3058/v0_2/README.md) | What makes movement useful for an organism with finite energy? | Explicit local survival dispositions organized avoidance, approach, persistence and exploration. The registered closure campaign established an engineering baseline. **v0.2 closed; not a population-level biological validation.** |
+| [2026-09-14–20 — memory, orientation and food-place use](https://github.com/patriciomvera/seed-world-model/blob/9a3ed816dd99b5035780048a3687b2d78399423a/docs/v0_3/V0_3_CLOSURE.md) | Does acquired experience improve on a competent instinct, and can an organism re-encounter useful places? | v0.3 evaluated bounded associations, bodily orientation and an acquired food-place anchor with installed return. Early local-memory benefits were unresolved; the spatial package improved reserve in specified settings. **Mixed evidence; storage and steering were not isolated.** |
+| [2026-09-21 — biological benchmark direction](https://github.com/patriciomvera/seed-world-model/blob/f633e411303ce9838a2bed49dc86dc256af0e365/docs/v0_3/BIOLOGICAL_BENCHMARK_DIRECTION.md) | Which external behaviors could guide component development and make comparisons meaningful? | Larval zebrafish feeding and hunting became an explicit reference family. Configurable organism/environment profiles and externally grounded tasks were connected to the v1.0 horizon. **Benchmark direction; no claim of benchmark completion.** |
+| [Late September–2026-10-10 — moving prey and v0.3 closure](https://github.com/patriciomvera/seed-world-model/blob/bafd622500409bb945efdc6091950fa4184fd5af/docs/v0_3/V0_3_CLOSURE.md) | Do guidance and learned action alternatives improve hunting-related performance? | The local-plus-spatial reference package had scoped benefits. Tested guidance was unfavorable and the intended relative-action learning advantage remained unestablished. Food/non-food discrimination stayed open. **v0.3 development closed with explicit unresolved capabilities.** |
+| [2026-10-10–11 — shared-world extension and correction](https://github.com/patriciomvera/seed-world-model/blob/9a3ed816dd99b5035780048a3687b2d78399423a/docs/v0_4/README.md) | What changes when two instances of the reference organism share space/resources and can see each other? | v0.4 introduced matched solitary and paired conditions. A simplified initial implementation was identified and preserved separately; a corrected inherited implementation received a fresh pilot. **The correction is part of the history, not hidden by the later run.** |
+| [2026-10-11–12 — trajectories and individual outcomes](https://github.com/patriciomvera/seed-world-model/blob/9a3ed816dd99b5035780048a3687b2d78399423a/docs/v0_4/V04_OBS_001_JOINT_MOVEMENT.md) | What explains apparent joint movement and unequal outcomes under shared individual rules? | Playback prompted exploratory observations of apparent accompaniment and [differential feeding/survival](https://github.com/patriciomvera/seed-world-model/blob/9a3ed816dd99b5035780048a3687b2d78399423a/docs/v0_4/V04_OBS_002_DIFFERENTIAL_SURVIVAL.md). The separate reserve evaluation found an unfavorable visibility contrast. **Exploratory patterns do not establish coordination, rank or intentions.** |
+| [2026-10-12 — migration and the modular laboratory](https://github.com/patriciomvera/seed-world-model/blob/fd546389f123eb2dbb8b29f94eda31f47c77a145/docs/PROJECT_EVOLUTION.md) | How could the organism support new questions and experiments beyond the initial setting? | Migration was proposed as a later v0.4 study. Organism, configurable environment and experiment were distinguished as reusable responsibilities, with community contributions in the Seed 1.0 direction. **Product/research horizon, not delivered migration or a plugin platform.** |
+| [2026-10-12–17 — feeding discrimination becomes concrete](https://github.com/patriciomvera/seed-world-model/blob/9a3ed816dd99b5035780048a3687b2d78399423a/docs/v0_4/README.md) | Why do organisms repeatedly approach inert obstacles, and can consequences or visible cues help? | Food-value/obstacle, contact-cost and color-association comparisons were completed. They did not establish effective learned recognition. Playback also exposed [persistent pair blocking](https://github.com/patriciomvera/seed-world-model/blob/9a3ed816dd99b5035780048a3687b2d78399423a/docs/v0_4/V04_OBS_003_PAIR_BLOCKING.md). **The next question arose from observed limitations and implementation boundaries.** |
+| [2026-10-18 — learning authority and feeding closure](https://github.com/patriciomvera/seed-world-model/blob/9a3ed816dd99b5035780048a3687b2d78399423a/docs/v0_4/FEEDING_CONDITIONING_PREREGISTRATION.md) | Can favorable and unfavorable experience change behavior while preserving autonomous feeding? | The author made functional feeding a prerequisite for feeding-dependent migration. A [conditioning literature note](https://github.com/patriciomvera/seed-world-model/blob/e179895539cf599763807b7a29c2abbe3c214482/docs/v0_4/LEARNING_AUTHORITY_AND_ZEBRAFISH_NOTE.md) supports the comparison. **Design registered; executable protocol and numerical acceptance criteria still pending.** |
+| [2026-11-04 — ABM historical positioning](https://www.santafe.edu/abm) | How should the established research trajectory be located within a broader scientific tradition? | Discussion of Santa Fe's ABM history connected Seed with individual-based modeling, artificial life and resource-dependent agents such as Sugarscape. **External context and candidate related work; no experiment, architecture change or feeding-gate waiver follows from this discussion.** |
+
+The final row records the date of this project's discussion, not the publication
+date of the Santa Fe feature or the first appearance of ABM ideas. The July
+records already contain collective-emergence references.
+
+## Continuity includes changes of course
+
+Three distinctions keep this history accurate.
+
+**The development order changed.** The original roadmap's version numbers did
+not predict the exact contents of later releases. Lexical-tier transfer and
+learned self/world individuation remain open. The
+[original-versus-implemented account](PROJECT_EVOLUTION.md#original-horizon-and-actual-development)
+records that difference rather than rewriting the original plan.
+
+**Prediction and behavioral control are not one completed integration.**
+Earlier versions tested a frozen encoder and learned latent prediction. The
+v0.4 behavioral reference uses the inherited geometric controller, bounded
+associations, recovery, orientation and spatial state, with later declared color
+extensions. It does not integrate every earlier predictor or every v0.3 action
+variant. Combining these tracks remains a research question.
+
+**Unexpected and unfavorable findings changed priorities.** Weak local-memory
+effects, unfavorable guidance, implementation corrections, recurrent obstacle
+approaches and pair blocking are part of the causal account. Their preservation
+makes the subsequent choices understandable. A later useful pattern cannot
+retroactively turn an earlier null or unfavorable result into support.
+
+## How external ideas enter the project
+
+| Recorded encounter | Role of the external idea | What the record supports |
+| --- | --- | --- |
+| July: ethology, limited sensory access, inherited structure, boids and world-model comparisons | Early motivation, architectural analogy and interpretation rules. | External influences were present from the outset. The early positioning text records intentions; its broad novelty or biological assertions are not adopted here as verified conclusions. |
+| September: larval zebrafish behavior and computational hunting studies | A family of external behavioral comparisons for an existing feeding problem. | The choice follows the implemented memory/navigation studies and precedes later v0.4 conditioning discussion. It is not evidence that Seed already reproduces a larva. |
+| October: appetitive and aversive conditioning studies | Operational guidance for asking whether experience changes later choices in both directions. | The selector restriction and feeding problem were already visible. The literature helps specify a test; it does not supply a positive Seed result. |
+| November: the Santa Fe ABM history | Broader terminology, historical relatives and possible comparisons. | The modular-laboratory direction was documented on September 21 and October 12. This reading strengthens positioning without originating that direction. |
+
+This provenance can show when an idea was recorded in Seed and what it was used
+for. It does not establish that Seed invented the idea, that no other project
+used it, or that a private repository record proves public scientific priority.
+Novelty must be assessed against the relevant literature and results.
+
+## Current continuation point
+
+At the evidence snapshot above, v0.4 remains open. The immediate planned work is
+to turn the feeding/conditioning design registration into one bounded executable
+comparison, committing the intervention, controls, sample, metrics and numerical
+criteria before evaluation. Migration remains conditional on functional feeding,
+with shared-world blocking requiring its own compatibility check for group work.
+
+A new paper may inform that implementation or motivate a later question. Record
+its role before changing the experiment. A recognizable pattern, a fashionable
+term and an implemented causal mechanism are different kinds of evidence.
+
+## Maintaining this timeline
+
+For each future addition, record:
+
+1. The dated question or observed limitation and a link to the existing evidence.
+2. The decision taken, alternatives deferred, and what changed in scope or code.
+3. The role of external work: inspiration, implementation method, comparison,
+   interpretation, or a later connection.
+4. The status: proposed, implemented, evaluated, inconclusive, superseded or
+   closed, with a pinned report/commit when available.
+5. What remains unestablished and which next step follows.
+
+Keep previous versions and append amendments when later evidence changes the
+interpretation. Label retrospective reconstructions as such; do not invent an
+exact first-discovery date when the record only supports a date range.
+
+**Date convention:** explicit decision dates are preserved; commit timestamps
+are interpreted in America/Santiago when needed. The learning-authority note's
+header says October 19, while its commit is October 19 at 00:10 UTC, October 18
+locally. The feeding decision is explicitly dated October 18. Both records are
+preserved without rewriting their headers.
