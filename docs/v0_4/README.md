@@ -828,3 +828,16 @@ The first bounded test separates individual feeding from competition and pair
 blocking. Biological conditioning studies provide a behavioral comparison, not
 biological equivalence or a conversion from transitions to time or distance.
 This addition changes no runtime, historical result or seal and starts no run.
+
+## 22. Stochasticity and experience reading reference — 2026-11-06
+
+The [Noble reading note](STOCHASTICITY_AND_EXPERIENCE_READING_NOTE.md) adds the
+2018 paper *Harnessing stochasticity: How do organisms make choices?*, together
+with a related 2025 essay and an IAI talk, for subsequent in-depth reading.
+It connects variation, consequences and acquired action preferences to the
+existing learning-authority question.
+
+The note distinguishes this conceptual connection from biological validation and
+from the stronger claims about physical substrate and consciousness. It selects
+no new mechanism and leaves the prospective feeding requirements, runtime and
+sealed evidence unchanged.
