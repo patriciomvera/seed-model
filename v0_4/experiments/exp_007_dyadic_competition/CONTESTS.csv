@@ -1,0 +1,6 @@
+label,case_id,arm,mode,step,prey_id,eligible_roles,winner_role,other_claimant_roles,unique_awards,allocation_draw
+EXP-007 — Two larvae competing for moving prey,001,L,C,16,prey-1,1;2,1,2,1,True
+EXP-007 — Two larvae competing for moving prey,001,D,C,16,prey-1,1;2,1,2,1,True
+EXP-007 — Two larvae competing for moving prey,004,D,P,491,prey-1,1;2,1,2,1,True
+EXP-007 — Two larvae competing for moving prey,015,D,P,68,prey-0,1;2,1,2,1,True
+EXP-007 — Two larvae competing for moving prey,015,D,B,68,prey-0,1;2,1,2,1,True
