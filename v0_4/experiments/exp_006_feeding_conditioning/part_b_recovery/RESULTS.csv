@@ -1,0 +1,11 @@
+label,case_id,arm,first_intervention,site_result,stationary_count_original,stationary_count_pivot,stationary_longest_original,stationary_longest_pivot,rejected_translation_original,rejected_translation_pivot,rejected_rotation_original,rejected_rotation_pivot,failed_forward_original,failed_forward_pivot,recovery_activations_original,recovery_activations_pivot,verified_pivots,pivot_timeouts,actual_rotation_bouts,captures_original,captures_pivot,late_original,late_pivot,exhaustion_original,exhaustion_pivot,survivor_original,survivor_pivot
+EXP-006B — Part B of EXP-006,007,L,7,no original qualifying incident,0,2,0,123,2692,4055,1192,2048,53,126,22,63,62,0,62,24,0,6,0,,192,True,False
+EXP-006B — Part B of EXP-006,007,D,7,site not revisited,2,2,234,123,8400,4055,6012,2048,249,126,46,63,62,0,62,8,0,0,0,605,192,False,False
+EXP-006B — Part B of EXP-006,026,L,8,revisited without stalling; stall recurred,1,2,19,117,1900,3012,1062,1661,46,92,13,46,44,1,45,6,0,0,0,464,188,False,False
+EXP-006B — Part B of EXP-006,026,D,8,revisited without stalling; stall recurred,2,2,222,117,7822,3012,5426,1661,238,92,42,46,44,1,45,5,0,0,0,434,188,False,False
+EXP-006B — Part B of EXP-006,030,L,10,site not revisited,4,1,84,15,5208,821,4475,553,159,21,27,10,9,1,10,0,0,0,0,188,160,False,False
+EXP-006B — Part B of EXP-006,030,D,10,site not revisited,4,1,84,15,5208,821,4475,553,159,21,27,10,9,1,10,0,0,0,0,188,160,False,False
+EXP-006B — Part B of EXP-006,020,L,29,no original qualifying incident,0,2,0,128,2751,2262,994,3179,50,65,19,31,9,22,10,23,2,5,0,,304,True,False
+EXP-006B — Part B of EXP-006,020,D,29,site not revisited,3,2,54,149,4064,4032,2870,1927,117,117,21,57,57,0,57,1,3,0,0,244,360,False,False
+EXP-006B — Part B of EXP-006,031,L,11,revisited without stalling,1,4,8,169,1555,6873,769,3451,29,205,8,102,102,0,102,14,10,0,0,742,630,False,False
+EXP-006B — Part B of EXP-006,031,D,11,no original qualifying incident,0,4,0,38,2554,2660,1251,1569,48,76,16,36,33,3,33,20,4,2,0,,340,True,False
