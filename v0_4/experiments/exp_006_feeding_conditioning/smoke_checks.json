@@ -1,0 +1,1 @@
+{"checks":[{"all_records_valid":true,"candidate_no_evidence_parity":true,"case":0,"food_hue":"red","reference_trace_state_rng_parity":true},{"all_records_valid":true,"candidate_no_evidence_parity":true,"case":1,"food_hue":"green","reference_trace_state_rng_parity":true}],"partition":"v04/exp006/engineering","seconds":13.531793600181118}
