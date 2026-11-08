@@ -126,3 +126,19 @@ are interpreted in America/Santiago when needed. The learning-authority note's
 header says October 19, while its commit is October 19 at 00:10 UTC, October 18
 locally. The feeding decision is explicitly dated October 18. Both records are
 preserved without rewriting their headers.
+
+## 2026-11-08 supplement - EXP-006 executed; prospective validity failed
+
+The [fixed solitary feeding/conditioning comparison](../v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md)
+turned the registered feeding dependency into one executable intervention and
+matched controls. Freeze 2f4631c4e272e838bd6068b9b3c76355548b4479 preceded the
+local 32-bundle collection. All 96 arm records are retained and mechanically valid.
+
+The [procedural audit](../v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md)
+records that engineering and final probe streams overlapped for cases 000/001,
+although autonomous streams remained disjoint. It was committed before aggregate
+analysis. Conditioning estimates therefore remain exploratory and the evidence
+gate fails; the feeding prerequisite remains open and migration blocked.
+The run was not rescued by reseeding, exclusion, extension or resealing.
+No new external biological claim or algorithm sweep is introduced. See the report
+for every numerical result, negative/inconclusive findings and playback limits.

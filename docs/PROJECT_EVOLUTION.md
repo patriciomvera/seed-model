@@ -399,3 +399,19 @@ between prediction and behavioral control. It establishes a traceable project
 history, not a claim of scientific priority or an unchanged master plan.
 The feeding prerequisite and prospective execution requirements remain in force.
 No runtime, experimental record or prior entry is changed by this addition.
+
+## 2026-11-08 - Fixed solitary feeding/conditioning run and integrity audit
+
+[EXP-006](../v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md) implements
+one bounded combined attribution/representation/retention/selection intervention
+against actual EXP-005 C+ and a matched associative-disabled control. The complete
+32-bundle cohort ran locally after a committed freeze; all 96 mechanical records
+validate and remain retained.
+
+A probe RNG partition defect discovered during collection overlaps engineering
+and evaluation draws for two controlled bundles. The [audit](../v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md)
+was committed before aggregate analysis. Conditioning findings are exploratory,
+prospective validity fails, and the combined feeding prerequisite remains open.
+The existing cohort was completed for audit without replacement, exclusion,
+extension or resealing. Historical experiments and unrelated v0.3 work were
+preserved. This is not a repaired experiment or migration clearance.

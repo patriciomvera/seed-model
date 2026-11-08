@@ -841,3 +841,23 @@ The note distinguishes this conceptual connection from biological validation and
 from the stronger claims about physical substrate and consciousness. It selects
 no new mechanism and leaves the prospective feeding requirements, runtime and
 sealed evidence unchanged.
+
+## 23. EXP-006 solitary feeding and conditioning - 2026-11-08
+
+The [executable protocol](../../v0_4/experiments/exp_006_feeding_conditioning/PROTOCOL.md)
+was committed at 2f4631c4e272e838bd6068b9b3c76355548b4479 and sealed before
+local collection. All 32 fixed bundles, 96 arm records and 96 solitary
+1,024-transition lives are retained, alongside favorable/unfavorable assays.
+
+The [results and playback](../../v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md)
+separate mechanical validation from a [prospective integrity failure](../../v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md):
+engineering probes for case IDs 000/001 used evaluation probe RNG streams.
+Autonomous life streams remain disjoint, but conditioning is exploratory.
+No seeds were replaced, cases excluded, parameters tuned, cohort extended or
+old seal rewritten after discovery. Feeding remains open and migration blocked.
+
+Candidate reserve improves versus inherited reference (+.208766, nominal 95%
+interval [+.125450,+.294364]), but its gain over the matched disabled control
+is unresolved (+.037848, [-.055877,+.130810]). Only 4/32 survive and 4/32 feed
+late, below both 16/32 floors. Live browser QA was unavailable; isolated playback
+code/canvas checks and recorded-frame inspection are separately disclosed.

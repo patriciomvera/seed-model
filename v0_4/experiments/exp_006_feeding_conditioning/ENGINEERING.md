@@ -78,3 +78,12 @@ the actual committed bytes, recording its SHA, and commit that seal before colle
 No parameter, endpoint, source identity or stopping rule changes after inspection.
 Keep large raw checkpoints local with compressed-byte hashes. Normal scoped
 commits/pushes to origin/main only; no broad stage/stash/reset or remote evaluation.
+
+## Subsequent audit after freeze
+
+The checks above did not compare every probe seed across engineering/evaluation
+partitions. A later direct comparison found shared probe draws for case IDs000
+and001, despite distinct autonomous case streams. See PROVENANCE_AUDIT.md.
+The earlier parity/record-validation passes remain factual, but they do not prove
+full partition disjointness. Prospective conditioning validity and combined
+closure fail. The frozen protocol/source/seal are preserved without repair.

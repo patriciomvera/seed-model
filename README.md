@@ -1,5 +1,13 @@
 # Seed Model
 
+> **v0.4 solitary feeding and conditioning completed with an integrity failure (2026-11-08).**
+> [EXP-006 findings, local playback and reproduction](v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md)
+> retain all 32 fixed bundles and 96 solitary lives. Mechanical records validate,
+> but engineering/evaluation probe streams overlap for two bundles. Conditioning
+> findings are exploratory; the prospective evidence gate fails and feeding
+> remains open. The frozen cohort was neither replaced nor extended. See the
+> [explicit provenance audit](v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md).
+
 > **Project timeline (2026-11-04).** The
 > [sourced chronology](docs/PROJECT_TIMELINE.md) connects the original questions,
 > measured findings, changes of direction and external influences. It preserves
