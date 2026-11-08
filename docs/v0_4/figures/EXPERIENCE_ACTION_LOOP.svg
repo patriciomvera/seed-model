@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 554" width="1000" height="554" role="img" aria-labelledby="title desc">
+<title id="title">How experience changes a later action in Seed</title>
+<desc id="desc">Local perception and instinct propose an approach. When sensory evidence is eligible, a selector uses a stored value to choose approach or turn. Arbitration issues a command; the world resolves movement and bodily consequences. An eligible issued approach earns signed credit in private memory. That value can affect only later choices. The event record observes the loop.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#415269"/></marker>
+ <marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0c7565"/></marker>
+ <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172c40}.tag{font-size:12px;font-weight:bold;letter-spacing:1.05px;fill:inherit}.node{font-size:22px;font-weight:bold}.detail{font-size:16px}.path{fill:none;stroke:#415269;stroke-width:2.5;marker-end:url(#arrow)}.minor{font-size:13px;font-weight:bold;letter-spacing:1.2px}</style>
+</defs>
+<rect width="1000" height="554" rx="12" fill="#f8faf9"/>
+<text x="34" y="37" class="minor" style="fill:#526476">SEED MODEL   /   v0.4   /   EXP-006 PART A</text>
+<text x="34" y="78" font-size="34" font-weight="bold">How experience changes a later action</text>
+<text x="34" y="107" font-size="17">An event at step t can change a choice only after that event has been experienced.</text>
+<g transform="translate(34 138)">
+ <rect width="265" height="112" rx="9" fill="#ffffff" stroke="#53667b" stroke-width="1.5"/>
+ <text x="17" y="25" class="tag" fill="#53667b">01   ·   INPUT</text>
+ <text x="17" y="52" class="node">Perception + instinct</text>
+ <text x="17" y="79" class="detail">Local rays and own reserve</text>
+ <text x="17" y="99" class="detail">Inherited action proposal</text>
+</g>
+<g transform="translate(365 138)">
+ <rect width="270" height="112" rx="9" fill="#e7f4ef" stroke="#0c7565" stroke-width="1.5"/>
+ <text x="17" y="25" class="tag" fill="#0c7565">02   ·   DECIDE</text>
+ <text x="17" y="52" class="node">Action selector</text>
+ <text x="17" y="79" class="detail">On eligible evidence:</text>
+ <text x="17" y="99" class="detail">approach or turn away</text>
+</g>
+<g transform="translate(701 138)">
+ <rect width="265" height="112" rx="9" fill="#ffffff" stroke="#53667b" stroke-width="1.5"/>
+ <text x="17" y="25" class="tag" fill="#53667b">03   ·   ISSUE</text>
+ <text x="17" y="52" class="node">Motor arbitration</text>
+ <text x="17" y="79" class="detail">Recovery can override.</text>
+ <text x="17" y="99" class="detail">Energy can limit motion.</text>
+</g>
+<g transform="translate(701 344)">
+ <rect width="265" height="112" rx="9" fill="#fbf0e2" stroke="#805225" stroke-width="1.5"/>
+ <text x="17" y="25" class="tag" fill="#805225">04   ·   RESOLVE</text>
+ <text x="17" y="52" class="node">Body in the world</text>
+ <text x="17" y="79" class="detail">Actual motion, captures,</text>
+ <text x="17" y="99" class="detail">contact costs and metabolism</text>
+</g>
+<g transform="translate(365 344)">
+ <rect width="270" height="112" rx="9" fill="#e7f4ef" stroke="#0c7565" stroke-width="1.5"/>
+ <text x="17" y="25" class="tag" fill="#0c7565">05   ·   ATTRIBUTE</text>
+ <text x="17" y="52" class="node">Assign credit</text>
+ <text x="17" y="79" class="detail">Only to an issued approach;</text>
+ <text x="17" y="99" class="detail">use signed bodily change.</text>
+</g>
+<g transform="translate(34 344)">
+ <rect width="265" height="112" rx="9" fill="#e7f4ef" stroke="#0c7565" stroke-width="1.5"/>
+ <text x="17" y="25" class="tag" fill="#0c7565">06   ·   RETAIN</text>
+ <text x="17" y="52" class="node">Associative memory</text>
+ <text x="17" y="79" class="detail">Private value for the cue</text>
+ <text x="17" y="99" class="detail">and the approach action</text>
+</g>
+<path class="path" d="M302 194 H360"/><path class="path" d="M638 194 H696"/>
+<path class="path" d="M834 253 V339"/><path class="path" d="M698 400 H640"/><path class="path" d="M362 400 H304"/>
+<path d="M167 340 V295 H500 V255" stroke="#0c7565" stroke-width="2.5" fill="none" marker-end="url(#feedback)"/>
+<text x="211" y="286" font-size="16" font-weight="bold" style="fill:#0c7565">Retrieve on a later eligible choice</text>
+<path d="M34 480 H966" stroke="#c9d6d7"/>
+<text x="34" y="508" class="minor" style="fill:#526476">OBSERVER ONLY</text>
+<text x="188" y="509" font-size="16">The record links the proposal, command, motion and energy.</text>
+<text x="188" y="533" font-size="16">Object IDs and diagnostic labels never go back into the selector.</text>
+</svg>
