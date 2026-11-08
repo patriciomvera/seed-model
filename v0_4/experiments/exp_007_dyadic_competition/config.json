@@ -1,0 +1,187 @@
+{
+  "experiment_id": "v04_exp007_dyadic_competition",
+  "historical_executable": "e090753800d40ac90189357daa967de6edc546fe",
+  "root_seed": 202611080707,
+  "seed_domain": "v04/exp007/evaluation",
+  "engineering_domain": "v04/exp007/engineering",
+  "cases": 16,
+  "horizon": 1024,
+  "conditions": {
+    "L": {
+      "color": true,
+      "learning": true
+    },
+    "D": {
+      "color": true,
+      "learning": false
+    }
+  },
+  "release_distance_body_lengths": 0.1,
+  "world": {
+    "width": 12,
+    "height": 10,
+    "triangle_center": [
+      4,
+      5
+    ],
+    "triangle_circumradius": 0.45,
+    "triangle_orientation_rad": 0
+  },
+  "prey": {
+    "centers": [
+      [
+        5,
+        3.5
+      ],
+      [
+        6,
+        6.5
+      ]
+    ],
+    "orbit_radius": 0.75,
+    "speed": 0.05,
+    "energy_yield": 0.25,
+    "reappearance_delay": 8
+  },
+  "initial": {
+    "energy": 0.75,
+    "x_range": [
+      1.8,
+      2.2
+    ],
+    "y_range": [
+      4.8,
+      5.2
+    ],
+    "heading_degrees_range": [
+      -10,
+      10
+    ]
+  },
+  "metabolic_cost": 0.00390625,
+  "moving": true,
+  "body": {
+    "length": 1,
+    "width": 0.36,
+    "prey_length_ratio": 0.05,
+    "prey_width_ratio": 0.03,
+    "n_rays_per_eye": 77,
+    "max_range": 20,
+    "angular_subsamples": 9,
+    "support_radius_bins": 1,
+    "outline_half_segments": 12,
+    "eye_angle_deg": 30,
+    "eye_fov_deg": 120,
+    "mouth_radius_ratio": 0.1,
+    "mouth_forward_ratio": 0.5
+  },
+  "contact_substeps": 32,
+  "memory": {
+    "capacity": 16,
+    "pooling_bins_per_eye": 4,
+    "distance_max": 20,
+    "distance_bins": 8,
+    "bearing_bins": 12,
+    "width_bins": 8,
+    "energy_bins": 4,
+    "learning_rate": 0.5,
+    "trace_horizon": 3,
+    "trace_decay": 0.5,
+    "retention_max_age": 12,
+    "representation": "candidate_local_chroma_v1"
+  },
+  "food_yields": {
+    "U": [
+      0.25,
+      0.25
+    ]
+  },
+  "added_obstacles": {
+    "centers": [
+      [
+        3.5,
+        3.5
+      ],
+      [
+        7.5,
+        6.5
+      ]
+    ],
+    "circumradius_body_lengths": 0.1,
+    "vertices": 8
+  },
+  "terminal_body": "removed from contact and visual scenes; zero reserve tail",
+  "representative_rule": "All cases available; fixed numerical representatives 000,007,015 independent of outcomes.",
+  "analysis": {
+    "early_window": 128,
+    "bootstrap_resamples": 20000,
+    "bootstrap_domain": "v04/exp007/analysis",
+    "bootstrap_seed": 202611080799
+  },
+  "contact_cost": 0.015625,
+  "appearance": {
+    "red": [
+      1,
+      0,
+      0
+    ],
+    "green": [
+      0,
+      1,
+      0
+    ],
+    "neutral": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ]
+  },
+  "candidate_memory": {
+    "capacity": 16,
+    "learning_rate": 0.5,
+    "trace_horizon": 1,
+    "trace_decay": 0.5,
+    "retention_max_age": 64
+  },
+  "label": "EXP-007 — Two larvae competing for moving prey",
+  "world_modes": {
+    "S1": {
+      "roles": [
+        1
+      ],
+      "peer_contact": false,
+      "peer_visible": false
+    },
+    "S2": {
+      "roles": [
+        2
+      ],
+      "peer_contact": false,
+      "peer_visible": false
+    },
+    "P": {
+      "roles": [
+        1,
+        2
+      ],
+      "peer_contact": false,
+      "peer_visible": false
+    },
+    "B": {
+      "roles": [
+        1,
+        2
+      ],
+      "peer_contact": true,
+      "peer_visible": false
+    },
+    "C": {
+      "roles": [
+        1,
+        2
+      ],
+      "peer_contact": true,
+      "peer_visible": true
+    }
+  }
+}

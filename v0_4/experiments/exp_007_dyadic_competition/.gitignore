@@ -1,0 +1,6 @@
+engineering_records/
+engineering_preview/
+results/*/checkpoints/
+results/*/playback.html
+__pycache__/
+.pytest_cache/
