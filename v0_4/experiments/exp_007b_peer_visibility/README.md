@@ -18,3 +18,7 @@ python -m v0_4.experiments.exp_007b_peer_visibility.run --evaluate --workers 2 -
 Never prepare or reseal completed evidence. Large checkpoints and playback remain
 local with hash manifests. Isolated JavaScript/canvas and drawing-command QA does
 not claim native-browser layout or trusted-input coverage.
+
+Completed evidence: [results](RESULTS.md), [findings](FINDINGS.md),
+[case 008 review](CASE_008_REVIEW.md), [individual lives](INDIVIDUALS.csv),
+[all encounters](ENCOUNTERS.csv) and [execution closure](EXECUTION_CLOSURE.md).
