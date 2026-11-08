@@ -1,0 +1,27 @@
+{
+  "label": "EXP-006B — Part B of EXP-006",
+  "cases": [
+    "007",
+    "026",
+    "030",
+    "020",
+    "031"
+  ],
+  "arms": [
+    "L",
+    "D"
+  ],
+  "original_commit": "2f4631c4e272e838bd6068b9b3c76355548b4479",
+  "original_identity": "2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b",
+  "horizon": 1024,
+  "hunting_alignment_degrees": 10,
+  "pivot_degrees": 20,
+  "maximum_attempts": 4,
+  "rotation_tolerance_radians": 1e-06,
+  "stationary_minimum_active_transitions": 8,
+  "translation_tolerance": 1e-06,
+  "failed_forward_ratio": 0.1,
+  "site_visit_polygon_gap_body_lengths": 0.1,
+  "escape_net_displacement_body_lengths": 0.5,
+  "workers": 2
+}
