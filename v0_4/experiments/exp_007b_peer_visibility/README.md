@@ -22,3 +22,6 @@ not claim native-browser layout or trusted-input coverage.
 Completed evidence: [results](RESULTS.md), [findings](FINDINGS.md),
 [case 008 review](CASE_008_REVIEW.md), [individual lives](INDIVIDUALS.csv),
 [all encounters](ENCOUNTERS.csv) and [execution closure](EXECUTION_CLOSURE.md).
+
+For the retrospective interpretation of steering, competition and the companion’s
+disappearance, see the [closing observations](CLOSING_OBSERVATIONS.md).
