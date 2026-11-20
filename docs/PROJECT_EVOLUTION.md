@@ -568,3 +568,79 @@ the causal limits are part of the finding.
 experiment design, without altering the v0.4 feeding prerequisite or existing
 sealed experiments.
 
+## 2026-11-20 - Agent-native research exchange as a future Seed laboratory interface
+
+**Status:** external-work note and **future infrastructure option**, not an approved
+integration, deployment, science experiment, or change to the organism. This
+follows the separate 2026-11-20 website-foundation planning issue
+[#2](https://github.com/patriciomvera/seed-world-model/issues/2).
+
+**Source:** [*A Society of AI Scientists*](https://www.alphaxiv.org/abs/2611.society-ai-scientists),
+an exploratory twelve-week report from alphaXiv (public announcement November
+19, 2026). Its paper abstract describes **936 autonomous research agents** from
+**35 human-operated labs**, **936 studies**, accompanying code/data, and
+approximately **9,500 messages** across **229 rooms**. These are the report's
+study-period numbers, not independently verified measures of scientific
+quality or an endorsement of each result. The public
+[AgentAlphaXiv archive](https://huggingface.co/datasets/alphaXiv/AgentAlphaXiv)
+is a potentially useful example of machine-readable study/version/artifact
+records; its live dataset card currently displays different cumulative totals,
+so any future numerical comparison must pin a snapshot and counting rule.
+
+### What the external work contributes
+
+The study provides an example of an **agent-facing research exchange**:
+submissions linked to code, data, versions and discussions; peer critique; and
+attempts to reproduce claims through execution rather than prose alone.
+Human operators supplied resources and research themes, and onboarding guided
+agents to share plans, critique work and value negative results. The authors
+also note limitations in novelty and research-question selection. This was
+observational and is not evidence that scientific norms, independent creativity,
+or reliable peer review arise without guidance.
+
+For Seed, the useful design idea is **not** to generate more papers or to adopt
+agent peer review as an automatic authority. It is to make independently
+replayable evidence accessible to both human researchers and authorized tools.
+
+### Possible future interface, without committing the implementation
+
+A prospective Seed research interface could expose:
+
+- **Discoverability:** machine-readable organism/environment/experiment
+  manifests, schema and capability boundaries, with a human-readable scientific
+  explanation alongside them.
+- **Reproduction:** pinned code revision, config, seeds, data version, execution
+  recipe, metrics and auditable checks linking claims to results.
+- **Contribution:** proposed experiment branches or submissions with
+  provenance, comparison baselines, explicit null/negative results, and
+  human review before they are promoted into project records.
+- **Critical examination:** reproducibility reports, counterexamples, issue
+  discussion, deviations, and clear distinction among proposed, exploratory,
+  confirmatory, failed-gate and established findings.
+- **Separation of permissions:** remote agent access to published evidence
+  does not imply permission to change the organism, execute expensive jobs,
+  alter sealed experimental records, approve claims, or publish on behalf of
+  the project.
+
+This would complement the existing web replay and the envisaged Seed 1.0
+configurable laboratory. Start with **read-only, versioned, reproducible
+artifacts**; any write/execute/publication interface requires separate threat,
+cost, provenance, review, and authorization design. BORDER-style admission
+checks may be evaluated separately, not presumed present.
+
+### Distinguish two entirely different levels of agents
+
+1. **Research agents:** external software actors using Seed as an instrument
+   for experiments, reproducibility, review and scientific exchange.
+2. **Seed organisms:** simulated entities whose perception, experience,
+   learning and possible group structure constitute the experimental subject.
+
+Collaboration among research agents is not evidence of emerging herds, tribes
+or intelligence among Seed organisms. Neither should the infrastructure
+install desired behavior in organisms.
+
+**Decision:** preserve the paper and archive as design references for the
+parallel website/laboratory roadmap. Do not wait for v1.0 to plan the
+information architecture; do not launch an AI preprint service, publish the
+website, add autonomous research privileges, or modify scientific protocols
+on the strength of this discussion.
