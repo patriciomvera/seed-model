@@ -147,3 +147,17 @@ for every numerical result, negative/inconclusive findings and playback limits.
 ## 2026-11-20 supplement - Counterfactual capability remains a future hypothesis
 
 Following the [November 18 paper](https://arxiv.org/abs/2611.24778), the author identified counterfactual estimation as a possible *inherited capability*, not an installed strategy. Individual experience may or may not lead an organism to use that capability, and the value of preserving future actions should be learned rather than hard-coded. Perturbations and asymmetric experience are part of the research subject; estimator errors in contact and reactive settings still require explicit measurement. The [evolution note](PROJECT_EVOLUTION.md) records candidate tests and boundaries. No v0.4 protocol, instinct, code, results or immediate continuation point changes.
+
+## 2026-11-20 supplement - Isolated mechanisms before testing herds or tribes
+
+The author clarified a prospective design rule: test candidate capacities
+independently of instinct and memory first, then test organismal access and
+individual lifetime use with matched controls, and only afterward ask what
+happens when more organisms interact. Different histories need not yield the
+same learned behavior. A herd-like movement pattern and a tribe-like,
+history-dependent social organization require **different operational
+definitions and null models**; neither is to be installed as a rule or presumed
+to emerge. The [dated evolution addendum](PROJECT_EVOLUTION.md#2026-11-20---isolate-capabilities-before-testing-collective-organization-follow-up)
+specifies the levels and evidential cautions. This is a future research
+direction, not a modification of the ongoing v0.4 experiment or its records.
+
