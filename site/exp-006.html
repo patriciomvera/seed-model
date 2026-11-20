@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Seed Model, Patricio Vera’s independent research program on minimal artificial organisms in simulated worlds.">
+  <meta name="color-scheme" content="light">
+  <title>EXP-006: Feeding and Conditioning | Seed Model</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Seed Model</a>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="organism.html">Organism</a></li><li><a href="evidence.html" aria-current="location">Evidence</a></li><li><a href="replays.html">Replays</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="reproduce.html">Reproduce</a></li></ul></nav>
+  </div></header>
+  <main id="main" class="wrap record" tabindex="-1">
+    <header class="page-intro record-intro">
+      <p class="eyebrow"><a href="evidence.html#exp-006">Experiments and evidence</a> / v0.4 / EXP-006</p>
+      <h1>Feeding and conditioning</h1>
+      <p class="lede">Can a solitary organism change its approach after favorable and unfavorable experiences, and does that change translate into sustained feeding?</p>
+      <p class="tag"><span>Prospective integrity gate failed</span><span>v0.4 remains open</span><time datetime="2026-11-08">2026-11-08</time></p>
+      <p class="sources">Jump to <a href="#configuration">Configuration</a> · <a href="#results">Results</a> · <a href="#failure">What failed</a> · <a href="#reproduce">Reproduce</a></p>
+    </header>
+
+    <section class="status-strip record-status" aria-labelledby="decision">
+      <div><p class="eyebrow">Decision</p><h2 id="decision">Feeding remains open. Migration is blocked.</h2>
+      <p>All 32 assigned bundles and 96 arm records were retained. The conditioning estimates are descriptive: the audit found overlap between engineering and evaluation probe draws. The feeding and non-degradation gates also failed.</p></div>
+      <a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md">Read the audit <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section aria-labelledby="configuration">
+      <p class="eyebrow">01 / Experiment design</p>
+      <h2 id="configuration">What was compared</h2>
+      <p>Each bundle ran three arms. Each arm had one 1,024-transition autonomous life plus controlled favorable and unfavorable cue assays. In those assays, only acquired memory transferred between standardized trials.</p>
+      <dl class="cards three arm-grid">
+        <div class="card"><dt>R · Inherited reference</dt><dd>EXP-005 C+ in the new solitary world.</dd></div>
+        <div class="card"><dt>L · Learning enabled</dt><dd>Candidate with scene-hue cues, signed credit, bounded retention and probabilistic action selection.</dd></div>
+        <div class="card"><dt>D · Matched disabled control</dt><dd>Same candidate mechanisms, except associative acquisition and retrieval are disabled.</dd></div>
+      </dl>
+      <p class="sources"><a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/PROTOCOL.md">Frozen protocol <span aria-hidden="true">↗</span></a> · <a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/config.json">Configuration <span aria-hidden="true">↗</span></a> · <a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/case_manifest.json">Case manifest <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section aria-labelledby="results">
+      <p class="eyebrow">02 / Outcomes</p>
+      <h2 id="results">A signal in the assays, no feeding clearance</h2>
+      <div class="cards">
+        <article class="card"><p class="tag"><span>Exploratory only</span></p><h3>Controlled transfer</h3>
+          <dl class="metric-list"><div><dt>Favorable cue</dt><dd>+0.197266 <span>[+0.164062, +0.232422]</span></dd></div>
+          <div><dt>Unfavorable cue</dt><dd>+0.273438 <span>[+0.244141, +0.302734]</span></dd></div></dl>
+          <p>These are L minus D pre/post changes, oriented toward improvement, with nominal paired 95% intervals. Both met the numerical criteria; neither supports a prospective conditioning claim.</p>
+        </article>
+        <article class="card"><p class="tag"><span>Feeding floor failed</span></p><h3>Autonomous lives</h3>
+          <dl class="metric-list"><div><dt>Capture mean, L</dt><dd>8.625 <span>required ≥8 per life</span></dd></div>
+          <div><dt>Survived, L</dt><dd>4/32 <span>required ≥16/32</span></dd></div>
+          <div><dt>Fed late, L</dt><dd>4/32 <span>required ≥16/32</span></dd></div></dl>
+          <p>Reserve versus D was unresolved: L minus D was +0.037848 [−0.055877, +0.130810]. The reserve advantage versus R compares the candidate package with the inherited controller; it cannot be attributed to associative learning alone.</p>
+        </article>
+      </div>
+      <p class="sources"><a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md">Complete results and interpretation <span aria-hidden="true">↗</span></a> · <a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/results/2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b/analysis.json">Audited analysis <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section aria-labelledby="failure">
+      <p class="eyebrow">03 / Failure and interpretation</p>
+      <h2 id="failure">Why the evidence gate failed</h2>
+      <div class="cards">
+        <article class="card"><h3>The probe randomization was not disjoint</h3><p>Engineering case identity was omitted from probe seed derivation. All 49 draws matched for each of eight bundle/arm/sign combinations involving bundles 000 and 001, arms L and D, and both cue signs. The autonomous-life streams remained disjoint.</p></article>
+        <article class="card"><h3>Mechanical checks missed the procedural defect</h3><p>No case was dropped, rerun with replacement seeds, or added. The post-freeze audit preserves the estimates and supersedes the mechanical validity flag. Separate failures of the reserve, survival and active translation non-degradation bounds prevent a non-degradation claim.</p></article>
+      </div>
+      <p class="record-caution">The controlled probes do not establish semantic food recognition, biological equivalence, or learned behavior that sustains continuous-life feeding.</p>
+    </section>
+
+    <section aria-labelledby="reproduce">
+      <p class="eyebrow">04 / Reproduction</p>
+      <h2 id="reproduce">Reproduce the record without resealing it</h2>
+      <p>Use the sealed execution and prerequisites in the source records. From the repository root, the report documents this local sequence:</p>
+      <ol class="command-list">
+        <li><strong>Evaluate or resume compatible checkpoints</strong><code>python v0_4/experiments/exp_006_feeding_conditioning/run.py --evaluate --workers 2</code></li>
+        <li><strong>Validate, analyze and render</strong><code>python v0_4/experiments/exp_006_feeding_conditioning/run.py --validate --analyze --render</code></li>
+        <li><strong>Apply the required post-freeze audit</strong><code>python v0_4/experiments/exp_006_feeding_conditioning/audit/finalize.py</code></li>
+      </ol>
+      <p><strong>Do not prepare or reseal the executed cohort.</strong> Always apply the audit after regenerating the frozen analysis. The repository contains a raw-file hash manifest, not the raw checkpoint files. Playback is regenerated locally; this site does not host it, and native-browser playback QA was not verified in the source record.</p>
+      <p class="sources"><a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/execution_record.json">Execution record <span aria-hidden="true">↗</span></a> · <a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/ENGINEERING.md">Engineering record <span aria-hidden="true">↗</span></a> · <a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/v0_4/experiments/exp_006_feeding_conditioning/results/2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b/raw_manifest.json">Raw-file hashes <span aria-hidden="true">↗</span></a></p>
+      <p><a href="evidence.html#exp-006">Back to the experiment index <span aria-hidden="true">↗</span></a></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>Seed Model · Independent research by Patricio Vera</span><span>Review draft · Evidence snapshot 2026-11-20</span></div></footer>
+</body>
+</html>

@@ -21,6 +21,6 @@ python3 site/check_preview.py --screenshots /tmp/seed-review
 # With a system Chromium, pass --chromium /path/to/chromium.
 ```
 
-The optional browser check exercises the six pages at widths 320, 390, 768, and 1440 CSS pixels, navigation, keyboard entry, and the replay's data and scrubber. It captures desktop home, mobile home and mobile evidence at review sizes. Review the images visually, especially narrow navigation and the EXP-006 status. This is a smoke test, not a WCAG audit.
+The optional browser check exercises seven pages at widths 320, 390, 768, and 1440 CSS pixels, navigation, keyboard entry, and the replay's data and scrubber. It captures home and the EXP-006 model record on desktop/mobile, plus the evidence index on mobile. Review the images visually, especially narrow navigation and the EXP-006 status. This is a smoke test, not a WCAG audit.
 
 Pinned GitHub evidence requires access to the private repository. Confirm public equivalents or approved exports before launch.

@@ -18,18 +18,30 @@
   <main id="main" class="wrap" tabindex="-1">
   <section class="hero" aria-labelledby="home-title">
     <div class="hero-copy">
-      <p class="eyebrow">Independent artificial organism research</p>
+      <p class="eyebrow">Seed Model / Artificial organism research</p>
       <h1 id="home-title">What can a minimal organism learn about its world?</h1>
-      <p class="lede">Seed Model studies simulated organisms with limited perception, internal state and experience. The aim is to test which distinctions and actions become possible, and under what conditions.</p>
-      <div class="actions"><a class="button" href="evidence.html">Explore the evidence <span aria-hidden="true">→</span></a><a class="text-link" href="replays.html">Watch the v0.1 replay</a></div>
+      <p class="lede">The researcher sees the whole world. The organism acts on a limited view, internal state, and what it has acquired through experience. Seed Model tests what that difference makes possible.</p>
+      <div class="actions">
+        <a class="button" href="evidence.html">Explore the experiments <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="replays.html">Watch a replay</a>
+      </div>
       <p class="source-note"><a href="https://github.com/patriciomvera/seed-world-model/blob/3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3/docs/FRAMING.md">Research framing <span aria-hidden="true">↗</span></a></p>
     </div>
-    <figure class="hero-figure">
-      <img src="diagram.svg" width="576" height="432" alt="Schematic: a small organism faces a limited field of view within a larger simulated world.">
-      <figcaption><span>FIG. 01</span> A bounded viewpoint · Schematic, not data</figcaption>
+    <figure class="view-pair">
+      <div class="view-panel view-world">
+        <p class="view-label"><span>01</span> Researcher view</p>
+        <img src="observer.svg" width="530" height="280" alt="Overhead diagram: a single agent's rays cover a front-facing sector. Obstacles and one object outside the sector remain visible to the observer.">
+        <p>Overhead geometry shows where objects are, including behind the organism.</p>
+      </div>
+      <div class="view-panel view-agent">
+        <p class="view-label"><span>02</span> Organism input</p>
+        <img src="horizon.svg" width="530" height="86" alt="An ordered row of distance samples, with shorter bars for nearer surfaces. No object types or coordinates are shown.">
+        <p>The early distance-only view reports how far each ray reaches, not what it hits.</p>
+      </div>
+      <figcaption><span>FIG. 01</span> Two views of one scene · Schematic, not recorded data</figcaption>
     </figure>
   </section>
-  <section class="status-strip" aria-labelledby="current"><div><p class="eyebrow">v0.4 open · Latest experiment record · <time datetime="2026-11-08">2026-11-08</time></p><h2 id="current">Why feeding is still an open question</h2><p>EXP-006 retained its full cohort, but the provenance audit found overlap in probe random streams. The conditioning results are exploratory; the prospective evidence gate did not pass.</p></div><a href="evidence.html#exp-006">Read the result and audit <span aria-hidden="true">→</span></a></section>
+  <section class="status-strip" aria-labelledby="current"><div><p class="eyebrow">v0.4 open · Latest experiment record · <time datetime="2026-11-08">2026-11-08</time></p><h2 id="current">Why EXP-006 did not clear the feeding gate</h2><p>EXP-006 retained its full cohort, but the provenance audit found overlap in probe random streams. The conditioning results are exploratory; the prospective evidence gate did not pass.</p></div><a href="exp-006.html">Open the experiment record <span aria-hidden="true">→</span></a></section>
   <section aria-labelledby="start"><h2 id="start">Where to start</h2><div class="cards three">
     <article class="card"><h3>Understand the organism</h3><p>See what the agent senses, what the controller is given, and what only the researcher can observe.</p><p><a href="organism.html">Read the architecture →</a></p></article>
     <article class="card"><h3>Inspect the record</h3><p>Follow the version history and compare evaluated, exploratory and unresolved results, including evidence that did not pass its gate.</p><p><a href="evidence.html">Browse experiments →</a></p></article>

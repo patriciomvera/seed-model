@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8765"
-PAGES = ("index", "organism", "evidence", "replays", "roadmap", "reproduce")
+PAGES = ("index", "organism", "evidence", "replays", "roadmap", "reproduce", "exp-006")
 
 
 def check(binary=None, screenshots=None):
@@ -22,7 +22,7 @@ def check(binary=None, screenshots=None):
                 assert response.ok, name
                 assert page.locator("html").get_attribute("lang") == "en"
                 assert page.locator("h1").count() == 1, name
-                assert page.locator("nav [aria-current=page]").count() == 1
+                assert page.locator("nav [aria-current]").count() == 1
                 assert page.evaluate(
                     "document.documentElement.scrollWidth <= innerWidth"
                 ), (width, name)
@@ -38,8 +38,16 @@ def check(binary=None, screenshots=None):
         assert page.request.get(BASE + "/docs/FRAMING.md").status == 404
 
         page.goto(BASE + "/site/")
-        assert page.locator("figure img").evaluate("(img) => img.naturalWidth > 0")
-        page.get_by_role("link", name="Read the result and audit").click()
+        figures = page.locator(".view-pair img")
+        assert figures.count() == 2
+        assert all(image.evaluate("(img) => img.naturalWidth > 0") for image in figures.all())
+        page.get_by_role("link", name="Open the experiment record").click()
+        assert page.url.endswith("exp-006.html")
+        assert page.get_by_role("heading", name="Feeding and conditioning", exact=True).is_visible()
+        assert page.get_by_text("v0.4 remains open", exact=True).is_visible()
+        page.get_by_role("link", name="What failed", exact=True).click()
+        assert page.url.endswith("exp-006.html#failure")
+        page.get_by_role("link", name="Back to the experiment index").click()
         assert page.url.endswith("evidence.html#exp-006")
         assert page.locator("#exp-006").count() == 1
         page.get_by_role("link", name="Replays", exact=True).click()
@@ -61,6 +69,8 @@ def check(binary=None, screenshots=None):
                 ("index", 1440, 1024, "home-desktop.jpg"),
                 ("index", 390, 844, "home-mobile.jpg"),
                 ("evidence", 390, 844, "evidence-mobile.jpg"),
+                ("exp-006", 390, 844, "exp-006-mobile.jpg"),
+                ("exp-006", 1440, 1024, "exp-006-desktop.jpg"),
             ):
                 page.set_viewport_size({"width": width, "height": height})
                 page.goto(f"{BASE}/site/{page_name}.html")
@@ -68,7 +78,7 @@ def check(binary=None, screenshots=None):
                     path=str(screenshots / filename), type="jpeg", quality=82
                 )
         browser.close()
-    print("PASS: six pages, four viewport widths, keyboard, replay and preview bounds.")
+    print("PASS: seven pages, four viewport widths, keyboard, replay and preview bounds.")
 
 
 if __name__ == "__main__":
