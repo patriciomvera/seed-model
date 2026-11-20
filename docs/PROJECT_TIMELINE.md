@@ -161,3 +161,17 @@ to emerge. The [dated evolution addendum](PROJECT_EVOLUTION.md#2026-11-20---isol
 specifies the levels and evidential cautions. This is a future research
 direction, not a modification of the ongoing v0.4 experiment or its records.
 
+## 2026-11-20 supplement - Agent-native scientific exchange as a prospective site capability
+
+The author shared
+[*A Society of AI Scientists*](https://www.alphaxiv.org/abs/2611.society-ai-scientists)
+as an external reference for Seed's future open research infrastructure.
+The relevant idea is an agent-accessible exchange of **reproducible, versioned
+experimental evidence**, not autonomous publication volume or a new result about
+Seed organisms. The [evolution note](PROJECT_EVOLUTION.md) distinguishes
+**research agents interacting with the laboratory** from **artificial
+organisms inside the experiments**, and records possible read-only manifests,
+replay assets, provenance, submissions and review controls.
+This remains a proposed infrastructure capability connected to
+[website planning issue #2](https://github.com/patriciomvera/seed-world-model/issues/2),
+not a deployment, new permission grant, or change to the v0.4 protocol.
