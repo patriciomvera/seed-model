@@ -500,3 +500,71 @@ requires its own prospective freeze, controls, thresholds and provenance.
 instinct, promote the concept into the v0.4 feeding gate, claim an implemented
 option-value learner, or amend existing registered results.
 
+## 2026-11-20 - Isolate capabilities before testing collective organization (follow-up)
+
+**Status:** experimental-design principle and future research horizon. Not a
+preregistration, code change, v0.4 scope decision, or empirical claim. This
+extends the counterfactual and real-options note immediately above.
+
+### Keep experimental levels separate
+
+A candidate **capability** (for example, a counterfactual estimator) should be
+testable behind an explicit interface **without installing it as a new instinct,
+memory system, or prescribed behavior**. A standalone test may give the
+mechanism controlled inputs and compare its outputs with independent ground
+truth. Such an instrument-level test establishes what a component can calculate,
+not what an organism knows, remembers or chooses.
+
+Progress only through separately declared levels:
+
+1. **Isolated mechanism:** assess competence, limits, error and falsifying
+   controls in an independent harness. No organismal learning or behavioral
+   success is inferred from component accuracy.
+2. **Organism integration:** expose the mechanism to a single organism through
+   a specified interface. Keep the existing instinct and memory unchanged
+   unless a subsequent experiment explicitly tests their modification.
+   Compare access enabled versus disabled, and separate use of a capacity
+   from learning to use it. Installed evaluation or decision rules may not
+   covertly encode the target outcome.
+3. **Individual histories:** allow distinct experience under identical
+   starting architectures. Track which encounters occurred, learned states,
+   behavior changes, survival and null cases at the individual level.
+   Unequal opportunity to learn is part of the data, not grounds to assume
+   every organism should express the capability.
+4. **Multiple organisms:** increase group size only under a dedicated
+   prospective comparison with interaction-on/off, visibility, shared resource
+   and relevant learned-capacity controls. Look for collective organization
+   without adding flocking, hierarchy, cooperation or tribal membership
+   instructions merely to obtain a desired pattern.
+
+The test hierarchy is about **causal attribution**, not a claim that every
+capacity must succeed at one level before other questions can be explored.
+Predictor inputs, replay oracles and global observer traces must remain separate
+from organism-accessible signals. Hold the baseline mechanisms constant when
+testing one new capability. Keep negative and heterogeneous results.
+
+### What would count as a herd or a tribe?
+
+**Herd-like patterns** (persistent aggregation, aligned movement or recurrent
+proximity) are candidate *observations*, not sufficient evidence of
+coordination. Test them against shared attraction to food, environmental
+geometry, collision constraints, common instincts and chance.
+
+**Tribe-like organization** is a much stronger, provisional analogy: it would
+require an operationally defined and persistent social structure—for example,
+partner-specific recognition, history-dependent differential interactions,
+stable associations across changing contexts, or transmission of acquired
+behavior—demonstrated against nonsocial and shuffled-identity controls.
+Mere proximity, matched trajectories, unequal feeding or survival, and visible
+peer reactions do **not** establish a tribe, shared intention, culture or
+social understanding.
+
+These words name **questions**, not expected or required results. We do not
+guarantee that more individuals will produce either phenomenon. If none appears,
+the causal limits are part of the finding.
+
+**Decision:** preserve the modular sequence—**capability -> organismal access
+-> individual experience -> population interaction**—as guidance for future
+experiment design, without altering the v0.4 feeding prerequisite or existing
+sealed experiments.
+
