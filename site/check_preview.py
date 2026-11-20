@@ -40,6 +40,9 @@ def check(binary=None, screenshots=None):
         page.goto(BASE + "/site/")
         figures = page.locator(".view-pair img")
         assert figures.count() == 2
+        trace = page.locator(".field-figure img")
+        assert trace.evaluate("(img) => img.naturalWidth > 0")
+        assert page.get_by_role("link", name="Open the original replay").get_attribute("href") == "../web/index.html"
         assert all(image.evaluate("(img) => img.naturalWidth > 0") for image in figures.all())
         page.get_by_role("link", name="Open the experiment record").click()
         assert page.url.endswith("exp-006.html")
