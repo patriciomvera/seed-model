@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 432" width="576" height="432">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" fill="none" stroke="#a6c69b" stroke-opacity=".16"/>
+    </pattern>
+    <radialGradient id="light"><stop stop-color="#a4cf91" stop-opacity=".55"/><stop offset="1" stop-color="#a4cf91" stop-opacity=".12"/></radialGradient>
+  </defs>
+  <rect width="576" height="432" fill="#182921"/>
+  <rect x="24" y="24" width="528" height="384" fill="url(#grid)" stroke="#758f76"/>
+  <circle cx="245" cy="233" r="170" fill="none" stroke="#b8cbb0" stroke-opacity=".25" stroke-dasharray="4 8"/>
+  <circle cx="245" cy="233" r="118" fill="none" stroke="#b8cbb0" stroke-opacity=".28" stroke-dasharray="4 8"/>
+  <path d="M245 233 359 91A182 182 0 0 1 421 281Z" fill="url(#light)" stroke="#d1e8af" stroke-width="2"/>
+  <g fill="none" stroke="#d1e8af" stroke-opacity=".5">
+    <path d="m245 233 150-104m-150 104 167-68m-167 68 178-33m-178 33 181 3m-181-3 177 31"/>
+  </g>
+  <path d="m93 116 53 0 14 69-72 32-30-37zM379 323h91l21 35-22 22h-90Z" fill="#324c3e" stroke="#7c9d7d"/>
+  <circle cx="397" cy="205" r="9" fill="#e2d399"/>
+  <circle cx="245" cy="233" r="23" fill="#a5cd8a" opacity=".22"/>
+  <circle cx="245" cy="233" r="14" fill="#d6eaac"/>
+  <path d="m242 229 9 3-8 5Z" fill="#243f2e"/>
+  <g fill="#d4e4c9" font-family="monospace" font-size="13" letter-spacing="2">
+    <text x="44" y="51">OBSERVATION FRAME</text>
+    <text x="346" y="64">SENSED SECTOR</text>
+    <text x="93" y="310">ORGANISM</text>
+  </g>
+  <g stroke="#b8cbb0" fill="none"><path d="M365 69v15m-181 220h19l27-54"/></g>
+</svg>
