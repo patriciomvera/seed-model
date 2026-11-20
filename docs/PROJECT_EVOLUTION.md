@@ -415,3 +415,88 @@ prospective validity fails, and the combined feeding prerequisite remains open.
 The existing cohort was completed for audit without replacement, exclusion,
 extension or resealing. Historical experiments and unrelated v0.3 work were
 preserved. This is not a repaired experiment or migration clearance.
+
+## 2026-11-20 - Counterfactual capacity and learned option value (proposed)
+
+**Status:** conceptual research note / candidate mechanism; not implemented, not
+preregistered, not evaluated, and not assigned to the next version. This entry
+records a discussion on 2026-11-20; it does not claim first conception of real
+options or counterfactual learning on that date.
+
+**External reference:** Randall Balestriero, Yann LeCun and Kerda Varaku,
+[“Counterfactual World Models: JEPAs That Reason About 'What If'”](https://arxiv.org/abs/2611.24778)
+(arXiv:2611.24778, submitted 2026-11-18). The paper proposes an
+outcome-conditioned counterfactual correction: observed next state plus the
+factual predictor's difference between an alternative and the executed action.
+It reports improvements in simulated physical settings without counterfactual
+training data or retraining the underlying world model, under assumptions that
+include suitable action/disturbance separation and regular dynamics. This is a
+**candidate technical ingredient**, not a validated Seed mechanism.
+
+### Architectural distinction
+
+The author reaffirmed a separation between **inherited capacity** and
+**ontogenetic development**. Seed may endow an organism with machinery for
+perception, prediction, memory and potentially counterfactual estimation, while
+its own encounters determine whether, when and how those capacities influence
+behavior. Installed machinery does not entitle us to claim an installed
+counterfactual policy, a learned concept, or an improved survival strategy.
+Organisms with identical initial architecture may develop different behaviors
+because their individual histories differ; some may never use a capacity in a
+measurably useful way.
+
+Perturbations, competition, unexpected contact and incomplete experience are
+not defects to be removed from the organism's world: they are part of the
+phenomenon under study. One organism may receive an informative encounter and
+another may not. This does **not** remove the paper's mathematical limitations:
+contact discontinuities and action-dependent or reactive disturbances may make
+a particular counterfactual estimator inaccurate. Those limitations should be
+measured rather than used to exclude life's variability from Seed.
+
+### Open hypothesis: learned value of future options
+
+Could lived experience teach an organism to favor actions that preserve viable
+future alternatives, without an innate rule to maximize flexibility,
+reversibility, or the number of options? This is the previously discussed
+**real-options analogy**, extended by a potential counterfactual mechanism.
+Instinct retains basic functional survival pressures; value assigned to
+alternative future actions, if it appears, must be acquired through
+consequences. A mechanism that estimates what might have happened is not
+itself evidence that the organism learned to value future options.
+
+The phrase **“free will in potential”** was used as a philosophical analogy:
+providing possible deliberative machinery does not guarantee its expression.
+Neither counterfactual accuracy nor divergent behavior would demonstrate
+metaphysical free will, consciousness or subjective understanding.
+
+### Candidate future tests (not a protocol)
+
+1. **Mechanism check:** first establish a factual action-conditioned predictor
+   suitable for the chosen behavioral organism; prior Seed predictor work and
+   the v0.4 controller are not currently a demonstrated single integration.
+   In replayable matched world states, compare estimated alternative outcomes
+   with counterfactual replays under controlled seeds and disturbances.
+2. **Boundary check:** test smooth motion separately from contacts, competition
+   and reactive peers. Report error and calibration; the estimator must not be
+   assumed valid just because a residual exists.
+3. **Learning check:** make alternative-outcome information available without
+   programming a behavioral preference for preserving options. Compare with
+   access-disabled controls, using held-out lives and individual-level
+   trajectories. Evaluate whether experience changes choice, not merely whether
+   the model can calculate a hypothetical outcome.
+4. **Option-value check:** externally quantify future *viable* actions under the
+   energy and environment constraints, while withholding this oracle metric from
+   the organism unless specifically preregistered as an intervention. Test
+   whether any preference for preserving flexibility emerges and whether it
+   improves persistence relative to proper controls.
+
+All counterfactual replay states and observer-only scores belong to the
+evaluation harness, **not** to the organism's sensory stream. A null result,
+unused capacity, unreliable estimator or divergence between individuals is
+informative; none should be reframed as proof of emergence. Any experiment
+requires its own prospective freeze, controls, thresholds and provenance.
+
+**Decision:** preserve the idea for a future Seed experiment; do not change the
+instinct, promote the concept into the v0.4 feeding gate, claim an implemented
+option-value learner, or amend existing registered results.
+
