@@ -184,3 +184,9 @@ recovery change, and the review limits. The [local evidence review](v0_4/review_
 records artifact availability and playback checks. Functional feeding remains
 unresolved and feeding-dependent migration remains blocked. The phase scope
 decision remains with the author.
+
+## 2026-11-21 supplement — Author closes v0.4 and opens v0.5 planning
+
+Patricio Vera explicitly approved the [v0.4 development-stage closure](v0_4/V0_4_CLOSURE.md) after the review package and feeding-language clarification. The achieved pathway from acquired experience to changed decisions and physical movement, together with observed autonomous hunting, is recorded as a substantive result. The unmet combined feeding criterion and prospective conditioning limitation retain their narrow meaning and original evidence; feeding-dependent migration remains a separate blocked dependency.
+
+The author assigns counterfactual capacity, learned valuation of future action options and recognition-related interactions among several organisms to [v0.5 planning](v0_5/README.md). Test isolated capacities before integration, preserve the distinction between potential and lifetime use, and define recognition before interpreting group behavior. This dated decision supersedes the candidate's under-review phase status without changing prior protocols, results or seals.

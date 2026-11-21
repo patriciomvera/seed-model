@@ -1,6 +1,6 @@
 # Seed Model
 
-**Current status (2026-11-21).** Seed v0.4 has a [closure candidate](docs/v0_4/V0_4_CLOSURE_CANDIDATE.md) under review. Functional feeding remains unresolved and feeding-dependent migration remains blocked. See the [local evidence and playback review](docs/v0_4/review_2026_11_21/REVIEW.md), [rejected EXP-006B recovery change](v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/README.md), [EXP-007 competition findings](v0_4/experiments/exp_007_dyadic_competition/FINDINGS.md), and [EXP-007B visibility findings](v0_4/experiments/exp_007b_peer_visibility/FINDINGS.md).
+**Current status (2026-11-21).** Seed v0.4 is [CLOSED as a development stage](docs/v0_4/V0_4_CLOSURE.md) by Patricio Vera. Its retained organism uses acquired experience to change decisions and realized movement; autonomous feeding, including sustained hunting in some individuals, was observed. The closure records the specific unmet feeding-performance criterion and evidence limits. [v0.5 planning](docs/v0_5/README.md) now covers counterfactual capacity, learned value of future options and recognition-related behavior among several organisms. See the [evidence and playback review](docs/v0_4/review_2026_11_21/REVIEW.md). Earlier dated entries below preserve their historical status.
 
 > **v0.4 solitary feeding and conditioning completed with an integrity failure (2026-11-08).**
 > [EXP-006 findings, local playback and reproduction](v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md)

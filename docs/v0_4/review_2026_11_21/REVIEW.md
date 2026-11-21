@@ -1,5 +1,7 @@
 # Seed v0.4 local evidence review
 
+**Subsequent author decision — 2026-11-21:** v0.4 is CLOSED as a development stage. The [canonical closure](../V0_4_CLOSURE.md) records the achieved experience-to-action capability, observed autonomous feeding and the specific unmet combined feeding criterion. The review text below is preserved as the pre-decision record.
+
 **2026-11-21 (America/Santiago).** Companion to the [closure candidate](../V0_4_CLOSURE_CANDIDATE.md).
 
 ## Review baseline

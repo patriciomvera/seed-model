@@ -1,5 +1,7 @@
 # Seed Model v0.4 closure candidate
 
+**Subsequent author decision — 2026-11-21:** v0.4 is CLOSED as a development stage. The [canonical closure](V0_4_CLOSURE.md) records the achieved experience-to-action capability, observed autonomous feeding and the specific unmet combined feeding criterion. The review text below is preserved as the pre-decision record.
+
 **2026-11-21 (America/Santiago) · Candidate under review. Functional feeding remains unresolved and feeding-dependent migration remains blocked.** This is a proposal for Patricio Vera's phase-scope decision. The [local review](review_2026_11_21/REVIEW.md) records provenance, validation and playback coverage.
 
 ## What v0.4 set out to learn

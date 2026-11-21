@@ -1,5 +1,7 @@
 # Seed Model v0.4 — shared-world interaction
 
+**Current status — 2026-11-21:** development stage CLOSED by Patricio Vera. Read the [canonical closure](V0_4_CLOSURE.md) for the achieved experience-to-action capability, observed autonomous feeding and specific remaining limits. [v0.5](../v0_5/README.md) is the selected next research direction. Earlier entries below preserve their dated scope.
+
 **Date:** 2026-10-10 (America/Santiago)
 
 **Revision:** D3 — minimal Flatland geometry scope
@@ -870,3 +872,9 @@ recovery remains the reference. EXP-007 and EXP-007B completed their fixed
 collections. See the [local review](review_2026_11_21/REVIEW.md) for retained
 artifact and playback verification. Functional feeding remains unresolved and
 feeding-dependent migration remains blocked.
+
+## 25. Author closes v0.4 and selects v0.5 — 2026-11-21
+
+After acceptance of the reviewed package and clarification of the feeding terminology, Patricio Vera closes the development stage. The [canonical closure](V0_4_CLOSURE.md) leads with the demonstrated influence of acquired experience on realized action and observed autonomous hunting. The unmet combined feeding criterion, exploratory conditioning evidence and feeding-dependent migration restriction retain their specific scope; they do not mean that experience-based action or feeding has yet to be implemented.
+
+The [v0.5 direction](../v0_5/README.md) selects counterfactual capacity, learned value of future options and recognition-related behavior among several organisms. Capabilities are to be examined separately before integration and population-level interpretation. Scientific records and the website draft are preserved.

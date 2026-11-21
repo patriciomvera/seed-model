@@ -644,3 +644,11 @@ parallel website/laboratory roadmap. Do not wait for v1.0 to plan the
 information architecture; do not launch an AI preprint service, publish the
 website, add autonomous research privileges, or modify scientific protocols
 on the strength of this discussion.
+
+## 2026-11-21 — v0.4 closed; counterfactuals, learned options and recognition selected for v0.5
+
+Patricio Vera approved the [canonical v0.4 closure](v0_4/V0_4_CLOSURE.md) after reviewing the delivery package. The experience-to-action capability introduced in EXP-006 and retained in EXP-007/007B is an achieved part of the organism. Some individuals sustained autonomous hunting. The unmet registered feeding-performance and evidence criteria remain separately documented; the closure does not erase that achieved capability or convert inconclusive results into positive ones.
+
+The November 20 counterfactual and real-options discussion is now assigned to the [v0.5 research direction](v0_5/README.md), alongside several-organism experiments asking whether recognition emerges. The valuation of future options must be acquired through individual experience rather than installed as an instinctive preference. Initial tests should isolate proposed capabilities before integration with instinct and memory, followed by individual use and relevant population comparisons. Potential capacity does not guarantee the experiences or uses that express it.
+
+Recognition needs an operational definition that separates body detection, organism/non-organism discrimination, sensitivity to contingency and individual familiarity. Herd- or tribe-like patterns remain hypotheses. This is a direction-setting decision; concrete interventions and cohorts require their own prospective records. Feeding-dependent migration retains its existing dependency, and this entry starts no simulation or website deployment.
