@@ -1,0 +1,2 @@
+EXP-007B — Does seeing the other larva change the next turn? validated worlds 32
+Exit status: 0

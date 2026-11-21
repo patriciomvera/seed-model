@@ -861,3 +861,12 @@ interval [+.125450,+.294364]), but its gain over the matched disabled control
 is unresolved (+.037848, [-.055877,+.130810]). Only 4/32 survive and 4/32 feed
 late, below both 16/32 floors. Live browser QA was unavailable; isolated playback
 code/canvas checks and recorded-frame inspection are separately disclosed.
+
+## 24. Closure candidate under review — 2026-11-21
+
+The [closure candidate](V0_4_CLOSURE_CANDIDATE.md) indexes the completed
+comparisons and their limits. EXP-006B was rejected and the original Part A
+recovery remains the reference. EXP-007 and EXP-007B completed their fixed
+collections. See the [local review](review_2026_11_21/REVIEW.md) for retained
+artifact and playback verification. Functional feeding remains unresolved and
+feeding-dependent migration remains blocked.

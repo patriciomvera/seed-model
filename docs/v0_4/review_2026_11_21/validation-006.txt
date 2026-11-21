@@ -1,0 +1,2 @@
+validated 96 arm records
+Exit status: 0

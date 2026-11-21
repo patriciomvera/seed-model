@@ -1,0 +1,158 @@
+Navigation README.md HEAD blob 7eba43fb30023cacf79756b7cb7ed969ab651f3b
+Navigation docs/README.md HEAD blob cfc8582f28f418b675980ce003ac6fc9b6e1eb02
+Navigation docs/v0_4/README.md HEAD blob 7c2e33f942796188395165dc2471e702f35489fc
+Navigation docs/PROJECT_TIMELINE.md HEAD blob 9775ba03ae8d721878b0b4941bbddb6a972d5659
+
+v0_4/experiments/exp_001_shared_world_pilot
+REPORT.md HEAD Git blob 2aed2ab54d490d07301ccd9dd8216f9d93929e47 working bytes equal HEAD True
+canonical case manifest SHA-256 matches True
+results checkpoints 0 compressed bytes 0 HTML 0 numerical summaries ['analysis.json']
+pilot archive HEAD Git blob 70b8afff3ed8b0d8daba4e52e267760e63b6d212 working bytes equal HEAD True members ['latest.json'] CRC failure None
+tracked checkpoint paths 0
+sampled checkpoint, numerical summary and HTML Git blob matches 1 / 1 discrepancies []
+
+v0_4/experiments/exp_001_shared_world_pilot/corrected
+RESULTS.md HEAD Git blob ceb09d8f170cefc337998b55cd7daabd8e376e83 working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob 7246d87ecf899320f1fec01363031ac29efe2bbb working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob 0ad162105aee542f2fb3715789f9f422c21eb342 working bytes equal HEAD True
+execution_record.json HEAD Git blob 760e0be3a085af05affa51e3b9311ca4cf3afe64 working bytes equal HEAD True
+identity 2cf823311e90e44f625fdca58d631f8eaac5ce91ebedca7d5fa6749f9f7a4077 executable/freeze db46a6bf96c5d7dcd8a5d443090247a11b0cbd37 runtime None
+source SHA-256 36 / 36 discrepancies []
+canonical case manifest SHA-256 matches True
+results/2cf823311e90e44f625fdca58d631f8eaac5ce91ebedca7d5fa6749f9f7a4077 checkpoints 32 compressed bytes 4821246 HTML 2 numerical summaries ['analysis.json']
+tracked checkpoint paths 32
+sampled checkpoint, numerical summary and HTML Git blob matches 3 / 3 discrepancies []
+
+v0_4/experiments/exp_002_shared_world_evaluation
+RESULTS.md HEAD Git blob 86c5bde4a07e4441a252f1fde8780511f251fd1e working bytes equal HEAD True
+PROTOCOL.md HEAD Git blob 5d5253a520a2e365c2570925f401d4f9fa351400 working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob 960ad288c652efa2a543096d145d2a56e08af4ad working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob d9999f022679de767f47aec9463add557db41e23 working bytes equal HEAD True
+execution_record.json HEAD Git blob aaeec32b01409d6bbb4600c5c426e0dde731e488 working bytes equal HEAD True
+identity c7616a2f68041446eb3e154cd7d2fcd957f903ffc54db778c538289cd18e3185 executable/freeze 4ff1e18ae7d91733f6d21a4ffab7a37808973bd0 runtime {'numpy': '2.3.3', 'python': '3.13.0', 'scipy': '1.16.2'}
+source SHA-256 44 / 44 discrepancies []
+canonical case manifest SHA-256 matches True
+results/c7616a2f68041446eb3e154cd7d2fcd957f903ffc54db778c538289cd18e3185 checkpoints 176 compressed bytes 27744555 HTML 46 numerical summaries ['analysis.json']
+tracked checkpoint paths 176
+sampled checkpoint, numerical summary and HTML Git blob matches 3 / 3 discrepancies []
+
+v0_4/experiments/exp_003_food_value_obstacles
+RESULTS.md HEAD Git blob bb916b5cca08f65b79ddaf8375ad0c2ec6bfe8af working bytes equal HEAD True
+PROTOCOL.md HEAD Git blob 87e83dc651137eeb0caa3998695cf9fa5516155d working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob 3860253e9550e7d3e27d87ddefa0f699588baf39 working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob 6d634defa40a2dd67292cad35cbecfe47e53af13 working bytes equal HEAD True
+execution_record.json HEAD Git blob 217ddd764316e2127cfc1181fdf61ec5bb86a70e working bytes equal HEAD True
+identity 6a4865d099da44d3ddd4f3acb866d8842e57037dd30ac610c14b7fcfd250b12a executable/freeze 2bb250d8a97f3c1088bff176d30c3f6aa2ce691d runtime {'numpy': '2.3.3', 'python': '3.13.0', 'scipy': '1.16.2'}
+source SHA-256 53 / 53 discrepancies []
+canonical case manifest SHA-256 matches True
+results/6a4865d099da44d3ddd4f3acb866d8842e57037dd30ac610c14b7fcfd250b12a checkpoints 768 compressed bytes 140650792 HTML 69 numerical summaries ['analysis.json']
+tracked checkpoint paths 768
+sampled checkpoint, numerical summary and HTML Git blob matches 3 / 3 discrepancies []
+
+v0_4/experiments/exp_004_contact_cost
+RESULTS.md HEAD Git blob a2bcd31832a2abd91c97eed3e5b3dd547bcd2cba working bytes equal HEAD True
+PROTOCOL.md HEAD Git blob 61e823f0290d7d87d3bc63cef8afd34486d6b324 working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob 306cc662d57174286a591f52fee3a2789c76b527 working bytes equal HEAD True
+DEVIATIONS.md HEAD Git blob 2199d3a057eae9764a07004825be564266261fd5 working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob 2c7232982a5672a06f81b6bac10d8d818bc1adb0 working bytes equal HEAD True
+execution_record.json HEAD Git blob 2e6cf472c551f624dfd90c550a989372df8b8509 working bytes equal HEAD True
+identity c3e4f94c3bb534f4d11a1df2eebb417190f0132db1d434224c0fa9c6ac4e127a executable/freeze ecd58a6df5cd2a3d992ce2a48eca20d2c6bb3e5b runtime {'numpy': '2.3.3', 'python': '3.13.0', 'scipy': '1.16.2'}
+source SHA-256 62 / 62 discrepancies []
+canonical case manifest SHA-256 matches True
+results/c3e4f94c3bb534f4d11a1df2eebb417190f0132db1d434224c0fa9c6ac4e127a checkpoints 64 compressed bytes 12188281 HTML 34 numerical summaries ['analysis.json']
+tracked checkpoint paths 64
+sampled checkpoint, numerical summary and HTML Git blob matches 3 / 3 discrepancies []
+results/d343dc8a8a23b704886da9aa11853de6b3e4422741f9ad0f86fbd9702d414c9c checkpoints 1 compressed bytes 178868 HTML 0 numerical summaries []
+tracked checkpoint paths 1
+sampled checkpoint, numerical summary and HTML Git blob matches 1 / 1 discrepancies []
+
+v0_4/experiments/exp_005_color_association
+RESULTS.md HEAD Git blob 91ba35273292cee66fededb9cee9511960313ed7 working bytes equal HEAD True
+PROTOCOL.md HEAD Git blob f8112b9bfc06fec66f9c0bb8eba52721b8436f86 working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob 8cab69f0d06ab7e44f88e0c526f3508093f95963 working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob 64410223d165393893d63a3c37bce1e62b4cbd6a working bytes equal HEAD True
+execution_record.json HEAD Git blob e8a1e13b7e6a4974f386a654872d6f2d644eceda working bytes equal HEAD True
+identity 7c8c83e0a56480389ce2d805cc56c0164d15bab6ef061ca6a042b970a1b72fca executable/freeze 70aaabc47d3f7e21229765fd9da18f46941effab runtime {'numpy': '2.3.3', 'python': '3.13.0', 'scipy': '1.16.2'}
+source SHA-256 73 / 73 discrepancies []
+canonical case manifest SHA-256 matches True
+results/7c8c83e0a56480389ce2d805cc56c0164d15bab6ef061ca6a042b970a1b72fca checkpoints 96 compressed bytes 113965606 HTML 37 numerical summaries ['analysis.json']
+tracked checkpoint paths 96
+sampled checkpoint, numerical summary and HTML Git blob matches 3 / 3 discrepancies []
+
+v0_4/experiments/exp_006_feeding_conditioning
+RESULTS.md HEAD Git blob 1f0a1118d26f5554dee0348c8ba9c905e2fcaaa9 working bytes equal HEAD True
+PROTOCOL.md HEAD Git blob 4fccdd102e9260e105f8406c9d801450df7a242e working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob 26b9ef16e20acf2c15b1b1dcd575c3ec3cd5d51a working bytes equal HEAD True
+PROVENANCE_AUDIT.md HEAD Git blob fc8a176074abb4e1804da331fef3a2013a4c70db working bytes equal HEAD True
+EXECUTION_CLOSURE.md HEAD Git blob 594dc5d5b0c69521571e17c74aca2c78c98f686e working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob 922924db461ab95353421a39ecfb28404d893484 working bytes equal HEAD True
+execution_record.json HEAD Git blob d8c9f992ac60227ccae54822586f9750716decbf working bytes equal HEAD True
+identity 2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b executable/freeze 2f4631c4e272e838bd6068b9b3c76355548b4479 runtime {'numpy': '2.3.3', 'python': '3.13.0', 'scipy': '1.16.2'}
+source SHA-256 87 / 87 discrepancies []
+canonical case manifest SHA-256 matches True
+results/2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b checkpoints 96 compressed bytes 76176747 HTML 1 numerical summaries ['analysis.json', 'frozen_mechanical_analysis.json']
+tracked checkpoint paths 0
+sampled checkpoint, numerical summary and HTML Git blob matches 1 / 1 discrepancies []
+raw_manifest.json HEAD blob 0df75edaf11f50b3063dfcebd725c5b400c7ec03 blob byte match True {'match': 96}
+artifact_manifest.json HEAD blob 6c8008f17473b0ed9dc26bf9d4ff1670509183bc blob byte match True {'match': 15}
+playback SHA-256 6f38f22f4dc99fda868ddd19f8c8797e609cbe680a30299efbe3f1dc8878119a playback.html
+playback_manifest.json HEAD blob ed7bfca0eb8e27ae9a3a740d459a50bea9b3399c blob byte match True {'match': 1}
+byte mismatch C:\seed-world-model\v0_4\experiments\exp_006_feeding_conditioning\results\2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b\playback.html expected 892bec4c6d9b46fd3467ce1327cbbabfb6665a26becc43d39263b4f23ffc2f7c actual 6f38f22f4dc99fda868ddd19f8c8797e609cbe680a30299efbe3f1dc8878119a
+frozen_playback_manifest.json HEAD blob 16738602e5c90bb8f9ff38f7a69148c79b1443b2 blob byte match True {'mismatch': 1}
+
+v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery
+RESULTS.md HEAD Git blob c503c177b0b82b78272ad91f4b12ed14d409376e working bytes equal HEAD True
+PROTOCOL.md HEAD Git blob 31c22a6382827b213df93b1795876138cc30faf0 working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob 4adc6ed8c0ba531a487639e1ba3f59049f6c5879 working bytes equal HEAD True
+EXECUTION_CLOSURE.md HEAD Git blob 897ca7d3c2b41cf7f949cfdfda5b50ceefea56d4 working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob c61ddd0635da61cb0aafadafbef420a133de6096 working bytes equal HEAD True
+execution_record.json HEAD Git blob 4926e8d5ecc47fca7a7838f71d6530c29e644e29 working bytes equal HEAD True
+identity 9aaaa6685add238136315bf3e34fcb6017246f9fad0a20bedcedc9c6c714777a executable/freeze dc73fdede7dfef81dbd8d9bec7b53a88c81e520b runtime {'numpy': '2.3.3', 'python': '3.13.0', 'scipy': '1.16.2'}
+source SHA-256 104 / 104 discrepancies []
+results/9aaaa6685add238136315bf3e34fcb6017246f9fad0a20bedcedc9c6c714777a checkpoints 10 compressed bytes 4194852 HTML 1 numerical summaries ['analysis.json']
+tracked checkpoint paths 0
+sampled checkpoint, numerical summary and HTML Git blob matches 1 / 1 discrepancies []
+raw_manifest.json HEAD blob 62eb163310af6854b2994c8d7114aecdabcfe8c7 blob byte match True {'match': 10}
+artifact_manifest.json HEAD blob 30eafb72e9c4f7ee1c4be5e3e1bd4ce173bc9277 blob byte match True {'match': 32}
+playback SHA-256 5083f258a962ecbf71d80adb3d9be229be424b4fd457cc6bb82175bd47227df1 playback.html
+playback_manifest.json HEAD blob 000a477d5f064df147faae9fcfab123391b6a90c blob byte match True {'match': 1}
+
+v0_4/experiments/exp_007_dyadic_competition
+RESULTS.md HEAD Git blob 848ad249ef786e4552a36004e00335e80beacf03 working bytes equal HEAD True
+PROTOCOL.md HEAD Git blob 27c3494128a9d935f2bae81338cc0eb4fb8e7ca9 working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob 1ba1128c49e2c30718ed7ab3f9905419d8eb7ce6 working bytes equal HEAD True
+EXECUTION_CLOSURE.md HEAD Git blob 8bd9a5d4fdce774e3919eef1959f4bee22ca72d7 working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob 0d992e201ff7803372598275f0e516dc64d47f28 working bytes equal HEAD True
+execution_record.json HEAD Git blob 7feec38f697afc857201ad8bf515110bd07c7bad working bytes equal HEAD True
+identity e78bd8680c293214e40163882c6387fa2cac5c54f4f71c0ed7a084c03071bb20 executable/freeze 12599aafa4b711602b9b97b7490c92b56105958a runtime {'numpy': '2.3.3', 'python': '3.13.0', 'scipy': '1.16.2'}
+source SHA-256 103 / 103 discrepancies []
+canonical case manifest SHA-256 matches True
+results/e78bd8680c293214e40163882c6387fa2cac5c54f4f71c0ed7a084c03071bb20 checkpoints 160 compressed bytes 242068633 HTML 1 numerical summaries ['analysis.json']
+tracked checkpoint paths 0
+sampled checkpoint, numerical summary and HTML Git blob matches 1 / 1 discrepancies []
+raw_manifest.json HEAD blob dc9d8db0c54ffc69b02e3458fe079ab0a745f0c6 blob byte match True {'match': 160}
+artifact_manifest.json HEAD blob 3b71c678382e1f59e25ad17ac068584cd6360034 blob byte match True {'match': 64}
+playback SHA-256 8a682fb4166153863ae3739cd1cba28e737981d909d005b793707daf2864d86c playback.html
+playback_manifest.json HEAD blob 03297ae6a2865d82ebfbb61f5f7da81a89da98a4 blob byte match True {'match': 1}
+
+v0_4/experiments/exp_007b_peer_visibility
+RESULTS.md HEAD Git blob aa808a3183852614ad2282ee1886eee2ed17c0e5 working bytes equal HEAD True
+PROTOCOL.md HEAD Git blob 372ced6691d56ea1b3eacd2fb9769afc7819fa4e working bytes equal HEAD True
+ENGINEERING.md HEAD Git blob e90614f151995358cad062bf8ca70a0f35def721 working bytes equal HEAD True
+EXECUTION_CLOSURE.md HEAD Git blob ded27a4ceedd4340b60508c3314d38fe8a229c51 working bytes equal HEAD True
+execution_snapshot.json HEAD Git blob 412206c69eecd686a9694ac831282e6e04c62bdb working bytes equal HEAD True
+execution_record.json HEAD Git blob 3666421e7b6a901d4941a08734bce2cb1bac6b58 working bytes equal HEAD True
+identity ad7426668ff90e48deff7733ae1bb03e403c1f52b2d85b64720e6c2ad6c40ea3 executable/freeze 971c4f3a5ce74a114bf3fe7fcc07e9b578283fea runtime {'numpy': '2.3.3', 'python': '3.13.0', 'scipy': '1.16.2'}
+source SHA-256 128 / 128 discrepancies []
+canonical case manifest SHA-256 matches True
+results/ad7426668ff90e48deff7733ae1bb03e403c1f52b2d85b64720e6c2ad6c40ea3 checkpoints 32 compressed bytes 76315629 HTML 1 numerical summaries ['analysis.json']
+tracked checkpoint paths 0
+sampled checkpoint, numerical summary and HTML Git blob matches 1 / 1 discrepancies []
+raw_manifest.json HEAD blob 32781cf6e498739eafc00c11d1c11004b9daff2d blob byte match True {'match': 32}
+artifact_manifest.json HEAD blob 1785b18766946d15518ef929dd804ba84a4459bb blob byte match True {'match': 116}
+playback SHA-256 d1ad84c24032659ae6e1ec4a6e1d438ddc09357a7d7717893b21164baa5d27b0 playback.html
+playback_manifest.json HEAD blob 467117270c348a067e3e415c6e2186bc7524b68f blob byte match True {'match': 1}
+EXP-006 read-only byte reconstruction of pre-banner HTML by reversing audit insertion and restoring original Windows CRLF
+Computed SHA-256 892bec4c6d9b46fd3467ce1327cbbabfb6665a26becc43d39263b4f23ffc2f7c expected 892bec4c6d9b46fd3467ce1327cbbabfb6665a26becc43d39263b4f23ffc2f7c match True
+Audited/frozen analyses agree after documented validity and reporting fields are accounted for; estimates and case rows are identical.
+EXP-006B: all 10 original comparator and all 10 historical verification replay files match compressed SHA-256 receipts. Parity receipt scientific digests agree with original comparator manifest.

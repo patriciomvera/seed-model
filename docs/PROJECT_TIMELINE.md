@@ -175,3 +175,12 @@ replay assets, provenance, submissions and review controls.
 This remains a proposed infrastructure capability connected to
 [website planning issue #2](https://github.com/patriciomvera/seed-world-model/issues/2),
 not a deployment, new permission grant, or change to the v0.4 protocol.
+
+## 2026-11-21 supplement — v0.4 closure candidate under review
+
+The [closure candidate](v0_4/V0_4_CLOSURE_CANDIDATE.md) reconciles the executed
+comparisons through EXP-007B and records the retained reference, the rejected
+recovery change, and the review limits. The [local evidence review](v0_4/review_2026_11_21/REVIEW.md)
+records artifact availability and playback checks. Functional feeding remains
+unresolved and feeding-dependent migration remains blocked. The phase scope
+decision remains with the author.

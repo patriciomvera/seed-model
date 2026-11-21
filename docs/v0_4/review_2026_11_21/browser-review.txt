@@ -1,0 +1,131 @@
+{'Browser': 'Edg/158.0.4370.33', 'File-Path-Style': 'windows', 'Protocol-Version': '1.3', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'V8-Version': '15.8.13.3', 'WebKit-Version': '537.36 (@56b8f691820060b6e15f702165117f203442943f)', 'webSocketDebuggerUrl': 'ws://127.0.0.1:49800/devtools/browser/d77341b7-77c2-45c6-b420-5e7cd060f7b7'}
+
+EXP-006 file:///C:/seed-world-model/v0_4/experiments/exp_006_feeding_conditioning/results/2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b/playback.html
+Canvas layout and painted pixels [[24, 482, 364.953125, 382, True], [492, 950, 364.953125, 382, True], [960, 1418, 364.953125, 382, True]]
+Case 000 · Food green; inert polygons red · transition 1024/1024 · trails off
+Energy 0.0000 · captures 6 · terminal · exhausted
+Energy 0.0000 · captures 1 · terminal · exhausted
+Energy 0.0000 · captures 8 · terminal · exhausted
+Case 026 · Food red; inert polygons green · transition 1024/1024 · trails off
+Energy 0.0000 · captures 3 · terminal · exhausted
+Energy 0.0000 · captures 6 · terminal · exhausted
+Energy 0.0000 · captures 5 · terminal · exhausted
+Case 020 · Food red; inert polygons green · transition 1024/1024 · trails off
+Energy 0.0000 · captures 0 · terminal · exhausted
+Energy 0.3594 · captures 23 · proposal
+Energy 0.0000 · captures 1 · terminal · exhausted
+Console and uncaught errors: []
+
+EXP-007 file:///C:/seed-world-model/v0_4/experiments/exp_007_dyadic_competition/results/e78bd8680c293214e40163882c6387fa2cac5c54f4f71c0ed7a084c03071bb20/playback.html
+Canvas layout and painted pixels [[24, 706.5, 330.421875, 569.078125, True], [720.5, 1403, 330.421875, 569.078125, True]]
+Case 000 · P: shared prey; contact off; peer input hidden · t=1024/1024 · food green; inert red · trails off
+Role 1: energy 0.7891 · captures 20 · proposal
+Role 2: energy 0.0000 · captures 8 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 14 · terminal · exhausted
+Role 2: energy 0.0000 · captures 3 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 000 · B: shared prey + contact; peer input hidden · t=1024/1024 · food green; inert red · trails off
+Role 1: energy 0.0000 · captures 8 · terminal · exhausted
+Role 2: energy 0.0000 · captures 1 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.6797 · captures 22 · return
+Role 2: energy 0.0000 · captures 6 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 000 · S1: role 1 solitary world with full supply · t=1024/1024 · food green; inert red · trails off
+Role 1: energy 0.1016 · captures 18 · recovery
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 3 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 000 · S2: role 2 solitary world with full supply · t=1024/1024 · food green; inert red · trails off
+Role 2: energy 0.7109 · captures 23 · proposal
+Contested prey this step: 0; replenishments: 0
+Role 2: energy 0.0000 · captures 15 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 000 · C: shared prey + contact + peer visibility · t=1024/1024 · food green; inert red · trails off
+Role 1: energy 0.0000 · captures 4 · terminal · exhausted
+Role 2: energy 0.4102 · captures 19 · proposal
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 2 · terminal · exhausted
+Role 2: energy 0.0000 · captures 15 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 007 · P: shared prey; contact off; peer input hidden · t=1024/1024 · food red; inert green · trails off
+Role 1: energy 0.0000 · captures 8 · terminal · exhausted
+Role 2: energy 0.0000 · captures 9 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 1 · terminal · exhausted
+Role 2: energy 0.0000 · captures 12 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 007 · B: shared prey + contact; peer input hidden · t=1024/1024 · food red; inert green · trails off
+Role 1: energy 0.0000 · captures 1 · terminal · exhausted
+Role 2: energy 0.0000 · captures 1 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 1 · terminal · exhausted
+Role 2: energy 0.0000 · captures 1 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 007 · S1: role 1 solitary world with full supply · t=1024/1024 · food red; inert green · trails off
+Role 1: energy 0.0000 · captures 6 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.5000 · captures 17 · proposal
+Contested prey this step: 0; replenishments: 0
+Case 007 · S2: role 2 solitary world with full supply · t=1024/1024 · food red; inert green · trails off
+Role 2: energy 0.0000 · captures 13 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 2: energy 0.5664 · captures 19 · recovery
+Contested prey this step: 0; replenishments: 0
+Case 007 · C: shared prey + contact + peer visibility · t=1024/1024 · food red; inert green · trails off
+Role 1: energy 0.0000 · captures 0 · terminal · exhausted
+Role 2: energy 0.0000 · captures 3 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 0 · terminal · exhausted
+Role 2: energy 0.0000 · captures 3 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 015 · P: shared prey; contact off; peer input hidden · t=1024/1024 · food green; inert red · trails off
+Role 1: energy 0.0000 · captures 1 · terminal · exhausted
+Role 2: energy 0.0000 · captures 6 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 9 · terminal · exhausted
+Role 2: energy 0.1523 · captures 20 · recovery
+Contested prey this step: 0; replenishments: 0
+Case 015 · B: shared prey + contact; peer input hidden · t=1024/1024 · food green; inert red · trails off
+Role 1: energy 0.0000 · captures 0 · terminal · exhausted
+Role 2: energy 0.0000 · captures 9 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.9063 · captures 22 · proposal
+Role 2: energy 0.0000 · captures 1 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 015 · S1: role 1 solitary world with full supply · t=1024/1024 · food green; inert red · trails off
+Role 1: energy 0.5469 · captures 22 · proposal
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 13 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Case 015 · S2: role 2 solitary world with full supply · t=1024/1024 · food green; inert red · trails off
+Role 2: energy 0.0000 · captures 10 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 2: energy 0.7891 · captures 24 · proposal
+Contested prey this step: 0; replenishments: 0
+Case 015 · C: shared prey + contact + peer visibility · t=1024/1024 · food green; inert red · trails off
+Role 1: energy 0.0000 · captures 3 · terminal · exhausted
+Role 2: energy 0.0000 · captures 3 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+Role 1: energy 0.0000 · captures 0 · terminal · exhausted
+Role 2: energy 0.0000 · captures 5 · terminal · exhausted
+Contested prey this step: 0; replenishments: 0
+keyboard range scrub checkpoint 102
+Console and uncaught errors: []
+
+EXP-007B file:///C:/seed-world-model/v0_4/experiments/exp_007b_peer_visibility/results/ad7426668ff90e48deff7733ae1bb03e403c1f52b2d85b64720e6c2ad6c40ea3/playback.html
+Canvas layout and painted pixels [[20, 706.5, 345.75, 572.40625, True], [720.5, 1407, 345.75, 572.40625, True]]
+Case 008 / L · onset t=1 · focal role 2 · ONE STEP ONLY — discarded · food masked false · food bins V/H 11/11 · revealed 0
+{"food_occlusion": {"hidden_food_bins": 11, "masked_food": false, "revealed_food_bins": 0, "visible_food_bins": 11}, "effect": {"actual_rotation_difference_rad": 0.17453292519943275, "changed_actual_rotation": true, "changed_issued_steering": true, "direction": "toward", "hidden": {"action_learning": {"alternatives": [[-0.17453292519943295, 0.6], [0.3490658503988659, 0]], "approach_probability": 0.75, "chroma_bin": -1, "draw": 0.6042455701814091, "entry_age": null, "key": [-1, 0], "retrieval": false, "selected": "approach", "value": 0}, "actual_rotation_rad": -0.17453292519943275, "authority": "proposal", "body_rotated": true, "effective": [-0.17453292519943295, 0.6], "issued": [-0.17453292519943295, 0.6], "recovery_override": false, "return_override": false, "same_step_peer_contact": false, "wall_interference": false}, "issued_angle_difference_rad": 0.17453292519943275, "peer_bearing_rad": -0.03178316738858733, "visible": {"action_learning": {"alternatives": [[0, 0.6], [0.3490658503988659, 0]], "approach_probability": 0.75, "chroma_bin": -1, "draw": 0.6042455701814091, "entry_age": null, "key": [-1, 0], "retrieval": false, "selected": "approach", "value": 0}, "actual_rotation_rad": 0, "authority": "proposal", "body_rotated": false, "effective": [0, 0.6], "issued": [0, 0.6], "recovery_override": false, "return_override": false, "same_step_peer_contact": false, "wall_interference": false}, "visible_minus_hidden_residual_bearing_rad": -0.1109665904222581}, "retrieval_visible": {"actual_rotation_difference_rad": 0, "changed_actual_rotation": false, "changed_issued_steering": false, "direction": "equal", "hidden": {"action_learning": {"alternatives": [[0, 0.6], [0.3490658503988659, 0]], "approach_probability": 0.75, "chroma_bin": -1, "draw": 0.6042455701814091, "entry_age": null, "key": [-1, 0], "retrieval": false, "selected": "approach", "value": 0}, "actual_rotation_rad": 0, "authority": "proposal", "body_rotated": false, "effective": [0, 0.6], "issued": [0, 0.6], "recovery_override": false, "return_override": false, "same_step_peer_contact": false, "wall_interference": false}, "issued_angle_difference_rad": 0, "peer_bearing_rad": -0.03178316738858733, "visible": {"action_learning": {"alternatives": [[0, 0.6], [0.3490658503988659, 0]], "approach_probability": 0.75, "chroma_bin": -1, "draw": 0.6042455701814091, "entry_age": null, "key": [-1, 0], "retrieval": false, "selected": "approach", "value": 0}, "actual_rotation_rad": 0, "authority": "proposal", "body_rotated": false, "effective": [0, 0.6], "issued": [0, 0.6], "recovery_override": false, "return_override": false, "same_step_peer_contact": false, "wall_interference": false}, "visible_minus_hidden_residual_bearing_rad": 0}, "retrieval_hidden": {"actual_rotation_difference_rad": 0, "changed_actual_rotation": false, "changed_issued_steering": false, "direction": "equal", "hidden": {"action_learning": {"alternatives": [[-0.17453292519943295, 0.6], [0.3490658503988659, 0]], "approach_probability": 0.75, "chroma_bin": -1, "draw": 0.6042455701814091, "entry_age": null, "key": [-1, 0], "retrieval": false, "selected": "approach", "value": 0}, "actual_rotation_rad": -0.17453292519943275, "authority": "proposal", "body_rotated": true, "effective": [-0.17453292519943295, 0.6], "issued": [-0.17453292519943295, 0.6], "recovery_override": false, "return_override": false, "same_step_peer_contact": false, "wall_interference": false}, "issued_angle_difference_rad": 0, "peer_bearing_rad": -0.03178316738858733, "visible": {"action_learning": {"alternatives": [[-0.17453292519943295, 0.6], [0.3490658503988659, 0]], "approach_probability": 0.75, "chroma_bin": -1, "draw": 0.6042455701814091, "entry_age": null, "key": [-1, 0], "retrieval": false, "selected": "approach", "value": 0}, "actual_rotation_rad": -0.17453292519943275, "authority": "proposal", "body_rotated": true, "effective": [-0.17453292519943295, 0.6], "issued": [-0.17453292519943295, 0.6], "recovery_override": false, "return_override": false, "same_step_peer_contact": false, "wall_interference": false}, "visible_minus_hidden_residual_bearing_rad": 0}, "snapshot": "f75d0d817078f9ea24909ee4cb829f7a28f5226612d20284390baa2996c1c40a"}
+Zero-retrieval comparison matches original encounter
+Red-mapping D encounter Case 001 / D · onset t=1 · focal role 1 · ONE STEP ONLY — discarded · food masked false · food bins V/H 12/12 · revealed 0
+Case 001 / D · onset t=1 · focal role 1 · ONE STEP ONLY — discarded · food masked false · food bins V/H 12/12 · revealed 0
+Case 001 · actual base lives · t=1024/1024 · food red
+Role 1: energy 0.8477 · captures 36 · return
+Role 2: energy 0.0000 · captures 0 · terminal · exhausted
+Contests 0; replenishments 0
+Role 1: energy 0.8555 · captures 26 · return
+Role 2: energy 0.0000 · captures 1 · terminal · exhausted
+Contests 0; replenishments 0
+Console and uncaught errors: []

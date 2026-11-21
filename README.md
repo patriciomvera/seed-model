@@ -1,5 +1,7 @@
 # Seed Model
 
+**Current status (2026-11-21).** Seed v0.4 has a [closure candidate](docs/v0_4/V0_4_CLOSURE_CANDIDATE.md) under review. Functional feeding remains unresolved and feeding-dependent migration remains blocked. See the [local evidence and playback review](docs/v0_4/review_2026_11_21/REVIEW.md), [rejected EXP-006B recovery change](v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/README.md), [EXP-007 competition findings](v0_4/experiments/exp_007_dyadic_competition/FINDINGS.md), and [EXP-007B visibility findings](v0_4/experiments/exp_007b_peer_visibility/FINDINGS.md).
+
 > **v0.4 solitary feeding and conditioning completed with an integrity failure (2026-11-08).**
 > [EXP-006 findings, local playback and reproduction](v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md)
 > retain all 32 fixed bundles and 96 solitary lives. Mechanical records validate,
