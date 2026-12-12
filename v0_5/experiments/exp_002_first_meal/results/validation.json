@@ -1,0 +1,27 @@
+{
+  "pilot_numeric_max_absolute_error": {
+    "000-B-F-0": 7.105427357601002e-14,
+    "000-C-F-0": 1.7763568394002505e-15,
+    "001-B-F-0": 1.5365486660812167e-13,
+    "001-C-F-0": 1.7763568394002505e-15,
+    "002-B-F-0": 2.220446049250313e-15,
+    "002-C-F-0": 8.881784197001252e-16,
+    "003-B-F-0": 8.881784197001252e-16,
+    "003-C-F-0": 8.881784197001252e-16
+  },
+  "pilot_exact_fields": [
+    "claims",
+    "contacts",
+    "survival",
+    "reserves",
+    "action mode and authority",
+    "availability"
+  ],
+  "pre_return_schedule_identities": 48,
+  "worlds": 96,
+  "transitions": 98304,
+  "individuals": 480,
+  "captures": 4173,
+  "returns": 4147,
+  "ties": 2
+}

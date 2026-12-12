@@ -1,0 +1,4 @@
+# Preserve the sealed experiment bytes across line-ending configurations.
+* -text
+*.gz binary
+results/Seed-EXP002.html -diff linguist-generated=true
