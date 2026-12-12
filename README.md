@@ -1,5 +1,11 @@
 # Seed Model
 
+**Next research question · 2026-12-12.** If two larvae hatch together and one feeds earlier, will they face their next prey with different bodies as well as different memories? The current simulations keep body size fixed. We plan to track age, growth, energy and experience separately so researchers can change one part of an organism and measure what follows.
+
+[Development during a lifetime](docs/v0_5/README.md#development-during-a-lifetime) · [Zebrafish comparisons](docs/v0_5/README.md#comparing-seed-with-zebrafish) · [Proposed scope for Seed 1.0](docs/PROJECT_EVOLUTION.md#proposed-scope-for-seed-10)
+
+**What would make Seed ready for 1.0?** An independent researcher could reproduce a reference study, change an organism profile, inspect individual lives and submit the comparison for review. The proposed first release focuses on feeding and development. Migration remains a separate research question.
+
 **v0.5 · First meal (2026-12-12).** Five larvae compete for two moving prey. We moved one prey in front of each larva in turn and followed the group for 1,024 steps. With visible peers and random returns, the designated larva ate first in 12/20 offers versus 4/20 controls. Its survival stayed at 4/20. The set of survivors changed in 17 comparisons, including 14 in which the headcount stayed the same. These comparisons reuse four starting cases.
 
 [EXP-002 results](v0_5/experiments/exp_002_first_meal/RESULTS.md) · [Download the offline replay](v0_5/experiments/exp_002_first_meal/results/Seed-EXP002.html) · [Architecture and world-model comparisons](docs/v0_5/EXP_002_ARCHITECTURE.md) · [v0.5 research record](docs/v0_5/README.md)

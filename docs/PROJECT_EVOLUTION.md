@@ -658,3 +658,21 @@ Recognition needs an operational definition that separates body detection, organ
 The [five-larva pilot](../v0_5/experiments/five_larvae/RESULTS.md) prompted a question about early success. Would a designated larva survive more often if a prey started directly ahead of it? [EXP-002](../v0_5/experiments/exp_002_first_meal/RESULTS.md) changed one shared resource and rotated the recipient. With visible peers and randomized returns, the offer increased first feeding from 4/20 to 12/20. Focal survival remained 4/20. Three gains offset three losses.
 
 A [post hoc review](v0_5/EXP_002_ARCHITECTURE.md) found that 14 comparisons changed the surviving IDs while leaving the final headcount unchanged. Individual histories and group totals answer different questions. The review connects this distinction to predictive representations, learning in imagination and counterfactual evaluation. The observer can rerun an alternative environment. Whether the organism can estimate an alternative action's consequences from its own experience remains open.
+
+## 2026-12-12 — Development within an individual life
+
+The [first-meal study](https://github.com/patriciomvera/seed-world-model/blob/4b5315f5182a8721714a50542b3fa022a3a6b4e5/v0_5/experiments/exp_002_first_meal/RESULTS.md) changed the starting position of one shared prey item while keeping body dimensions fixed. It leaves open whether nutrition can alter later opportunities through growth. The [five-part design](v0_5/README.md#development-during-a-lifetime) adds development to the configurable organism. A researcher could hold instinct and memory mechanisms constant while varying how the organism pays for growth. The comparison with zebrafish will help constrain those choices.
+
+### Proposed scope for Seed 1.0
+
+The proposed milestone is an independent reproduction and extension of a study. A researcher outside the project should be able to complete the following workflow from the documentation alone.
+
+1. **Reproduce a baseline.** Run a pinned fixed-body example from a clean installation and verify its reference measurements and replay.
+2. **Change the organism.** Select a documented developmental profile and vary one parameter without editing the simulation engine. Save the profile, world settings, code revision and seeds. Verify that disabling development recovers the baseline.
+3. **Inspect a life.** Trace feeding, energy, growth, movement and acquired state for each individual. Check which signals the organism received and which were available only to the observer.
+4. **Compare with a biological reference.** For one bounded transition, from yolk-supported to independent feeding, document the life stage, units, event definitions, variability and limits of comparability. Show where the model agrees and where it fails.
+5. **Contribute a comparison.** Follow a published contribution guide to submit a profile or experiment with its assumptions, baseline, results, checks and reproduction steps. A reviewer should be able to rerun it without changing frozen evidence. Null and adverse outcomes are valid contributions.
+
+These are proposed release criteria. The project has yet to open that contribution process. Adult maturation, reproduction and seasonal travel could be studied in later profiles.
+
+The October proposal for **migration** remains available as a separate study of sustained travel under a defined cue in a suitable organism and environment. Any seasonal cue would need a rationale for the chosen species and life stage. The [v0.4 closure](v0_4/V0_4_CLOSURE.md) still records the unmet feeding prerequisite for feeding-dependent migration and the need to test group movement separately. Neither dependency is waived by narrowing the scope of 1.0.
