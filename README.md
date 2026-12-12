@@ -1,5 +1,15 @@
 # Seed Model
 
+## [The same path can leave different memories](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md)
+
+**Featured finding · V05-OBS-001 · 2026-12-12.** Two simulated larvae reached the same place after the same captures. Both had full usable reserves. One turned −20° and the other +20°. Their energy histories had changed which place each remembered.
+
+A post hoc analysis identified 11 pairs whose first different command came during a return. We copied just the remembered coordinates in each direction. **All 22 interventions reproduced the other larva’s next movement.** In E14, one such change took a larva from exhaustion at step 398 to survival at 1,024. In E00, different memories coexisted with identical paths for all 1,024 steps.
+
+[Read the finding and see the paths](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) · [Inspect all 22 interventions](https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv) · [Questions for complexity, chaos and free will](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md#questions-for-complexity-chaos-and-free-will)
+
+---
+
 **Next research question · 2026-12-12.** If two larvae hatch together and one feeds earlier, will they face their next prey with different bodies as well as different memories? The current simulations keep body size fixed. We plan to track age, growth, energy and experience separately so researchers can change one part of an organism and measure what follows.
 
 [Development during a lifetime](docs/v0_5/README.md#development-during-a-lifetime) · [Zebrafish comparisons](docs/v0_5/README.md#comparing-seed-with-zebrafish) · [Proposed scope for Seed 1.0](docs/PROJECT_EVOLUTION.md#proposed-scope-for-seed-10)

@@ -670,3 +670,9 @@ The proposed milestone is an independent reproduction and extension of a study. 
 These are proposed release criteria. The project has yet to open that contribution process. Adult maturation, reproduction and seasonal travel could be studied in later profiles.
 
 The October proposal for **migration** remains available as a separate study of sustained travel under a defined cue in a suitable organism and environment. Any seasonal cue would need a rationale for the chosen species and life stage. The [v0.4 closure](v0_4/V0_4_CLOSURE.md) still records the unmet feeding prerequisite for feeding-dependent migration and the need to test group movement separately. Neither dependency is waived by narrowing the scope of 1.0.
+
+## 2026-12-12 — A remembered place links physiology to action
+
+Patricio Vera noticed that the paths in EXP-003 often overlapped exactly, yet a change in remembered coordinates could send the same larva in another direction. [V05-OBS-001](v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) records that observation separately from the feeding study. Of 128 Y/U comparisons, 115 matched throughout in pose, commands and captures. Of the 13 that differed, 11 first issued different commands during a return. Copying coordinates in each direction reproduced the other run’s next movement in all 22 tests. Fourteen copies increased capture counts, seven reduced them and one tied. Only E14 changed survival.
+
+This establishes a way to study how a bodily consequence determines which encounter becomes a reference for later action. The record also treats complexity, chaos and free will as distinct research questions and proposes a test on fresh cases. The original EXP-003 protocol and results remain intact.

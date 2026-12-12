@@ -3,6 +3,10 @@
 **Decision date:** 2026-11-21 (America/Santiago)  
 **Update of 2026-12-12.** The [five-larva pilot and first-meal study](https://github.com/patriciomvera/seed-world-model/blob/4b5315f5182a8721714a50542b3fa022a3a6b4e5/docs/v0_5/README.md#evidence-from-the-shared-world) have run on the pilot branch. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
 
+## [Featured finding · V05-OBS-001](V05_OBS_001_MEMORY_AND_ACTION.md)
+
+**The same path can leave different memories.** A post hoc study of EXP-003 paired 128 trajectories from each of two energy profiles. In the 11 pairs whose first command difference occurred on return, exchanging only the stored coordinates exchanged the next movement in both directions. [E00 and E14](V05_OBS_001_MEMORY_AND_ACTION.md) show how a difference can remain invisible for an entire run or change survival.
+
 ## Development during a lifetime
 
 **Design direction · 2026-12-12.** The current larvae spend energy and learn with a fixed body. The next question is whether an early meal can also change the body available for a later hunt. Two larvae of the same age could then differ in size, hunger and experience. The feeding–growth relationship is a hypothesis to test. Developmental profiles have yet to be implemented.

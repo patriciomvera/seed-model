@@ -196,3 +196,7 @@ The author assigns counterfactual capacity, learned valuation of future action o
 Could an early meal change the body used in the next hunt? The [first-meal comparison](https://github.com/patriciomvera/seed-world-model/blob/4b5315f5182a8721714a50542b3fa022a3a6b4e5/v0_5/experiments/exp_002_first_meal/RESULTS.md) held body dimensions fixed. The [new design direction](v0_5/README.md#development-during-a-lifetime) separates age, physiological development and acquired experience. Zebrafish studies guide the choice of stages and measures. The next proposed comparison starts with the transition to independent feeding. Growth linked to nutrition remains untested in Seed.
 
 The [proposed 1.0 criteria](PROJECT_EVOLUTION.md#proposed-scope-for-seed-10) focus on another researcher reproducing, changing and sharing a study. Migration remains a separate conditional extension. This entry records a design decision and a release proposal. It changes no organism, protocol or result.
+
+## 2026-12-12 supplement — V05-OBS-001, memory and action
+
+Why did nearly identical paths sometimes separate? Patricio Vera’s playback observation prompted a [post hoc audit of remembered locations](v0_5/V05_OBS_001_MEMORY_AND_ACTION.md). The original EXP-003 cases were reused. All 22 coordinate copies in the selected return pairs reproduced the other run’s next movement. One changed survival. E00 shows that different stored places can also coexist with identical actions. The frequency of these effects in fresh cases remains open.
