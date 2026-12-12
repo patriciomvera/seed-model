@@ -10,6 +10,10 @@ A post hoc analysis identified 11 pairs whose first different command came durin
 
 ---
 
+**[Experiment atlas · v0.1–v0.5](docs/SEED_EXPERIMENT_ATLAS.html)** · Download this self-contained HTML file to explore 37 milestones, including negative results and corrections. Scrub the recorded E14 trajectories to see where the paths separate.
+
+**[EXP-004 · Crossed lines](v0_5/experiments/exp_004_crossed_lines/RESULTS.md)** · At step 512, 60 pairs exchanged memories while staying in their original worlds. Of 120 recipients, 99 recovered quickly, compared with 108 controls. The [separate instinct follow-up](v0_5/analyses/exp_004_instinct/README.md) starts at the same checkpoint and compares which commands control movement.
+
 **v0.5 · From internal reserves to hunting (2026-12-12).** With prey withheld for 64 steps, 10 of 16 solitary larvae survived on the usual reserve. All 16 survived with an extra 0.25 units of energy, whether supplied gradually or up front. In a separate replay of one selected case with prey present from the start, changing only a remembered food location reversed a turn and changed survival.
 
 [EXP-003 results](v0_5/experiments/exp_003_yolk/RESULTS.md) · [Offline replay](v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) · [Reproduction guide](v0_5/experiments/exp_003_yolk/README.md)

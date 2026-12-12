@@ -13,6 +13,12 @@ A hunted on a vertical line and B on a horizontal line. At step 512 the two exch
 
 [Offline replay](../../v0_5/experiments/exp_004_crossed_lines/results/Seed-EXP004.html) · [Prospective protocol](../../v0_5/experiments/exp_004_crossed_lines/PROTOCOL.md) · [Reproduction guide](../../v0_5/experiments/exp_004_crossed_lines/README.md)
 
+### [Follow-up · Instinct after memory exchange](../../v0_5/analyses/exp_004_instinct/README.md)
+
+This exploratory check reuses the 120 eligible recipients. With only inherited commands executed from step 513, 118 fed again and 111 survived. The controls retaining their own memories had 117 feeding again and 112 surviving. This comparison preserves the first half of each life. It leaves open how an organism could choose when to rely on memory.
+
+[Explore the v0.1–v0.5 experiment atlas](../SEED_EXPERIMENT_ATLAS.html) · Download the HTML file to read it offline.
+
 ## Evidence from the shared world
 
 - [Five-larva pilot](../../v0_5/experiments/five_larvae/RESULTS.md) and [foraging review](../../v0_5/experiments/five_larvae/foraging_analysis/RESULTS.md). Peer visibility reduced early captures across the four pairs. Hiding the newly visible peers left the issued command unchanged in all 20 clean pursuit pauses.
