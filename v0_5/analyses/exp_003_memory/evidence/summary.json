@@ -1,0 +1,37 @@
+{
+  "source": "af779bb1ff847db45e5b6dd14dcc67a6ea8c73df",
+  "study": "EXP-003",
+  "status": "post hoc",
+  "pairs": 128,
+  "identical": 115,
+  "different_commands": 13,
+  "return_pairs": 11,
+  "distinct_cases": 10,
+  "coordinate_copies": 22,
+  "copied_commands_match": 22,
+  "copied_poses_match": 22,
+  "survival_gains": 1,
+  "survival_losses": 0,
+  "both_survive": 21,
+  "neither_survives": 0,
+  "more_catches": 14,
+  "fewer_catches": 7,
+  "same_catches": 1,
+  "E00_delay0_step60": {
+    "Y": {
+      "stored_step": 19,
+      "x": 2.8121548411524753,
+      "y": 2.2811532814281517,
+      "turn60": 20.0,
+      "captures": 45
+    },
+    "U": {
+      "stored_step": 57,
+      "x": 3.0597200311810373,
+      "y": 1.6009735119816595,
+      "turn60": 20.0,
+      "captures": 45
+    }
+  },
+  "modified_runs_sha256": "4d22140403cb56bb3dfc8970b1cabcda593f8ab2e3448c5766556a229e7088d6"
+}
