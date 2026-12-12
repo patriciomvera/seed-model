@@ -1,5 +1,15 @@
 # Seed Model
 
+## [The same path can leave different memories](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md)
+
+**Featured finding · V05-OBS-001 · 2026-12-12.** Two simulated larvae reached the same place after the same captures. Both had full usable reserves. One turned −20° and the other +20°. Their energy histories had changed which place each remembered.
+
+A post hoc analysis identified 11 pairs whose first different command came during a return. We copied just the remembered coordinates in each direction. **All 22 interventions reproduced the other larva’s next movement.** In E14, one such change took a larva from exhaustion at step 398 to survival at 1,024. In E00, different memories coexisted with identical paths for all 1,024 steps.
+
+[Read the finding and see the paths](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) · [Inspect all 22 interventions](https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv) · [Questions for complexity, chaos and free will](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md#questions-for-complexity-chaos-and-free-will)
+
+---
+
 **v0.5 · From internal reserves to hunting (2026-12-12).** With prey withheld for 64 steps, 10 of 16 solitary larvae survived on the usual reserve. All 16 survived with an extra 0.25 units of energy, whether supplied gradually or up front. In a separate replay of one selected case with prey present from the start, changing only a remembered food location reversed a turn and changed survival.
 
 [EXP-003 results](v0_5/experiments/exp_003_yolk/RESULTS.md) · [Offline replay](v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) · [Reproduction guide](v0_5/experiments/exp_003_yolk/README.md)

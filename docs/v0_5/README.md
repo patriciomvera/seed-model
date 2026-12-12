@@ -3,6 +3,10 @@
 **Decision date:** 2026-11-21 (America/Santiago)  
 **Update of 2026-12-12.** The five-larva pilot, first-meal intervention and solitary feeding study have run. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
 
+## [Featured finding · V05-OBS-001](V05_OBS_001_MEMORY_AND_ACTION.md)
+
+**The same path can leave different memories.** A post hoc study of EXP-003 paired 128 trajectories from each of two energy profiles. In the 11 pairs whose first command difference occurred on return, exchanging only the stored coordinates exchanged the next movement in both directions. [E00 and E14](V05_OBS_001_MEMORY_AND_ACTION.md) show how a difference can remain invisible for an entire run or change survival.
+
 ## Evidence from the shared world
 
 - [Five-larva pilot](../../v0_5/experiments/five_larvae/RESULTS.md) and [foraging review](../../v0_5/experiments/five_larvae/foraging_analysis/RESULTS.md). Peer visibility reduced early captures across the four pairs. Hiding the newly visible peers left the issued command unchanged in all 20 clean pursuit pauses.

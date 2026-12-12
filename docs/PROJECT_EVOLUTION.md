@@ -680,3 +680,9 @@ The October proposal for **migration** remains available as a separate study of 
 ## 2026-12-12 — Separating energy delivery from the timing of a hunt
 
 [EXP-003](../v0_5/experiments/exp_003_yolk/RESULTS.md) introduced individual age and a finite maintenance subsidy with no change to the inherited instinct or physical body. When food first appeared after 64 steps, the two equal-energy treatments reached identical states and subsequent paths. Earlier feeding could interact with reserve capacity and which meal became a stored place. In E14 a post hoc change to just the stored coordinates altered a later survival outcome. A fresh prospective comparison would be needed to assess how often this happens. Physical growth remains an independent question.
+
+## 2026-12-12 — A remembered place links physiology to action
+
+Patricio Vera noticed that the paths in EXP-003 often overlapped exactly, yet a change in remembered coordinates could send the same larva in another direction. [V05-OBS-001](v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) records that observation separately from the feeding study. Of 128 Y/U comparisons, 115 matched throughout in pose, commands and captures. Of the 13 that differed, 11 first issued different commands during a return. Copying coordinates in each direction reproduced the other run’s next movement in all 22 tests. Fourteen copies increased capture counts, seven reduced them and one tied. Only E14 changed survival.
+
+This establishes a way to study how a bodily consequence determines which encounter becomes a reference for later action. The record also treats complexity, chaos and free will as distinct research questions and proposes a test on fresh cases. The original EXP-003 protocol and results remain intact.
