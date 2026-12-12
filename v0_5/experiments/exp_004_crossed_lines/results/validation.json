@@ -1,0 +1,11 @@
+{
+  "pairs": 64,
+  "eligible_pairs": 60,
+  "transitions": 302273,
+  "segments": 612,
+  "captures": 7580,
+  "changed_command": 98,
+  "changed_path": 98,
+  "place_vs_swap": 62,
+  "swap_vs_no_store": 117
+}

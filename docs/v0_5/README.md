@@ -1,11 +1,17 @@
 # Seed Model v0.5 — Research direction
 
 **Decision date:** 2026-11-21 (America/Santiago)  
-**Update of 2026-12-12.** The five-larva pilot, first-meal intervention and solitary feeding study have run. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
+**Update of 2026-12-12.** The five-larva pilot, first-meal intervention, solitary feeding study and reciprocal memory experiment have run. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
 
 ## [Featured finding · V05-OBS-001](V05_OBS_001_MEMORY_AND_ACTION.md)
 
 **The same path can leave different memories.** A post hoc study of EXP-003 paired 128 trajectories from each of two energy profiles. In the 11 pairs whose first command difference occurred on return, exchanging only the stored coordinates exchanged the next movement in both directions. [E00 and E14](V05_OBS_001_MEMORY_AND_ACTION.md) show how a difference can remain invisible for an entire run or change survival.
+
+## [EXP-004 · Crossed lines](../../v0_5/experiments/exp_004_crossed_lines/RESULTS.md)
+
+A hunted on a vertical line and B on a horizontal line. At step 512 the two exchanged acquired memories and stayed in their own worlds. Of 120 recipients, 99 recovered quickly and nine more resumed feeding later and hunted in the final window. The exchange changed survival for 15 individuals. Six survived only with the exchange and nine survived only with their own memories. The inherited controller can replace a remembered point with a new one. Whether an organism can learn the orientation of a feeding line remains open.
+
+[Offline replay](../../v0_5/experiments/exp_004_crossed_lines/results/Seed-EXP004.html) · [Prospective protocol](../../v0_5/experiments/exp_004_crossed_lines/PROTOCOL.md) · [Reproduction guide](../../v0_5/experiments/exp_004_crossed_lines/README.md)
 
 ## Evidence from the shared world
 
