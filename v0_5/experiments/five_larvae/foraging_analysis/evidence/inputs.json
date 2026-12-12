@@ -1,0 +1,272 @@
+{
+  "sha256_file_bytes": {
+    "PROTOCOL.md": "61aa4369f6e08bdcc373fda2eb9ab9e02fde32f324ec722dcd67083bd68d6526",
+    "RESULTS.md": "8f03769dd17c62261d0c62627a4d03e24cd0deb9a53b48906a49aaac2ffb2cc0",
+    "run.py": "1648515aff637b0d91a66fb5bb6e466247121d679f8f7923ba491b594b329156",
+    "world.py": "784071f417d418eff67fec6a1db894a586939db00f97b44bdcf4b9016870afc8",
+    "analysis.py": "826ef9c89024a0db79d47d0fba6186f1b616f443b32db6c63677d713958179d7",
+    "replay.html": "eb8a3c5c467d960cc11c156376bc1aa79d191d5d47c1ff9658a129de6ad9a516",
+    "config.json": "b18abe45956fd428c0cd5a713e9556c357070f7c3d8fe7c444881d401a0e2aea",
+    "results/freeze.json": "6c911db94bb6e18149e395e6359c8833ab88f665f0a5f03f0d990a5be1b2b724",
+    "results/traces.json.gz": "24beb31e73500f0c2ee75b125cb27c78ef467ad9e972bd72a04129a8c0dad8b3",
+    "results/simulation.json": "4dd5dbb0b902c5d5dd420d8d464918d3f9a81bfb62e536cb143ca1d0f58daec3",
+    "results/render.json": "f5e2316208866dd3745b709003735338bc3b63e125abd30dc79b1198e60d5cfd",
+    "results/individuals.csv": "020edcddd269d386d48982120b169812816db5b75d72cb02ebc2c2694e301841",
+    "results/cases.json": "34d486f5f82783b9a7cc0701275ac1003bb323bc044e8f2d0d9a2c27f588b08a",
+    "results/playback.html": "ef260b449f9809159f93d5ee9d4ae11fc65a4fd6b9d61550b569dfb874801055",
+    "results/browser-qa.json": "4876efa1c0bec87079097e36ec8de77b59c34fdbfc2722d8d1c6ca3f304a0960"
+  },
+  "freeze_canonical_sha256": "aad010185c5628d71d00719d738d14b900667d8ae1eb8f13a406eab6b7266126",
+  "trace_canonical_sha256": "be3bbcbb2d142933eb87f6b4b7de08d7f6cc07b2a7658f0f23f5612edb1d91ff",
+  "frozen_baseline": "1a6470ad6e8d36b625e60f8d6b9cc5465aa79096",
+  "verified_windows": {
+    "000": {
+      "B": 255,
+      "C": 191,
+      "common": 191
+    },
+    "001": {
+      "B": 319,
+      "C": 191,
+      "common": 191
+    },
+    "002": {
+      "B": 191,
+      "C": 191,
+      "common": 191
+    },
+    "003": {
+      "B": 255,
+      "C": 191,
+      "common": 191
+    }
+  },
+  "seed_role_mapping": [
+    {
+      "case": "000",
+      "id": 1,
+      "raw_index": 0,
+      "x": 10.134748122540564,
+      "y": 6.46963793546404,
+      "heading_rad": 3.3153402626639803,
+      "private_seed": "12407631677254584678",
+      "paired_allocation_seed": "6698061940579421553",
+      "food": "red"
+    },
+    {
+      "case": "000",
+      "id": 2,
+      "raw_index": 1,
+      "x": 9.876258389538943,
+      "y": 3.4607574181563936,
+      "heading_rad": 3.0840604701999035,
+      "private_seed": "9496054963411550539",
+      "paired_allocation_seed": "6698061940579421553",
+      "food": "red"
+    },
+    {
+      "case": "000",
+      "id": 3,
+      "raw_index": 2,
+      "x": 2.1436898627881713,
+      "y": 1.9193354499006516,
+      "heading_rad": 0.14807932235052065,
+      "private_seed": "4522681283545617096",
+      "paired_allocation_seed": "6698061940579421553",
+      "food": "red"
+    },
+    {
+      "case": "000",
+      "id": 4,
+      "raw_index": 3,
+      "x": 1.8779696767001235,
+      "y": 7.975239381012474,
+      "heading_rad": 0.030218613163207207,
+      "private_seed": "7370064054365011427",
+      "paired_allocation_seed": "6698061940579421553",
+      "food": "red"
+    },
+    {
+      "case": "000",
+      "id": 5,
+      "raw_index": 4,
+      "x": 2.0314464320957466,
+      "y": 4.849699671994257,
+      "heading_rad": -0.08362754295250184,
+      "private_seed": "15781774587272287721",
+      "paired_allocation_seed": "6698061940579421553",
+      "food": "red"
+    },
+    {
+      "case": "001",
+      "id": 1,
+      "raw_index": 0,
+      "x": 10.121388903952488,
+      "y": 6.536801066165645,
+      "heading_rad": 3.156692265037275,
+      "private_seed": "2670061036197286532",
+      "paired_allocation_seed": "5433800810931866650",
+      "food": "green"
+    },
+    {
+      "case": "001",
+      "id": 2,
+      "raw_index": 1,
+      "x": 1.9478936275738543,
+      "y": 7.852597801984184,
+      "heading_rad": 0.02441785825206958,
+      "private_seed": "1160769060647899300",
+      "paired_allocation_seed": "5433800810931866650",
+      "food": "green"
+    },
+    {
+      "case": "001",
+      "id": 3,
+      "raw_index": 2,
+      "x": 10.168557420876706,
+      "y": 3.54327009339245,
+      "heading_rad": 3.3096357893895787,
+      "private_seed": "15632941960686816269",
+      "paired_allocation_seed": "5433800810931866650",
+      "food": "green"
+    },
+    {
+      "case": "001",
+      "id": 4,
+      "raw_index": 3,
+      "x": 2.150015086746161,
+      "y": 2.1059926304433745,
+      "heading_rad": -0.08703796189753951,
+      "private_seed": "11963980024709837766",
+      "paired_allocation_seed": "5433800810931866650",
+      "food": "green"
+    },
+    {
+      "case": "001",
+      "id": 5,
+      "raw_index": 4,
+      "x": 2.0128187451368813,
+      "y": 4.884336449086603,
+      "heading_rad": -0.1444113043624077,
+      "private_seed": "17810297666378609673",
+      "paired_allocation_seed": "5433800810931866650",
+      "food": "green"
+    },
+    {
+      "case": "002",
+      "id": 1,
+      "raw_index": 0,
+      "x": 2.160866851112954,
+      "y": 7.809428093365582,
+      "heading_rad": -0.002395395288559531,
+      "private_seed": "2936554206890240899",
+      "paired_allocation_seed": "5035445554343132708",
+      "food": "green"
+    },
+    {
+      "case": "002",
+      "id": 2,
+      "raw_index": 1,
+      "x": 1.8746540928781696,
+      "y": 5.081968467114137,
+      "heading_rad": -0.07301404013921477,
+      "private_seed": "10837788023407872480",
+      "paired_allocation_seed": "5035445554343132708",
+      "food": "green"
+    },
+    {
+      "case": "002",
+      "id": 3,
+      "raw_index": 2,
+      "x": 9.929565997749332,
+      "y": 3.479994406955754,
+      "heading_rad": -3.003159202952978,
+      "private_seed": "5932740326750773117",
+      "paired_allocation_seed": "5035445554343132708",
+      "food": "green"
+    },
+    {
+      "case": "002",
+      "id": 4,
+      "raw_index": 3,
+      "x": 10.142022054759803,
+      "y": 6.404177748283704,
+      "heading_rad": -3.259530015267693,
+      "private_seed": "7160496274905835293",
+      "paired_allocation_seed": "5035445554343132708",
+      "food": "green"
+    },
+    {
+      "case": "002",
+      "id": 5,
+      "raw_index": 4,
+      "x": 1.9875344344139598,
+      "y": 1.9339165721680942,
+      "heading_rad": 0.15082116632668235,
+      "private_seed": "16515326570941939484",
+      "paired_allocation_seed": "5035445554343132708",
+      "food": "green"
+    },
+    {
+      "case": "003",
+      "id": 1,
+      "raw_index": 0,
+      "x": 10.145946864350933,
+      "y": 3.6739429790593734,
+      "heading_rad": 2.9781849963770384,
+      "private_seed": "7861801001002436888",
+      "paired_allocation_seed": "8660753751655526296",
+      "food": "red"
+    },
+    {
+      "case": "003",
+      "id": 2,
+      "raw_index": 1,
+      "x": 2.0263815010451154,
+      "y": 5.104462908501043,
+      "heading_rad": 0.0810853422986218,
+      "private_seed": "12491342716183198345",
+      "paired_allocation_seed": "8660753751655526296",
+      "food": "red"
+    },
+    {
+      "case": "003",
+      "id": 3,
+      "raw_index": 2,
+      "x": 2.030923947914924,
+      "y": 8.168709779948488,
+      "heading_rad": -0.15010596555793565,
+      "private_seed": "7282826866000257548",
+      "paired_allocation_seed": "8660753751655526296",
+      "food": "red"
+    },
+    {
+      "case": "003",
+      "id": 4,
+      "raw_index": 3,
+      "x": 1.861307097122167,
+      "y": 1.9533533238522296,
+      "heading_rad": -0.022591783356662398,
+      "private_seed": "14142345854553136035",
+      "paired_allocation_seed": "8660753751655526296",
+      "food": "red"
+    },
+    {
+      "case": "003",
+      "id": 5,
+      "raw_index": 4,
+      "x": 9.80647930144907,
+      "y": 6.677270962915309,
+      "heading_rad": 3.184630066333439,
+      "private_seed": "16697876414341949184",
+      "paired_allocation_seed": "8660753751655526296",
+      "food": "red"
+    }
+  ],
+  "runtime_versions": {
+    "python": "3.13.0",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2"
+  },
+  "definition_file_sha256": "50915e3433d902c7d1ea65ce471332a0c0b7b8d1559ffca2184435550bbe35f3"
+}

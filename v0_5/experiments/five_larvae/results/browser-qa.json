@@ -1,0 +1,199 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "ordinary": [
+    [
+      "000",
+      2,
+      "5 alive \u00b7 groups 1+1+1+1+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+      "5 alive \u00b7 groups 1+1+1+1+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+      "Prey 1 available \u00b7 Prey 2 available",
+      "Prey 1 available \u00b7 Prey 2 available"
+    ],
+    [
+      "000",
+      3,
+      "5 alive \u00b7 groups 1+1+1+1+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+      "5 alive \u00b7 groups 1+1+1+1+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+      "Prey 1 available \u00b7 Prey 2 available",
+      "Prey 1 available \u00b7 Prey 2 available"
+    ],
+    [
+      "000",
+      4,
+      "5 alive \u00b7 groups 1+1+1+1+1 \u00b7 5 moving \u00b7 0 peer-blocked",
+      "5 alive \u00b7 groups 2+1+1+1 \u00b7 5 moving \u00b7 0 peer-blocked",
+      "Prey 1 available \u00b7 Prey 2 available",
+      "Prey 1 available \u00b7 Prey 2 available"
+    ]
+  ],
+  "split": [
+    "000",
+    27,
+    "5 alive \u00b7 groups 4+1 \u00b7 3 moving \u00b7 2 peer-blocked",
+    "5 alive \u00b7 groups 3+2 \u00b7 3 moving \u00b7 2 peer-blocked",
+    "Prey 1 available \u00b7 Prey 2 absent until 33",
+    "Prey 1 absent until 34 \u00b7 Prey 2 available"
+  ],
+  "captures": [
+    {
+      "case": "000",
+      "indexed": 43,
+      "first": {
+        "contenders": [
+          3
+        ],
+        "continuous_after": {
+          "5": 4
+        },
+        "followup_available": 8,
+        "neighbors": [
+          5
+        ],
+        "prey": "prey-0",
+        "step": 8,
+        "winner": 3,
+        "arm": "C"
+      },
+      "status": [
+        "000",
+        8,
+        "5 alive \u00b7 groups 2+1+1+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+        "5 alive \u00b7 groups 2+2+1 \u00b7 3 moving \u00b7 2 peer-blocked",
+        "Prey 1 available \u00b7 Prey 2 available",
+        "Prey 1 absent until 17 \u00b7 Prey 2 available \u00b7 ID 3 caught prey 1"
+      ]
+    },
+    {
+      "case": "001",
+      "indexed": 40,
+      "first": {
+        "contenders": [
+          4
+        ],
+        "continuous_after": {
+          "1": 4,
+          "5": 8
+        },
+        "followup_available": 8,
+        "neighbors": [
+          1,
+          5
+        ],
+        "prey": "prey-1",
+        "step": 12,
+        "winner": 4,
+        "arm": "B"
+      },
+      "status": [
+        "001",
+        12,
+        "5 alive \u00b7 groups 4+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+        "5 alive \u00b7 groups 2+2+1 \u00b7 2 moving \u00b7 3 peer-blocked",
+        "Prey 1 available \u00b7 Prey 2 absent until 21 \u00b7 ID 4 caught prey 2",
+        "Prey 1 absent until 17 \u00b7 Prey 2 available"
+      ]
+    },
+    {
+      "case": "002",
+      "indexed": 45,
+      "first": {
+        "contenders": [
+          1
+        ],
+        "continuous_after": {
+          "2": 3,
+          "5": 3
+        },
+        "followup_available": 8,
+        "neighbors": [
+          2,
+          5
+        ],
+        "prey": "prey-0",
+        "step": 13,
+        "winner": 1,
+        "arm": "C"
+      },
+      "status": [
+        "002",
+        13,
+        "5 alive \u00b7 groups 2+2+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+        "5 alive \u00b7 groups 3+1+1 \u00b7 5 moving \u00b7 0 peer-blocked",
+        "Prey 1 available \u00b7 Prey 2 available",
+        "Prey 1 absent until 22 \u00b7 Prey 2 available \u00b7 ID 1 caught prey 1"
+      ]
+    },
+    {
+      "case": "003",
+      "indexed": 24,
+      "first": {
+        "contenders": [
+          4
+        ],
+        "continuous_after": {
+          "2": 7
+        },
+        "followup_available": 8,
+        "neighbors": [
+          2
+        ],
+        "prey": "prey-0",
+        "step": 9,
+        "winner": 4,
+        "arm": "B"
+      },
+      "status": [
+        "003",
+        9,
+        "5 alive \u00b7 groups 2+1+1+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+        "5 alive \u00b7 groups 2+1+1+1 \u00b7 4 moving \u00b7 0 peer-blocked",
+        "Prey 1 absent until 18 \u00b7 Prey 2 absent until 17 \u00b7 ID 4 caught prey 1",
+        "Prey 1 available \u00b7 Prey 2 absent until 17"
+      ]
+    }
+  ],
+  "terminal": [
+    [
+      "000",
+      1024,
+      "2 alive \u00b7 groups 2 \u00b7 0 moving \u00b7 2 peer-blocked",
+      "1 alive \u00b7 groups 1 \u00b7 1 moving \u00b7 0 peer-blocked",
+      "Prey 1 absent until 1028 \u00b7 Prey 2 available",
+      "Prey 1 available \u00b7 Prey 2 available"
+    ],
+    [
+      "001",
+      1024,
+      "2 alive \u00b7 groups 2 \u00b7 2 moving \u00b7 0 peer-blocked",
+      "1 alive \u00b7 groups 1 \u00b7 1 moving \u00b7 0 peer-blocked",
+      "Prey 1 available \u00b7 Prey 2 absent until 1032",
+      "Prey 1 available \u00b7 Prey 2 available"
+    ],
+    [
+      "002",
+      1024,
+      "2 alive \u00b7 groups 1+1 \u00b7 2 moving \u00b7 0 peer-blocked",
+      "1 alive \u00b7 groups 1 \u00b7 1 moving \u00b7 0 peer-blocked",
+      "Prey 1 available \u00b7 Prey 2 available",
+      "Prey 1 available \u00b7 Prey 2 available"
+    ],
+    [
+      "003",
+      1024,
+      "1 alive \u00b7 groups 1 \u00b7 1 moving \u00b7 0 peer-blocked",
+      "1 alive \u00b7 groups 1 \u00b7 1 moving \u00b7 0 peer-blocked",
+      "Prey 1 available \u00b7 Prey 2 available",
+      "Prey 1 available \u00b7 Prey 2 available"
+    ]
+  ],
+  "checked": [
+    "layout and canvas paint",
+    "deterministic default",
+    "step and scrub",
+    "play/pause",
+    "trail toggle",
+    "capture jump and follow-up",
+    "40 terminal cells vs raw traces"
+  ],
+  "browser_errors": 0
+}

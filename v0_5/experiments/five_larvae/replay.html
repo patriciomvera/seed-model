@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed v0.5 · Five-larva pilot</title>
+<style>
+:root{color-scheme:dark;background:#0b1720;color:#eef4f6;font:15px system-ui}
+body{max-width:1400px;margin:0 auto;padding:1.25rem 1.6rem} h1{font-size:1.65rem;margin:0 0 .75rem}
+h2{font-size:1.14rem;margin:.45rem 0 .55rem} label,button,select,input{font:inherit}
+button,select{color:inherit;background:#16303d;border:1px solid #648493;border-radius:4px;padding:.4rem .65rem}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffe18d;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.65rem 0}
+#tick{width:7.5ch;display:inline-block;font-variant-numeric:tabular-nums} #time{flex:1;min-width:12rem}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem} section{min-width:0}
+canvas{width:100%;height:auto;border:1px solid #42616e;border-radius:4px;background:#102631}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:.4rem;margin:.35rem 0}
+.stats div{padding:.25rem .45rem;background:#132733;border-left:3px solid var(--role)}
+.stats small{display:block;color:#c7d8df} .detail{min-height:1.5em;color:#d2e1e6;margin:.45rem 0}
+@media(max-width:710px){main{grid-template-columns:1fr}body{padding:.8rem}}
+</style>
+<h1>Seed v0.5 · Five-larva pilot</h1>
+<div class="controls">
+  <label>Case <select id="case"></select></label>
+  <button id="play" type="button">Play</button>
+  <button id="back" type="button" aria-label="Previous transition">−1</button>
+  <button id="step" type="button" aria-label="Next transition">+1</button>
+  <label><input id="trails" type="checkbox" checked> 20-step trails</label>
+  <label><input id="groups" type="checkbox" checked> Proximity links</label>
+</div>
+<div class="controls">
+  <label for="time">Transition</label><output id="tick" for="time">0</output>
+  <input id="time" type="range" min="0" step="1" value="0">
+</div>
+<div class="controls">
+  <label>Nearby captures <select id="capture"></select></label>
+  <button id="after" type="button">+8 after capture</button>
+  <span id="captureNote"></span>
+</div>
+<main>
+  <section><h2>B · Hidden peers</h2><canvas id="canvasB" width="600" height="500" aria-label="Hidden peers arena"></canvas><p id="statusB" class="detail"></p><div class="stats" id="statsB"></div><p id="preyB" class="detail"></p></section>
+  <section><h2>C · Visible peers</h2><canvas id="canvasC" width="600" height="500" aria-label="Visible peers arena"></canvas><p id="statusC" class="detail"></p><div class="stats" id="statsC"></div><p id="preyC" class="detail"></p></section>
+</main>
+<script>
+const data=@@DATA@@;
+const el=id=>document.getElementById(id), arms=['B','C'];
+const colors=['#67dcff','#ffd47a','#ff9dd1','#c2acff','#93eca8'];
+let step=0, timer=null, events=[];
+const current=()=>data.cases[el('case').selectedIndex];
+for(const c of data.cases) el('case').add(new Option(`${c.id} · ${c.hue} food`,c.id));
+el('time').max=data.horizon;
+
+function paint(arm, c) {
+  const frames=c.arms[arm].frames, frame=frames[step], canvas=el('canvas'+arm);
+  const ctx=canvas.getContext('2d'), scale=canvas.width/data.width;
+  const px=x=>x*scale, py=y=>canvas.height-y*scale;
+  function line(a,b) {ctx.beginPath();ctx.moveTo(px(a[0]),py(a[1]));ctx.lineTo(px(b[0]),py(b[1]));ctx.stroke();}
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle='#244453';ctx.lineWidth=1;
+  for(let x=1;x<data.width;x++) line([x,0],[x,data.height]);
+  for(let y=1;y<data.height;y++) line([0,y],[data.width,y]);
+  ctx.strokeStyle='#87a9b4';ctx.strokeRect(1,1,canvas.width-2,canvas.height-2);
+
+  if(el('groups').checked) {
+    ctx.setLineDash([4,4]);ctx.strokeStyle='#a3b2b9aa';
+    for(const group of frame.groups) for(const [k,i] of group.entries()) for(const j of group.slice(k+1)) {
+      const a=frame.bodies[i], b=frame.bodies[j];
+      if(Math.hypot(a[0]-b[0],a[1]-b[1])<=2.000001) line(a,b);
+    }
+    ctx.setLineDash([]);
+  }
+  for(const [i,b] of frame.bodies.entries()) {
+    if(!b[4]) continue;
+    if(el('trails').checked) {
+      ctx.globalAlpha=.55;ctx.strokeStyle=colors[i];ctx.lineWidth=1.7;
+      for(let t=Math.max(1,step-19);t<=step;t++) line(frames[t-1].bodies[i],frames[t].bodies[i]);
+      ctx.globalAlpha=1;
+    }
+    ctx.save();ctx.translate(px(b[0]),py(b[1]));ctx.rotate(-b[2]);ctx.beginPath();
+    for(const [j,[x,y]] of data.vertices.entries()) j ? ctx.lineTo(px(x),-px(y)) : ctx.moveTo(px(x),-px(y));
+    ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle=frame.blocks.includes(i)?'#ff674d':'#071721';
+    ctx.lineWidth=frame.blocks.includes(i)?3:1.3;ctx.stroke();ctx.restore();
+    ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText(`${i+1}`,px(b[0]),py(b[1])-14);
+  }
+  for(const [i,[x,y,available]] of frame.prey.entries()) {
+    const captured=frame.claims.some(c=>c.prey===`prey-${i}`);
+    ctx.beginPath();ctx.arc(px(x),py(y),captured?9:available?4:3,0,2*Math.PI);
+    ctx.strokeStyle=captured?'#fff1a5':'#a5aeb1';ctx.lineWidth=1.5;
+    ctx.fillStyle=c.hue==='red'?'#ff625d':'#81ee6d';
+    if(available) ctx.fill(); else ctx.stroke();
+  }
+  const partition=frame.groups.map(g=>g.length).sort((a,b)=>b-a).join('+')||'—';
+  el('status'+arm).textContent=`${frame.bodies.filter(b=>b[4]).length} alive · groups ${partition} · ${frame.moving.length} moving · ${frame.blocks.length} peer-blocked`;
+  el('stats'+arm).innerHTML=frame.bodies.map((b,i)=>`<div style="--role:${colors[i]}"><b>ID ${i+1}</b><small>Reserve ${b[3].toFixed(3)}</small><small>Captures ${b[5]}</small>${b[4]?'':'<small>Exhausted</small>'}</div>`).join('');
+  el('prey'+arm).textContent=frame.prey.map((p,i)=>`Prey ${i+1} ${p[2]?'available':`absent until ${p[3]+1}`}`).join(' · ')
+    +frame.claims.map(c=>` · ID ${c.winner+1} caught prey ${Number(c.prey.at(-1))+1}`).join('');
+}
+function draw() {
+  el('tick').textContent=step;el('time').value=step;
+  for(const arm of arms) paint(arm,current());
+}
+function setStep(value) {step=Math.max(0,Math.min(data.horizon,value));draw();}
+function pause() {clearInterval(timer);timer=null;el('play').textContent='Play';}
+function selectCase() {
+  pause();events=arms.flatMap(arm=>current().arms[arm].captures.map(e=>({...e,arm}))).sort((a,b)=>a.step-b.step);
+  el('capture').replaceChildren(new Option(events.length?'Jump to a capture':'No nearby captures',''));
+  for(const [i,e] of events.entries()) el('capture').add(new Option(`${e.arm} · t${e.step} · ID ${e.winner} with ${e.neighbors.join(', ')}`,i));
+  el('captureNote').textContent='';el('after').disabled=true;setStep(0);
+}
+el('case').addEventListener('change',selectCase);
+el('time').addEventListener('input',e=>{pause();setStep(Number(e.target.value));});
+el('back').onclick=()=>{pause();setStep(step-1);};
+el('step').onclick=()=>{pause();setStep(step+1);};
+el('trails').onchange=el('groups').onchange=draw;
+el('play').onclick=()=>{
+  if(timer) {pause();return;}
+  if(step===data.horizon) setStep(0);
+  el('play').textContent='Pause';timer=setInterval(()=>{setStep(step+1);if(step===data.horizon) pause();},45);
+};
+el('capture').onchange=()=>{
+  const e=events[el('capture').value];el('after').disabled=!e;el('captureNote').textContent='';
+  if(!e) return;
+  pause();setStep(e.step);
+  el('captureNote').textContent=`Consecutive nearby transitions after capture (${e.followup_available} available) · ${Object.entries(e.continuous_after).map(([id,n])=>`ID ${id}: ${n}`).join(' · ')}`;
+};
+el('after').onclick=()=>{pause();setStep(events[el('capture').value].step+8);};
+selectCase();
+</script>
+</html>

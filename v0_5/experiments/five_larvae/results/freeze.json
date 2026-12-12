@@ -1,0 +1,683 @@
+{
+  "config": {
+    "baseline": "1a6470ad6e8d36b625e60f8d6b9cc5465aa79096",
+    "root_seed": 202612010501,
+    "horizon": 1024,
+    "food_assignments": [
+      "red",
+      "green",
+      "green",
+      "red"
+    ],
+    "spawn_centers": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        10,
+        3.5
+      ],
+      [
+        10,
+        6.5
+      ]
+    ],
+    "spawn_jitter": 0.2,
+    "heading_jitter_degrees": 10,
+    "group_distance_bl": 2.0,
+    "sensitivity_distance_bl": [
+      1.75,
+      2.25
+    ],
+    "movement_epsilon_bl": 1e-06,
+    "capture_review_transitions": 8
+  },
+  "historical_config": {
+    "experiment_id": "v04_exp007b_peer_visibility",
+    "historical_executable": "e090753800d40ac90189357daa967de6edc546fe",
+    "root_seed": 202611080707,
+    "seed_domain": "v04/exp007/evaluation",
+    "engineering_domain": "v04/exp007b/engineering",
+    "cases": 16,
+    "horizon": 1024,
+    "conditions": {
+      "L": {
+        "color": true,
+        "learning": true
+      },
+      "D": {
+        "color": true,
+        "learning": false
+      }
+    },
+    "release_distance_body_lengths": 0.1,
+    "world": {
+      "width": 12,
+      "height": 10,
+      "triangle_center": [
+        4,
+        5
+      ],
+      "triangle_circumradius": 0.45,
+      "triangle_orientation_rad": 0
+    },
+    "prey": {
+      "centers": [
+        [
+          5,
+          3.5
+        ],
+        [
+          6,
+          6.5
+        ]
+      ],
+      "orbit_radius": 0.75,
+      "speed": 0.05,
+      "energy_yield": 0.25,
+      "reappearance_delay": 8
+    },
+    "initial": {
+      "energy": 0.75,
+      "x_range": [
+        1.8,
+        2.2
+      ],
+      "y_range": [
+        4.8,
+        5.2
+      ],
+      "heading_degrees_range": [
+        -10,
+        10
+      ]
+    },
+    "metabolic_cost": 0.00390625,
+    "moving": true,
+    "body": {
+      "length": 1,
+      "width": 0.36,
+      "prey_length_ratio": 0.05,
+      "prey_width_ratio": 0.03,
+      "n_rays_per_eye": 77,
+      "max_range": 20,
+      "angular_subsamples": 9,
+      "support_radius_bins": 1,
+      "outline_half_segments": 12,
+      "eye_angle_deg": 30,
+      "eye_fov_deg": 120,
+      "mouth_radius_ratio": 0.1,
+      "mouth_forward_ratio": 0.5
+    },
+    "contact_substeps": 32,
+    "memory": {
+      "capacity": 16,
+      "pooling_bins_per_eye": 4,
+      "distance_max": 20,
+      "distance_bins": 8,
+      "bearing_bins": 12,
+      "width_bins": 8,
+      "energy_bins": 4,
+      "learning_rate": 0.5,
+      "trace_horizon": 3,
+      "trace_decay": 0.5,
+      "retention_max_age": 12,
+      "representation": "candidate_local_chroma_v1"
+    },
+    "food_yields": {
+      "U": [
+        0.25,
+        0.25
+      ]
+    },
+    "added_obstacles": {
+      "centers": [
+        [
+          3.5,
+          3.5
+        ],
+        [
+          7.5,
+          6.5
+        ]
+      ],
+      "circumradius_body_lengths": 0.1,
+      "vertices": 8
+    },
+    "terminal_body": "removed from contact and visual scenes; zero reserve tail",
+    "representative_rule": "Start at case 008; expose every case; do not assume an encounter in 008.",
+    "analysis": {
+      "early_window": 128,
+      "bootstrap_resamples": 20000,
+      "bootstrap_domain": "v04/exp007b/analysis",
+      "bootstrap_seed": 202611080709,
+      "steering_epsilon_rad": 1e-06,
+      "start_contact_tolerance": 1e-08
+    },
+    "contact_cost": 0.015625,
+    "appearance": {
+      "red": [
+        1,
+        0,
+        0
+      ],
+      "green": [
+        0,
+        1,
+        0
+      ],
+      "neutral": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    "candidate_memory": {
+      "capacity": 16,
+      "learning_rate": 0.5,
+      "trace_horizon": 1,
+      "trace_decay": 0.5,
+      "retention_max_age": 64
+    },
+    "label": "EXP-007B \u2014 Does seeing the other larva change the next turn?",
+    "world_modes": {
+      "C": {
+        "roles": [
+          1,
+          2
+        ],
+        "peer_contact": true,
+        "peer_visible": true
+      }
+    },
+    "removed_static_objects": [
+      "triangle",
+      "obstacle-0",
+      "obstacle-1"
+    ]
+  },
+  "cases": {
+    "pilot": [
+      {
+        "case_id": "000",
+        "food_hue": "red",
+        "reflection": false,
+        "poses": [
+          [
+            10.134748122540564,
+            6.46963793546404,
+            3.3153402626639803
+          ],
+          [
+            9.876258389538943,
+            3.4607574181563936,
+            3.0840604701999035
+          ],
+          [
+            2.1436898627881713,
+            1.9193354499006516,
+            0.14807932235052065
+          ],
+          [
+            1.8779696767001235,
+            7.975239381012474,
+            0.030218613163207207
+          ],
+          [
+            2.0314464320957466,
+            4.849699671994257,
+            -0.08362754295250184
+          ]
+        ],
+        "phases": [
+          3.681466532092949,
+          6.070934928369954
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "seeds": {
+          "initial": 16614818702286119941,
+          "prey": 12326647033404732545,
+          "allocation": 6698061940579421553,
+          "role1": 12407631677254584678,
+          "role2": 9496054963411550539,
+          "role3": 4522681283545617096,
+          "role4": 7370064054365011427,
+          "role5": 15781774587272287721
+        },
+        "allocation_seed": 6698061940579421553,
+        "controller_seeds": [
+          12407631677254584678,
+          9496054963411550539,
+          4522681283545617096,
+          7370064054365011427,
+          15781774587272287721
+        ]
+      },
+      {
+        "case_id": "001",
+        "food_hue": "green",
+        "reflection": false,
+        "poses": [
+          [
+            10.121388903952488,
+            6.536801066165645,
+            3.156692265037275
+          ],
+          [
+            1.9478936275738543,
+            7.852597801984184,
+            0.02441785825206958
+          ],
+          [
+            10.168557420876706,
+            3.54327009339245,
+            3.3096357893895787
+          ],
+          [
+            2.150015086746161,
+            2.1059926304433745,
+            -0.08703796189753951
+          ],
+          [
+            2.0128187451368813,
+            4.884336449086603,
+            -0.1444113043624077
+          ]
+        ],
+        "phases": [
+          3.2842682878297733,
+          5.0426290997341
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "seeds": {
+          "initial": 10391183033047817390,
+          "prey": 11406603962068896792,
+          "allocation": 5433800810931866650,
+          "role1": 2670061036197286532,
+          "role2": 1160769060647899300,
+          "role3": 15632941960686816269,
+          "role4": 11963980024709837766,
+          "role5": 17810297666378609673
+        },
+        "allocation_seed": 5433800810931866650,
+        "controller_seeds": [
+          2670061036197286532,
+          1160769060647899300,
+          15632941960686816269,
+          11963980024709837766,
+          17810297666378609673
+        ]
+      },
+      {
+        "case_id": "002",
+        "food_hue": "green",
+        "reflection": true,
+        "poses": [
+          [
+            2.160866851112954,
+            7.809428093365582,
+            -0.002395395288559531
+          ],
+          [
+            1.8746540928781696,
+            5.081968467114137,
+            -0.07301404013921477
+          ],
+          [
+            9.929565997749332,
+            3.479994406955754,
+            -3.003159202952978
+          ],
+          [
+            10.142022054759803,
+            6.404177748283704,
+            -3.259530015267693
+          ],
+          [
+            1.9875344344139598,
+            1.9339165721680942,
+            0.15082116632668235
+          ]
+        ],
+        "phases": [
+          3.621593790581465,
+          6.0182341371224295
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "seeds": {
+          "initial": 15607152106920657513,
+          "prey": 10222909448801670180,
+          "allocation": 5035445554343132708,
+          "role1": 2936554206890240899,
+          "role2": 10837788023407872480,
+          "role3": 5932740326750773117,
+          "role4": 7160496274905835293,
+          "role5": 16515326570941939484
+        },
+        "allocation_seed": 5035445554343132708,
+        "controller_seeds": [
+          2936554206890240899,
+          10837788023407872480,
+          5932740326750773117,
+          7160496274905835293,
+          16515326570941939484
+        ]
+      },
+      {
+        "case_id": "003",
+        "food_hue": "red",
+        "reflection": false,
+        "poses": [
+          [
+            10.145946864350933,
+            3.6739429790593734,
+            2.9781849963770384
+          ],
+          [
+            2.0263815010451154,
+            5.104462908501043,
+            0.0810853422986218
+          ],
+          [
+            2.030923947914924,
+            8.168709779948488,
+            -0.15010596555793565
+          ],
+          [
+            1.861307097122167,
+            1.9533533238522296,
+            -0.022591783356662398
+          ],
+          [
+            9.80647930144907,
+            6.677270962915309,
+            3.184630066333439
+          ]
+        ],
+        "phases": [
+          1.1845475032277717,
+          0.16836362684165934
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "seeds": {
+          "initial": 9009060787242741397,
+          "prey": 2157736765264895576,
+          "allocation": 8660753751655526296,
+          "role1": 7861801001002436888,
+          "role2": 12491342716183198345,
+          "role3": 7282826866000257548,
+          "role4": 14142345854553136035,
+          "role5": 16697876414341949184
+        },
+        "allocation_seed": 8660753751655526296,
+        "controller_seeds": [
+          7861801001002436888,
+          12491342716183198345,
+          7282826866000257548,
+          14142345854553136035,
+          16697876414341949184
+        ]
+      }
+    ],
+    "engineering": [
+      {
+        "case_id": "ENG000",
+        "food_hue": "red",
+        "reflection": true,
+        "poses": [
+          [
+            2.143824925156599,
+            7.989326974087827,
+            -0.056826602020888135
+          ],
+          [
+            1.814487598100789,
+            1.8586131850298244,
+            0.05164381232395646
+          ],
+          [
+            2.1860625152325652,
+            5.066413161537462,
+            -0.006354749979720015
+          ],
+          [
+            10.017896840250108,
+            3.5645962130674764,
+            -3.2733002006440897
+          ],
+          [
+            9.951757585494466,
+            6.45930308310967,
+            -3.1452636588549083
+          ]
+        ],
+        "phases": [
+          2.3310489758633794,
+          5.970885478810013
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "seeds": {
+          "initial": 5298919081332658454,
+          "prey": 15375462264791675010,
+          "allocation": 5613242196315288842,
+          "role1": 4635549361117404314,
+          "role2": 12739671018515695923,
+          "role3": 7759339214770882863,
+          "role4": 18135293773972861015,
+          "role5": 7069840059624841609
+        },
+        "allocation_seed": 5613242196315288842,
+        "controller_seeds": [
+          4635549361117404314,
+          12739671018515695923,
+          7759339214770882863,
+          18135293773972861015,
+          7069840059624841609
+        ]
+      },
+      {
+        "case_id": "ENG001",
+        "food_hue": "green",
+        "reflection": true,
+        "poses": [
+          [
+            2.0269403942869624,
+            5.045648771909002,
+            -0.004725756577176362
+          ],
+          [
+            2.0137721999446296,
+            7.888411786416826,
+            -0.05165780049821866
+          ],
+          [
+            2.1522762160608266,
+            2.0370909654927125,
+            -0.14275147917897155
+          ],
+          [
+            10.071799159590187,
+            3.6175898971378295,
+            -3.147495219893545
+          ],
+          [
+            9.920357278468874,
+            6.510173026819015,
+            -3.091736100707039
+          ]
+        ],
+        "phases": [
+          0.6916826216119167,
+          1.1161868248734959
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "seeds": {
+          "initial": 16114275578290116313,
+          "prey": 3073190893489662442,
+          "allocation": 15867938258719411583,
+          "role1": 13692023800106628936,
+          "role2": 5859969183917708478,
+          "role3": 5802773747259999322,
+          "role4": 14982513506516570539,
+          "role5": 12305963897033892039
+        },
+        "allocation_seed": 15867938258719411583,
+        "controller_seeds": [
+          13692023800106628936,
+          5859969183917708478,
+          5802773747259999322,
+          14982513506516570539,
+          12305963897033892039
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "v0_4/experiments/exp_001_shared_world_pilot/__init__.py": "843c2715b6acc281d909b5609a701fd6e036fed460c6dc1827eb01112d123683",
+    "v0_4/experiments/exp_001_shared_world_pilot/corrected/__init__.py": "075b3a7c1e76caf599f25ce8a8be1e3df823451d4ed801bb1d04f1981ec09a6a",
+    "v0_4/experiments/exp_001_shared_world_pilot/corrected/analyze.py": "2bc482b9036692960e4f836a3640a070c6bdb3829f72029e59694aad6be9c153",
+    "v0_4/experiments/exp_001_shared_world_pilot/corrected/render.py": "a8f76ccc97373072a6b03252644ae935444cae33b999f0426962496186a3564e",
+    "v0_4/experiments/exp_001_shared_world_pilot/corrected/run.py": "41ce3c0db00668d5660cedd0bf0dbaf937d06b108e829181400deeabb0f254d4",
+    "v0_4/experiments/exp_001_shared_world_pilot/render.py": "b21fa32870edebe3e6962698affeb02a9529fcfb6fe95653216cd62baad24a7d",
+    "v0_4/experiments/exp_001_shared_world_pilot/run.py": "1133c26824073084309a4b0e1c3b4d4838de5ee4b73e271f033ea7d8b8626b47",
+    "v0_4/experiments/exp_001_shared_world_pilot/test_shared_world.py": "5a984c2618ed2dafc9cb795590e433640a929f006cabcc883bd2a4922f633541",
+    "v0_4/experiments/exp_002_shared_world_evaluation/__init__.py": "4ff2094038471cc6b6782c354967e0527bcf23321796fc7bd2d997c31f49e11d",
+    "v0_4/experiments/exp_002_shared_world_evaluation/analyze.py": "1c543b4159bb5e463ce2a77dc9f25781f80b6587bc6dfea5abfa4a7088c8d0b8",
+    "v0_4/experiments/exp_002_shared_world_evaluation/render.py": "c1695bc3b2242d565221578b0f6d897df9ffa44270a7aa0cb6a7370096a2b802",
+    "v0_4/experiments/exp_002_shared_world_evaluation/run.py": "587ec5a897f4aa6a1ab944c117fcd3b2fe6e1063f8f375f0398d42d5b7a08b99",
+    "v0_4/experiments/exp_003_food_value_obstacles/__init__.py": "52eabfdcf316faebbfecfa620bcf1256a73c45cd043fee0a2a90f2f83e352f14",
+    "v0_4/experiments/exp_003_food_value_obstacles/analyze.py": "852c4f69c86574baf040668f8dec88b3488f90a66e23f705a528a528492a2fbc",
+    "v0_4/experiments/exp_003_food_value_obstacles/engineering_views.py": "12b132023470d5d1bfc51795953322cd21f11f7af9135d78e60f87a648e3778b",
+    "v0_4/experiments/exp_003_food_value_obstacles/observer.py": "f65f905fc19370f992e23ab989b17599613f47fc5f776988f41c18894d943910",
+    "v0_4/experiments/exp_003_food_value_obstacles/render.py": "df4b60100cc4b94840634307ced730191d1b575b08bec99739c0f0550e59533e",
+    "v0_4/experiments/exp_003_food_value_obstacles/run.py": "f3f5cf1ad8f65145b57c6fc77ba1b6fab618866970daf18a7a609f4b27023baf",
+    "v0_4/experiments/exp_004_contact_cost/__init__.py": "46b9f3217b6b5eb482e22ea4af71de28370db3dd6149ddf2388c51219230d4b8",
+    "v0_4/experiments/exp_004_contact_cost/adapter.py": "6c7c385c4201a0ad83088c1ac5b7f9b493e350a4fb3aa1868321e73f9df1e14a",
+    "v0_4/experiments/exp_004_contact_cost/analyze.py": "e8e49464f2648a5208e6007b27e3696da7b81b0ec31e494b16ea3c437b351712",
+    "v0_4/experiments/exp_004_contact_cost/render.py": "65654399ffb5d83cd2a4870211f8c8e90daecd3ada55f6bae6f1d98a032310a1",
+    "v0_4/experiments/exp_004_contact_cost/run.py": "296aba670acfd14dde47d4a89d387ff6a4661f3718177d3fa3298154cc7b4bb1",
+    "v0_4/experiments/exp_005_color_association/__init__.py": "41266b8b892117dd33865bc8e8154233d82a48281c7e365ee137ed91cd62ccea",
+    "v0_4/experiments/exp_005_color_association/adapter.py": "65916cebbee3f339be1bb74f670516ad84e6c852b0394ebfed33f40e803b4bfc",
+    "v0_4/experiments/exp_005_color_association/analyze.py": "b2f82fc8b18848f5b3b0217c6b13efc5183f86082f63ae8bc4959a66d05f4490",
+    "v0_4/experiments/exp_005_color_association/controller.py": "c90dbed0a489a96339c21819dc6359e73a73272f5bdd83cf2c5d87b0b053443c",
+    "v0_4/experiments/exp_005_color_association/render.py": "3e2eb77086ee5e9a0efcb9e08ff001e1ea50f79086c3ac5aa22984cdc5e3cdb0",
+    "v0_4/experiments/exp_005_color_association/run.py": "0be70bcf44433bfe247b8c434eae3be303f03ea281bd05adfe2a3ce9c9dcaf72",
+    "v0_4/experiments/exp_005_color_association/sensor.py": "218a805042558968442a28eef0ce89233450c1052d6d721c8237d38e76251e9f",
+    "v0_4/experiments/exp_006_feeding_conditioning/__init__.py": "1ec99780ce3a4781827582a0e7c11c0e6546a605e714390b26547f9467b5a99e",
+    "v0_4/experiments/exp_006_feeding_conditioning/adapter.py": "c9e95332586761a7b0654feb7d704065ad794b08e2964414823d6f979aa06c61",
+    "v0_4/experiments/exp_006_feeding_conditioning/analyze.py": "7cdf409c36464bb04ae7857acc682abb90fe76c7b1928ff1caf5bb49ce1a15e3",
+    "v0_4/experiments/exp_006_feeding_conditioning/audit/finalize.py": "417b3774768fa79941b5576a6ac97470b70313d50c2ca075aecfda04b57a48b0",
+    "v0_4/experiments/exp_006_feeding_conditioning/controller.py": "8e89e7f2fdeb1cc9b24f601a93f6bed1d28c378621e81f24a9ebb0f47abab3a7",
+    "v0_4/experiments/exp_006_feeding_conditioning/engineering.py": "aae063a39cc44f716177ee33de6172d34800cffd30e17e8036950d52d73eadd5",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/__init__.py": "5c5bb6f9c0fa144e057bbe9ed92417b436f9038c4100e9378c7b5f6c63a8257c",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/adapter.py": "0c2aebbaa72e14305327b99927009bda46cf2dc37e51a1e4896d98875c387f2f",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/controller.py": "a457b7433c429022f5c1f488bb9540f565dd14afdaf23225ea7e047beb4b7bea",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/observer.py": "c877a755694983370b1d4fb8fc278a988efc128b0c4b253aa7bb0b23dac05b3a",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/qa_frames.py": "d6ed12a823f8d434429d829f15d1912468eb620f65d14574432c7e78b115860b",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/render.py": "6a6891b4e244c906ede9b1f818aa3128608d625deaab68327d00c519f52f44e3",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/report.py": "e9aa956d324104cb874daa29c32619189f66c34473300a2a58245d382cda20e1",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/run.py": "e855af613a6a7e831833c3372b2e09a8de8d4bd54fcaec2702575bad8db8b954",
+    "v0_4/experiments/exp_006_feeding_conditioning/part_b_recovery/tests/test_recovery_pivot.py": "26c0e5f0c80737d0d03c817d89f94ae360a98c5fb494ffdaf2fafce136fc7776",
+    "v0_4/experiments/exp_006_feeding_conditioning/qa_frames.py": "2a480050c459cef261c800c49096d18b12e5b99a8507237f4869493f89e6d1f9",
+    "v0_4/experiments/exp_006_feeding_conditioning/render.py": "3bdca3c3356b18ed11b1887c9f0be5ceed19f9cb4ef90d6c20ff7059ebc65367",
+    "v0_4/experiments/exp_006_feeding_conditioning/run.py": "12d6e70fe9e78b8448dfd703457305dc81c616ce1843cdef7b674d414a38b8d6",
+    "v0_4/experiments/exp_006_feeding_conditioning/validation.py": "2cbda6d45a2d8e1b2a02fe6f04219d0fa9f29f7e2c7df5cf9124beaf0198c33d",
+    "v0_4/experiments/exp_007_dyadic_competition/__init__.py": "b1b801f128d401d343c835a85dfe5ce3bc46008f40dad3e89e1d7f56628c825e",
+    "v0_4/experiments/exp_007_dyadic_competition/adapter.py": "0155eaa577f5a19b11a19b09a2857700071abf4d6cd1a5804ea165f867b7063a",
+    "v0_4/experiments/exp_007_dyadic_competition/analyze.py": "a9bd884d228c5377c1609c35c54fb26433dd9c4d5c7a2c19f7248026bc089ec3",
+    "v0_4/experiments/exp_007_dyadic_competition/engineering.py": "b2c717315ce4003f40d46d6b759780ed82c21c0601b77b6376978a00017393f0",
+    "v0_4/experiments/exp_007_dyadic_competition/observer.py": "fd4b0589441c2adbdc757193b4215e5c806de23777c6e71d17571d6f06cb0607",
+    "v0_4/experiments/exp_007_dyadic_competition/qa_frames.py": "67bcaad1b49fac0797e647853f4e4601cf1d8ef5f0c43d8c999409cc63998886",
+    "v0_4/experiments/exp_007_dyadic_competition/render.py": "1d0fae1516dc79bd541e36e97860ebecf7bf981f785fc5c9b7479899b7a6bd7e",
+    "v0_4/experiments/exp_007_dyadic_competition/run.py": "8d727d8c18131108c30b055c712b2138618a12e96370732a26fd51a11f76d425",
+    "v0_4/experiments/exp_007_dyadic_competition/tests/test_modes.py": "48c5b2546498e7f024fa04cf9d105a35fd14096be6e7802a01ac44e817b3fc37",
+    "v0_4/experiments/exp_007_dyadic_competition/validation.py": "ba958738eec2c93dc4bab074fc6b6d0adcd956ae117aa6ce69eb18ee559f3e06",
+    "v0_4/experiments/exp_007b_peer_visibility/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "v0_4/experiments/exp_007b_peer_visibility/adapter.py": "787ed0681aceba0ef4b06e76b9816c4b75994a8c487d8f6bd299ae98bcda3027",
+    "v0_4/experiments/exp_007b_peer_visibility/analyze.py": "631edcf4dc11d03e704176301c2027d02343249a2d4ebb19b49512722bf23273",
+    "v0_4/experiments/exp_007b_peer_visibility/base_validation.py": "fa6967954f0b83946926f645311eb9c2416d0d0056c181739eab9baa934abd23",
+    "v0_4/experiments/exp_007b_peer_visibility/config.json": "4d55fa183d5a4b5cb2b3e04722b2f6187dcf53f6facb6bb05b980b04c5c181c9",
+    "v0_4/experiments/exp_007b_peer_visibility/counterfactual.py": "9450004353fd147f1dc5c1159509ec85d183fc5df0846743cf0a4e86e9e0eb3e",
+    "v0_4/experiments/exp_007b_peer_visibility/engineering.py": "516e58e3f63741b9321bd108f0892086024b6b774f0fa2c7f86e4e2e8818193b",
+    "v0_4/experiments/exp_007b_peer_visibility/observer.py": "a4bdf3755b5d93133ff030053854931ae579aebbd7482bad7e837cb1c4fe5b08",
+    "v0_4/experiments/exp_007b_peer_visibility/qa_frames.py": "e0217e1d705c7e0b69bbf2a7de74a8423c06ed3095dd573b4e288e761d932ee9",
+    "v0_4/experiments/exp_007b_peer_visibility/render.py": "98dff16618a4d68a7f08805c28f94b555db1d333cc797799157aaf97a69f73e6",
+    "v0_4/experiments/exp_007b_peer_visibility/run.py": "472f3bea0f40cf4f8d3b51a40cd2ab3e81d29bcbd29eb92b7eddbf2dd6215c4e",
+    "v0_4/experiments/exp_007b_peer_visibility/tests/test_visibility.py": "6857b17e5f602f5c8d2bd939396fc5d2a761de54e6b849b9373aa326f6cef22c",
+    "v0_4/experiments/exp_007b_peer_visibility/validation.py": "e6cc4196b4255d3da09d7ca4337655bfb32c9742330de964a52d7e5d550fb6c2",
+    "v0_4/reference/__init__.py": "7c49dbe163ccccf742f0f139620af815727564689d3f6178ebae35e8de940efa",
+    "v0_4/reference/associative_memory.py": "91d9df269c772a62f4d96fbbacb483d182679f28ee6e66cf580d6659a64d9630",
+    "v0_4/reference/binocular.py": "1fe30e0a5ba1c28187c33dc67eeb250ef56b9dce42ab0727fbf47f6428d4e389",
+    "v0_4/reference/collision.py": "89cc3c57067eec3fa57aa688d7547755dba3d650c83a06483926990abed83fb5",
+    "v0_4/reference/energy.py": "1afc6e6b287b591508903f17403a14a273a160a6ebdda2551dac128c030f1318",
+    "v0_4/reference/food.py": "f0df071119b29c698634b7278015098c99e467f49a9563dbda4a3ea996aa319c",
+    "v0_4/reference/geometry.py": "5a456699c08a6c671fbf60f3b986ba9bc8c99152b8852f6082c08334b6cccd85",
+    "v0_4/reference/instinct.py": "3bf16ea79c21f46bce5014f4673f836eefc753cfd33b3f9c9ae48e87868ef222",
+    "v0_4/reference/lifecycle.py": "032e89d4905c6b44850ace2333a9300b8ba6b9b4ec9ee7cc5fc2b39d2c7aab2e",
+    "v0_4/reference/memory_controller.py": "cdc32e266a6c9caeab06fcd910d1d219881a2301da73526dec963ca8204c52f5",
+    "v0_4/reference/morphology.py": "a7b94454e72baab25d8b31d54f5d9c4d99436641a55a4754033dfdfed28ab7c4",
+    "v0_4/reference/moving_prey.py": "8193b8de3e57f67eff8f83f07d2d7c5f6a261c3d9b76f26b6b10390d3a6d80bd",
+    "v0_4/reference/orientation.py": "7f78c0aa2f85298c56c15aba3dc49a464915e57ea7e6400c9d975569d7e49028",
+    "v0_4/reference/perception.py": "f9cf728a9c19e88ddf145351f647642ddb2bf1c099d5f862018279fa9ca3a2ef",
+    "v0_4/reference/policy.py": "fbd9bbc87efbce67326c0345c289348b1db259040bf5e2803b7b749802830e34",
+    "v0_4/reference/pose.py": "7bb33c1310b9307801a735bdeeb338387dd92c37cde54dfd4dcf0cffdbd2cc21",
+    "v0_4/reference/provenance.py": "c56f439a15589eac7879d803ff1e49becc20dd049b09d30ebe60f4b181216858",
+    "v0_4/reference/randomness.py": "736860f8b208bb2ddc51a9ee06392d0f08e37bb3a8878013014540abd7e36a8e",
+    "v0_4/reference/raycasting.py": "c4916738a1a72a9ff7c8858525d9be3ad0d3dd25bee2d71187d4a3c1a83f87f3",
+    "v0_4/reference/recovery.py": "24449d3dfec553652f1f4706044519eb3c77e46e225add60b2c5e085ef38a13b",
+    "v0_4/reference/render.py": "5c8555aa593ad5f818309e0ea5f66260e505f3ecccb53e969e71dbf94350daf1",
+    "v0_4/reference/spatial_memory.py": "5721d7eca843fa74c4cabf85d2dbee88ad244d29fbf685be0019139c792fbbac",
+    "v0_4/reference/static_foraging.py": "ec3968788cea0861b9362d2796127d427d9b544a102807ebb400b726f38d1557",
+    "v0_4/seed_model/__init__.py": "8b78797c5e408dd27edd6f1c3bf6ee95060d22d00f3867410bfb1389024bb538",
+    "v0_4/seed_model/controller.py": "eeda21e7562c1a0789fe86d5ce1a36748db0a914b4044ace58a1ece26a7db7dd",
+    "v0_4/seed_model/embodiment.py": "5cdb043dcf4eb5705b7f051f0d008215b96b77e4747f75c072b78f64e902135a",
+    "v0_4/seed_model/shared_world.py": "6c6bf3e90de5d7ae8f129deeed28609bd90d86bb4c9535a494529220801ab1bb",
+    "v0_4/seed_model/world.py": "7a2729301c70fbcc3f2860e0a49187f55ef3e0b849430ba949d305abcb7c65a2",
+    "v0_5/experiments/five_larvae/analysis.py": "826ef9c89024a0db79d47d0fba6186f1b616f443b32db6c63677d713958179d7",
+    "v0_5/experiments/five_larvae/config.json": "b18abe45956fd428c0cd5a713e9556c357070f7c3d8fe7c444881d401a0e2aea",
+    "v0_5/experiments/five_larvae/engineering.py": "711cd22b47eecf4a9b6647bb99b32cca5c23f165324de27c154b8dd0997cff3b",
+    "v0_5/experiments/five_larvae/PROTOCOL.md": "61aa4369f6e08bdcc373fda2eb9ab9e02fde32f324ec722dcd67083bd68d6526",
+    "v0_5/experiments/five_larvae/replay.html": "eb8a3c5c467d960cc11c156376bc1aa79d191d5d47c1ff9658a129de6ad9a516",
+    "v0_5/experiments/five_larvae/run.py": "1648515aff637b0d91a66fb5bb6e466247121d679f8f7923ba491b594b329156",
+    "v0_5/experiments/five_larvae/world.py": "784071f417d418eff67fec6a1db894a586939db00f97b44bdcf4b9016870afc8"
+  },
+  "engineering": {
+    "historical_transition_parity_checks": 480,
+    "three_body_contact_and_permutation": true,
+    "same_snapshot_and_hidden_physical_blocking": true,
+    "nearest_peer_and_occlusion": true,
+    "terminal_removal": true,
+    "three_way_capture_one_award": true,
+    "actual_rng_fingerprints": 36,
+    "disjoint_new_streams": 48,
+    "deterministic_with_relabeled_observers": true,
+    "observer_group_chain_and_cutoff_sensitivity": true
+  }
+}
