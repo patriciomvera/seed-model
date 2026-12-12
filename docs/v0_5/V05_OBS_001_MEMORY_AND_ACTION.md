@@ -63,6 +63,8 @@ At zero delay, both larvae captured prey at steps 19 and 57. Y kept the place fr
 
 **E00 and E14 belong together.** An observer can watch two identical paths and miss an internal difference. Whether that difference becomes visible depends on the next situation in which the organism uses it.
 
+> **A nod to Joseph Heller’s *Catch-22*.** Keep each larva’s memories and the conditions differ. Make their memories identical and we erase the very difference we came to study. We happened to run exactly 22 interventions. Connecting the dots is what we do at [simbionte.org](https://simbionte.org/).
+
 ## Questions for complexity, chaos and free will
 
 **Complexity.** Which combinations of storage limits, memory updates and movement turn a difference inside the body into a lasting difference in its surroundings? E00 and E14 provide concrete contrasting cases for studying when a difference is damped or amplified.
