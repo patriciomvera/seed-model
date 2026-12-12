@@ -1,7 +1,7 @@
 # Seed Model v0.5 — Research direction
 
 **Decision date:** 2026-11-21 (America/Santiago)  
-**Update of 2026-12-12.** The five-larva pilot and first-meal experiment have run. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
+**Update of 2026-12-12.** The five-larva pilot, first-meal intervention and solitary feeding study have run. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
 
 ## Evidence from the shared world
 
@@ -11,16 +11,18 @@
 
 ## Development during a lifetime
 
-**Design direction · 2026-12-12.** The current larvae spend energy and learn with a fixed body. The next question is whether an early meal can also change the body available for a later hunt. Two larvae of the same age could then differ in size, hunger and experience. The feeding–growth relationship is a hypothesis to test. Developmental profiles have yet to be implemented.
+**Design direction · 2026-12-12.** The current larvae spend energy and learn with a fixed body. The next question is whether an early meal can also change the body available for a later hunt. Two larvae of the same age could then differ in size, hunger and experience. The feeding–growth relationship is a hypothesis to test. The first implementation tracks elapsed steps and a finite internal energy pool. Growth and changes in body shape remain open.
+
+[EXP-003](../../v0_5/experiments/exp_003_yolk/RESULTS.md) tested 384 solitary lives across 16 matched cases. At a delay of 64 steps, both supplements yielded the same 16 survivors, compared with 10 on the usual reserve. The [replay](../../v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) includes E14, a separate post hoc intervention on remembered coordinates.
 
 ### Five configurable parts of an organism
 
-The table assigns responsibilities for the proposed design. Links point to existing mechanisms. `development.py` is new work and `memory.py` names a responsibility currently split across modules.
+The table assigns responsibilities for the proposed design. Links point to existing mechanisms. EXP-003 implements separate usable and internal energy stores. `memory.py` names a responsibility currently split across modules.
 
 | Component | Responsibility | Example of a researcher's choice |
 | --- | --- | --- |
 | [`instinct.py`](../../v0_4/reference/instinct.py) | Inherited responses to local sensory input and hunger | How long a hungry larva follows a lost cue |
-| `development.py` (proposed) | Elapsed time since hatching, developmental stage and growth | A fixed body, a shared growth schedule or growth limited by available energy |
+| [`development.py`](../../v0_5/experiments/exp_003_yolk/development.py) | Elapsed steps and yolk use in EXP-003. Developmental stage and growth remain proposed. | A fixed body, a shared growth schedule or growth limited by available energy |
 | [`energy.py`](../../v0_4/reference/energy.py) | Usable reserve, storage capacity, metabolism and the cost of growth | Change maintenance costs while holding capacity fixed |
 | [`embodiment.py`](../../v0_4/seed_model/embodiment.py) | Body geometry, sensory positions and the movement a command produces | Vary body length while keeping prey size fixed in world units |
 | `memory.py` and related modules | Experience acquired during one life | Vary [cue associations](../../v0_4/reference/associative_memory.py) independently of [food locations](../../v0_4/reference/spatial_memory.py) |

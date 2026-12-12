@@ -1,0 +1,62 @@
+[
+  {
+    "arm": "Y",
+    "intervention": "factual",
+    "turn27": -0.3490658503988659,
+    "next_capture": 42,
+    "captures": 36,
+    "active": 1024,
+    "survived": true,
+    "final": "bd81c019613677616554034639a0253ad468625150795bfe752ae26652c05b2a"
+  },
+  {
+    "arm": "U",
+    "intervention": "factual",
+    "turn27": 0.3490658503988659,
+    "next_capture": 39,
+    "captures": 7,
+    "active": 398,
+    "survived": false,
+    "final": "9ee7ad699c69253ef6e7bdf608c7e97047717055c8788ba5f832c1e077d72d8a"
+  },
+  {
+    "arm": "Y",
+    "intervention": "location",
+    "turn27": 0.3490658503988659,
+    "next_capture": 39,
+    "captures": 39,
+    "active": 1024,
+    "survived": true,
+    "final": "ae46aecc67d461b77ebcab824a8964848e20f2eaf216cc8262701807d2675b25"
+  },
+  {
+    "arm": "U",
+    "intervention": "location",
+    "turn27": -0.3490658503988659,
+    "next_capture": 42,
+    "captures": 41,
+    "active": 1024,
+    "survived": true,
+    "final": "fa7034d345a6c23659f04e8f323c08d74e5e9d13fdd122b5b19a288713bc3f80"
+  },
+  {
+    "arm": "Y",
+    "intervention": "whole_anchor",
+    "turn27": 0.3490658503988659,
+    "next_capture": 39,
+    "captures": 39,
+    "active": 1024,
+    "survived": true,
+    "final": "ae46aecc67d461b77ebcab824a8964848e20f2eaf216cc8262701807d2675b25"
+  },
+  {
+    "arm": "U",
+    "intervention": "whole_anchor",
+    "turn27": -0.3490658503988659,
+    "next_capture": 42,
+    "captures": 41,
+    "active": 1024,
+    "survived": true,
+    "final": "fa7034d345a6c23659f04e8f323c08d74e5e9d13fdd122b5b19a288713bc3f80"
+  }
+]

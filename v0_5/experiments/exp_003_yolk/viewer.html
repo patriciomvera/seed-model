@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed Model · 003 · The first hunt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#1e3736;font:15px/1.43 system-ui,sans-serif;--rule:#d6dfd8;--accent:#006b5b;--muted:#526963}main{max-width:1260px;margin:auto;padding:16px 30px 32px}
+header,.row,.legend,.tools,nav,.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c6d4c9;padding:3px 0 13px;justify-content:space-between}
+header strong{font-size:18px;letter-spacing:-.035em}header span,.mono,.mini{font:600 12px/1.38 ui-monospace,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+h1,h2,p{margin:0}h1{font:normal clamp(31px,3.65vw,49px)/1.15 Georgia,serif;letter-spacing:-.035em}h2{font-size:18px}
+.heading{margin:18px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+button,select{font:600 14px/1.25 system-ui;color:inherit;background:#fff;border:1px solid #c3d2c9;cursor:pointer;padding:9px 12px;border-radius:8px}
+button:hover,select:hover{border-color:#148675;background:#edf7ee}button[aria-pressed=true],#play{background:#075648;color:white;border-color:#075648}
+.tools{gap:15px;margin:12px 0}label{display:flex;align-items:center;gap:6px;font-size:14px}input{accent-color:var(--accent);cursor:pointer}
+#note{border-left:3px solid #0e7d69;background:#e5eee4;padding:10px 14px;font-size:14px;min-height:40px}
+#panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+article,.ctl,.bottom{background:white;border-radius:13px;border:1px solid var(--rule);overflow:hidden}
+article .row{padding:11px 12px;justify-content:space-between;gap:3px;font-size:15px}article .row b{color:var(--ink);font-size:16px}
+small,.hint{color:var(--muted);font-size:13px}small{font-weight:500}
+canvas{width:100%;height:auto;display:block;background:#102a30}section.stats{padding:10px 13px}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.stat strong{display:block;font-variant-numeric:tabular-nums;font-size:19px;letter-spacing:-.025em;font-weight:600}
+.track{background:#ebeee8;border-radius:3px;margin:8px 0;height:6px;overflow:hidden;display:flex}
+.track i{background:var(--ink);display:block}.track i+i{background:#dfa13a}
+.detail,.end{font-size:13px;font-variant-numeric:tabular-nums}.detail{margin-top:5px;color:#405c56}.end{font-weight:580;color:var(--ink)}
+.ctl{padding:11px 14px;margin:12px 0;gap:8px}#time{flex:1;min-width:130px}#step{width:99px;font-size:14px;text-align:center;letter-spacing:0}#play{min-width:70px}
+.legend{gap:20px;font-size:12px;color:#435f59}.legend b{margin-right:4px;font-size:15px}
+.bottom{margin-top:15px;padding:15px 19px}.bottom .row{justify-content:space-between}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums;margin-top:7px}
+td,th{text-align:center;padding:4px 1px}th:first-child{text-align:left;width:126px}
+td button{border:1px solid transparent;width:95%;padding:6px 0;font-weight:600}
+th button{border:none;padding:3px 0;background:none;color:var(--muted)}
+td button.sel,th button.sel{outline:2px solid #0c6c55;outline-offset:0}
+details{margin:16px 0;font-size:14px}summary{font-weight:650;cursor:pointer}details p{margin-top:9px;max-width:105ch}
+:focus-visible{outline:3px solid #e18f1d;outline-offset:2px}#summary{overflow:auto;padding:3px}#summary table{min-width:550px}
+@media(max-width:850px){main{padding:12px}.stat strong{font-size:16px}.stat small{font-size:11px}section.stats{padding:8px}.detail,.end{font-size:12px}#panes{gap:6px}article .row{padding:8px}.ctl{padding:8px}header span{font-size:10px}.tools{gap:8px}}
+@media(max-width:680px){#panes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}article{flex:0 0 85%;scroll-snap-align:start}.ctl{position:sticky;top:0;z-index:3}#time{flex:1 0 65%;order:9}button,select{padding:8px;font-size:13px}.bottom{padding:12px}.legend{gap:10px}.heading{margin-top:10px}nav{gap:6px}}
+</style></head>
+<body><main>
+<header><strong>Seed Model <span> &nbsp; / &nbsp; v0.5</span></strong><span>EXP–003 &nbsp; · &nbsp; 16 matched cases &nbsp; / &nbsp; 384 lives</span></header>
+<div class="heading"><h1>From yolk to the first hunt</h1>
+<nav aria-label="Featured comparisons"><button id="primary">E09 · First hunt</button><button id="memory">E14 · Memory test</button><button id="reverse">E13 · Reversal</button></nav></div>
+<p id="note"></p>
+<div class="tools">
+<label>Case <select id="case"></select></label><label>Steps without prey <select id="delay"></select></label>
+<label>View <select id="view"><option value="normal">Original lives</option><option value="U">E14 · Change U's memory</option><option value="Y">E14 · Change Y's memory</option></select></label>
+<label><input id="trail" type="checkbox" checked>Trail</label><label><input id="spots" type="checkbox" checked>Food memory</label>
+</div>
+<div id="panes"></div>
+<div class="ctl">
+<button id="play">Play</button><button id="back" aria-label="Previous step">−1</button><button id="next" aria-label="Next step">+1</button>
+<output id="step" class="mono"></output><input type="range" min="0" max="1024" step="1" id="time" aria-label="Step">
+<select id="rate" aria-label="Steps per second"><option value="3">3 steps/s</option><option selected value="12">12 steps/s</option><option value="40">40 steps/s</option><option value="120">120 steps/s</option></select>
+<button id="start">Start</button><button id="deplete">64</button><button id="feed">Next catch</button><button id="end">End</button></div>
+<div class="legend"><span><b style="color:#a8531c">●</b>Prey (enlarged)</span><span><b>◇</b>Last stored place</span><span><b>⦿</b>Capture</span><span><b style="color:#a06a10">━</b>Yolk</span><span>One larva per arena · time in simulation steps</span></div>
+<section class="bottom"><div class="row"><h2>Survivors at step 1,024</h2><span class="hint">Out of 16 per cell · Select a delay to replay it</span></div>
+<div id="summary"></div><p class="hint" id="contrast"></p></section>
+<details><summary>How to read the experiment</summary>
+<p>All three lives in a case start with the same pose, controller and private random stream. The two prey start on matching orbits once the delay ends. Each later return uses a matched random phase by source and return number. A delay of 64 makes the first hunting step 65. Never means no prey throughout the run.</p>
+<p>B starts with 0.75 usable energy. Y starts with 0.75 plus 0.25 in a separate pool, covering maintenance through step 64. U starts with 1 usable unit. Usable capacity is 1. The bars share a scale of 1.25 to show the additional internal store. Hunger equals one minus usable reserve. A capture can occur when the store is full. Only an actual gain can create a food-place memory. Diamonds use the recorded pose at storage, including the donor's place for a copied memory. They expire with the inherited return rule.</p>
+<p>Each arena shows the pose after movement and the prey present during that transition at their end positions. A captured prey disappears on the next frame. The dashed rings show the two orbit paths for the observer. Trails cover 52 steps. At exhaustion the final state freezes. A dead animal takes no further actions. The outline shows the fixed body, with small directional and eye markers for readability.</p>
+<p>In the separate E14 follow-up only the remembered coordinates are copied between the original runs just after step 26. The stored time and other state stay with the recipient. Use the two memory views to inspect each direction. These branches were chosen after seeing the outcomes and are excluded from all 384 planned lives and the table.</p>
+<p>Age and reserves vary. Body size stays fixed. There is no conversion from steps to days. The controller receives neither the schedule nor the observer's overlays. Use the left and right arrow keys to move one frame, or the space bar to play and pause.</p>
+</details>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), delays=[0,32,64,96,128,160,192,1024], cases=Object.keys(data.hues);
+const defs={B:['Baseline','#326087','#88d7ff'],Y:['Yolk','#026553','#63e5b2'],U:['Up front','#934d24','#ffc48d'],Ux:['U · copied place','#664197','#d3b1ff'],Yx:['Y · copied place','#664197','#d3b1ff']};
+const dName=d=>d===1024?'Never':String(d), deg=Math.PI/180
+function choices(id,items,names){$(id).innerHTML=items.map(v=>'<option value="'+v+'">'+names(v)+'</option>').join('')}
+choices('case',cases,x=>x);choices('delay',delays,dName);
+const template=i=>'<article id="box'+i+'"><div class="row"><b id="name'+i+'"></b><small id="mode'+i+'"></small></div><canvas width="840" height="700" id="plane'+i+'" aria-label="Larva and prey replay"></canvas><section class="stats"><div class="stat"><div><small>Usable</small><strong id="e'+i+'"></strong></div><div><small>Yolk</small><strong id="y'+i+'"></strong></div><div><small>Captures</small><strong id="n'+i+'"></strong></div></div><div class="track"><i id="re'+i+'"></i><i id="ry'+i+'"></i></div><div class="end" id="end'+i+'"></div><div class="detail" id="detail'+i+'"></div></section></article>'
+$('panes').innerHTML=[0,1,2].map(template).join('')
+let cid,d,view,series=[],t=0,playing=false,clock,request,origin
+function bytes(key){let raw=atob(data.traces[key]);return new DataView(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer)}
+function decode(id,delay,a){
+ let key=id+'-'+delay+'-', raw=bytes(key+a),extra=a==='U'&&delay>=64?bytes(key+'Y'):null
+ let end=(extra||raw).byteLength/20-1,frames=[],n=0,spot=null,first=0,remaining=0
+ for(let j=0;j<=end;j++){
+   let v=extra&&j>64?extra:raw,o=j*20,u=k=>v.getUint16(o+k,true),s=k=>v.getInt16(o+k,true)
+   let flags=v.getUint8(o+16),mode=data.modes[v.getUint8(o+17)],e=u(14)/256
+   let f={x:u(0)/4000,y:u(2)/4000,theta:s(4)/1e4,e,yolk:a[0]==='Y'?Math.max(0,64-j)/256:0,
+     mode,turn:s(18)/100,prey:[6,10].map(k=>u(k)===65535?null:[u(k)/4000,u(k+2)/4000]),hit:flags&3,write:!!(flags&8)}
+   if(f.hit){n++;first=first||j}
+   if(flags&4){spot={x:f.x,y:f.y,t:j};remaining=0}
+   else if(spot){
+     if(j-spot.t>256)spot=null
+     else if(remaining>0){remaining--;if(!remaining)spot=null}
+     else if(mode==='return')remaining=63
+   }
+   if(j===26&&a.endsWith('x')){
+      let other=a==='Ux'?13:26,src=other===26?f:frames[other];spot={x:src.x,y:src.y,t:spot.t,copy:other}
+   }
+   f.intake=f.hit?e-frames[j-1].e+(a[0]==='Y'&&j<=64?0:1/256):0
+   f.spot=spot;f.n=n;frames.push(f)
+ }
+ return {a,frames,end,first,alive:frames[end].e>0}
+}
+function table(){
+ let row='<tr><th>Delay</th>'+delays.map(n=>'<th><button data-d="'+n+'" class="'+(n===d?'sel':'')+'">'+dName(n)+'</button></th>').join('')+'</tr>'
+ for(let a of ['B','Y','U']){
+ row+='<tr><th style="color:'+defs[a][1]+'">'+a+' · '+defs[a][0]+'</th>'
+ for(let n of delays){
+ let value=+data.summary.find(r=>r.arm===a&&+r.delay===n).survivors
+ row+='<td><button class="'+(n===d?'sel':'')+'" data-d="'+n+'" style="background:rgba(32,153,119,'+(.045+.28*value/16)+')">'+value+'</button></td>'
+ }
+ row+='</tr>'}
+ $('summary').innerHTML='<table><tbody>'+row+'</tbody></table>'
+ $('contrast').textContent='At delay 64, six more larvae survived with either supplement. With early access, the usable capacity can limit energy absorbed from a catch. The memory follow-up is excluded.'
+}
+function loadCase(id,delay,which,step){
+ pause(); cid=id;d=delay;view=which
+ $('case').value=cid;$('delay').value=String(d);$('view').value=view
+ let list=view==='normal'?['B','Y','U']:[view,view+'x',view==='U'?'Y':'U']
+ series=list.map((a,i)=>{
+   let item=decode(cid,d,a),def=defs[a]
+   $('name'+i).textContent=(a.length===1?a+' · ':'')+def[0];$('box'+i).style.setProperty('--ink',def[1])
+   return item})
+ $('note').textContent=view!=='normal'?'Follow-up · At step 26, only the remembered coordinates change in the middle panel. Advance one step to compare the turns. The right panel shows the donor.':
+ cid==='E14'&&d===0?'Both supplemented larvae caught prey at steps 13 and 26. Step 27 is their first different turn. Use the memory test to inspect why.':
+ cid==='E13'&&d===128?'The baseline caught its first prey at step 140. Both supplemented larvae missed every prey. Compare their positions at release.':
+ d===1024?'No external food. The baseline runs out at step 192. Both supplements last to 256. There are no captures or new food memories.':
+ d===64?'Yolk covers maintenance through step 64. The first prey appear at step 65. Compare Y and U as their paths coincide.':
+ 'The first prey appear at step '+(d+1)+'. Each panel replays a separate world. Only the initial energy profile changes across panels.'
+ for(let [key,active] of [['primary',cid==='E09'&&d===64],['memory',view!=='normal'],['reverse',cid==='E13'&&d===128]])$(key).setAttribute('aria-pressed',String(active))
+ table();seek(step)
+}
+function paint(i,r){
+ let c=$('plane'+i).getContext('2d'),j=Math.min(r.end,t),f=r.frames[j],ink=defs[r.a][2],dead=f.e===0
+ c.setTransform(70,0,0,-70,0,700)
+ function circle(x,y,rad,color,fill=true,line=.025){c.beginPath();c.arc(x,y,rad,0,Math.PI*2);if(fill){c.fillStyle=color;c.fill()}else{c.lineWidth=line;c.strokeStyle=color;c.stroke()}}
+ c.fillStyle='#112d33';c.fillRect(0,0,12,10)
+ for(let x=1;x<12;x++)for(let y=1;y<10;y++)circle(x,y,.022,'#34545a')
+ c.setLineDash([.09,.12]);for(let [x,y] of [[5,6.5],[6,3.5]])circle(x,y,.75,'#688588',false,.019);c.setLineDash([])
+ if($('trail').checked)for(let k=Math.max(1,j-51);k<=j;k++){
+ let p=r.frames[k-1],q=r.frames[k];c.globalAlpha=.075+.56*(1-(j-k)/52);c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.lineWidth=.058;c.strokeStyle=ink;c.stroke()}
+ c.globalAlpha=1
+ if($('spots').checked&&f.spot){
+ let p=f.spot;c.save();c.translate(p.x,p.y);c.rotate(45*deg);c.strokeStyle='#e2cdfa';c.lineWidth=.045;c.strokeRect(-.235,-.235,.47,.47);c.restore()}
+ let preyColor=data.hues[cid]==='red'?'#ff705b':'#aeef52'
+ f.prey.forEach((p,k)=>{if(p){
+ circle(...p,.20,preyColor+'42');circle(...p,.103,preyColor);circle(...p,.115,'#ffffff',false,.015)
+ if(f.hit&(1<<k))circle(...p,.42,'#ffed85',false,.045)}})
+ c.save();c.translate(f.x,f.y);c.rotate(f.theta);c.globalAlpha=dead?.35:1
+ c.beginPath();c.moveTo(-.5,0);c.lineTo(.32,-.18);c.arc(.32,0,.18,-Math.PI/2,Math.PI/2);c.closePath();c.fillStyle=ink;c.fill()
+ c.lineWidth=.019;c.strokeStyle='#fff';c.stroke()
+ for(let k of [-1,1])circle(.397,.085*k,.043,'#102a30')
+ if(f.yolk)circle(.1,0,.105*Math.sqrt(f.yolk/.25),'#ffc25a')
+ c.restore();c.setTransform(1,0,0,1,0,0)
+ if(dead){c.fillStyle='#0d1e22a8';c.fillRect(0,0,840,700);c.fillStyle='#fff';c.font='600 32px system-ui';c.textAlign='center';c.fillText('Exhausted at '+r.end,420,356)}
+ $('mode'+i).textContent=dead?'Exhausted':f.mode+'  '+(f.turn>0?'+':'')+f.turn+'°'
+ $('e'+i).textContent=f.e.toFixed(3);$('y'+i).textContent=f.yolk.toFixed(3);$('n'+i).textContent=f.n
+ $('re'+i).style.width=(f.e*80)+'%';$('ry'+i).style.width=(f.yolk*80)+'%'
+ $('end'+i).textContent=(r.alive?'Alive at 1,024':'Exhausted at '+r.end)+' · '+r.frames[r.end].n+' total captures'
+ $('detail'+i).textContent=f.hit&&!dead?'Caught · absorbed '+f.intake.toFixed(3)+(f.write?' · credit':' · no credit'):
+ 'First catch '+(r.first||'—')+' · '+(dead?'Final state':f.spot?'Place '+(f.spot.copy?'copied from '+f.spot.copy:'stored at '+f.spot.t):'No stored place')
+}
+function seek(step){t=Math.max(0,Math.min(1024,Math.round(step)));$('time').value=t;$('step').textContent=t+' / 1024';series.forEach((r,i)=>paint(i,r))}
+function pause(){playing=false;cancelAnimationFrame(request);$('play').textContent='Play'}
+function tick(now){if(!playing)return;let frame=origin+Math.floor((now-clock)*Number($('rate').value)/1000)
+ if(frame!==t)seek(frame);if(t>=1024)pause();else request=requestAnimationFrame(tick)}
+function play(){if(playing)return pause();if(t===1024)seek(0);clock=performance.now();origin=t;playing=true;$('play').textContent='Pause';request=requestAnimationFrame(tick)}
+function jump(n){pause();seek(n)}
+$('primary').onclick=()=>loadCase('E09',64,'normal',64)
+$('reverse').onclick=()=>loadCase('E13',128,'normal',129)
+$('memory').onclick=()=>loadCase('E14',0,'U',26)
+$('case').onchange=()=>loadCase($('case').value,d,'normal',t)
+$('delay').onchange=()=>loadCase(cid,+$('delay').value,'normal',0)
+$('summary').onclick=e=>{if(e.target.dataset.d!==undefined)loadCase(cid,+e.target.dataset.d,'normal',0)}
+$('view').onchange=()=>loadCase('E14',0,$('view').value,26)
+$('time').oninput=()=>jump(+$('time').value);$('back').onclick=()=>jump(t-1);$('next').onclick=()=>jump(t+1)
+$('start').onclick=()=>jump(0);$('deplete').onclick=()=>jump(64);$('end').onclick=()=>jump(1024)
+$('feed').onclick=()=>{for(let k=t+1;k<=1024;k++)if(series.some(r=>r.frames[k]?.hit))return jump(k);jump(1024)}
+$('play').onclick=play;$('rate').onchange=()=>{if(playing){pause();play()}}
+$('trail').onchange=$('spots').onchange=()=>seek(t)
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return
+ if(e.key===' '){e.preventDefault();play()}else if(e.key==='ArrowRight')jump(t+1);else if(e.key==='ArrowLeft')jump(t-1)})
+$('primary').onclick()
+</script></body></html>

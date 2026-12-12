@@ -1,5 +1,9 @@
 # Seed Model
 
+**v0.5 · From internal reserves to hunting (2026-12-12).** With prey withheld for 64 steps, 10 of 16 solitary larvae survived on the usual reserve. All 16 survived with an extra 0.25 units of energy, whether supplied gradually or up front. In a separate replay of one selected case with prey present from the start, changing only a remembered food location reversed a turn and changed survival.
+
+[EXP-003 results](v0_5/experiments/exp_003_yolk/RESULTS.md) · [Offline replay](v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) · [Reproduction guide](v0_5/experiments/exp_003_yolk/README.md)
+
 **Next research question · 2026-12-12.** If two larvae hatch together and one feeds earlier, will they face their next prey with different bodies as well as different memories? The current simulations keep body size fixed. We plan to track age, growth, energy and experience separately so researchers can change one part of an organism and measure what follows.
 
 [Development during a lifetime](docs/v0_5/README.md#development-during-a-lifetime) · [Zebrafish comparisons](docs/v0_5/README.md#comparing-seed-with-zebrafish) · [Proposed scope for Seed 1.0](docs/PROJECT_EVOLUTION.md#proposed-scope-for-seed-10)

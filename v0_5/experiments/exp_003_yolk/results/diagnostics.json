@@ -1,0 +1,37 @@
+{
+  "converged_at_64_and_terminal_including_rng": 96,
+  "post_hoc_E14_step27": [
+    {
+      "receiver": "Y",
+      "anchor_from": "Y",
+      "stored_step": 13,
+      "issued_turn_degrees": -20.0,
+      "forward": 0.2,
+      "mode": "return"
+    },
+    {
+      "receiver": "Y",
+      "anchor_from": "U",
+      "stored_step": 26,
+      "issued_turn_degrees": 20.0,
+      "forward": 0.2,
+      "mode": "return"
+    },
+    {
+      "receiver": "U",
+      "anchor_from": "U",
+      "stored_step": 26,
+      "issued_turn_degrees": 20.0,
+      "forward": 0.2,
+      "mode": "return"
+    },
+    {
+      "receiver": "U",
+      "anchor_from": "Y",
+      "stored_step": 13,
+      "issued_turn_degrees": -20.0,
+      "forward": 0.2,
+      "mode": "return"
+    }
+  ]
+}

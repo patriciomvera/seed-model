@@ -196,3 +196,7 @@ The author assigns counterfactual capacity, learned valuation of future action o
 Could an early meal change the body used in the next hunt? The [first-meal comparison](https://github.com/patriciomvera/seed-world-model/blob/4b5315f5182a8721714a50542b3fa022a3a6b4e5/v0_5/experiments/exp_002_first_meal/RESULTS.md) held body dimensions fixed. The [new design direction](v0_5/README.md#development-during-a-lifetime) separates age, physiological development and acquired experience. Zebrafish studies guide the choice of stages and measures. The next proposed comparison starts with the transition to independent feeding. Growth linked to nutrition remains untested in Seed.
 
 The [proposed 1.0 criteria](PROJECT_EVOLUTION.md#proposed-scope-for-seed-10) focus on another researcher reproducing, changing and sharing a study. Migration remains a separate conditional extension. This entry records a design decision and a release proposal. It changes no organism, protocol or result.
+
+## 2026-12-12 supplement — EXP-003 tested internal reserves in isolation
+
+The [prospective protocol](../v0_5/experiments/exp_003_yolk/PROTOCOL.md) separated an extra energy budget from its delivery. The [384 planned lives and separate E14 follow-up](../v0_5/experiments/exp_003_yolk/RESULTS.md) establish a simulation result for a fixed body. The biological literature motivated varying access time. Neither age in biological days nor growth was calibrated.

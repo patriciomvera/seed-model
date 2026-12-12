@@ -676,3 +676,7 @@ The proposed milestone is an independent reproduction and extension of a study. 
 These are proposed release criteria. The project has yet to open that contribution process. Adult maturation, reproduction and seasonal travel could be studied in later profiles.
 
 The October proposal for **migration** remains available as a separate study of sustained travel under a defined cue in a suitable organism and environment. Any seasonal cue would need a rationale for the chosen species and life stage. The [v0.4 closure](v0_4/V0_4_CLOSURE.md) still records the unmet feeding prerequisite for feeding-dependent migration and the need to test group movement separately. Neither dependency is waived by narrowing the scope of 1.0.
+
+## 2026-12-12 — Separating energy delivery from the timing of a hunt
+
+[EXP-003](../v0_5/experiments/exp_003_yolk/RESULTS.md) introduced individual age and a finite maintenance subsidy with no change to the inherited instinct or physical body. When food first appeared after 64 steps, the two equal-energy treatments reached identical states and subsequent paths. Earlier feeding could interact with reserve capacity and which meal became a stored place. In E14 a post hoc change to just the stored coordinates altered a later survival outcome. A fresh prospective comparison would be needed to assess how often this happens. Physical growth remains an independent question.
