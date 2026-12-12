@@ -24,6 +24,10 @@ original roadmap to the completed v0.4 stage, selected v0.5 questions and
 prospective Seed 1.0 research-tool direction. It supplements the history without amending
 frozen protocols, results, or version closures.
 
+- [Development during a lifetime](v0_5/README.md#development-during-a-lifetime) covers the five configurable parts of a proposed organism profile.
+- [Zebrafish comparisons](v0_5/README.md#comparing-seed-with-zebrafish) separate the effects of age, nutrition and experience.
+- [Proposed scope for Seed 1.0](PROJECT_EVOLUTION.md#proposed-scope-for-seed-10) describes independent reproduction, contributions and the status of migration.
+
 ## Version records
 
 | Version | Where to start |
@@ -32,7 +36,7 @@ frozen protocols, results, or version closures.
 | v0.2 | [Version documentation map](v0_2/README.md) · [Implemented organism and final closeout](../v0_2/README.md) |
 | v0.3 | [Canonical closure](v0_3/V0_3_CLOSURE.md) · [Provisional design record](v0_3/README.md) · [Implementation and evidence index](../v0_3/README.md) |
 | v0.4 | [Canonical closure — stage closed](v0_4/V0_4_CLOSURE.md) · [Local evidence and playback review](v0_4/review_2026_11_21/REVIEW.md) · [EXP-007 dyadic findings](../v0_4/experiments/exp_007_dyadic_competition/FINDINGS.md) · [EXP-007B visibility findings](../v0_4/experiments/exp_007b_peer_visibility/FINDINGS.md) · [Canonical D3 design and deviation record](v0_4/README.md) · [Corrected EXP-001 implementation and pilot](../v0_4/experiments/exp_001_shared_world_pilot/corrected/README.md) |
-| v0.5 | [Selected research direction](v0_5/README.md): counterfactual capacity, learned option value and recognition among several organisms. |
+| v0.5 | [Research direction](v0_5/README.md) · Development, counterfactual capacity, learned option value and recognition among several organisms. |
 
 For v0.2, use [design and contracts](v0_2/design/README.md) to reconstruct decisions,
 [reports and closeouts](v0_2/reports/README.md) to inspect what happened, and

@@ -1,7 +1,49 @@
 # Seed Model v0.5 — Research direction
 
 **Decision date:** 2026-11-21 (America/Santiago)  
-**Status:** author-selected research direction; implementation and experiment design remain to be specified.
+**Update of 2026-12-12.** The [five-larva pilot and first-meal study](https://github.com/patriciomvera/seed-world-model/blob/4b5315f5182a8721714a50542b3fa022a3a6b4e5/docs/v0_5/README.md#evidence-from-the-shared-world) have run on the pilot branch. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
+
+## Development during a lifetime
+
+**Design direction · 2026-12-12.** The current larvae spend energy and learn with a fixed body. The next question is whether an early meal can also change the body available for a later hunt. Two larvae of the same age could then differ in size, hunger and experience. The feeding–growth relationship is a hypothesis to test. Developmental profiles have yet to be implemented.
+
+### Five configurable parts of an organism
+
+The table assigns responsibilities for the proposed design. Links point to existing mechanisms. `development.py` is new work and `memory.py` names a responsibility currently split across modules.
+
+| Component | Responsibility | Example of a researcher's choice |
+| --- | --- | --- |
+| [`instinct.py`](../../v0_4/reference/instinct.py) | Inherited responses to local sensory input and hunger | How long a hungry larva follows a lost cue |
+| `development.py` (proposed) | Elapsed time since hatching, developmental stage and growth | A fixed body, a shared growth schedule or growth limited by available energy |
+| [`energy.py`](../../v0_4/reference/energy.py) | Usable reserve, storage capacity, metabolism and the cost of growth | Change maintenance costs while holding capacity fixed |
+| [`embodiment.py`](../../v0_4/seed_model/embodiment.py) | Body geometry, sensory positions and the movement a command produces | Vary body length while keeping prey size fixed in world units |
+| `memory.py` and related modules | Experience acquired during one life | Vary [cue associations](../../v0_4/reference/associative_memory.py) independently of [food locations](../../v0_4/reference/spatial_memory.py) |
+
+A researcher should be able to change one layer without rewriting the others and save a versioned profile with units, parameter sources, initial values and rules for change. Each larva carries its own evolving state. Keep prey, the arena and other environmental conditions in a separate world configuration. The controller sees only its permitted sensations and internal signals. An age label in a replay gives the controller no extra information.
+
+For example, increasing storage capacity adds no energy. If capacity doubles while stored energy stays fixed, the fraction available falls by half. A proposed hunger signal is `1 − usable energy / capacity`. Account for maintenance, growth and transfer from yolk separately so internal changes cannot create a false reward or a memory of food at a location.
+
+### Comparing Seed with zebrafish
+
+Start with the transition from [yolk reserves to independent feeding](https://pmc.ncbi.nlm.nih.gov/articles/PMC9574637/). Record first capture, yolk depletion and survival after depletion separately. External feeding can begin while yolk remains. Track time since hatching, [body length and developmental landmarks](https://pmc.ncbi.nlm.nih.gov/articles/PMC3030279/) separately. Keep simulation steps distinct from days after fertilization or hatching until the time scale is calibrated.
+
+**Who eats first and when feeding starts are different questions.** [Hernandez et al. (2018)](https://pubmed.ncbi.nlm.nih.gov/30089231/) varied the age at which food was first provided. When feeding began on days 5, 7, 8 or 9 after fertilization, survival to day 39 was 91%, 91%, 93% and 66%, respectively. They found no difference in length among survivors at day 39. Record the first offer, first ingestion and feeding order separately. Use these observations to test whether any period of tolerance emerges under comparable conditions.
+
+Then compare [hunting maneuvers across stages](https://pmc.ncbi.nlm.nih.gov/articles/PMC3675323/) and [the effect of prior prey experience](https://pmc.ncbi.nlm.nih.gov/articles/PMC7561354/). A useful test would repeat the same early feeding opportunity under three profiles.
+
+| Profile | What the comparison can reveal |
+| --- | --- |
+| Fixed body | How an early opportunity affects later feeding through the existing pathways |
+| Common growth schedule | What changes when all larvae grow on the same timetable |
+| Growth funded by each larva's energy budget | Whether individual feeding histories amplify or reverse an early advantage |
+
+Match initial worlds and record who actually ate first. Test acquired associations separately at matched body size, hunger and prey exposure. Compare turns, pauses and captures per opportunity within individuals. Report deaths and missed observations alongside later performance so selective survival stays visible.
+
+Follow the [biological benchmark plan](../v0_3/BIOLOGICAL_BENCHMARK_DIRECTION.md). Distinguish measurements, approximations and experimental interventions. Reserve independent observations for evaluation and report disagreement with the biological reference. Improved hunting with age is an outcome to measure. Specific growth rates and experimental protocols remain open.
+
+See the [proposed scope for Seed 1.0](../PROJECT_EVOLUTION.md#proposed-scope-for-seed-10) for release criteria and the place of migration.
+
+## Research questions selected in November
 
 Patricio Vera closed [v0.4](../v0_4/V0_4_CLOSURE.md) and selected three connected questions for v0.5. The retained organism already acquires experience that can change decisions and realized movement, and sustained autonomous hunting was observed in some individuals. Those achievements are the starting point. The specific performance and evidence limits in the closure remain explicit.
 
