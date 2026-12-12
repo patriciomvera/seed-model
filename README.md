@@ -1,6 +1,10 @@
 # Seed Model
 
-**Current status (2026-11-21).** Seed v0.4 is [CLOSED as a development stage](docs/v0_4/V0_4_CLOSURE.md) by Patricio Vera. Its retained organism uses acquired experience to change decisions and realized movement; autonomous feeding, including sustained hunting in some individuals, was observed. The closure records the specific unmet feeding-performance criterion and evidence limits. [v0.5 planning](docs/v0_5/README.md) now covers counterfactual capacity, learned value of future options and recognition-related behavior among several organisms. See the [evidence and playback review](docs/v0_4/review_2026_11_21/REVIEW.md). Earlier dated entries below preserve their historical status.
+**v0.5 · First meal (2026-12-12).** Five larvae compete for two moving prey. We moved one prey in front of each larva in turn and followed the group for 1,024 steps. With visible peers and random returns, the designated larva ate first in 12/20 offers versus 4/20 controls. Its survival stayed at 4/20. The set of survivors changed in 17 comparisons, including 14 in which the headcount stayed the same. These comparisons reuse four starting cases.
+
+[EXP-002 results](v0_5/experiments/exp_002_first_meal/RESULTS.md) · [Download the offline replay](v0_5/experiments/exp_002_first_meal/results/Seed-EXP002.html) · [Architecture and world-model comparisons](docs/v0_5/EXP_002_ARCHITECTURE.md) · [v0.5 research record](docs/v0_5/README.md)
+
+**v0.4 closure (2026-11-21).** Seed v0.4 is [CLOSED as a development stage](docs/v0_4/V0_4_CLOSURE.md) by Patricio Vera. Its retained organism uses acquired experience to change decisions and realized movement; autonomous feeding, including sustained hunting in some individuals, was observed. The closure records the specific unmet feeding-performance criterion and evidence limits. [v0.5 planning](docs/v0_5/README.md) now covers counterfactual capacity, learned value of future options and recognition-related behavior among several organisms. See the [evidence and playback review](docs/v0_4/review_2026_11_21/REVIEW.md). Earlier dated entries below preserve their historical status.
 
 > **v0.4 solitary feeding and conditioning completed with an integrity failure (2026-11-08).**
 > [EXP-006 findings, local playback and reproduction](v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md)

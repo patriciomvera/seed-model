@@ -1,7 +1,15 @@
 # Seed Model v0.5 — Research direction
 
 **Decision date:** 2026-11-21 (America/Santiago)  
-**Status:** author-selected research direction; implementation and experiment design remain to be specified.
+**Update of 2026-12-12.** The five-larva pilot and first-meal experiment have run. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
+
+## Evidence from the shared world
+
+- [Five-larva pilot](../../v0_5/experiments/five_larvae/RESULTS.md) and [foraging review](../../v0_5/experiments/five_larvae/foraging_analysis/RESULTS.md). Peer visibility reduced early captures across the four pairs. Hiding the newly visible peers left the issued command unchanged in all 20 clean pursuit pauses.
+- [EXP-002 · First meal](../../v0_5/experiments/exp_002_first_meal/RESULTS.md). With visible peers and random returns, three focal larvae gained survival and three lost it. The same overall survival fraction concealed changes in group membership.
+- [Architecture note and comparisons with recent world models](EXP_002_ARCHITECTURE.md). The post hoc review follows one matched history to the next prey award and separates observer interventions from decisions available to the organism.
+
+## Research questions selected in November
 
 Patricio Vera closed [v0.4](../v0_4/V0_4_CLOSURE.md) and selected three connected questions for v0.5. The retained organism already acquires experience that can change decisions and realized movement, and sustained autonomous hunting was observed in some individuals. Those achievements are the starting point. The specific performance and evidence limits in the closure remain explicit.
 
@@ -31,4 +39,4 @@ Use appropriate controls for visibility, contact, shared resources and individua
 
 Begin with isolated capability assays, then examine organismal integration and individual lifetime use before the relevant population comparisons. This is a sequence for attribution, not a requirement that every capability produce a positive result. Keep potential capacity, opportunity for relevant experience, actual use and functional consequences distinct: identical mechanisms can yield different histories, and some individuals may never use a capacity.
 
-Select concrete mechanisms, controls and finite workloads in separate prospective records. This note records the v0.5 direction without freezing a protocol or starting a campaign. Feeding-dependent migration retains the separate dependency documented at v0.4 closure.
+Select concrete mechanisms, controls and finite workloads in separate prospective records. The November direction set the research questions. Each linked experiment records its own design and scope. Feeding-dependent migration retains the separate dependency documented at v0.4 closure.
