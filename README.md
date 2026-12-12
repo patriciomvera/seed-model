@@ -10,11 +10,23 @@ A post hoc analysis identified 11 pairs whose first different command came durin
 
 ---
 
+**[Experiment atlas · v0.1–v0.5](docs/SEED_EXPERIMENT_ATLAS.html)** · Download this self-contained HTML file to explore 37 milestones, including negative results and corrections. Scrub the recorded E14 trajectories to see where the paths separate.
+
+**[EXP-004 · Crossed lines](v0_5/experiments/exp_004_crossed_lines/RESULTS.md)** · At step 512, 60 pairs exchanged memories while staying in their original worlds. Of 120 recipients, 99 recovered quickly, compared with 108 controls. The [separate instinct follow-up](v0_5/analyses/exp_004_instinct/README.md) starts at the same checkpoint and compares which commands control movement.
+
+**v0.5 · From internal reserves to hunting (2026-12-12).** With prey withheld for 64 steps, 10 of 16 solitary larvae survived on the usual reserve. All 16 survived with an extra 0.25 units of energy, whether supplied gradually or up front. In a separate replay of one selected case with prey present from the start, changing only a remembered food location reversed a turn and changed survival.
+
+[EXP-003 results](v0_5/experiments/exp_003_yolk/RESULTS.md) · [Offline replay](v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) · [Reproduction guide](v0_5/experiments/exp_003_yolk/README.md)
+
 **Next research question · 2026-12-12.** If two larvae hatch together and one feeds earlier, will they face their next prey with different bodies as well as different memories? The current simulations keep body size fixed. We plan to track age, growth, energy and experience separately so researchers can change one part of an organism and measure what follows.
 
 [Development during a lifetime](docs/v0_5/README.md#development-during-a-lifetime) · [Zebrafish comparisons](docs/v0_5/README.md#comparing-seed-with-zebrafish) · [Proposed scope for Seed 1.0](docs/PROJECT_EVOLUTION.md#proposed-scope-for-seed-10)
 
 **What would make Seed ready for 1.0?** An independent researcher could reproduce a reference study, change an organism profile, inspect individual lives and submit the comparison for review. The proposed first release focuses on feeding and development. Migration remains a separate research question.
+
+**v0.5 · First meal (2026-12-12).** Five larvae compete for two moving prey. We moved one prey in front of each larva in turn and followed the group for 1,024 steps. With visible peers and random returns, the designated larva ate first in 12/20 offers versus 4/20 controls. Its survival stayed at 4/20. The set of survivors changed in 17 comparisons, including 14 in which the headcount stayed the same. These comparisons reuse four starting cases.
+
+[EXP-002 results](v0_5/experiments/exp_002_first_meal/RESULTS.md) · [Download the offline replay](v0_5/experiments/exp_002_first_meal/results/Seed-EXP002.html) · [Architecture and world-model comparisons](docs/v0_5/EXP_002_ARCHITECTURE.md) · [v0.5 research record](docs/v0_5/README.md)
 
 **v0.4 closure (2026-11-21).** Seed v0.4 is [CLOSED as a development stage](docs/v0_4/V0_4_CLOSURE.md) by Patricio Vera. Its retained organism uses acquired experience to change decisions and realized movement; autonomous feeding, including sustained hunting in some individuals, was observed. The closure records the specific unmet feeding-performance criterion and evidence limits. [v0.5 planning](docs/v0_5/README.md) now covers counterfactual capacity, learned value of future options and recognition-related behavior among several organisms. See the [evidence and playback review](docs/v0_4/review_2026_11_21/REVIEW.md). Earlier dated entries below preserve their historical status.
 

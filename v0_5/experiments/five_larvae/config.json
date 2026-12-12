@@ -1,0 +1,13 @@
+{
+  "baseline": "1a6470ad6e8d36b625e60f8d6b9cc5465aa79096",
+  "root_seed": 202612010501,
+  "horizon": 1024,
+  "food_assignments": ["red", "green", "green", "red"],
+  "spawn_centers": [[2, 2], [2, 5], [2, 8], [10, 3.5], [10, 6.5]],
+  "spawn_jitter": 0.2,
+  "heading_jitter_degrees": 10,
+  "group_distance_bl": 2.0,
+  "sensitivity_distance_bl": [1.75, 2.25],
+  "movement_epsilon_bl": 0.000001,
+  "capture_review_transitions": 8
+}

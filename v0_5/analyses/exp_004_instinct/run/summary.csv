@@ -1,0 +1,5 @@
+arm,recipients,caught,median_delay,gain_64,captures,alive,recovery
+own,120,117,18,112,1465,112,108
+swap,120,117,23,104,1437,109,99
+rom,120,118,8.0,114,1844,111,106
+no_return,120,117,9,111,1671,110,100

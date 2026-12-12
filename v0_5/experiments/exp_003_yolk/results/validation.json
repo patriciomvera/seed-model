@@ -1,0 +1,10 @@
+{
+  "worlds": 384,
+  "paired_records": 256,
+  "active_steps": 270574,
+  "captures": 8041,
+  "steps_with_captures": 8041,
+  "convergence_checks": 96,
+  "internal_payments": 8192,
+  "no_food_worlds": 48
+}

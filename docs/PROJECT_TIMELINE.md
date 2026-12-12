@@ -197,6 +197,10 @@ Could an early meal change the body used in the next hunt? The [first-meal compa
 
 The [proposed 1.0 criteria](PROJECT_EVOLUTION.md#proposed-scope-for-seed-10) focus on another researcher reproducing, changing and sharing a study. Migration remains a separate conditional extension. This entry records a design decision and a release proposal. It changes no organism, protocol or result.
 
+## 2026-12-12 supplement — EXP-003 tested internal reserves in isolation
+
+The [prospective protocol](../v0_5/experiments/exp_003_yolk/PROTOCOL.md) separated an extra energy budget from its delivery. The [384 planned lives and separate E14 follow-up](../v0_5/experiments/exp_003_yolk/RESULTS.md) establish a simulation result for a fixed body. The biological literature motivated varying access time. Neither age in biological days nor growth was calibrated.
+
 ## 2026-12-12 supplement — V05-OBS-001, memory and action
 
 Why did nearly identical paths sometimes separate? Patricio Vera’s playback observation prompted a [post hoc audit of remembered locations](v0_5/V05_OBS_001_MEMORY_AND_ACTION.md). The original EXP-003 cases were reused. All 22 coordinate copies in the selected return pairs reproduced the other run’s next movement. One changed survival. E00 shows that different stored places can also coexist with identical actions. The frequency of these effects in fresh cases remains open.

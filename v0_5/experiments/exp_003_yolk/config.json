@@ -1,0 +1,10 @@
+{
+  "horizon": 1024,
+  "partitions": 8,
+  "delays": [0, 32, 64, 96, 128, 160, 192, 1024],
+  "profiles": {
+    "B": {"usable": 0.75, "yolk": 0},
+    "Y": {"usable": 0.75, "yolk": 0.25},
+    "U": {"usable": 1, "yolk": 0}
+  }
+}

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>First meal · Seed Model v0.5 · EXP-002</title>
+<style>
+:root{--bg:#081419;--panel:#0d2027;--mid:#112a32;--border:#284149;--soft:#a5bec6;--fg:#ecf7f7;--mint:#7be6c6;--gold:#ffcf82;--red:#ffa597;--num:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--bg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit;accent-color:var(--mint)}button,select{border-radius:7px;border:1px solid var(--border);background:#132932;min-height:34px;padding:5px 11px;cursor:pointer;font-size:13px;font-weight:550;transition:background .12s}button:hover,select:hover{background:#213f49}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:default}button.active,button[aria-pressed=true]{background:#1d423f;color:#bcffeb;border-color:#448772}button.primary{color:#09221f;background:var(--mint);border:1px solid var(--mint);font-weight:700}button.primary:hover{background:#a5f8da}a{color:var(--mint)}header,.strip,.row,.buttons,.arenaTitle,.ruler,.meter,.spread,nav,.legend,.follow,.bar{display:flex;align-items:center;gap:10px}.spread,header,.arenaTitle,.row{justify-content:space-between}.wrap{max-width:1360px;margin:0 auto;padding:0 26px 28px}header{padding:14px 0;border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:640;letter-spacing:-.4px}.brand small{color:var(--soft);font:12px var(--num);letter-spacing:0}.seed{border-left:1px solid var(--border);padding-left:14px;margin-left:6px;color:#c4d6da;font-size:14px;letter-spacing:.1px;font-weight:450}nav{gap:4px}nav button{background:transparent;border-color:transparent;color:#bcd0d5}.kicker{color:var(--mint);font:600 11px var(--num);letter-spacing:1.6px;text-transform:uppercase}.offline{font:11px var(--num);color:var(--soft)}.offline:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin:0 7px 1px 0}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px;line-height:1.2;font-weight:620}h2{font-size:17px;font-weight:610;letter-spacing:-.2px}.muted,small{color:var(--soft)}.top{margin:17px 0 13px}.top p{font-size:13px;margin-top:4px}.strip{gap:20px;flex-wrap:wrap;padding:11px 14px;background:var(--panel);border:1px solid var(--border);border-radius:11px;margin-bottom:12px}.opt{display:flex;align-items:center;gap:8px;font-size:13px;color:#bcd1d7;white-space:nowrap}.opt select{color:var(--fg)}.buttons{gap:4px}.ids button{min-width:34px;color:var(--role);font:600 14px var(--num);padding:5px 9px}.ids button.active{background:var(--role);color:#0b1b22;border-color:var(--role)}.strip .last{margin-left:auto}.legend{font-size:12px;color:#bbd1d6;gap:15px;flex-wrap:wrap}.legend i,.dot{display:inline-block;border-radius:50%;width:10px;height:10px;margin-right:6px;vertical-align:0px}.food{background:#c6ff7c;border:2px solid #82bd57}.marked{border:2px dashed var(--gold)}.stop{border:2px solid #ff8b82}.pane{background:var(--panel);border-radius:12px;border:1px solid var(--border);overflow:hidden}.arenas{display:grid;grid-template-columns:1fr 1fr;gap:14px}.arenaTitle{padding:10px 14px}.arenaTitle .note{font-size:12px;line-height:1.35;color:var(--soft)}.count{font:12px var(--num);padding:4px 8px;background:#132f37;border:1px solid #22404a;border-radius:6px;white-space:nowrap;color:#c0d5db}.accent{color:var(--gold)}.arena{display:flex;align-items:center;justify-content:center;background:#091a20;border-block:1px solid var(--border);position:relative}canvas{display:block;width:min(100%,54vh);max-height:560px;aspect-ratio:6/5;height:auto;max-width:672px}.status{font-size:12px;color:#c8dee3;padding:7px 14px;line-height:1.4;min-height:31px;background:#10272e}.status b{color:var(--mint);font-weight:600}.readings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px 8px}.cell{border-radius:6px;padding:4px 7px;min-width:0;border:1px solid transparent}.cell.focal{border-color:#927749;background:#272d29}.meter{justify-content:space-between;gap:2px;font:12px var(--num);color:#e0edf1}.meter b{color:var(--role)}.energy{height:4px;margin:5px 0;border-radius:3px;background:#29444c;overflow:hidden}.energy div{height:100%;background:var(--role)}.sub{font-size:11px;color:var(--soft);white-space:nowrap}.gone .sub{color:#e5aba6}.gone .meter{color:#789099}.playback{padding:10px 14px;margin:12px 0}.ruler{gap:13px}.playback .buttons{flex-wrap:wrap}.playback button{min-height:32px}#play{min-width:87px}#stamp{font-family:var(--num);white-space:nowrap;font-size:13px}#stamp span{color:var(--soft)}.seek{flex:1;position:relative;min-width:85px;padding:3px 0 6px;display:flex;align-items:center}.seek input{width:100%;height:16px;cursor:pointer;margin:0;position:relative;z-index:1}.marks{height:4px;position:absolute;bottom:0;left:8px;right:8px}.marks i{width:2px;height:4px;position:absolute;background:#7fcabc}.marks i.dead{background:var(--red);height:6px}.follow{margin-top:7px;flex-wrap:wrap;gap:6px}.follow button,.follow select{font-size:12px;min-height:29px;padding:4px 8px}.follow select{max-width:240px}.follow label{font-size:12px;color:#c5d9df;cursor:pointer;display:flex;align-items:center;gap:4px}.follow .tog{margin-left:auto;display:flex;gap:10px}.follow select{margin-left:3px}.tiny{color:var(--soft);font-size:12px}.explain{padding:9px 2px;line-height:1.6}.reveal{font-size:13px;color:#c5d9df;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0 8px}#outcome{font-size:14px;line-height:1.5;color:#d4e5e9}.good{color:var(--mint)}.bad{color:var(--red)}[hidden]{display:none!important}.key{color:#d6e3e8;background:#17333c;border-radius:4px;padding:1px 5px;font-size:11px}.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.card{padding:16px 18px}.card strong{display:block;font:600 26px var(--num);margin:5px 0}.card label{font-size:13px;color:#bad1d5}.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}th,td{padding:8px 12px;border-bottom:1px solid #1d3841}thead th{background:#142f38;font-weight:550;color:#c3d8df}tbody tr:hover{background:#14323b}tbody tr.current{background:#183d3d}td button{font-size:12px;min-height:26px;padding:3px 10px}.rules{margin:15px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.rules article{padding:22px;line-height:1.65;color:#c6dce0}.rules h2{color:var(--fg);margin-bottom:8px}.rules p+p{margin-top:8px}footer{margin-top:20px;color:#819ca5;font-size:11px;letter-spacing:.15px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.mono{font-family:var(--num)}
+@media(min-width:1450px){canvas{width:min(100%,59vh)}}@media(max-width:1150px){.wrap{padding-inline:16px}.strip{gap:10px}.strip .last{margin-left:0}.legend{gap:10px}.offline{display:none}.cell{padding:4px}.readings{gap:1px}.meter{font-size:11px}.sub{font-size:10px}}
+@media(max-width:900px){.seed,.legend{display:none}.strip{gap:9px;justify-content:space-between}.strip .opt{font-size:12px}.opt{gap:5px}.readings{padding:6px 3px}.cell .meter{flex-wrap:wrap}.arenaTitle{padding:8px}.deck{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}.follow .tog{margin-left:0}.sub{white-space:normal}.ruler{gap:7px}.ruler button{padding-inline:7px}#play{min-width:60px}}
+@media(max-width:710px){.wrap{padding-inline:10px}.arenas{grid-template-columns:1fr;gap:9px}.brand{font-size:15px;gap:6px}nav button{padding:5px 7px;font-size:12px}.brand small{display:none}.strip{padding:9px}.top h1{font-size:23px}.top p{font-size:12px}.ruler{flex-wrap:wrap;justify-content:space-between}.seek{order:3;flex-basis:100%}.ruler #speed{max-width:96px}.playback{padding:9px}.card{padding:11px}.card strong{font-size:21px}.sub{font-size:11px}.cell{padding:4px 3px}canvas{width:100%}.status{padding-inline:9px}.meter{font-size:11px}.rules article{padding:15px}}
+@media(min-width:1000px) and (max-height:850px){
+header{padding-block:8px}.top{margin:9px 0}.top h1{font-size:23px}.top p{margin-top:1px}.strip{padding-block:7px;margin-bottom:8px}.arenaTitle{padding-block:6px}.readings{padding-block:4px}.status{padding-block:5px;min-height:27px}.playback{margin:8px 0;padding-block:7px}.follow{margin-top:5px}
+canvas{width:min(100%,max(370px,calc(120vh - 498px)))}
+}
+@media(min-width:711px){.playback{position:sticky;bottom:6px;box-shadow:0 5px 17px #06121770;z-index:3}}
+@media(max-width:710px){.playback{position:sticky;bottom:2px;z-index:3}.follow{gap:4px}.follow select{max-width:155px}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.8" stroke="#417479" stroke-width="1.4"/><path d="M5 23Q12 10 20 8C28 7 28 18 21 19Q14 18 5 23Z" fill="#79e7c7"/><circle cx="21" cy="12" r="1.7" fill="#0c252c"/><circle cx="22.5" cy="15.7" r="1.7" fill="#0c252c"/></svg>Seed Model <small>v0.5</small><span class="seed">EXP–002 &nbsp; / &nbsp; First meal</span></div>
+<nav aria-label="Views"><button id="v0" class="active">Replay</button><button id="v1">Outcomes</button><button id="v2">Design</button></nav><span class="offline">96 worlds · Offline</span>
+</header>
+<div class="row top"><div><h1 id="title">Who eats first?</h1><p class="muted" id="subtitle">Follow the same larva through two versions of the same world.</p></div>
+<div class="legend"><span><i class="marked"></i>Selected larva</span><span><i class="food" id="food"></i>Prey</span><span><i class="stop"></i>Peer block</span></div></div>
+<div class="strip" id="filters">
+<label class="opt">Case <select id="case"><option>000</option><option selected>001</option><option>002</option><option>003</option></select></label>
+<div class="opt" id="focal">Focal ID <div class="buttons ids" id="roles"></div></div>
+<label class="opt">Peers <select id="arm"><option value="C">C · Visible</option><option value="B">B · Hidden</option></select></label>
+<label class="opt last">Food returns <select id="schedule"><option value="R">Random phase</option><option value="F">Original orbits</option></select></label>
+</div>
+<main id="replay">
+<div class="arenas" id="arenas"></div>
+<section class="pane playback" aria-label="Synchronized playback controls">
+<div class="ruler"><div class="buttons"><button class="primary" id="play">▶ Play</button><button id="back" aria-label="Back one step">−1</button><button id="next" aria-label="Forward one step">+1</button></div><output id="stamp"></output><div class="seek"><input id="time" type="range" min="0" max="1024" step="1" value="0" aria-label="Transition"><div class="marks" id="marks"></div></div>
+<select id="speed" aria-label="Playback speed"><option value="2">2 steps/s</option><option value="6">6 steps/s</option><option value="12" selected>12 steps/s</option><option value="32">32 steps/s</option><option value="64">64 steps/s</option><option value="128">128 steps/s</option></select></div>
+<div class="follow"><button id="start">Start</button><button id="first">First meal</button><button id="mine">Focal meal</button><button id="second">2nd focal meal</button><button id="early">t = 191</button><button id="last">Finish</button><select id="events" aria-label="Jump to an event"></select><span class="tog"><label><input type="checkbox" checked id="trails"> Trails</label><label><input type="checkbox" id="links"> Links</label><label><input type="checkbox" checked id="labels"> IDs</label></span></div>
+</section>
+<div class="reveal"><div id="outcome"></div><button id="reveal">Show final outcome</button></div>
+<p class="tiny explain">Meal shortcuts follow the right arena. The event list covers both. Timeline marks show focal meals in mint and exhaustion in coral on the right. Use <span class="key">Space</span> to play or pause and <span class="key">←</span> <span class="key">→</span> to step.</p>
+</main>
+<section id="results" hidden><div class="deck" id="stats"></div>
+<p id="story" class="explain"></p><div class="row" style="margin:12px 0"><h2>All 20 paired openings</h2><button id="csv">Export CSV ↓</button></div>
+<div class="pane tbl"><table><thead><tr><th>Case</th><th>Focal ID</th><th>First eater · offer</th><th>First prey-0 catch</th><th>Control survivors</th><th>Offer survivors</th><th>Focal outcome</th><th>Δ steps</th><th>View</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p class="explain tiny">Survivors are listed by ID. The signed difference is time active up to t = 1,024 for the focal larva, offer minus control. An ID can eat first by catching the other prey. “First prey-0 catch” identifies who took the repositioned prey. Tied first eaters are shown together.</p></section>
+<section id="methods" hidden><div class="rules">
+<article class="pane"><h2>One opportunity at birth</h2><p>Two moving prey and five larvae share a 12 × 10 arena. Only the opening location of prey 0 is changed. Its center starts 0.72 body lengths straight ahead of one larva, with a gap of 0.095 beyond initial capture range. Any larva can catch it. Its translated orbit lasts until that first capture, even if the intended larva misses.</p><p>The control starts with both sources in their usual locations. The gold ring follows the same ID in both panels. This marker is invisible to the model.</p></article>
+<article class="pane"><h2>Two ways to return</h2><p>After each catch the source is unavailable for eight transitions. With <b>random phase</b>, it returns at a new random point on its original orbit. Each source and return number use matched random numbers across openings. Return times may differ.</p><p>With <b>original orbits</b>, the source returns to its scheduled position in EXP-001. The left panel reproduces that pilot. Both schedules preserve the original food zones, speed and energy yield.</p></article>
+<article class="pane"><h2>Reading the arenas</h2><p>B hides peers from sensing but keeps collisions. C lets living peers block vision as well. The display always shows all living larvae. Dotted links connect neighbors within two body lengths. Coral outlines mark verified peer blocks. Trails cover up to 20 transitions. Each ID has a reserve meter and a cumulative capture count. The event list marks positive associative updates with “+memory”. An update alone does not establish a change in the next action. An exhausted body leaves the arena.</p><p>Prey markers are enlarged for visibility. The core is red or green, matching the assigned food color. The cursor shows a post-transition state. A flash identifies the larva that just ate.</p></article>
+<article class="pane"><h2>What can we conclude?</h2><p>Each of four pilot cases is replayed with two visibility settings, two return rules, and six openings. One ordinary control is shared across five focal offers. That gives 96 worlds, each with 1,024 steps. The 20 comparisons per setting reuse four cases.</p><p>Compare all offers with the same IDs in control. Eating first is an outcome, not an assigned treatment. Removing a prey from its usual spot also changes the opportunities of other larvae. These runs cannot isolate learning from energy gain, location or competition.</p></article>
+</div><p class="tiny">Source commit 090b405e708b38c4509b1b3d6e0703941f6d6ef4 · A local file with no network dependencies. Positions are rounded only for playback.</p></section>
+<footer><span>SEED MODEL &nbsp; / &nbsp; COMPUTATIONAL ETHOLOGY</span><span>EXP–002 &nbsp; · &nbsp; 4 paired cases &nbsp; · &nbsp; 480 lives</span></footer>
+</div>
+<script>
+'use strict';
+const D=@@DATA@@;
+
+const $=id=>document.getElementById(id), colors=['#67d7fb','#f5bd68','#f992bd','#b0a0ff','#8ee5aa'];
+let t=0,role=2,worlds=[],playing=false,raf=0,seen=false,tab=0;
+const inputs=['case','arm','schedule'], get=id=>$(id).value;
+const key=(k,c=get('case'))=>[c,get('arm'),get('schedule'),k].join('-');
+const idlist=arr=>arr.length?arr.map(x=>'ID '+x).join(' + '):'None';
+const strstep=n=>n==null?'—':'t'+n;
+const first=w=>w.eats.filter(x=>x[0]===w.eats[0][0]).map(x=>x[1]).filter((a,i,b)=>b.indexOf(a)===i);
+const firstOf=(w,i)=>w.eats.find(e=>e[1]===i)?.[0];
+const ident=(n)=>'ID '+n;
+const codes=['control','offer'];
+for(let r=1;r<=5;r++){
+ let b=document.createElement('button');b.textContent=r;b.style.setProperty('--role',colors[r-1]);b.title='Offer the opening prey to ID '+r;
+ b.onclick=()=>{role=r;loadPair()};$('roles').appendChild(b);
+}
+for(let side=0;side<2;side++){
+ const s=String(side);
+ $('arenas').insertAdjacentHTML('beforeend','<section class="pane"><div class="arenaTitle"><div><h2 id="name'+s+'"></h2><div class="note" id="note'+s+'"></div></div><div class="count" id="count'+s+'"></div></div><div class="arena"><canvas width="1080" height="900" id="can'+s+'" aria-label="'+codes[side]+' arena"></canvas></div><div class="status" id="status'+s+'"></div><div class="readings" id="read'+s+'"></div></section>');
+}
+function decode(w){
+ const raw=atob(w.data),bytes=Uint8Array.from(raw,x=>x.charCodeAt(0)),d=new DataView(bytes.buffer);
+ let at=0;
+ function read(){const v=d.getUint16(at,true);at+=2;return v}
+ let frames=[];
+ for(let n=0;n<=1024;n++){
+ let b=[],p=[];
+ for(let i=0;i<5;i++) b.push([read()/4096,read()/4096,read()/65536*Math.PI*2,read()/256]);
+ for(let i=0;i<2;i++) p.push([read()/4096,read()/4096]);
+ frames.push({b,p,blocks:read()});
+ }
+ return Object.assign({frames},w);
+}
+function ring(ctx,x,y,r,col,line,dash=[]){
+ ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.lineWidth=line;ctx.strokeStyle=col;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+}
+function disc(ctx,x,y,r,col){
+ ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+function paint(side){
+ const w=worlds[side],c=$('can'+side),g=c.getContext('2d'),f=w.frames[t];
+ const u=90,px=b=>b[0]*u,py=b=>(10-b[1])*u;
+ const live=f.b.map((b,i)=>i).filter(i=>f.b[i][3]>0);
+ let bg=g.createRadialGradient(550,410,40,540,450,780);
+ bg.addColorStop(0,'#11343c');bg.addColorStop(1,'#091b23');g.fillStyle=bg;g.fillRect(0,0,1080,900);
+ g.lineWidth=1.5;g.strokeStyle='#214049';
+ for(let x=0;x<=12;x++){g.beginPath();g.moveTo(u*x,0);g.lineTo(u*x,900);g.stroke()}
+ for(let y=0;y<=10;y++){g.beginPath();g.moveTo(0,u*y);g.lineTo(1080,u*y);g.stroke()}
+ for(let x=1;x<12;x++)for(let y=1;y<10;y++)disc(g,x*u,y*u,2,'#35565b');
+ g.strokeStyle='#3b5e67';g.lineWidth=3;g.strokeRect(1.5,1.5,1077,897);
+ if($('links').checked){
+  g.strokeStyle='#c8e7ec80';g.lineWidth=2;g.setLineDash([7,8]);
+  live.forEach(i=>live.filter(j=>j>i).forEach(j=>{
+   const a=f.b[i],b=f.b[j];if(Math.hypot(px(a)-px(b),py(a)-py(b))>180.04)return;
+   g.beginPath();g.moveTo(px(a),py(a));g.lineTo(px(b),py(b));g.stroke();
+  }));g.setLineDash([]);
+ }
+ if($('trails').checked){
+  for(let i of live){
+   let b=f.b[i];
+   for(let n=t-1;n>=Math.max(t-20,0);n--){
+    let a=w.frames[n].b[i];
+    g.beginPath();g.strokeStyle=colors[i];g.globalAlpha=.6*(1-(t-n-1)/20);g.lineWidth=4.2;g.lineCap='round';g.moveTo(px(a),py(a));g.lineTo(px(b),py(b));g.stroke();b=a;
+   }
+  }g.globalAlpha=1;
+ }
+ const red=['000','003'].includes(get('case')),food=red?'#ff8876':'#c1fa73';
+ const target=f.b[role-1];
+ if(target[3])ring(g,px(target),py(target),55,'#ffcf82',3.4,[7,7]);
+ const labels=[];
+ for(const i of live){
+   const b=f.b[i],x=px(b),y=py(b);
+   g.save();g.translate(x,y);g.rotate(-b[2]);
+   g.beginPath();g.moveTo(-45,0);g.lineTo(28.8,-16.2);g.arc(28.8,0,16.2,-Math.PI/2,Math.PI/2);g.closePath();
+   g.fillStyle=colors[i];g.fill();g.strokeStyle=(f.blocks&(1<<i))?'#ff7768':'#062431';g.lineWidth=(f.blocks&(1<<i))?5:2.2;g.stroke();
+   disc(g,32,-7,4.6,'#07191c');disc(g,32,7,4.6,'#07191c');disc(g,33,-8,1.4,'#ccffff');disc(g,33,6,1.4,'#ccffff');g.restore();
+   if(w.eats.some(e=>e[0]===t&&e[1]===i+1)){ring(g,x,y,49,'#fcffdf',5);ring(g,x,y,65,'#fcffdfa0',3)}
+ }
+ f.p.forEach((p,j)=>{
+   if(!p[0])return;
+   const x=px(p),y=py(p);
+   disc(g,x,y,17,food+'24');ring(g,x,y,10.8,food,2.2);
+   disc(g,x,y,6.7,food);disc(g,x-1.5,y-1.5,2.5,red?'#aa3535':'#528422');
+   if(j===0 && side && t===0)ring(g,x,y,22,'#ffce78',3,[5,6]);
+ });
+ if($('labels').checked){
+  for(let i of live){
+   let b=f.b[i],opts=[-Math.PI/2,Math.PI/2,Math.PI,0,-.78,.78,2.35,-2.35].map(a=>[px(b)+Math.cos(a)*67,py(b)+Math.sin(a)*67]);
+   const valid=([x,y])=>x>22&&y>22&&x<1058&&y<878;
+   const [x,y]=opts.find(z=>valid(z)&&labels.every(l=>Math.hypot(l[0]-z[0],l[1]-z[1])>43)&&
+     live.every(j=>Math.hypot(px(f.b[j])-z[0],py(f.b[j])-z[1])>54)&&f.p.every(p=>!p[0]||Math.hypot(px(p)-z[0],py(p)-z[1])>36))||opts.find(valid);
+   labels.push([x,y]);disc(g,x,y,19,'#0a1d25');ring(g,x,y,18.5,colors[i],1.9);
+   g.fillStyle=colors[i];g.font='bold 25px Segoe UI, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,x,y+1);
+  }
+ }
+ $('count'+side).textContent=live.length+' / 5 alive';
+ let past=w.eats.filter(e=>e[0]<=t),now=past.filter(e=>e[0]===t),out=w.ends.map((v,i)=>v===t?i+1:0).filter(Boolean);
+ let h=[];
+ if(t===0) h.push(side?'Prey 0 starts ahead of <b>ID '+role+'</b>.':'Both prey start on their usual orbits.');
+ if(t===1024) h.push('<b>Survivors</b> &nbsp;'+idlist(w.alive));
+ else {
+  if(now.length)h.push(now.map(e=>'<b>ID '+e[1]+'</b> caught prey '+e[2]).join(' · '));
+  if(out.length)h.push(idlist(out)+' exhausted');
+  if(!h.length){let e=past.at(-1);h.push(e?'Last meal &nbsp; <b>ID '+e[1]+'</b> at t'+e[0]+' &nbsp; · &nbsp; '+past.length+' total':'No captures yet');}
+ }
+ $('status'+side).innerHTML=h.join(' · ');
+ $('read'+side).innerHTML=f.b.map((b,i)=>{
+   const n=past.filter(q=>q[1]===i+1).length;
+   return '<div class="cell '+(b[3]?'':'gone ')+(i+1===role?'focal':'')+'" style="--role:'+colors[i]+'" title="ID '+(i+1)+' · reserve '+b[3]+' · '+n+' captures"><div class="meter"><b>'+ (i+1) +'</b> '+(b[3]?b[3].toFixed(3):'out')+'</div><div class="energy"><div style="width:'+(100*b[3])+'%"></div></div><div class="sub">'+n+(b[3]?(n===1?' catch':' catches'):' · t'+w.ends[i])+'</div></div>';
+ }).join('');
+}
+function showResult(){
+ const [c,w]=worlds;
+ const end=t===1024||seen;
+ $('reveal').hidden=t===1024;
+ $('reveal').textContent=seen?'Hide final outcome':'Show final outcome';
+ if(!end){$('outcome').innerHTML='<span class="accent">ID '+role+'</span> &nbsp;·&nbsp; '+(get('schedule')==='R'?'Random returns within the original food zones':'Original EXP-001 schedule')+' &nbsp;·&nbsp; '+(['000','003'].includes(get('case'))?'Red':'Green')+' prey';return}
+ let tag=effect(c,w,role);
+ $('outcome').innerHTML='<b class="'+tag[1]+'">ID '+role+' · '+tag[0]+'</b> &nbsp; Control: '+idlist(c.alive)+' &nbsp; · &nbsp; Offer: '+idlist(w.alive)+' &nbsp; · &nbsp; First to eat in offer: '+idlist(first(w))+' ('+strstep(w.eats[0]?.[0])+')';
+}
+function paintAll(){
+ $('time').value=t;$('stamp').innerHTML='t '+String(t).padStart(4,'0')+' <span>/ 1024</span>';
+ $('back').disabled=!t;$('next').disabled=t===1024;paint(0);paint(1);showResult();
+}
+function pause(){playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play'}
+function seek(n){pause();t=Math.max(0,Math.min(1024,+n));paintAll()}
+function toggle(){
+ if(playing)return pause();
+ if(t===1024)seek(0);
+ let start=performance.now(),last=t;
+ playing=true;$('play').textContent='Ⅱ Pause';
+ function move(now){
+   if(!playing)return;
+   let dt=Math.floor((now-start)*Number(get('speed'))/1000);
+   if(dt){t=Math.min(1024,last+dt);if(t===1024)pause();paintAll();start+=dt*1000/Number(get('speed'));last=t}
+   if(playing)raf=requestAnimationFrame(move);
+ }
+ raf=requestAnimationFrame(move);
+}
+function loadPair(){
+ pause();seen=false;t=0;
+ worlds=[0,role].map(i=>decode(D.w[key(i)]));
+ [...$('roles').children].forEach((b,i)=>{b.classList.toggle('active',i+1===role);b.setAttribute('aria-pressed',String(i+1===role))});
+ $('name0').textContent='Control';$('name1').innerHTML='First opportunity · <span class="accent">ID '+role+'</span>';
+ $('note0').textContent=get('schedule')==='F'?'Original EXP-001 world':'Ordinary start · Random returns';
+ $('note1').textContent='Prey 0 moved at birth · Same return rule';
+ $('food').style.background=['000','003'].includes(get('case'))?'#ff8876':'#c1fa73';
+ $('food').style.borderColor=$('food').style.background;
+ let ev=[];
+ worlds.forEach((w,i)=>{
+  let label=i?'Offer':'Control';
+  for(let e of w.eats)ev.push([e[0],label+' · ID '+e[1]+' ate prey '+e[2]+(w.credit.some(x=>x[0]===e[0]&&x[1]===e[1])?' · +memory':'')]);
+  w.ends.forEach((n,r)=>{if(n)ev.push([n,label+' · ID '+(r+1)+' exhausted'])});
+ });
+ ev.sort((a,b)=>a[0]-b[0]);
+ $('events').replaceChildren(new Option('Jump to event…',''),...ev.map(e=>new Option('t'+e[0]+' · '+e[1],e[0])));
+ $('marks').innerHTML=worlds[1].eats.filter(e=>e[1]===role).map(e=>'<i style="left:'+e[0]/10.24+'%"></i>').join('')+worlds[1].ends.filter(Boolean).map(x=>'<i class="dead" style="left:'+x/10.24+'%"></i>').join('');
+ $('mine').disabled=firstOf(worlds[1],role)==null;
+ const second=worlds[1].eats.filter(e=>e[1]===role)[1];
+ $('second').disabled=!second;
+ $('second').title=second?'Jump to t'+second[0]:'This larva did not catch a second prey';
+ $('second').onclick=()=>{if(second)seek(second[0])};
+ $('first').disabled=!worlds[1].eats.length;
+ paintAll();if(tab===1)results();
+}
+
+let csvRows=[];
+function effect(c,w,r){
+ const a=c.alive.includes(r),b=w.alive.includes(r);
+ return a?(b?['Survived both','']:['Survived only in control','bad']):(b?['Survived only with offer','good']:['Exhausted in both','muted']);
+}
+function results(){
+ const p=D.stats.find(q=>q.arm===get('arm')&&q.schedule===get('schedule'));
+ const cards=[['Focal ate first',p.first+' / 20',p.first_control+' / 20 in control'],['Focal survived',p.survived+' / 20',p.survived_control+' / 20 in control'],['Focal survival changed',p.gains+' ↑  '+p.losses+' ↓',p.both_alive+' survived both · '+p.both_exhausted+' neither'],['Survivor set changed',p.survivor_set_changed+' / 20','Any change in surviving IDs']];
+ $('stats').innerHTML=cards.map(c=>'<div class="card pane"><label>'+c[0]+'</label><strong>'+c[1]+'</strong><span class="tiny">'+c[2]+'</span></div>').join('');
+ let count=0,success=0;
+ let body=$('pairs');body.textContent='';
+ csvRows=[['case','arm','returns','focal','first_eaters','first_step','opening_winner','opening_time','control_survivors','offer_survivors','focal_outcome','delta_steps']];
+ for(let ci=0;ci<4;ci++){
+  const c=String(ci).padStart(3,'0'),ctrl=D.w[key(0,c)];
+  for(let i=1;i<=5;i++){
+   const w=D.w[key(i,c)],tr=body.insertRow(),ef=effect(ctrl,w,i),q=w.eats.find(z=>z[2]===0),delta=(w.ends[i-1]||1024)-(ctrl.ends[i-1]||1024);
+   if(q&&q[0]===w.eats[0][0]&&q[1]===i){count++;if(w.alive.includes(i))success++}
+   const data=[c,ident(i),idlist(first(w))+' · '+strstep(w.eats[0]?.[0]),q?ident(q[1])+' · '+strstep(q[0]):'None',idlist(ctrl.alive),idlist(w.alive),ef[0],(delta>0?'+':'')+delta];
+   csvRows.push([c,get('arm'),get('schedule'),i,idlist(first(w)),w.eats[0]?.[0],q?.[1],q?.[0],...data.slice(4,7),delta]);
+   if(c===get('case')&&i===role)tr.className='current';
+   data.forEach((v,j)=>{const cell=tr.insertCell();cell.textContent=v;if(j===1)cell.style.color=colors[i-1];if(j===6)cell.className=ef[1]});
+   const b=document.createElement('button');b.textContent='Replay ↗';b.onclick=()=>{$('case').value=c;role=i;view(0);loadPair();window.scrollTo(0,0)};tr.insertCell().appendChild(b);
+  }
+ }
+ $('story').innerHTML='Of the '+p.first+' focal larvae that ate first, <b>'+p.target_first_survived+' survived</b>. In '+count+' of the 20 openings the focal larva took the repositioned prey as the first meal. Of these, '+success+' survived. These are repeated comparisons within four case blocks.';
+}
+function view(v){
+ pause();tab=v;
+ ['replay','results','methods'].forEach((x,i)=>{$(x).hidden=v!==i;$('v'+i).classList.toggle('active',v===i);$('v'+i).setAttribute('aria-pressed',String(v===i))});
+ $('filters').hidden=v===2;
+ $('focal').hidden=v!==0;$('case').parentElement.hidden=v!==0;
+ document.querySelector('.legend').hidden=v!==0;
+ $('title').textContent=['Who eats first?','Who made it to the end?','How the experiment works'][v];
+ $('subtitle').textContent=['Follow the same larva through two versions of the same world.','Change the return rule or visibility to compare all four cases.','One opening opportunity, five possible recipients and two food schedules.'][v];
+ if(v===1)results();
+ if(v===0)paintAll();
+}
+$('csv').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvRows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));
+ a.download='Seed-EXP002-'+get('arm')+'-'+get('schedule')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500);
+};
+for(let i=0;i<3;i++)$('v'+i).onclick=()=>view(i);
+inputs.forEach(id=>$(id).onchange=loadPair);
+['trails','links','labels'].forEach(id=>$(id).onchange=paintAll);
+$('play').onclick=toggle;$('start').onclick=()=>seek(0);$('back').onclick=()=>seek(t-1);$('next').onclick=()=>seek(t+1);$('last').onclick=()=>seek(1024);
+$('first').onclick=()=>seek(worlds[1].eats[0][0]);$('mine').onclick=()=>seek(firstOf(worlds[1],role));$('early').onclick=()=>seek(191);
+$('time').oninput=e=>seek(e.target.value);
+$('events').onchange=e=>{if(e.target.value)seek(e.target.value);e.target.selectedIndex=0};
+$('reveal').onclick=()=>{seen=!seen;showResult()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{
+ if(tab!==0||e.target.matches('select,input')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'){e.preventDefault();seek(t+1)}
+ if(e.key==='ArrowLeft'){e.preventDefault();seek(t-1)}
+ if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();toggle()}
+});
+loadPair();
+</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "verified": true,
+  "exact_factual_transition_count": 8192,
+  "exact_terminal_state_and_rng_signatures": 8,
+  "individual_outcomes_verified": 40,
+  "playback_frames_verified": 8200,
+  "unchanged_original_input_hashes": true,
+  "elapsed_seconds": 81.40670359996147,
+  "episode_rows": 159,
+  "clean_matches": 41
+}

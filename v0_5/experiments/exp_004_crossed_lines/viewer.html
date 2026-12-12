@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossed lines · Seed Model v0.5 / EXP-004</title>
+<style>
+:root{--ink:#173336;--green:#086a5a;--rust:#ab481f;--violet:#693e96;--muted:#476261;--edge:#d5dcd4;--paper:#f6f6f0}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1560px;padding:22px clamp(14px,3vw,48px) 50px;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.flex,header,.tools,.timeline,.legend,article>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,article>div,.legend{justify-content:space-between}
+header{margin:0 0 14px}
+small,.kicker{font:700 11px/1.45 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+h1,h2{font:normal clamp(32px,4vw,54px)/1.06 Georgia,serif;letter-spacing:-.03em;margin:4px 0}
+h2{font-size:30px;margin-top:10px}
+p{max-width:82ch;margin:8px 0}
+button,select{font:600 13px system-ui;padding:8px 12px;border:1px solid #c4cfc9;border-radius:7px;background:white;color:var(--ink);cursor:pointer}
+button:hover,select:hover{background:#e9eeea}button:disabled{opacity:.45;cursor:default}
+button.on,#play{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #d89744;outline-offset:2px}
+.tools label,.timeline label,.legend,footer{font-size:13px;color:var(--muted)}
+label select{margin-left:4px}input{vertical-align:middle;accent-color:var(--green)}
+#note{font-size:14px;background:#e4ede5;padding:9px 14px;border-left:3px solid var(--green);margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+article{background:white;border:1px solid var(--edge);border-radius:11px;overflow:hidden;--accent:var(--green)}
+article:nth-child(even){--accent:var(--violet)}
+article>div{padding:9px 11px;gap:4px;font-size:13px}
+article b{color:var(--accent);font-size:14px}
+article canvas{display:block;width:100%;height:auto;background:#0e292e}
+article .numbers{display:grid;grid-template-columns:1.25fr 1fr 1fr;color:var(--muted);font-size:12px;padding-bottom:5px}
+.numbers strong{display:block;color:var(--ink);font-size:18px;font-weight:600}
+article .bar{background:#eef1ec;padding:0;height:4px;margin:0 11px}
+.bar i{display:block;background:var(--accent);height:100%;width:0}
+.status{font-size:12px;color:var(--muted);min-height:46px;line-height:1.35}
+.legend{padding:9px 0 13px;gap:5px}
+.timeline{background:white;border:1px solid var(--edge);border-radius:10px;padding:11px 14px;gap:7px}
+#scrub{display:block;width:100%;margin:3px 0 7px;height:15px;cursor:pointer}
+#clock{min-width:106px;font-weight:650}
+#phase{color:var(--green);margin-left:auto;font-size:14px}
+#play{min-width:70px}
+#plot{width:100%;height:auto}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:28px 0 10px;padding-top:16px;border-top:1px solid var(--edge)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 5px;text-align:right;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted)}tr:nth-child(2) td{font-weight:bold;color:var(--violet)}
+footer{padding-top:10px}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:1fr}article canvas{max-height:38vh;object-fit:contain}}
+@media(max-width:640px){body{padding:12px}article>div{padding:7px;font-size:11px}article b{font-size:12px}.grid{gap:6px}article .numbers{font-size:10px;gap:2px}.numbers strong{font-size:14px}.tools,header .flex{gap:5px}button,select{padding:8px;font-size:12px}.status{font-size:11px}.summary{gap:12px}table{font-size:12px}}
+</style>
+<header>
+ <div><div class="kicker">Seed Model &nbsp; / &nbsp; v0.5 &nbsp; / &nbsp; EXP-004</div><h1>Crossed lines</h1></div>
+ <div class="flex"><button id="ex17">L17 · Both recover</button><button id="ex10">L10 · A loss</button><button id="ex16">L16 · Late recovery</button><button id="ex51">L51 · Two reversals</button></div>
+</header>
+<div class="tools">
+ <label>Pair <select id="pair"></select></label>
+ <label>Compare own memory with <select id="arm"><option value="swap">Full exchange</option><option value="place">Place only</option><option value="no_store">Exchange, no new places</option></select></label>
+ <label><input id="trail" type="checkbox" checked> Recent path</label>
+ <label><input id="memory" type="checkbox" checked> Remembered place</label>
+ <label><input id="guide" type="checkbox" checked> Feeding line</label>
+</div>
+<div id="note"></div>
+<div class="grid" id="cards"></div>
+<div class="legend"><span>● Prey &nbsp; · &nbsp; ◇ Stored place (gold for donor) &nbsp; · &nbsp; + Capture &nbsp; · &nbsp; Dashed guide visible only to you</span><span>One larva per world &nbsp; / &nbsp; Own and changed copies share the first 512 steps.</span></div>
+<div class="timeline">
+ <input type="range" min="0" max="1024" step="1" id="scrub" aria-label="Completed step">
+ <button id="play">Play</button><button id="back" aria-label="Previous step">−1</button><button id="next" aria-label="Next step">+1</button>
+ <button id="birth">Birth</button><button id="fork">Exchange</button><button id="turn">First split</button><button id="meal">Next catch</button><button id="end">End</button>
+ <select id="rate" aria-label="Playback speed"><option value="2">2 steps/s</option><option selected value="10">10 steps/s</option><option value="30">30 steps/s</option><option value="60">60 steps/s</option></select>
+ <span id="phase"></span><span id="clock"></span>
+</div>
+<section class="summary">
+ <div><small>60 complete pairs · 120 recipients</small><h2>Who resumed feeding?</h2>
+ <p>At 512, 61 of 64 vertical and 63 of 64 horizontal larvae were alive. Four pairs lacked a living partner. The remaining 60 pairs were eligible for transfer.</p>
+ <table><thead><tr><th>Memory</th><th>First gain¹</th><th>Recovered²</th><th>Alive</th><th>Meals³</th></tr></thead><tbody id="outcomes"></tbody></table>
+ <footer>¹ Median steps to positive gain among those that gained energy. ² Gain within 64 steps, a catch in the final 128 and survival. ³ Mean after step 512. No new places discards each new location after exchange. It preserves associative learning.</footer>
+ </div>
+ <div><small>Exploratory · same 94 recipients across all windows</small><h2>Distance from the feeding line</h2>
+ <canvas id="plot" width="1120" height="364" aria-label="Mean distance from the original line after exchange, by time window"></canvas>
+ <footer>Body lengths from the original line, averaged within each window after transfer. Both places were present and both copies survived. This subset illustrates movement among survivors. Window widths differ.</footer>
+ </div>
+</section>
+<footer>The full exchange transfers the last stored place and visual associations, including recent credit history. It leaves physiology, position, orientation, working reflexes and random streams with the recipient. The remembered point is the body center at a net energy gain. A new gain can replace it. Food and body markers are enlarged for legibility. Arrow keys step through the recording. Space plays or pauses. All records are embedded.</footer>
+<script>
+const {data,modes,outcomes,distance}=/*EMBED*/;
+const el=id=>document.getElementById(id), names=Object.keys(data), arms={own:'Own',swap:'Exchanged',place:'Place only',no_store:'No new places'};
+const messages={
+ L17:'Both recover. The first meals after exchange take 47 and 57 steps, compared with 8 and 14 with their own memories.',
+ L10:'Watch B on the horizontal line. Its first changed turn comes at 514. It catches twice after exchange and exhausts its reserve at 885.',
+ L16:'Watch A on the vertical line. Its own memory leads to no more catches. With the donor memory it feeds again at 664 and survives.',
+ L51:'Both own copies exhaust their reserves. Both full-exchange copies survive. A has no stored place at 512, so B receives an empty place register.'
+};
+const short={swap:'The two recipients exchange stored places and visual associations.',place:'Only the stored food place changes. Visual associations stay with the recipient.',no_store:'Both memories change. Each subsequent place write is discarded.'};
+const T=512,N=1024;
+let t=T,id='L17',arm='swap',tracks=[],playing=false,request,previous=0,carry=0,split=0;
+el('pair').innerHTML=names.map(n=>'<option value="'+n+'">'+n+(data[n].V.swap?'':' · unpaired')+'</option>').join('');
+el('cards').innerHTML=Array.from({length:4},(_,i)=>'<article><div><b id="name'+i+'"></b><span id="mode'+i+'"></span></div><canvas id="plane'+i+'" width="760" height="760"></canvas><div class="numbers"><span>Reserve<strong id="energy'+i+'"></strong></span><span>Before<strong id="before'+i+'"></strong></span><span>After<strong id="after'+i+'"></strong></span></div><div class="bar"><i id="fill'+i+'"></i></div><div class="status" id="status'+i+'"></div></article>').join('');
+function decode(str) {
+ const raw=Uint8Array.from(atob(str),x=>x.charCodeAt(0)), d=new DataView(raw.buffer), out=[];
+ for(let i=0;i<raw.length;i+=13){
+  const u=k=>d.getUint16(i+k,true),a=d.getUint8(i+12);
+  out.push({x:u(0)/4000,y:u(2)/4000,h:d.getInt16(i+4,true)/10000,e:u(6)/256,place:u(8),deg:d.getInt16(i+10,true)/100,mode:modes[a&7],eat:(a>>3)&3,gain:!!(a&32)});
+ }
+ return out
+}
+function build(axis,branch) {
+ const record=data[id][axis], f=decode(record.pre), has=!!record[branch], available=branch==='own'||has;
+ if(has){
+  const post=decode(record[branch]); f[T].place=post[0].place;
+  f.push(...post.slice(1))
+ }
+ const next=[0,0],ord=[0,0],prey=data[id].schedule;let before=0,after=0,gain=0,late=0;
+ f.forEach((q,s)=>{
+   q.food=next.map((v,j)=>s<v?null:prey[j][ord[j]]);
+   if(q.eat){let j=q.eat-1;next[j]=s+9;ord[j]++;if(s<=T)before++;else {after++; if(s>N-128)late++}}
+   if(q.gain&&s>T&&!gain)gain=s;
+   q.before=before;q.after=after;q.first=gain;q.late=late
+ })
+ return {axis,branch,has,available,f}
+}
+function setCase(n,b,s){
+ stop();id=n;arm=b;el('pair').value=n;el('arm').value=b;
+ tracks=['V','H'].flatMap(a=>[build(a,'own'),build(a,b)]);
+ const paired=tracks[1].has;
+ el('arm').disabled=!paired;split=0;
+ if(paired)for(let k=T+1;k<=N;k++){
+   if([0,2].some(i=>{const p=tracks[i].f[k],q=tracks[i+1].f[k];return p&&q&&(p.x!==q.x||p.y!==q.y||p.h!==q.h)})){split=k;break}
+ }
+ el('turn').disabled=!split;
+ for(const n of Object.keys(messages))el('ex'+n.slice(1)).className=(n===id&&b==='swap')?'on':'';
+ el('note').textContent=paired?(b==='swap'&&messages[n]?messages[n]:short[b]+' Both stay in their original worlds. The first possible change in movement is at 513.'):'One larva exhausted its reserve before 512. Only the surviving original continues. No exchange was made.';
+ seek(s)
+}
+function draw(i){
+ const r=tracks[i],isV=r.axis==='V',copy=i%2,clr=copy?'#d9b3ff':'#6eebc4',g=el('plane'+i).getContext('2d');
+ const s=Math.min(t,r.f.length-1),q=r.f[s],xx=x=>x*76,yy=y=>760-y*76;
+ el('name'+i).textContent=(isV?'A · Vertical':'B · Horizontal')+' / '+arms[r.branch];
+ el('mode'+i).textContent=!r.available?'—':!q.e?'Exhausted':!s?'Birth':s===T&&r.has?'Fork':q.mode+' '+(q.deg>0?'+':'')+Math.round(q.deg)+'°';
+ g.fillStyle='#102d32';g.fillRect(0,0,760,760);
+ function line(x,y,u,v,width,col){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=col;g.lineWidth=width;g.stroke()}
+ function dot(x,y,R,col){g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.fillStyle=col;g.fill()}
+ function overlay(txt){g.fillStyle='#0b2228d8';g.fillRect(0,0,760,760);g.fillStyle='white';g.font='600 30px system-ui';g.textAlign='center';g.fillText(txt,380,392)}
+ if(!r.available){
+   overlay('No exchange'); for(let k of ['before','after','energy'])el(k+i).textContent='—';
+   el('status'+i).textContent='A living pair was required.';el('fill'+i).style.width='0%';return
+ }
+ for(let x=1;x<10;x++)for(let y=1;y<10;y++)dot(x*76,y*76,1.65,'#426066');
+ if(el('guide').checked){
+  g.setLineDash([7,9]);if(isV)line(380,38,380,722,2.5,'#93bab5');else line(38,380,722,380,2.5,'#93bab5');g.setLineDash([])
+ }
+ if(el('trail').checked)for(let k=Math.max(1,s-95);k<=s;k++){
+  let p=r.f[k-1],a=r.f[k];g.globalAlpha=.08+.68*(1-(s-k)/96);
+  line(xx(p.x),yy(p.y),xx(a.x),yy(a.y),4,clr)
+ }
+ g.globalAlpha=1;
+ q.food.forEach((z,j)=>{
+  if(z===null)return;
+  const x=xx(isV?5:z),y=yy(isV?z:5);
+  dot(x,y,18,'#fcab603e');dot(x,y,10,'#ffe3a7');dot(x,y,8,'#ff885e');
+  if(q.eat===j+1){line(x-24,y,x+24,y,4,'white');line(x,y-24,x,y+24,4,'white')}
+ });
+ const borrowed=copy&&t>=T&&q.place&&q.place<=T;
+ if(el('memory').checked&&q.place){
+  const m=borrowed?tracks[i===1?2:0].f[q.place]:r.f[q.place];
+  g.save();g.translate(xx(m.x),yy(m.y));g.rotate(Math.PI/4);g.strokeStyle=borrowed?'#ffe38a':'#e4ecff';g.lineWidth=4;g.strokeRect(-16,-16,32,32);g.restore()
+ }
+ g.save();g.translate(xx(q.x),yy(q.y));g.rotate(-q.h);
+ g.fillStyle=clr;g.strokeStyle='#ffffff';g.lineWidth=2.1;g.beginPath();g.moveTo(-43,0);
+ g.bezierCurveTo(-9,-3,0,-17,21,-16);g.bezierCurveTo(43,-15,43,15,21,16);g.bezierCurveTo(0,17,-9,3,-43,0);g.fill();g.stroke();
+ dot(23,9,4.5,'#0b2126');dot(23,-9,4.5,'#0b2126');g.restore();
+ if(q.e===0)overlay('Exhausted at '+s);
+ el('energy'+i).textContent=q.e.toFixed(3);el('before'+i).textContent=q.before;el('after'+i).textContent=t<T?'—':q.after;
+ el('fill'+i).style.width=(q.e*100)+'%';
+ const place=q.place?(borrowed?'Donor place':'Local place')+' from '+q.place:'No stored place';
+ let detail=t<T?'Feeding before exchange':!r.has?'No exchange':q.first?'First gain +'+(q.first-T):'No gain yet';
+ if(t===N&&r.has)detail=!q.e?'Exhausted at '+s:(q.late&&q.first?(q.first<=T+64?'Recovered':'Late recovery')+' · gain +'+(q.first-T):'Alive · no late catch');
+ el('status'+i).textContent=detail+' · '+place;
+}
+function seek(s){
+ t=Math.max(0,Math.min(N,s));el('scrub').value=t;el('clock').textContent=t+' / 1,024';
+ el('phase').textContent=t<T?'Before exchange':t===T?'Checkpoint':('After checkpoint +'+(t-T));
+ for(let i=0;i<4;i++)draw(i)
+}
+function stop(){playing=false;cancelAnimationFrame(request);el('play').textContent='Play'}
+function jump(s){stop();seek(s)}
+function tick(now){
+ if(!playing)return;
+ if(previous)carry+=Math.min(250,now-previous)*Number(el('rate').value)/1000;
+ previous=now;
+ if(carry>=1){let n=Math.floor(carry);carry-=n;seek(t+n)}
+ if(t===N)stop();else request=requestAnimationFrame(tick)
+}
+function toggle(){if(playing){stop();return}if(t===N)seek(0);playing=true;previous=carry=0;el('play').textContent='Pause';request=requestAnimationFrame(tick)}
+el('pair').onchange=()=>setCase(el('pair').value,arm,T);
+el('arm').onchange=()=>setCase(id,el('arm').value,t);
+el('scrub').oninput=()=>jump(+el('scrub').value);
+el('play').onclick=toggle;
+el('birth').onclick=()=>jump(0);el('fork').onclick=()=>jump(T);el('end').onclick=()=>jump(N);
+el('next').onclick=()=>jump(t+1);el('back').onclick=()=>jump(t-1);el('turn').onclick=()=>jump(split);
+el('meal').onclick=()=>{for(let s=t+1;s<=N;s++)if(tracks.some(r=>r.available&&r.f[s]?.eat)){jump(s);return}jump(N)};
+for(const k of ['guide','trail','memory'])el(k).onchange=()=>seek(t);
+for(const n of Object.keys(messages))el('ex'+n.slice(1)).onclick=()=>setCase(n,'swap',T);
+document.addEventListener('keydown',e=>{
+ if(['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(t+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+});
+function chart(){
+ const g=el('plot').getContext('2d'), rows=distance.filter(x=>x.target==='line');
+ const drawText=(s,x,y,c='#496260')=>{g.fillStyle=c;g.fillText(s,x,y)};
+ g.font='23px system-ui';g.textAlign='center';g.lineWidth=1.5;
+ for(let i=0;i<=4;i++){
+  let y=286-i*54;g.beginPath();g.moveTo(69,y);g.lineTo(1100,y);g.strokeStyle='#cedad6';g.stroke();
+  drawText((i/4).toFixed(2),34,y+8)
+ }
+ for(let [b,c,x,v] of [['Own','#086a5a',350,0],['Exchanged','#75479a',540,1]]){
+  g.fillStyle=c;g.fillRect(x-60,16,20,20);drawText(b,x+v*27,34,c);
+  rows.forEach((r,k)=>{let a=143+146*k,h=Number(r[v?'swap':'own'])*216;
+   g.fillStyle=c;g.fillRect(a+(v?3:-40),286-h,37,h);
+   if(!v)drawText(r.start+'–'+r.end,a,320)
+  })
+ }
+ drawText('Steps after exchange',580,358)
+}
+el('outcomes').innerHTML=outcomes.filter(x=>x.branch!=='pre'&&x.axis==='all').map(x=>'<tr><td>'+arms[x.branch]+'</td><td>'+x.median_first_gain+'</td><td>'+x.recovery+'</td><td>'+x.alive+'</td><td>'+Number(x.mean_captures).toFixed(2)+'</td></tr>').join('');
+chart();setCase('L17','swap',512);
+</script>
+</html>

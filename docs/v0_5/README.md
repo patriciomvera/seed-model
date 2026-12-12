@@ -1,24 +1,44 @@
 # Seed Model v0.5 — Research direction
 
 **Decision date:** 2026-11-21 (America/Santiago)  
-**Update of 2026-12-12.** The [five-larva pilot and first-meal study](https://github.com/patriciomvera/seed-world-model/blob/4b5315f5182a8721714a50542b3fa022a3a6b4e5/docs/v0_5/README.md#evidence-from-the-shared-world) have run on the pilot branch. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
+**Update of 2026-12-12.** The five-larva pilot, first-meal intervention, solitary feeding study and reciprocal memory experiment have run. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
 
 ## [Featured finding · V05-OBS-001](V05_OBS_001_MEMORY_AND_ACTION.md)
 
 **The same path can leave different memories.** A post hoc study of EXP-003 paired 128 trajectories from each of two energy profiles. In the 11 pairs whose first command difference occurred on return, exchanging only the stored coordinates exchanged the next movement in both directions. [E00 and E14](V05_OBS_001_MEMORY_AND_ACTION.md) show how a difference can remain invisible for an entire run or change survival.
 
+## [EXP-004 · Crossed lines](../../v0_5/experiments/exp_004_crossed_lines/RESULTS.md)
+
+A hunted on a vertical line and B on a horizontal line. At step 512 the two exchanged acquired memories and stayed in their own worlds. Of 120 recipients, 99 recovered quickly and nine more resumed feeding later and hunted in the final window. The exchange changed survival for 15 individuals. Six survived only with the exchange and nine survived only with their own memories. The inherited controller can replace a remembered point with a new one. Whether an organism can learn the orientation of a feeding line remains open.
+
+[Offline replay](../../v0_5/experiments/exp_004_crossed_lines/results/Seed-EXP004.html) · [Prospective protocol](../../v0_5/experiments/exp_004_crossed_lines/PROTOCOL.md) · [Reproduction guide](../../v0_5/experiments/exp_004_crossed_lines/README.md)
+
+### [Follow-up · Instinct after memory exchange](../../v0_5/analyses/exp_004_instinct/README.md)
+
+This exploratory check reuses the 120 eligible recipients. With only inherited commands executed from step 513, 118 fed again and 111 survived. The controls retaining their own memories had 117 feeding again and 112 surviving. This comparison preserves the first half of each life. It leaves open how an organism could choose when to rely on memory.
+
+[Explore the v0.1–v0.5 experiment atlas](../SEED_EXPERIMENT_ATLAS.html) · Download the HTML file to read it offline.
+
+## Evidence from the shared world
+
+- [Five-larva pilot](../../v0_5/experiments/five_larvae/RESULTS.md) and [foraging review](../../v0_5/experiments/five_larvae/foraging_analysis/RESULTS.md). Peer visibility reduced early captures across the four pairs. Hiding the newly visible peers left the issued command unchanged in all 20 clean pursuit pauses.
+- [EXP-002 · First meal](../../v0_5/experiments/exp_002_first_meal/RESULTS.md). With visible peers and random returns, three focal larvae gained survival and three lost it. The same overall survival fraction concealed changes in group membership.
+- [Architecture note and comparisons with recent world models](EXP_002_ARCHITECTURE.md). The post hoc review follows one matched history to the next prey award and separates observer interventions from decisions available to the organism.
+
 ## Development during a lifetime
 
-**Design direction · 2026-12-12.** The current larvae spend energy and learn with a fixed body. The next question is whether an early meal can also change the body available for a later hunt. Two larvae of the same age could then differ in size, hunger and experience. The feeding–growth relationship is a hypothesis to test. Developmental profiles have yet to be implemented.
+**Design direction · 2026-12-12.** The current larvae spend energy and learn with a fixed body. The next question is whether an early meal can also change the body available for a later hunt. Two larvae of the same age could then differ in size, hunger and experience. The feeding–growth relationship is a hypothesis to test. The first implementation tracks elapsed steps and a finite internal energy pool. Growth and changes in body shape remain open.
+
+[EXP-003](../../v0_5/experiments/exp_003_yolk/RESULTS.md) tested 384 solitary lives across 16 matched cases. At a delay of 64 steps, both supplements yielded the same 16 survivors, compared with 10 on the usual reserve. The [replay](../../v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) includes E14, a separate post hoc intervention on remembered coordinates.
 
 ### Five configurable parts of an organism
 
-The table assigns responsibilities for the proposed design. Links point to existing mechanisms. `development.py` is new work and `memory.py` names a responsibility currently split across modules.
+The table assigns responsibilities for the proposed design. Links point to existing mechanisms. EXP-003 implements separate usable and internal energy stores. `memory.py` names a responsibility currently split across modules.
 
 | Component | Responsibility | Example of a researcher's choice |
 | --- | --- | --- |
 | [`instinct.py`](../../v0_4/reference/instinct.py) | Inherited responses to local sensory input and hunger | How long a hungry larva follows a lost cue |
-| `development.py` (proposed) | Elapsed time since hatching, developmental stage and growth | A fixed body, a shared growth schedule or growth limited by available energy |
+| [`development.py`](../../v0_5/experiments/exp_003_yolk/development.py) | Elapsed steps and yolk use in EXP-003. Developmental stage and growth remain proposed. | A fixed body, a shared growth schedule or growth limited by available energy |
 | [`energy.py`](../../v0_4/reference/energy.py) | Usable reserve, storage capacity, metabolism and the cost of growth | Change maintenance costs while holding capacity fixed |
 | [`embodiment.py`](../../v0_4/seed_model/embodiment.py) | Body geometry, sensory positions and the movement a command produces | Vary body length while keeping prey size fixed in world units |
 | `memory.py` and related modules | Experience acquired during one life | Vary [cue associations](../../v0_4/reference/associative_memory.py) independently of [food locations](../../v0_4/reference/spatial_memory.py) |
@@ -77,4 +97,4 @@ Use appropriate controls for visibility, contact, shared resources and individua
 
 Begin with isolated capability assays, then examine organismal integration and individual lifetime use before the relevant population comparisons. This is a sequence for attribution, not a requirement that every capability produce a positive result. Keep potential capacity, opportunity for relevant experience, actual use and functional consequences distinct: identical mechanisms can yield different histories, and some individuals may never use a capacity.
 
-Select concrete mechanisms, controls and finite workloads in separate prospective records. This note records the v0.5 direction without freezing a protocol or starting a campaign. Feeding-dependent migration retains the separate dependency documented at v0.4 closure.
+Select concrete mechanisms, controls and finite workloads in separate prospective records. The November direction set the research questions. Each linked experiment records its own design and scope. Feeding-dependent migration retains the separate dependency documented at v0.4 closure.

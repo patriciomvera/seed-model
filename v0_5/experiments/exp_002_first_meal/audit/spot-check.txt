@@ -1,0 +1,9 @@
+Recomputed eight endpoints in all 20 summary rows from the 96 raw worlds.
+Reproduced 000-B-F-0
+Reproduced 001-C-R-1
+Reproduced 001-C-R-2
+Reproduced 002-B-R-4
+Reproduced 002-C-F-5
+Reproduced 003-C-F-5
+Reproduced 003-B-F-2
+Reproduced 000-C-R-3

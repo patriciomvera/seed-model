@@ -1,0 +1,13 @@
+{
+  "partitions": 32,
+  "namespace": "exp004-eval",
+  "profile": "Y",
+  "side": 10,
+  "min_offset": 0.8,
+  "max_offset": 4,
+  "exchange": 512,
+  "horizon": 1024,
+  "early_gain": 64,
+  "window": 128,
+  "branches": ["own", "swap", "place", "no_store"]
+}
