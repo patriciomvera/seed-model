@@ -135,12 +135,95 @@ footer p{font-size:13px;color:var(--quiet);max-width:91ch}
 @media(max-width:850px){.takeaway{display:grid;grid-template-columns:90px 1fr;align-items:baseline;gap:5px}.stage .takeaway p{margin:0}}
 @media(max-width:430px){.takeaway{grid-template-columns:64px 1fr}.sideTag span{font-size:10px}.vbot strong{font-size:21px}}
 @media print{.takeaway{display:none}}
+
+/* Two decisions in the experimental history */
+.features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:38px}
+.features .jump{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:0}
+.features .jump:first-child{background:#f5eadc;border-color:#e5d6c0}
+.features .jump:first-child:hover{background:#f3e1c9;border-color:#ae6944}
+.features .jump:first-child :is(small,b){color:#89441f}
+#food{margin:48px 0;scroll-margin-top:14px}
+#food h2{margin:12px 0}
+#food .intro{font:400 clamp(19px,1.75vw,24px)/1.35 var(--serif);max-width:87ch}
+#food .intro em{color:var(--green)}
+.steps{margin:22px 0 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;padding:0}
+.steps a{display:block;border-top:2px solid #89afa0;text-decoration:none;font-size:14px;line-height:1.45;padding:10px 4px 0 0;height:100%}
+.steps a:hover{border-color:currentColor}
+.steps a b{display:block;font-size:17px;letter-spacing:-.02em;margin:3px 0}
+.steps a span{color:var(--quiet)}
+.steps li:last-child a{border-color:#cb8553;color:#93471f}
+.foodGrid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:2.8%;font-size:14px}
+.foodGrid>*{min-width:0}
+#food h3{margin:0 0 10px}
+.probe{padding:6px 0;color:var(--quiet)}
+.probe h3{color:var(--ink)}
+.pair{margin:16px 0}
+.pair h4{color:var(--ink);font-size:14px;text-transform:none;letter-spacing:0;margin-bottom:5px}
+.rate{display:grid;grid-template-columns:4.8em 1fr 4.3em 4.5em;gap:.5em;text-align:end;font-size:13px;line-height:1.95;align-items:center}
+.rate span:first-child{text-align:start}
+.rate strong{color:var(--ink)}
+.rate span:last-child{font-size:.92em}
+.track{background:#e3e9e3;height:10px;border-radius:2px;overflow:hidden}
+.track i,.scale i{display:block;height:100%;background:#91aaa5}
+.rate:last-child .track i{background:#0b785d}
+.pair+.pair .rate:last-child .track i{background:#bf693f}
+.auditNote{font-size:13px;margin:12px 0 0;padding-left:12px;border-left:2px solid #ca8258}
+.turn{background:var(--navy);border-radius:14px;padding:clamp(18px,2vw,31px);color:#e0efea}
+.turn small{color:#9ceace}
+#food .turn h3{margin-top:10px;color:#fff}
+.turn fieldset{padding:0;border:0;margin:16px 0 0;min-width:0}
+.turn legend,.turn input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.turn label{display:inline-block;cursor:pointer;color:#eefff6;border:1px solid #70958e;border-radius:6px;padding:6px 14px;font-weight:600}
+.turn label:hover{border-color:white}
+.turn input:checked+label{background:#bef4da;color:#0c3238;border-color:#bef4da}
+.turn input:focus-visible+label{outline:2px solid #ffca99;outline-offset:3px}
+#neutral:checked~.branches .branch:last-child,#learned:checked~.branches .branch:first-child{display:none}
+.branch{margin-top:21px}
+.branchHead,.ends{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:13px}
+.branchHead strong{font:400 26px/1.1 var(--serif);white-space:nowrap;color:#fff}
+.scale{height:17px;position:relative;border-radius:3px;background:#f6b07d;margin:14px 0 8px}
+.scale i{border-radius:3px 0 0 3px;background:#7be6c0}
+.scale span{position:absolute;width:3px;top:-5px;bottom:-5px;transform:translateX(-50%);background:#142e34;outline:1.5px solid white}
+.ends span:first-child{color:#93f2cd}
+.ends span:last-child{color:#ffc597}
+.branch p{font-size:15px;margin:15px 0 0}
+.branch b{color:white}
+.finding04{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:28px;padding:18px 0;border-block:1px solid var(--rule);margin:22px 0 12px}
+.finding04 strong{font:400 clamp(32px,3vw,42px)/1.05 var(--serif);letter-spacing:-.03em;color:var(--green)}
+.finding04 p{margin:0;font-size:14px;max-width:100ch}
+@media(max-width:900px){.foodGrid{grid-template-columns:1fr;gap:20px}.steps{grid-template-columns:1fr 1fr}.navlinks{gap:10px}.navlinks a{font-size:13px}}
+@media(max-width:700px){.features{grid-template-columns:1fr;gap:10px;margin-bottom:26px}.navlinks{flex-wrap:wrap}.navlinks a[href="#detail"]{display:none}.navlinks a{font-size:12px}.finding04{grid-template-columns:1fr;gap:10px}.rate{font-size:12px}.steps{gap:12px}.steps a{font-size:13px}.steps a b{font-size:15px}.branchHead{font-size:12px}.turn label{font-size:13px}.turn{padding:17px}.branchHead strong{font-size:23px}}
+@media(max-width:430px){.navlinks a[href="#food"]{font-size:11px}.navlinks{gap:5px}.navlinks button{padding:5px}.turn label{padding:6px 10px}}
+@media print{.features,#food label,#food input,.stage a[href="#food"]{display:none!important}
+#food{break-before:page;margin:0}
+#food .intro{font-size:13pt}
+#food h3{font-size:16pt}
+#food .steps{grid-template-columns:repeat(4,1fr);gap:9pt;margin:10pt 0}
+#food .steps a,#food .hint,#food .auditNote,#food p:not(.intro),#food .pair h4{font-size:9pt;line-height:1.35}
+#food .steps a b{font-size:10pt}
+#food .foodGrid{grid-template-columns:1fr 1fr;gap:14pt}
+#food .turn{padding:12pt}
+#food .turn fieldset{margin-top:0}
+#food .branch{display:block!important;margin-top:10pt}
+#food .branchHead,#food .rate,#food .ends{font-size:8pt}
+#food .branchHead strong{font-size:15pt}
+#food .scale{height:10px;margin:9pt 0 5pt}
+#food .branch p{margin-top:6pt}
+#food .finding04{grid-template-columns:auto 1fr;gap:14pt;margin:10pt 0;padding:10pt 0}
+#food .finding04 strong{font-size:20pt}
+}
+@media print{
+#food .turn{background:white;border:1px solid #96a9a4;color:var(--ink)}
+#food .turn :is(small,h3,b,strong),#food .ends span{color:var(--ink)}
+#food .scale,#food .scale i,#food .track,#food .track i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#food .branch+.branch{border-top:1px solid #acbdb6;padding-top:10pt}
+}
 </style></head>
 <body id="start"><div class="wrap">
 <header class="nav"><a class="brand" href="#start"><svg aria-hidden="true" viewBox="0 0 40 36" width="41" height="37"><path fill="#09694f" d="M1 19Q12 0 36 6Q35 28 15 31Q6 30 1 19Z"/><path d="M3 20Q13 11 29 12Q19 13 16 22T3 20" fill="#9de5bc"/><circle cx="23" cy="19" r="5.5" fill="#f9f9f2"/><circle cx="24" cy="18" r="2.8" fill="#113a35"/></svg>Seed Model</a>
-<nav class="navlinks" aria-label="Sections"><a href="#detail">Experiments</a><a href="#case">Case E14</a><a href="#audit">Audit</a><button id="print">Print / PDF</button></nav></header>
+<nav class="navlinks" aria-label="Sections"><a href="#detail">Experiments</a><a href="#food">Food or obstacle</a><a href="#case">Case E14</a><a href="#audit">Audit</a><button id="print">Print / PDF</button></nav></header>
 <main><div class="hero"><div><div class="kicker">Experimental history &nbsp;·&nbsp; July – December 2026</div>
-<h1>From one eye to <em>five larvae</em></h1></div><div><p>First it learned to predict what it would see after moving. Then it had to eat, remember a place and compete for the same prey.</p>
+<h1>From one eye to <em>five larvae</em></h1></div><div><p>First it learned to predict what it would see after moving. Then it had to eat, remember where it found food and compete for it. What if something that looked like prey was an obstacle?</p>
 <a class="more" href="#detail">Explore all 37 milestones ↓</a></div></div>
 <nav aria-label="Choose a version" class="versions"><a href="#v01" data-version="1" class="version">
         <div class="vtop"><b>v0.1</b><small>JUL 2026</small></div><svg class="diagram" aria-hidden="true" viewBox="0 0 190 112" xmlns="http://www.w3.org/2000/svg"><path d="M16 94 Q65 90 58 68 Q43 33 80 54" fill="none" stroke="#568f8b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="none"/><g transform="translate(80 55) rotate(-3)"><path d="M0 0 L41.8 -49.8 A65 65 0 0 1 41.8 49.8 Z" fill="#8fe6c8" fill-opacity=".15" stroke="#8fe6c8" stroke-width=".75"/><g opacity=".54"><path d="M0 0 L41.8 -49.8" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L50.6 -40.8" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L57.5 -30.3" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L62.3 -18.6" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L64.7 -6.3" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L64.7 6.3" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L62.3 18.6" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L57.5 30.3" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L50.6 40.8" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/><path d="M0 0 L41.8 49.8" fill="none" stroke="#8fe6c8" stroke-width="0.65" stroke-linecap="round" stroke-dasharray="none"/></g></g><path d="M154 31 L170 66 L148 85" fill="none" stroke="#aac5bb" stroke-width="3"/><circle cx="80" cy="55" r="8" fill="#8de5c5"/><circle cx="83" cy="55" r="3.5" fill="#09272a"/></svg>
@@ -152,17 +235,18 @@ footer p{font-size:13px;color:var(--quiet);max-width:91ch}
         <div class="vtop"><b>v0.3</b><small>SEP – OCT 2026</small></div><svg class="diagram" aria-hidden="true" viewBox="0 0 190 112" xmlns="http://www.w3.org/2000/svg"><path d="M20 79 C10 22 88 75 90 33 S171 14 149 60 C129 96 82 90 76 78" fill="none" stroke="#6fb7ae" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="none"/><path d="M73 76 L44 37" fill="none" stroke="#ffdd9b" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="148" cy="34" r="9" fill="#ffa76e" opacity=".12"/><circle cx="148" cy="34" r="4.3" fill="#ffa76e" stroke="#fff1d6" stroke-width="1"/><g transform="translate(76 77) rotate(-131) scale(1)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#88ebcf" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g><path d="M43 22 L54 33 L43 44 L32 33 Z" stroke="#ffdd9b" fill="none" stroke-width="1.7"/></svg>
         <div class="vbot"><strong>Remembering</strong><span aria-hidden="true">↘</span></div>
         <div class="under">Orientation and return</div></a><a href="#v04" data-version="4" class="version">
-        <div class="vtop"><b>v0.4</b><small>OCT – NOV 2026</small></div><svg class="diagram" aria-hidden="true" viewBox="0 0 190 112" xmlns="http://www.w3.org/2000/svg"><path d="M15 84 C42 99 90 57 36 41 Q15 29 59 28 L75 36" fill="none" stroke="#548983" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="none"/><path d="M172 22 C108 1 88 65 148 64 Q177 62 139 87 L119 82" fill="none" stroke="#6e7595" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="none"/><g transform="translate(75 36) rotate(31) scale(1.02)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#88ebcf" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g><g transform="translate(119 82) rotate(-137) scale(1.02)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#c5b6fc" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g><circle cx="102" cy="55" r="9" fill="#ffa76e" opacity=".12"/><circle cx="102" cy="55" r="4.3" fill="#ffa76e" stroke="#fff1d6" stroke-width="1"/></svg>
-        <div class="vbot"><strong>Competing</strong><span aria-hidden="true">↘</span></div>
-        <div class="under">Two bodies and finite resources</div></a><a href="#v05" data-version="5" class="version">
+        <div class="vtop"><b>v0.4</b><small>OCT – NOV 2026</small></div><svg class="diagram" aria-hidden="true" viewBox="0 0 190 112" xmlns="http://www.w3.org/2000/svg"><path d="M11 87 Q39 101 62 77 T96 52" fill="none" stroke="#6fb7ae" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="none"/><path d="M96 52 Q118 27 149 28" fill="none" stroke="#ffbf84" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 4"/><path d="M96 52 Q113 72 146 80" fill="none" stroke="#9bdabc" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 5"/><g transform="translate(96 52) rotate(-14) scale(1.06)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#88ebcf" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g><circle cx="154" cy="28" r="9" fill="#ffa76e" opacity=".12"/><circle cx="154" cy="28" r="4.3" fill="#ffa76e" stroke="#fff1d6" stroke-width="1"/><path d="M147 74 L153 68 L162 68 L168 74 L168 83 L162 89 L153 89 L147 83Z" fill="#61af8d" stroke="#b3eed0" stroke-width="1.4"/></svg>
+        <div class="vbot"><strong>Choosing</strong><span aria-hidden="true">↘</span></div>
+        <div class="under">Food or obstacle?</div></a><a href="#v05" data-version="5" class="version">
         <div class="vtop"><b>v0.5</b><small>DEC 2026</small></div><svg class="diagram" aria-hidden="true" viewBox="0 0 190 112" xmlns="http://www.w3.org/2000/svg"><circle cx="76" cy="25" r="9" fill="#ffa76e" opacity=".12"/><circle cx="76" cy="25" r="4.3" fill="#ffa76e" stroke="#fff1d6" stroke-width="1"/><circle cx="159" cy="86" r="9" fill="#ffa76e" opacity=".12"/><circle cx="159" cy="86" r="4.3" fill="#ffa76e" stroke="#fff1d6" stroke-width="1"/><path d="M13 96 Q33 53 34 48 T59 83 M103 105 Q73 71 102 58 M105 2 Q147 25 146 43" fill="none" stroke="#5a928d" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 4"/><g transform="translate(37 43) rotate(-47) scale(0.73)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#94eed3" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g><g transform="translate(70 72) rotate(-84) scale(0.73)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#94eed3" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g><g transform="translate(100 57) rotate(-118) scale(0.73)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#94eed3" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g><g transform="translate(143 38) rotate(65) scale(0.73)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#cfbdfd" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g><g transform="translate(121 87) rotate(12) scale(0.73)"><path d="M-29 0 Q-15 -1 -4 -6 C12 -16 18 14 -2 7 Q-16 1 -29 0" fill="#cfbdfd" stroke="#ddfff5" stroke-width="1.15"/><circle cx="5" cy="-3.7" r="1.9" fill="#0b3035"/><circle cx="5" cy="3.7" r="1.9" fill="#0b3035"/></g></svg>
         <div class="vbot"><strong>Readapting</strong><span aria-hidden="true">↘</span></div>
         <div class="under">From five larvae to memory exchange</div></a></nav>
 <div class="topline"><span>Choose a version to inspect its trials. The drawings illustrate each stage’s tasks.</span><a href="#audit">How this was checked ↘</a></div>
-<a class="jump" href="#case"><small>V05-OBS-001 &nbsp; / &nbsp; E14</small><div><strong>The same path can leave different memories.</strong></div><b>Compare the paths →</b></a>
+<div class="features"><a class="jump" href="#food"><small>v0.4 &nbsp; / &nbsp; EXP-006 A</small><div><strong>Food or obstacle? Learning when to turn.</strong></div><b>Inspect the choice at step 37 →</b></a>
+<a class="jump" href="#case"><small>v0.5 · V05-OBS-001 &nbsp; / &nbsp; E14</small><div><strong>The same path can leave different memories.</strong></div><b>Compare the paths →</b></a></div>
 <section id="detail"><div class="row"><div><div class="kicker">Evidence log</div><h2>What changed in each version</h2></div>
 <div class="actions"><button id="toggle">Expand entries</button><button id="clear">Reset</button></div></div>
-<div class="filters"><label for="ver">Version</label><select id="ver" aria-label="Version"><option value="all">All versions</option><option value="1">v0.1 · Seeing</option><option value="2">v0.2 · Feeding</option><option value="3">v0.3 · Remembering</option><option value="4">v0.4 · Competing</option><option value="5">v0.5 · Readapting</option></select>
+<div class="filters"><label for="ver">Version</label><select id="ver" aria-label="Version"><option value="all">All versions</option><option value="1">v0.1 · Seeing</option><option value="2">v0.2 · Feeding</option><option value="3">v0.3 · Remembering</option><option value="4">v0.4 · Choosing</option><option value="5">v0.5 · Readapting</option></select>
 <label for="kind">Outcome</label><select id="kind" aria-label="Outcome"><option value="all">All outcomes</option><option value="gain">Advance</option><option value="mix">Mixed</option><option value="fix">Correction</option><option value="loss">Setback</option><option value="open">Unresolved</option></select>
 <input type="search" id="find" aria-label="Search entries" placeholder="Search entries…">
 <span id="total" role="status" aria-live="polite">37 / 37</span></div>
@@ -233,7 +317,7 @@ footer p{font-size:13px;color:var(--quiet);max-width:91ch}
               <div class="refs"><a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_3/experiments/exp_006_relative_motion_action_learning/REPORT.md" target="_blank" rel="noopener" title="v0_3/experiments/exp_006_relative_motion_action_learning/REPORT.md">Report <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/docs/v0_3/V0_3_CLOSURE.md" target="_blank" rel="noopener" title="docs/v0_3/V0_3_CLOSURE.md">v0.3 closure <span aria-hidden="true">↗</span></a></div></div></details><details class="item" id="v03-7" data-kind="open">
               <summary><span class="code">EXP-007</span><strong>Extending the reward window</strong><span class="value">18 · 17 · 29</span><span class="pill open">Unresolved</span><span class="toggle" aria-hidden="true"></span></summary>
               <div class="finding"><div><h4>What happened</h4><p>Delayed return beat short return in 18 cases, tied in 17 and lost in 29. Mean reserve changed by −0.0498. The interval included zero.</p></div><div><h4>What we learned</h4><p>The exact executable provenance remained incomplete. The closure classified this test as supplementary and kept the EXP-005 reference.</p></div>
-              <div class="refs"><a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_3/experiments/exp_007_delayed_energy_return/REPORT.md" target="_blank" rel="noopener" title="v0_3/experiments/exp_007_delayed_energy_return/REPORT.md">Report <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/docs/v0_3/V0_3_CLOSURE.md" target="_blank" rel="noopener" title="docs/v0_3/V0_3_CLOSURE.md">v0.3 closure <span aria-hidden="true">↗</span></a></div></div></details><div class="next"><span aria-hidden="true">↳</span>Local memory and return become the reference for studying a shared world.</div></div></section><section class="stage" id="v04" data-v="4"><aside><div class="sideTag">v0.4 <span>OCT – NOV 2026 · Closed</span></div><h3>What changes when a peer appears?</h3><p>Two agents share food, collide and obscure objects. Controls distinguish resource sharing, physical contact and peer visibility.</p><div class="takeaway"><h4>Advance</h4><p>Associations came to change actual turns.</p><h4>Limit</h4><p>Pivoting was rejected and late feeding remained unreliable.</p></div></aside>
+              <div class="refs"><a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_3/experiments/exp_007_delayed_energy_return/REPORT.md" target="_blank" rel="noopener" title="v0_3/experiments/exp_007_delayed_energy_return/REPORT.md">Report <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/docs/v0_3/V0_3_CLOSURE.md" target="_blank" rel="noopener" title="docs/v0_3/V0_3_CLOSURE.md">v0.3 closure <span aria-hidden="true">↗</span></a></div></div></details><div class="next"><span aria-hidden="true">↳</span>Local memory and return become the reference for studying a shared world.</div></div></section><section class="stage" id="v04" data-v="4"><aside><div class="sideTag">v0.4 <span>OCT – NOV 2026 · Closed</span></div><h3>When should a larva turn away?</h3><p>While competing for prey, the larvae also approached inert objects. A compact shape could attract them. Could they learn from what happened next?</p><div class="takeaway"><h4>Advance</h4><p>After losing energy in an encounter, a larva could turn even when there was just one object to approach.</p><h4>Limit</h4><p>The association depended on the visual cue in the scene. Late feeding remained difficult.</p></div><a class="more" href="#food">See the turn at step 37 ↓</a></aside>
         <div class="itemlist"><details class="item" id="v04-1" data-kind="fix">
               <summary><span class="code">EXP-001</span><strong>Two pilots that must stay separate</strong><span class="value">2 × 8</span><span class="pill fix">Correction</span><span class="toggle" aria-hidden="true"></span></summary>
               <div class="finding"><div><h4>What happened</h4><p>The first pilot used a simplified controller. With the inherited controller and eight fresh cases, 4 of 16 survived with the peer visible and 8 of 16 with it hidden.</p></div><div><h4>What we learned</h4><p>The correction changed both the controller and the cases. Comparing the two pilots directly would confound these changes.</p></div>
@@ -250,8 +334,8 @@ footer p{font-size:13px;color:var(--quiet);max-width:91ch}
               <summary><span class="code">EXP-005</span><strong>Adding color to decisions</strong><span class="value">−0.0040</span><span class="pill open">Unresolved</span><span class="toggle" aria-hidden="true"></span></summary>
               <div class="finding"><div><h4>What happened</h4><p>Across 192 lives, color associations changed some commands. The reserve difference against geometry-based association was −0.0040, with an interval from −0.0361 to +0.0257.</p></div><div><h4>What we learned</h4><p>Ranking has limited value when only one candidate is present. The organism needed the option to decline an approach.</p></div>
               <div class="refs"><a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_4/experiments/exp_005_color_association/RESULTS.md" target="_blank" rel="noopener" title="v0_4/experiments/exp_005_color_association/RESULTS.md">Report <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/docs/v0_4/V0_4_CLOSURE.md" target="_blank" rel="noopener" title="docs/v0_4/V0_4_CLOSURE.md">v0.4 closure <span aria-hidden="true">↗</span></a></div></div></details><details class="item" id="v04-6" data-kind="mix">
-              <summary><span class="code">EXP-006 A</span><strong>Experience can veto an action</strong><span class="value">307</span><span class="pill mix">Mixed</span><span class="toggle" aria-hidden="true"></span></summary>
-              <div class="finding"><div><h4>What happened</h4><p>Acquired values changed 307 turns in 26 of 32 autonomous lives. Only 4 of 32 survived and 4 of 32 fed late. Each target required 16.</p></div><div><h4>What we learned</h4><p>Cases 000 and 001 shared random streams in the controlled probes. Autonomous lives had separate streams. Conditioning evidence remained exploratory.</p></div>
+              <summary><span class="code">EXP-006 A</span><strong>Food or obstacle? Experience changes the choice</strong><span class="value">307</span><span class="pill mix">Mixed</span><span class="toggle" aria-hidden="true"></span></summary>
+              <div class="finding"><div><h4>What happened</h4><p>Acquired values changed 307 turns in 26 of 32 autonomous lives. Only 4 of 32 survived and 4 of 32 fed late. Each target required 16.</p></div><div><h4>What we learned</h4><p>Engineering and evaluation probes shared random streams in cases 000 and 001. Autonomous lives had separate streams. Conditioning evidence remained exploratory.</p></div>
               <div class="refs"><a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md" target="_blank" rel="noopener" title="v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md">Report <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md" target="_blank" rel="noopener" title="v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md">Audit <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/docs/v0_4/V0_4_CLOSURE.md" target="_blank" rel="noopener" title="docs/v0_4/V0_4_CLOSURE.md">v0.4 closure <span aria-hidden="true">↗</span></a></div></div></details><details class="item" id="v04-7" data-kind="loss">
               <summary><span class="code">EXP-006 B</span><strong>Turning better could spoil a hunt</strong><span class="value">23 → 2</span><span class="pill loss">Setback</span><span class="toggle" aria-hidden="true"></span></summary>
               <div class="finding"><div><h4>What happened</h4><p>Pivoting achieved the intended rotation in 431 of 460 bouts. In selected case 020/L, catches fell from 23 to 2 and the larva exhausted its reserve at step 304.</p></div><div><h4>What we learned</h4><p>The change was rejected and Part A recovery was retained. Five selected cases cannot estimate a population effect.</p></div>
@@ -284,6 +368,34 @@ footer p{font-size:13px;color:var(--quiet);max-width:91ch}
               <summary><span class="code">EXP-004 · POST</span><strong>What can instinct handle on its own?</strong><span class="value">8 · 18 · 23</span><span class="pill gain">Advance</span><span class="toggle" aria-hidden="true"></span></summary>
               <div class="finding"><div><h4>What happened</h4><p>From step 513, median delays to feeding were 8 steps with inherited commands alone, 18 with own memory and 23 with exchanged memory. Respectively 111, 112 and 109 of 120 survived.</p></div><div><h4>What we learned</h4><p>Post hoc analysis among survivors at the fork. Medians include those that fed again. The opening history was preserved and the observer chose which layer controlled movement.</p></div>
               <div class="refs"><a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/17a8e69f87b790e8f24eb829895642dd99178a0b/v0_5/analyses/exp_004_instinct/README.md" target="_blank" rel="noopener" title="v0_5/analyses/exp_004_instinct/README.md">Follow-up <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/17a8e69f87b790e8f24eb829895642dd99178a0b/v0_5/analyses/exp_004_instinct/run/summary.csv" target="_blank" rel="noopener" title="v0_5/analyses/exp_004_instinct/run/summary.csv">Summary CSV <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_4/reference/instinct.py" target="_blank" rel="noopener" title="v0_4/reference/instinct.py">Instinct <span aria-hidden="true">↗</span></a></div></div></details><div class="next"><span aria-hidden="true">↳</span>When to rely on a memory remains open. In these tests the researcher decides which layer may control an action.</div></div></section>
+</section>
+<section id="food" aria-labelledby="foodTitle">
+<div class="kicker">v0.4 · EXP-003 → EXP-006 A &nbsp; / &nbsp; Instinct and experience</div>
+<h2 id="foodTitle">Food or obstacle?</h2>
+<p class="intro">In v0.3, the larva could remember <em>where</em> it had eaten. In v0.4, it began to learn <em>when</em> to approach. Instinct proposed the move. Experience could change it.</p>
+<ol class="steps"><li><a href="#v04-3"><small>EXP-003 ↗</small><b>Ambiguity</b><span>Prey and a small obstacle could both trigger an approach.</span></a></li><li><a href="#v04-4"><small>EXP-004 ↗</small><b>Cost</b><span>Contact with certain obstacles began to cost energy.</span></a></li><li><a href="#v04-5"><small>EXP-005 ↗</small><b>Color</b><span>Color helped rank options. With only one option, the larva still approached.</span></a></li><li><a href="#v04-6"><small>EXP-006 A ↗</small><b>Choice</b><span>Even with just one option, experience could tip the choice toward turning.</span></a></li></ol>
+<div class="foodGrid">
+<div class="probe">
+<h3>How often did it approach?</h3>
+<p>In controlled trials, each larva could associate a color cue with the energy consequences of approaching. Only acquired memory carried over between trials.</p>
+<div class="pair"><h4>Cue paired with capture</h4><div class="rate"><span>Before</span><span aria-hidden="true" class="track"><i style="width:75.585938%"></i></span><strong>75.6%</strong><span>387/512</span></div><div class="rate"><span>After</span><span aria-hidden="true" class="track"><i style="width:95.312500%"></i></span><strong>95.3%</strong><span>488/512</span></div></div>
+<div class="pair"><h4>Cue paired with costly contact</h4><div class="rate"><span>Before</span><span aria-hidden="true" class="track"><i style="width:73.828125%"></i></span><strong>73.8%</strong><span>378/512</span></div><div class="rate"><span>After</span><span aria-hidden="true" class="track"><i style="width:46.484375%"></i></span><strong>46.5%</strong><span>238/512</span></div></div>
+<p class="hint">32 cases × 16 choices per phase and cue. With associative learning disabled, both rates stayed at their initial levels.</p>
+<p class="auditNote"><b>Exploratory result.</b> Technical and evaluation probes shared random sequences in cases 000 and 001. Autonomous lives used streams separate from those probes.</p>
+</div>
+<div class="turn">
+<small>Autonomous life · 000 / L · Step 37</small>
+<h3>One draw, two decisions</h3>
+<p>At step 36, approaching had a cost. One step later, the larva retrieved that association. Switch its value and watch the draw marker, which stays fixed at <b>73.77%</b>.</p>
+<fieldset><legend>Association value</legend>
+<input type="radio" name="association" id="neutral"><label for="neutral">Neutral</label>
+<input type="radio" name="association" id="learned" checked><label for="learned">Learned</label>
+<div class="branches" aria-live="polite">
+<div class="branch"><div class="branchHead"><span>Neutral · Approach probability</span><strong>75.0%</strong></div><div class="scale" aria-hidden="true"><i style="width:75%"></i><span style="left:73.771052%"></span></div><div class="ends"><span>Approach</span><span>Turn</span></div><p><b>It would have chosen to approach.</b> The draw falls below the threshold. This comparison covers only the choice at step 37.</p></div>
+<div class="branch"><div class="branchHead"><span>Learned · Approach probability</span><strong>62.5%</strong></div><div class="scale" aria-hidden="true"><i style="width:62.5%"></i><span style="left:73.771052%"></span></div><div class="ends"><span>Approach</span><span>Turn</span></div><p><b>It turned 20° without advancing.</b> The draw exceeds the new threshold. The body record confirms the larva executed the turn.</p></div>
+</div></fieldset></div></div>
+<div class="finding04"><strong>307 turns</strong><p>In 26 of 32 autonomous lives, the association changed at least one turn the body executed. The larva could learn when to approach without receiving “food” or “obstacle” labels. Whether it could recognize them under different visual cues and how many collisions it avoided remain open questions. Only 4 of the 32 survived.</p></div>
+<div class="refs"><a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md" target="_blank" rel="noopener" title="v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md">Controlled trials <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_4/experiments/exp_006_feeding_conditioning/results/2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b/analysis.json" target="_blank" rel="noopener" title="v0_4/experiments/exp_006_feeding_conditioning/results/2b5e2158c3ea350412f6c0e0dda09b12e817ad5379b306826d9012fb1163384b/analysis.json">Decision records · JSON <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/docs/v0_4/V04_OBS_004_EXPERIENCE_AND_TRAJECTORIES.md" target="_blank" rel="noopener" title="docs/v0_4/V04_OBS_004_EXPERIENCE_AND_TRAJECTORIES.md">Trajectories <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md" target="_blank" rel="noopener" title="v0_4/experiments/exp_006_feeding_conditioning/PROVENANCE_AUDIT.md">Audit <span aria-hidden="true">↗</span></a> <a class="ref" href="https://github.com/patriciomvera/seed-world-model/blob/9d511fb10e780174c41b34870f8a61018efc16b5/docs/v0_4/V0_4_CLOSURE.md" target="_blank" rel="noopener" title="docs/v0_4/V0_4_CLOSURE.md">v0.4 closure <span aria-hidden="true">↗</span></a></div>
 </section>
 <section id="case"><div class="kicker">v0.5 · E14 &nbsp; / &nbsp; Post hoc analysis of EXP-003</div>
 <h2>The turn that split two lives</h2>
