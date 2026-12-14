@@ -59,7 +59,7 @@ def generate(raw,out):
         rows.append(result(case,lives,json.loads(pilot.encoded(variants))))
         hashes[case]=record(out,case,variants)
     write(out,'components.csv',rows)
-    (out/'hashes.json').write_text(json.dumps(hashes,indent=2,sort_keys=True)+'\n')
+    (out/'hashes.json').write_text(json.dumps(hashes,indent=2,sort_keys=True)+'\n',encoding='utf8',newline='\n')
     print('Completed 64 sets of crossed records.')
 
 

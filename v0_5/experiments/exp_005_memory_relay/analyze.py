@@ -225,7 +225,7 @@ def generate(raw,out):
                 results[label+'_'+kind]=dict(available=len(match),eligible_sets=len(set(r['case'] for r in match)),
                     changes=len(change),changed_sets=len(set(r['case'] for r in change)))
     for file,obj in [('summary.json',study),('raw_sha256.json',hashes),('seeds.json',cases)]:
-        (out/file).write_text(json.dumps(obj,indent=2,sort_keys=True,allow_nan=False)+'\n',encoding='utf8')
+        (out/file).write_text(json.dumps(obj,indent=2,sort_keys=True,allow_nan=False)+'\n',encoding='utf8',newline='\n')
     return study
 
 

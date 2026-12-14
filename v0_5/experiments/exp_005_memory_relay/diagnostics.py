@@ -59,7 +59,7 @@ def describe(raw,out):
          'over_one_length_in_64':sum(r['max_separation64']>1 for r in rows),
          'over_one_length_at_256':sum(r['distance_at256']>1 for r in rows),
          'early_catch_history_difference':sum(r['n_early_different_catches']>0 for r in rows)}
-    (out/'exploratory.json').write_text(json.dumps(stats,indent=2,sort_keys=True)+'\n')
+    (out/'exploratory.json').write_text(json.dumps(stats,indent=2,sort_keys=True)+'\n',encoding='utf8',newline='\n')
     return stats
 
 
