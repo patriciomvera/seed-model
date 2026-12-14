@@ -1,0 +1,11 @@
+# G04 · The width of a hunt
+
+This is a post hoc question prompted by the G04 right panel, selected after viewing the geometry pilot. These comparisons were specified after reviewing G04 and before running the new branches. No independent confirmation set or external registration.
+
+Use all 64 original clear histories (C) from the geometry pilot. Use 88 moves per display window to match the viewer. Look at birth, the first 88 moves after the common prey refresh at 192, and the last 88 moves for those alive at 1,024. Keep the distinction between distance traveled, lateral range, distance from the vertical food line, return commands, and actual captures. Report mortality. End comparisons condition on survival.
+
+For each history, take the first catch after step 192. From the exact post-catch state create one branch that keeps the place and one that drops only that new place. Preserve the reward, reserve, learning, associative memory, time, orientation, prey and random streams. Allow every subsequent meal to create a place normally. Run the next 88 steps. Compare the first 64 moves for all recipients, a window that even a single full food reward can support. Record span (max x minus min x, including the starting pose), path length, mean absolute horizontal offset, captures, time to first new capture capped at 64, and number feeding by 64. Compute paired mean differences, keep minus drop, with descriptive 95% percentile intervals resampling individuals 10,000 times, seed 40464. Also record all 88 moves for the viewer if alive.
+
+A descriptive recurrence measure asks how often the larva revisits a place, within half a body length, with heading within 45 degrees of an earlier heading at least 16 steps back in the same window. Score positions from offset 16 onward. This tests directional repetition. It cannot establish that the organism has inferred a food distribution or that every next action is more predictable.
+
+For G04 only, repeat the interval that starts with the expiry of the old place. Delay expiry by 64 steps by extending the remaining return counter just before the last countdown step, then let ordinary acquisition operate. Verify an unchanged control. The initial sighting was of a clear arena, so obstacle avoidance and preference for a newly available shortcut are separate questions. No change to movement prices or rewards.

@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O48 · Where the wall used to be | Seed Model</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#143336;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-top:4px solid #076659}main{max-width:1130px;margin:0 auto;padding:0 25px 34px}
+header,.spread,.line,.toolbar,.metrics{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.spread,.metrics{justify-content:space-between}
+header{padding:15px 0;border-bottom:1px solid #d5dcd4}header strong{font-size:17px;color:#085e52}header strong:before{content:'◒';padding-right:8px}
+.tag,small{font:600 11px/1.45 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:#4e6d6c}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.08;margin:0}h1{font-size:clamp(33px,4vw,50px);margin:24px 0 9px}h2{font-size:27px}p{margin:6px 0 12px}#lead{max-width:870px;color:#425f5e;font-size:16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}button,select{background:white;color:#184343;border:1px solid #bfccc6;padding:8px 12px;border-radius:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}button:hover,select:hover{background:#e3f0e8}button[aria-pressed=true],#play{background:#066756;color:white;border-color:#066756}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc8a4d}
+.wrap{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(270px,1fr);gap:16px}
+.board,.aside,details{border:1px solid #d6ded7;border-radius:12px;background:white;overflow:hidden;min-width:0}
+#plot{display:grid;grid-template-columns:1fr 1fr;background:#0b3035;color:white;gap:1px}
+#plot.single{grid-template-columns:1fr}
+canvas{width:100%;display:block;min-width:0;background:#0b3035}.cap{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:13px;color:#d7eee8;gap:6px;flex-wrap:wrap;background:#113b40}.cap b{color:#84e6cd}.cap .alt{color:#ffc675}
+aside{padding:21px}aside h2{margin:10px 0 13px}
+#jumps{display:grid;gap:7px;margin:18px 0 14px}#jumps button{text-align:left;font-weight:500;line-height:1.35;padding:9px 10px}
+#jumps button b{font:700 12px monospace;color:#057565;display:inline-block;min-width:45px}
+#jumps button[data-selected=true]{border-color:#45887b;background:#eaf5ee}
+#info{color:#395958}#read{font-size:14px;min-height:58px;margin:0 0 10px}
+.control{padding:12px 15px 14px}.toolbar{margin-top:9px;gap:6px}.toolbar button{padding:7px 10px}.toolbar label{margin-left:auto;font-size:12px}
+input[type=range]{min-width:0;width:0;flex:1;accent-color:#086b5b;cursor:pointer}input[type=checkbox]{accent-color:#086b5b;vertical-align:middle}
+output{font:bold 14px monospace;min-width:35px;text-align:right}.metrics{gap:10px;border-top:1px solid #e0eae1;margin-top:12px;padding-top:13px;font-size:13px;align-items:start}.metrics>div{flex:1}.metrics b{font-size:18px;display:block}.metrics small{font-size:10px}.alive{color:#087159}.lost{color:#ab4634}
+#legend{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;padding:10px 15px 0;color:#305555}#legend span:before{content:"";display:inline-block;width:14px;height:4px;vertical-align:middle;background:var(--c);margin-right:5px;border-radius:2px}
+.note{padding:12px 16px;margin-top:14px;background:#e8f2ea;border-left:3px solid #218171;font-size:14px}details{margin-top:12px;padding:13px 18px}summary{font-weight:600;cursor:pointer}details p,li{max-width:930px;color:#365655;font-size:14px}code{overflow-wrap:anywhere;font-size:12px}footer{margin-top:15px;padding-top:12px;border-top:1px solid #d5dcd4}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}main{max-width:680px;padding:0 13px 24px}header .tag{font-size:10px}nav{gap:5px}nav button{padding:8px;font-size:12px}#jumps{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}aside{padding:15px}.cap{font-size:11px;padding:8px}.tag{font-size:10px}.toolbar label{margin-left:0}#lead{font-size:15px}}
+#read{white-space:pre-line}#plot.single canvas{height:clamp(365px,54vh,540px);object-fit:contain} #plot>div{min-width:0} @media(max-width:480px){#plot.single canvas{height:auto}}
+</style>
+<main>
+<header><strong>Seed Model</strong><div class="tag">v0.5 &nbsp; / &nbsp; O48 &nbsp; / &nbsp; Obstacle transfer</div><small>Case study · Post hoc</small></header>
+<h1>Where the barrier used to be</h1>
+<p id="lead">A larva swims around a missing barrier. Moments earlier it swam through the same spot. Follow the two legs of its journey, then change what it recalls about food.</p>
+<nav id="tabs"><button>01 &nbsp; The loop</button><button>02 &nbsp; B at 513</button><button>03 &nbsp; C at 522</button><button>04 &nbsp; One missed cue</button></nav>
+<div class="wrap"><div class="board">
+<div id="plot"></div>
+<div id="legend"></div>
+<div class="control">
+<div class="line"><small id="min"></small><input type="range" aria-label="Transition" id="time"><output for="time" id="now"></output></div>
+<div class="toolbar"><button id="play">Play</button><button id="prev" aria-label="Previous step">−1</button><button id="next" aria-label="Next step">+1</button><button id="first">Start</button><button id="end">End</button><select id="speed" aria-label="Playback speed"><option value="5">5/s</option><option value="15">15/s</option><option value="45">45/s</option></select><label><input id="show" type="checkbox" checked> Former sites</label></div>
+<div id="metrics" class="metrics"></div>
+</div></div>
+<aside class="aside"><div id="who" class="tag"></div><h2 id="title"></h2><p id="info"></p><div id="jumps"></div><div class="tag">At the selected step</div><p id="read" aria-live="polite"></p></aside></div>
+<div class="note" id="result"></div>
+<details><summary>How memory was tested</summary>
+<p>In pair O48, B faced three opaque obstacles with two food sources. C had the same initial body, heading, random streams and prey sequence in a separate clear arena. At the end of step 512 the barriers disappeared and both arenas received the same new prey positions. B and C had reached different states. All interventions compare copies of the same individual.</p>
+<p>The recorded view shows the body center after movement. Each square has side length 0.70. Dashed squares are observer overlays. Food markers show prey offered on the selected step, including a catch on that step. The diamond marks the last local feeding place in the loop. In the comparison views the recent trail spans at most 88 movements. Body orientation is shown by the rounded head. The energy figures are usable reserves.</p>
+<p>At the transfer B had a food place from step 458 and no active color entry. C had a place from 480 and a positive entry for the red cue. Copying just the partner’s feeding place preserved every issued action and pose over 512 steps in both recipients. Changing the red association alone reproduced the cue-transfer paths with the same counters, eligibility trace and all other recipient fields held fixed at the intervention. When B received both stores, its path first differed from the cue-only branch at 518. This shows that a place can matter in combination.</p>
+<p>By decision 546 all opening place records and cue entries in these eight O48 continuations had expired or been updated. Later differences can persist through new experiences, position and energy. The controller has no dedicated record of barrier coordinates.</p>
+<p>At 512, 6 of 23 barrier survivors and 17 of their 23 clear-water partners carried an active color association. Every recorded entry in this matched set had the food color. The 23 complete pairs are a selected subset of the original 64. These are descriptive follow-up checks. They do not establish that a spatial habit is impossible.</p>
+</details>
+<details><summary>Reproduce the checks</summary>
+<p>Use the extracted obstacle evidence archive and its pinned Seed Model environment. Inside the extracted folder create a folder named <code>follow48</code> and save the script there. From the archive root, with SEED_ROOT set, run <code>python -B follow48/probe.py</code>. The script verifies the O48 input digest, original runs and the alternate score intervention. Its outputs stay under <code>follow48</code>.</p>
+<button id="download">Download probe.py</button> <button id="csv">Export displayed trajectories</button>
+<p>O48 uncompressed SHA-256 &nbsp; <code id="stamp"></code></p>
+</details>
+<footer class="tag">Seed Model &nbsp; / &nbsp; Simulated larvae &nbsp; / &nbsp; Offline replay &nbsp; / &nbsp; 14 December 2026</footer>
+</main>
+<script>
+const db=/*DATA*/;
+const $=id=>document.getElementById(id);
+const mint='#83ebcf',gold='#ffca75',red='#fa7149',ink='#0b3035';
+const data=[
+{who:'B · Own memory · Steps 936–1,024',title:'Two passes, two routes',desc:'On the way down, the center crosses two old squares while returning to a feeding place learned at step 910. On the way up, B passes to the right of the lower square.',arms:['Bown'],lo:936,start:1024,rate:5,
+jumps:[[958,'Enters the upper-left site'],[972,'Crosses the lower site'],[982,'Catches the lower prey'],[984,'Turns near the outer wall'],[999,'Passes to the right']],
+note:'The only avoidance commands in this 89-frame view occur at 984–987. On those four decisions all 154 visual bins report arena walls. The later bend combines approach and return commands.'},
+{who:'B · Same body and sensory input at 513',title:'What changed the first turn?',desc:'B has no active color entry. Its partner C has a positive association with red food. Copy only that entry. The chance of approach rises from 75% to 95%. The same draw, 0.8904, falls between them.',arms:['Bown','Bcue'],lo:512,start:513,rate:5,
+jumps:[[512,'Same body and prey'],[513,'Opposite turns'],[529,'Own memory gets a catch'],[564,'The cue copy catches prey'],[1024,'Compare survival and food']],
+note:'Copying only the remembered location produced the original path in both recipients. The cue alone changed B’s first decision. Combining it with the donor’s place changed the route again at 518.'},
+{who:'C · Same body and sensory input at 522',title:'The change works both ways',desc:'C grew up in clear water. Copying B’s empty color record drops the chance of approach from 95% to 75%. On the first differing decision, the same draw is 0.8352. Both copies had just fed at 513.',arms:['Cown','Ccue'],lo:512,start:522,rate:5,
+jumps:[[513,'Both catch the lower prey'],[521,'Still moving together'],[522,'Advance or turn in place'],[556,'The copy catches prey'],[1024,'Both survive']],
+note:'Here the cue-only and full exchanges give identical trajectories. C reaches the end with 12 captures after removal on its original path and 9 after exchange.'},
+{who:'C · Additional controlled replay',title:'One missed cue at 522',desc:'For one decision only, return a neutral association score. Keep the stored entry, the same draw and normal learning. From step 523 onward, all lookups work as usual. Both copies start with C’s own memories.',arms:['Cown','Cone'],lo:512,start:961,rate:45,
+jumps:[[521,'Identical through this step'],[522,'Suppress one lookup'],[523,'Normal recall resumes'],[585,'The original catches prey'],[961,'The alternate runs out of energy'],[1024,'Compare final outcomes']],
+note:'This single-decision test is separate from the original exchange. The unchanged-score control exactly reproduced C. Two implementations of the one-step change agreed on every recorded frame and the terminal signature. This case was selected after inspection.'}];
+let chapter=0,t=1024,timer=null;
+const row=(key,step)=>db[key][Math.min(step-512,db[key].length-1)];
+const endOf=key=>511+db[key].length;
+const sum=(key,step)=>db[key].slice(1,step-511).reduce((s,a)=>s+a[5],0);
+function plot(canvas,key,j){
+ const a=row(key,t),g=canvas.getContext('2d'),one=chapter===0,v=Math.min(t,endOf(key)),color=j?gold:mint;
+
+ const scale=one?82:65;
+ const x0=5;
+ const x=x=>330+(x-x0)*scale,y=z=>one?(9.7-z)*scale:330+(5-z)*scale;
+ function dot(xx,yy,r,fill){g.fillStyle=fill;g.beginPath();g.arc(xx,yy,r,0,Math.PI*2);g.fill()}
+ g.fillStyle=ink;g.fillRect(0,0,660,canvas.height);
+ for(let i=0;i<=10;i++)for(let k=0;k<=10;k++)dot(x(i),y(k),1.5,'#275157');
+ g.strokeStyle='#72a4a0';g.lineWidth=2;g.strokeRect(x(0),y(10),10*scale,10*scale);
+ if($('show').checked)for(const [cx,cy] of db.blocks){
+ const xx=x(cx-.35),yy=y(cy+.35),hit=Math.abs(a[0]-cx)<.35&&Math.abs(a[1]-cy)<.35;
+ g.fillStyle=hit?'#397369':'#20444b';g.fillRect(xx,yy,.7*scale,.7*scale);g.strokeStyle=hit?'#b7ffe2':'#99c5c0';g.lineWidth=one?1.8:2.6;g.setLineDash([6,5]);g.strokeRect(xx,yy,.7*scale,.7*scale);g.setLineDash([])}
+ function trail(s,e,col){
+ g.strokeStyle=col;g.lineWidth=one?3.6:4;g.lineJoin='round';g.lineCap='round';
+ for(let i=s+1;i<=e;i++){let a=row(key,i-1),b=row(key,i);g.globalAlpha=one?(i<=v?1:.18):.16+.82*(1-(e-i)/90);g.beginPath();g.moveTo(x(a[0]),y(a[1]));g.lineTo(x(b[0]),y(b[1]));g.stroke()}g.globalAlpha=1}
+ if(one){trail(936,982,mint);trail(982,1024,gold);
+ for(let i of [951,957,968,977,987,998,1005,1015]){let v=row(key,i);g.save();g.translate(x(v[0]),y(v[1]));g.rotate(-v[2]);g.fillStyle=i<=982?mint:gold;g.globalAlpha=i<=t?1:.18;g.beginPath();g.moveTo(7,0);g.lineTo(-6,6);g.lineTo(-6,-6);g.fill();g.restore()}
+ for(let i of [958,972,982,984,999]){let f=row(key,i),l=i==999?1:-1,xx=x(f[0]),yy=y(f[1]);if(i==984)l=1;
+ g.fillStyle='#d5e9e4';g.font='600 21px monospace';g.textAlign=l>0?'left':'right';g.fillText(i,xx+l*104,yy+6);g.strokeStyle='#739690';g.lineWidth=1.4;g.beginPath();g.moveTo(xx+l*10,yy);g.lineTo(xx+l*94,yy);g.stroke();dot(xx,yy,3.8,'white')}
+ if(a[10]){let m=row(key,a[10]);g.save();g.translate(x(m[0]),y(m[1]));g.rotate(.7854);g.strokeStyle='#eeeaff';g.lineWidth=2;g.strokeRect(-12,-12,24,24);g.restore()}
+ }else trail(Math.max(512,v-88),v,color);
+ for(let z of [a[6],a[7]])if(z){dot(x(5),y(z),16,'#ff996538');dot(x(5),y(z),9,'#ffd6b6');dot(x(5),y(z),6.5,red)}
+ g.save();g.translate(x(a[0]),y(a[1]));g.rotate(-a[2]);g.scale(scale,scale);g.fillStyle=one?(t>982?gold:mint):color;g.lineWidth=.021;g.strokeStyle='#dfefe5';g.beginPath();g.moveTo(-.5,0);for(let i=0;i<=12;i++){let w=(i/12-.5)*Math.PI;g.lineTo(.32+.18*Math.cos(w),.18*Math.sin(w))}g.closePath();g.fill();g.stroke();for(let d of [-.09,.09])dot(.4,d,.049,ink);g.restore();
+ if(!a[4]){g.fillStyle='#061b2199';g.fillRect(0,0,660,660);g.fillStyle='white';g.font='600 29px sans-serif';g.textAlign='center';g.fillText('Exhausted at 961',330,340)}
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(step){stop();t=Math.max(data[chapter].lo,Math.min(1024,step));render()}
+function render(){
+ let d=data[chapter],single=!chapter,ar=d.arms,main=row(ar[0],t);
+ $('time').value=t;$('now').textContent=t;$('prev').disabled=t<=d.lo;$('next').disabled=t>=1024;
+ document.querySelectorAll('#jumps button').forEach(b=>b.dataset.selected=+b.dataset.step===t);
+ document.querySelectorAll('#plot canvas').forEach((c,i)=>plot(c,ar[i],i));
+ const label=(k,i)=>!i?'Own memory':chapter===3?'One lookup off':'Cue transferred';
+ const fmt=a=>(a[8]>0?'+':'')+a[8]+'° · '+(a[9]?('advance '+a[9]):'no advance');
+ if(single){
+ $('metrics').innerHTML='<div><small>Motion</small><b>'+main[3]+'</b></div><div><small>Reserve</small><b>'+main[4].toFixed(3)+'</b></div><div><small>Last place</small><b>'+(main[10]||'None')+'</b></div>';
+ $('read').textContent=t>=958&&t<=961?'The center is inside the upper-left square. The command is a return to the previous feeding place.':t>=972&&t<=973?'B crosses the lower square while returning to a remembered food site.':t===982?'The prey is captured. The new place record now points to this step.':t>=984&&t<=987?'All 154 visual bins register outer walls. No obstacle or prey contributes to this view.':t===999?'B advances toward prey. The center passes to the right of the former square.':t===1024?'The two colors separate the downward and upward legs visible in the original replay.':('B · '+main[3]+' · '+fmt(main));
+ }else{
+ $('metrics').innerHTML=ar.map((k,i)=>{let a=row(k,t);return '<div><small>'+label(k,i)+'</small><b class="'+(a[4]?'alive':'lost')+'">'+sum(k,t)+' catches</b>'+(a[4]?'Reserve '+a[4].toFixed(3):'Exhausted at 961')+'</div>'}).join('');
+ $('read').textContent=ar.map((k,i)=>{const a=row(k,t);return label(k,i)+' · '+(!a[4]?'exhausted':t===512?'ready':fmt(a))}).join('\n');
+ }
+}
+function tab(n){
+ stop();chapter=n;const d=data[n];t=d.start;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ for(let [id,txt] of Object.entries({who:d.who,title:d.title,info:d.desc,result:d.note,min:d.lo}))$(id).textContent=txt;
+ $('time').min=d.lo;$('time').max=1024;$('speed').value=d.rate;
+ $('jumps').replaceChildren();
+ d.jumps.forEach(([step,desc])=>{let b=document.createElement('button');b.dataset.step=step;b.innerHTML='<b>'+step+'</b>'+desc;b.onclick=()=>seek(step);$('jumps').append(b)});
+ $('plot').className=n?'':'single';$('plot').innerHTML=d.arms.map((k,i)=>'<div><div class="cap"><b class="'+(i?'alt':'')+'">'+(!n?'B · Own memory':!i?'Own memory':n===3?'One lookup off':'Cue transferred')+'</b><span>'+(n===0?'Path of the body center':k[0]+' · Open water')+'</span></div><canvas width="660" height="'+(n?660:812)+'" aria-label="'+k+' trajectory"></canvas></div>').join('');
+ $('legend').innerHTML=n?'<span style="--c:#fa7149">Food</span>Dashed square · Former site':'<span style="--c:#178674">936–982</span><span style="--c:#de8a22">982–1,024</span><span style="--c:#fa7149">Food</span>◇ Last place';
+ render();
+}
+$('play').onclick=()=>{if(timer){stop();return}if(t===1024)t=data[chapter].lo;render();$('play').textContent='Pause';timer=setInterval(()=>{t++;render();if(t>=1024)stop()},1000/+$('speed').value)};
+$('speed').onchange=()=>{if(timer){stop();$('play').click()}};
+$('first').onclick=()=>seek(data[chapter].lo);$('end').onclick=()=>seek(1024);$('prev').onclick=()=>seek(t-1);$('next').onclick=()=>seek(t+1);$('time').oninput=e=>seek(+e.target.value);$('show').onchange=render;
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i));
+function download(name,str){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('download').onclick=()=>download('probe.py',db.script);
+$('csv').onclick=()=>{let lines=['branch,step,x,y,heading_rad,mode,reserve,catch,lower_prey_y,upper_prey_y,turn_deg,forward,place_step'];for(let key of data[chapter].arms)db[key].forEach((f,i)=>{if(i+512>=data[chapter].lo)lines.push([key,i+512,...f].join(','))});download('O48-view-'+(chapter+1)+'.csv',lines.join('\n')+'\n')};
+$('stamp').textContent=db.hash;
+tab(0);
+</script></html>

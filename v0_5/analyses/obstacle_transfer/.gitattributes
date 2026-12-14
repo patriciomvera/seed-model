@@ -1,0 +1,6 @@
+# Preserve the hashed inputs and replays on every platform.
+* -text
+*.gz binary
+Seed-*.html -diff linguist-generated=true
+audit.json -diff linguist-generated=true
+*_one.json -diff linguist-generated=true

@@ -1,0 +1,11 @@
+{
+  "parent": "bdbb2467671cc0b95e05b89656c5a0afb1143e13",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "digest": {
+    "PROTOCOL.md": "6580dce94a4e4fc7ebb732c482a1fd78dcc30a9f73d1c6d2ddc2be62d37d762a",
+    "simulate.py": "4dfc945ca069121e32e06f1d76dfd1555b1de1521bd85b1b5c7f51aa016d0f2b",
+    "engineering.py": "add54dcfcd46d0719edf1f9c6938f3c3b6541b7830e06e64a14b670a58d7f434"
+  }
+}

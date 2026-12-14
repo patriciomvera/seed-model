@@ -1,0 +1,12 @@
+{
+  "parent": "bdbb2467671cc0b95e05b89656c5a0afb1143e13",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "digest": {
+    "baseline.py": "4dfc945ca069121e32e06f1d76dfd1555b1de1521bd85b1b5c7f51aa016d0f2b",
+    "run.py": "1e7ed5f2307a021de7e19b602cf39aaa73691b482cc3a44987304470cffe191a",
+    "PLAN.md": "b766bbded837233bf7d2c7bce06b4e6929afff49f1985b8dcb8f75aed7ab118b",
+    "preflight.py": "29761ffe3ea7c40534c05a17a5d7f3fe25a7decd609311657940a30a7247d78d"
+  }
+}

@@ -19,6 +19,14 @@ This exploratory check reuses the 120 eligible recipients. With only inherited c
 
 [Explore the v0.1–v0.5 experiment atlas](../SEED_EXPERIMENT_ATLAS.html) · Download the HTML file to read it offline.
 
+## [After the obstacles disappear](../../v0_5/analyses/obstacle_transfer/README.md)
+
+**Exploratory supplement · 2026-12-14.** A detour prompted three checks. In [O48](../../v0_5/analyses/obstacle_transfer/pilot/follow48/README.md), the larva crossed former barrier sites before looping around one. In [G57](../../v0_5/analyses/obstacle_transfer/geometry/RESULTS.md), a recovery turn persisted for one step in open water. Transferring food memories from different layouts changed 55 of 64 paths without a clear preference for avoiding the donor's old barrier site.
+
+[G04](../../v0_5/analyses/obstacle_transfer/g04/RESULTS.md) grew up without barriers. Keeping a newly stored feeding place narrowed the search on average in two groups of 64. Fewer larvae fed again within 64 steps. A separate control showed that the short forward movement on returns contributed to the delay. Whether the organism can learn a shortcut remains open.
+
+[View the paired trajectories, four offline replays and verification instructions](../../v0_5/analyses/obstacle_transfer/README.md)
+
 ## Evidence from the shared world
 
 - [Five-larva pilot](../../v0_5/experiments/five_larvae/RESULTS.md) and [foraging review](../../v0_5/experiments/five_larvae/foraging_analysis/RESULTS.md). Peer visibility reduced early captures across the four pairs. Hiding the newly visible peers left the issued command unchanged in all 20 clean pursuit pauses.

@@ -1,0 +1,588 @@
+{
+  "steps": 164687,
+  "pairs": 23,
+  "starts": {
+    "B": {
+      "n": 64,
+      "paired": 23,
+      "sign": 0,
+      "steps": 25883,
+      "pre_meals": 276,
+      "alive512": 24,
+      "reserve512": 15.05078125,
+      "saw_steps": 19656,
+      "limited_steps": 7414,
+      "own_post_meals": 198,
+      "own_total": 474,
+      "own_alive": 20
+    },
+    "C": {
+      "n": 64,
+      "paired": 23,
+      "sign": 0,
+      "steps": 32704,
+      "pre_meals": 655,
+      "alive512": 63,
+      "reserve512": 50.171875,
+      "saw_steps": 0,
+      "limited_steps": 0,
+      "own_post_meals": 596,
+      "own_total": 1251,
+      "own_alive": 59
+    }
+  },
+  "post": {
+    "B_own": {
+      "n": 23,
+      "paired": 23,
+      "opening_anchor": 17,
+      "ate": 22,
+      "gain64": 20,
+      "meals128": 51,
+      "meals": 191,
+      "late_meals": 41,
+      "alive": 19,
+      "end": 22500,
+      "energy": 13.0078125,
+      "recovered": 18,
+      "start_inside": 0,
+      "occupied64": 15,
+      "entry64": 15,
+      "return_steps": 4720,
+      "blocked_steps": 0,
+      "median_delay": 21.0,
+      "immediate": 1
+    },
+    "B_swap": {
+      "n": 23,
+      "paired": 23,
+      "opening_anchor": 18,
+      "ate": 22,
+      "gain64": 20,
+      "meals128": 54,
+      "meals": 205,
+      "late_meals": 47,
+      "alive": 19,
+      "end": 22725,
+      "energy": 14.57421875,
+      "recovered": 18,
+      "start_inside": 0,
+      "occupied64": 18,
+      "entry64": 18,
+      "return_steps": 4935,
+      "blocked_steps": 0,
+      "median_delay": 18.5,
+      "immediate": 1
+    },
+    "B_place": {
+      "n": 23,
+      "paired": 23,
+      "opening_anchor": 18,
+      "ate": 21,
+      "gain64": 20,
+      "meals128": 58,
+      "meals": 195,
+      "late_meals": 40,
+      "alive": 19,
+      "end": 22329,
+      "energy": 13.44140625,
+      "recovered": 18,
+      "start_inside": 0,
+      "occupied64": 18,
+      "entry64": 18,
+      "return_steps": 4808,
+      "blocked_steps": 0,
+      "median_delay": 22,
+      "immediate": 1
+    },
+    "B_cue": {
+      "n": 23,
+      "paired": 23,
+      "opening_anchor": 17,
+      "ate": 22,
+      "gain64": 19,
+      "meals128": 50,
+      "meals": 176,
+      "late_meals": 34,
+      "alive": 17,
+      "end": 22205,
+      "energy": 11.65625,
+      "recovered": 15,
+      "start_inside": 0,
+      "occupied64": 15,
+      "entry64": 15,
+      "return_steps": 4459,
+      "blocked_steps": 0,
+      "median_delay": 23.0,
+      "immediate": 1
+    },
+    "C_own": {
+      "n": 23,
+      "paired": 23,
+      "opening_anchor": 18,
+      "ate": 22,
+      "gain64": 20,
+      "meals128": 55,
+      "meals": 211,
+      "late_meals": 49,
+      "alive": 21,
+      "end": 22809,
+      "energy": 15.9296875,
+      "recovered": 19,
+      "start_inside": 0,
+      "occupied64": 16,
+      "entry64": 16,
+      "return_steps": 5024,
+      "blocked_steps": 0,
+      "median_delay": 23.0,
+      "immediate": 2
+    },
+    "C_swap": {
+      "n": 23,
+      "paired": 23,
+      "opening_anchor": 17,
+      "ate": 21,
+      "gain64": 19,
+      "meals128": 52,
+      "meals": 192,
+      "late_meals": 47,
+      "alive": 19,
+      "end": 22203,
+      "energy": 15.1875,
+      "recovered": 17,
+      "start_inside": 0,
+      "occupied64": 18,
+      "entry64": 18,
+      "return_steps": 4690,
+      "blocked_steps": 0,
+      "median_delay": 19,
+      "immediate": 2
+    },
+    "C_place": {
+      "n": 23,
+      "paired": 23,
+      "opening_anchor": 17,
+      "ate": 22,
+      "gain64": 19,
+      "meals128": 52,
+      "meals": 196,
+      "late_meals": 47,
+      "alive": 20,
+      "end": 22544,
+      "energy": 15.5859375,
+      "recovered": 18,
+      "start_inside": 0,
+      "occupied64": 17,
+      "entry64": 17,
+      "return_steps": 4966,
+      "blocked_steps": 0,
+      "median_delay": 21.0,
+      "immediate": 2
+    },
+    "C_cue": {
+      "n": 23,
+      "paired": 23,
+      "opening_anchor": 18,
+      "ate": 22,
+      "gain64": 17,
+      "meals128": 50,
+      "meals": 191,
+      "late_meals": 51,
+      "alive": 19,
+      "end": 22585,
+      "energy": 16.15234375,
+      "recovered": 15,
+      "start_inside": 0,
+      "occupied64": 15,
+      "entry64": 15,
+      "return_steps": 4795,
+      "blocked_steps": 0,
+      "median_delay": 26.0,
+      "immediate": 2
+    },
+    "all_own": {
+      "n": 46,
+      "paired": 46,
+      "opening_anchor": 35,
+      "ate": 44,
+      "gain64": 40,
+      "meals128": 106,
+      "meals": 402,
+      "late_meals": 90,
+      "alive": 40,
+      "end": 45309,
+      "energy": 28.9375,
+      "recovered": 37,
+      "start_inside": 0,
+      "occupied64": 31,
+      "entry64": 31,
+      "return_steps": 9744,
+      "blocked_steps": 0,
+      "median_delay": 23.0,
+      "immediate": 3
+    },
+    "all_swap": {
+      "n": 46,
+      "paired": 46,
+      "opening_anchor": 35,
+      "ate": 43,
+      "gain64": 39,
+      "meals128": 106,
+      "meals": 397,
+      "late_meals": 94,
+      "alive": 38,
+      "end": 44928,
+      "energy": 29.76171875,
+      "recovered": 35,
+      "start_inside": 0,
+      "occupied64": 36,
+      "entry64": 36,
+      "return_steps": 9625,
+      "blocked_steps": 0,
+      "median_delay": 19,
+      "immediate": 3
+    },
+    "all_place": {
+      "n": 46,
+      "paired": 46,
+      "opening_anchor": 35,
+      "ate": 43,
+      "gain64": 39,
+      "meals128": 110,
+      "meals": 391,
+      "late_meals": 87,
+      "alive": 39,
+      "end": 44873,
+      "energy": 29.02734375,
+      "recovered": 36,
+      "start_inside": 0,
+      "occupied64": 35,
+      "entry64": 35,
+      "return_steps": 9774,
+      "blocked_steps": 0,
+      "median_delay": 22,
+      "immediate": 3
+    },
+    "all_cue": {
+      "n": 46,
+      "paired": 46,
+      "opening_anchor": 35,
+      "ate": 44,
+      "gain64": 36,
+      "meals128": 100,
+      "meals": 367,
+      "late_meals": 85,
+      "alive": 36,
+      "end": 44790,
+      "energy": 27.80859375,
+      "recovered": 30,
+      "start_inside": 0,
+      "occupied64": 30,
+      "entry64": 30,
+      "return_steps": 9254,
+      "blocked_steps": 0,
+      "median_delay": 23.5,
+      "immediate": 3
+    }
+  },
+  "changes": {
+    "B_swap": {
+      "n": 23,
+      "first_meals_delta": 3,
+      "meals_delta": 14,
+      "survival_delta": 0,
+      "entry_delta": 3,
+      "command_changed": 19,
+      "pose_changed": 19,
+      "survival_delta_signs": [
+        2,
+        19,
+        2
+      ],
+      "first_meals_delta_signs": [
+        7,
+        11,
+        5
+      ],
+      "meals_delta_signs": [
+        9,
+        7,
+        7
+      ],
+      "entry_delta_signs": [
+        5,
+        16,
+        2
+      ]
+    },
+    "B_place": {
+      "n": 23,
+      "first_meals_delta": 7,
+      "meals_delta": 4,
+      "survival_delta": 0,
+      "entry_delta": 3,
+      "command_changed": 16,
+      "pose_changed": 16,
+      "survival_delta_signs": [
+        1,
+        21,
+        1
+      ],
+      "first_meals_delta_signs": [
+        8,
+        12,
+        3
+      ],
+      "meals_delta_signs": [
+        8,
+        8,
+        7
+      ],
+      "entry_delta_signs": [
+        4,
+        18,
+        1
+      ]
+    },
+    "B_cue": {
+      "n": 23,
+      "first_meals_delta": -1,
+      "meals_delta": -15,
+      "survival_delta": -2,
+      "entry_delta": 0,
+      "command_changed": 13,
+      "pose_changed": 13,
+      "survival_delta_signs": [
+        0,
+        21,
+        2
+      ],
+      "first_meals_delta_signs": [
+        4,
+        15,
+        4
+      ],
+      "meals_delta_signs": [
+        3,
+        12,
+        8
+      ],
+      "entry_delta_signs": [
+        2,
+        19,
+        2
+      ]
+    },
+    "C_swap": {
+      "n": 23,
+      "first_meals_delta": -3,
+      "meals_delta": -19,
+      "survival_delta": -2,
+      "entry_delta": 2,
+      "command_changed": 20,
+      "pose_changed": 20,
+      "survival_delta_signs": [
+        0,
+        21,
+        2
+      ],
+      "first_meals_delta_signs": [
+        7,
+        8,
+        8
+      ],
+      "meals_delta_signs": [
+        7,
+        6,
+        10
+      ],
+      "entry_delta_signs": [
+        4,
+        17,
+        2
+      ]
+    },
+    "C_place": {
+      "n": 23,
+      "first_meals_delta": -3,
+      "meals_delta": -15,
+      "survival_delta": -1,
+      "entry_delta": 1,
+      "command_changed": 17,
+      "pose_changed": 17,
+      "survival_delta_signs": [
+        0,
+        22,
+        1
+      ],
+      "first_meals_delta_signs": [
+        6,
+        10,
+        7
+      ],
+      "meals_delta_signs": [
+        4,
+        7,
+        12
+      ],
+      "entry_delta_signs": [
+        3,
+        18,
+        2
+      ]
+    },
+    "C_cue": {
+      "n": 23,
+      "first_meals_delta": -5,
+      "meals_delta": -20,
+      "survival_delta": -2,
+      "entry_delta": -1,
+      "command_changed": 14,
+      "pose_changed": 14,
+      "survival_delta_signs": [
+        0,
+        21,
+        2
+      ],
+      "first_meals_delta_signs": [
+        2,
+        16,
+        5
+      ],
+      "meals_delta_signs": [
+        4,
+        9,
+        10
+      ],
+      "entry_delta_signs": [
+        2,
+        18,
+        3
+      ]
+    },
+    "all_swap": {
+      "n": 46,
+      "first_meals_delta": 0,
+      "meals_delta": -5,
+      "survival_delta": -2,
+      "entry_delta": 5,
+      "command_changed": 39,
+      "pose_changed": 39,
+      "survival_delta_signs": [
+        2,
+        40,
+        4
+      ],
+      "first_meals_delta_signs": [
+        14,
+        19,
+        13
+      ],
+      "meals_delta_signs": [
+        16,
+        13,
+        17
+      ],
+      "entry_delta_signs": [
+        9,
+        33,
+        4
+      ]
+    },
+    "all_place": {
+      "n": 46,
+      "first_meals_delta": 4,
+      "meals_delta": -11,
+      "survival_delta": -1,
+      "entry_delta": 4,
+      "command_changed": 33,
+      "pose_changed": 33,
+      "survival_delta_signs": [
+        1,
+        43,
+        2
+      ],
+      "first_meals_delta_signs": [
+        14,
+        22,
+        10
+      ],
+      "meals_delta_signs": [
+        12,
+        15,
+        19
+      ],
+      "entry_delta_signs": [
+        7,
+        36,
+        3
+      ]
+    },
+    "all_cue": {
+      "n": 46,
+      "first_meals_delta": -6,
+      "meals_delta": -35,
+      "survival_delta": -4,
+      "entry_delta": -1,
+      "command_changed": 27,
+      "pose_changed": 27,
+      "survival_delta_signs": [
+        0,
+        42,
+        4
+      ],
+      "first_meals_delta_signs": [
+        6,
+        31,
+        9
+      ],
+      "meals_delta_signs": [
+        7,
+        21,
+        18
+      ],
+      "entry_delta_signs": [
+        4,
+        37,
+        5
+      ]
+    }
+  },
+  "estimates": {
+    "meals128": [
+      -0.13043478260869565,
+      -0.43478260869565216,
+      0.17391304347826086
+    ],
+    "meals": [
+      -0.717391304347826,
+      -1.7391304347826086,
+      0.21739130434782608
+    ],
+    "alive": [
+      -0.043478260869565216,
+      -0.15217391304347827,
+      0.06521739130434782
+    ],
+    "entry64": [
+      -0.021739130434782608,
+      -0.10869565217391304,
+      0.06521739130434782
+    ],
+    "occupied64": [
+      -0.021739130434782608,
+      -0.10869565217391304,
+      0.06521739130434782
+    ],
+    "recovered": [
+      -0.043478260869565216,
+      -0.17391304347826086,
+      0.08695652173913043
+    ],
+    "gain64": [
+      -0.021739130434782608,
+      -0.10869565217391304,
+      0.06521739130434782
+    ]
+  }
+}

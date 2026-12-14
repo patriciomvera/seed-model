@@ -241,3 +241,9 @@ The [prospective protocol](../v0_5/experiments/exp_003_yolk/PROTOCOL.md) separat
 ## 2026-12-12 supplement — V05-OBS-001, memory and action
 
 Why did nearly identical paths sometimes separate? Patricio Vera’s playback observation prompted a [post hoc audit of remembered locations](v0_5/V05_OBS_001_MEMORY_AND_ACTION.md). The original EXP-003 cases were reused. All 22 coordinate copies in the selected return pairs reproduced the other run’s next movement. One changed survival. E00 shows that different stored places can also coexist with identical actions. The frequency of these effects in fresh cases remains open.
+
+## 2026-12-14 supplement — What persists after an obstacle disappears?
+
+A loop in [O48](../v0_5/analyses/obstacle_transfer/pilot/follow48/README.md) suggested a larva might remember an obstacle. Replaying the path revealed that it had already crossed the old site. In the [triangle and row comparison](../v0_5/analyses/obstacle_transfer/geometry/RESULTS.md), transferring food memories changed 55 of 64 paths, with little consistent evidence of avoidance. In a separate G57 replay, canceling one pending recovery turn shortened life by 448 steps.
+
+The clear-water control raised another question. Did a narrower search help a larva reach food sooner? In [G04](../v0_5/analyses/obstacle_transfer/README.md), keeping a feeding place delayed the next catch by 37 steps. Across 64 fresh starts, 45 fed again within 64 moves with the place and 62 after removing it once. Keeping the place while changing the forward advance on returns raised the count to 59. The [exploratory supplement](../v0_5/analyses/obstacle_transfer/README.md#watch-the-four-replays-offline) includes all four offline replays.

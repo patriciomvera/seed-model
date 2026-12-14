@@ -25,6 +25,14 @@ A post hoc analysis identified 11 pairs whose first different command came durin
 
 [Read the finding and see the paths](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) · [Inspect all 22 interventions](https://github.com/patriciomvera/seed-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv) · [Questions for complexity, chaos and free will](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md#questions-for-complexity-chaos-and-free-will)
 
+## [When a narrower search takes longer](v0_5/analyses/obstacle_transfer/README.md)
+
+**Exploratory findings · 2026-12-14.** In clear water, G04 took 72 steps to catch its next prey with a newly remembered feeding place. Removing just that place once let the same larva reach the same prey in 35 steps. Across 64 fresh starts, **45 fed again within 64 moves with the place and 62 without it**. Keeping the place and changing how far the larva tried to advance on returns raised the count to 59.
+
+What persisted after obstacles disappeared? In O48 a single food cue changed survival. In G57 an unfinished turn changed how long the larva lived. We found little consistent evidence of avoidance at former barrier sites.
+
+[Compare the G04 paths and read the controls](v0_5/analyses/obstacle_transfer/README.md) · [Download the four offline replays](v0_5/analyses/obstacle_transfer/README.md#watch-the-four-replays-offline)
+
 ---
 
 **[EXP-004 · Crossed lines](v0_5/experiments/exp_004_crossed_lines/RESULTS.md)** · At step 512, 60 pairs exchanged memories while staying in their original worlds. Of 120 recipients, 99 recovered quickly, compared with 108 controls. The [separate instinct follow-up](v0_5/analyses/exp_004_instinct/README.md) starts at the same checkpoint and compares which commands control movement.

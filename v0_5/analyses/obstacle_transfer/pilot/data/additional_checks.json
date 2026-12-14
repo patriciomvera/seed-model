@@ -1,0 +1,450 @@
+[
+  {
+    "pair": "O00",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O01",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 127,
+    "terminal_limited_run": 127
+  },
+  {
+    "pair": "O02",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 7,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O03",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 7,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O04",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 8,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O05",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O06",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 7,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O07",
+    "alive": true,
+    "checks": 4,
+    "longest_limited_run": 39,
+    "terminal_limited_run": 39
+  },
+  {
+    "pair": "O08",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 12,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O09",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O10",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 122,
+    "terminal_limited_run": 122
+  },
+  {
+    "pair": "O11",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 6,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O12",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 6,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O13",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 71,
+    "terminal_limited_run": 71
+  },
+  {
+    "pair": "O14",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 18,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O15",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 8,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O16",
+    "alive": true,
+    "checks": 4,
+    "longest_limited_run": 6,
+    "terminal_limited_run": 1
+  },
+  {
+    "pair": "O17",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 255,
+    "terminal_limited_run": 255
+  },
+  {
+    "pair": "O18",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O19",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 7,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O20",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 4
+  },
+  {
+    "pair": "O21",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 254,
+    "terminal_limited_run": 254
+  },
+  {
+    "pair": "O22",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 7,
+    "terminal_limited_run": 3
+  },
+  {
+    "pair": "O23",
+    "alive": true,
+    "checks": 4,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 1
+  },
+  {
+    "pair": "O24",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 7,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O25",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O26",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 7,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O27",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O28",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 227,
+    "terminal_limited_run": 227
+  },
+  {
+    "pair": "O29",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O30",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 3,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O31",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 14,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O32",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O33",
+    "alive": true,
+    "checks": 4,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 5
+  },
+  {
+    "pair": "O34",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 4
+  },
+  {
+    "pair": "O35",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 10,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O36",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O37",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 194,
+    "terminal_limited_run": 194
+  },
+  {
+    "pair": "O38",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O39",
+    "alive": true,
+    "checks": 4,
+    "longest_limited_run": 87,
+    "terminal_limited_run": 87
+  },
+  {
+    "pair": "O40",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O41",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O42",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O43",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 22,
+    "terminal_limited_run": 22
+  },
+  {
+    "pair": "O44",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 283,
+    "terminal_limited_run": 283
+  },
+  {
+    "pair": "O45",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 49,
+    "terminal_limited_run": 49
+  },
+  {
+    "pair": "O46",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 196,
+    "terminal_limited_run": 196
+  },
+  {
+    "pair": "O47",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 8,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O48",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O49",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 5,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O50",
+    "alive": true,
+    "checks": 5,
+    "longest_limited_run": 8,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O51",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 232,
+    "terminal_limited_run": 232
+  },
+  {
+    "pair": "O52",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O53",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 146,
+    "terminal_limited_run": 146
+  },
+  {
+    "pair": "O54",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 8,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O55",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 255,
+    "terminal_limited_run": 255
+  },
+  {
+    "pair": "O56",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 54,
+    "terminal_limited_run": 54
+  },
+  {
+    "pair": "O57",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 249,
+    "terminal_limited_run": 249
+  },
+  {
+    "pair": "O58",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 255,
+    "terminal_limited_run": 255
+  },
+  {
+    "pair": "O59",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 9,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O60",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 4,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O61",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 18,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O62",
+    "alive": false,
+    "checks": 5,
+    "longest_limited_run": 6,
+    "terminal_limited_run": 0
+  },
+  {
+    "pair": "O63",
+    "alive": false,
+    "checks": 4,
+    "longest_limited_run": 228,
+    "terminal_limited_run": 228
+  }
+]

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the obstacles disappear · Seed Model v0.5</title>
+<style>
+:root{--ink:#102f32;--muted:#4a6769;--green:#086657;--light:#e5f0e7;--line:#d5dfd8;--sea:#0d3036}
+*{box-sizing:border-box}
+body{margin:0;border-top:4px solid var(--green);background:#f7f7f1;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;padding:0 24px;margin:auto}
+header,footer,.row,.bar,.controls,nav,.settings,.head,.caption,.brand,.stats,.time{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.row,.bar,.head,.caption,.stats{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:12px 0}
+.brand{font-weight:740;font-size:17px;letter-spacing:-.6px}
+.mono,.badge{font:600 11px/1.35 ui-monospace,Consolas,monospace;letter-spacing:1.15px;text-transform:uppercase;color:var(--green)}
+.badge{background:var(--light);padding:5px 9px;border-radius:4px}
+h1,h2,h3{font:normal 31px/1.1 Georgia,serif;letter-spacing:-.035em;margin:10px 0 9px}
+h1{font-size:clamp(34px,4vw,50px);margin:18px 0 5px}
+h3{font-size:24px}p{margin:6px 0 13px;max-width:910px}
+a{color:var(--green);text-underline-offset:3px}
+.lead{font-size:16px;color:#3e595a;margin:4px 0 16px}
+button,select{background:white;border:1px solid #bdcdc5;border-radius:6px;color:var(--ink);font:600 13px/1.35 system-ui;padding:8px 10px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--green);background:#f1f7f0}
+button[disabled],select[disabled]{opacity:.45;cursor:default}
+button.active,#play{background:var(--green);border-color:var(--green);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cd8044;outline-offset:2px}
+input{accent-color:var(--green);cursor:pointer;margin:0}
+label,.settings,.legend,.caption,small,footer{font-size:13px;color:var(--muted)}
+label{display:inline-flex;gap:6px;align-items:center}
+.settings,nav,.controls{gap:6px}
+#case{min-width:82px}.bar{padding:10px 0}
+#story{padding:10px 13px;border-left:3px solid var(--green);background:var(--light);margin:10px 0;font-size:14px}
+.timeline{padding:11px 14px;background:white;border:1px solid var(--line);border-radius:9px;margin-bottom:9px}
+.time{flex-wrap:nowrap;margin:0 0 10px}
+#step{min-width:60px;flex:1}output{font-weight:700;font-size:14px}
+#phase{font-weight:680;color:var(--green);min-width:124px}
+#play{min-width:61px}.controls button,.controls select{padding:6px 10px}
+#stage{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+#stage.duo{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(210px,.76fr)}
+.card,.guide{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.head{gap:4px;padding:10px 12px;font-size:14px;font-weight:670;letter-spacing:-.2px}
+.head span:first-child:before{display:inline-block;content:'';width:10px;height:10px;border-radius:50%;background:var(--clr);margin-right:7px;border:1px solid #17343823}
+.head small{font-size:12px;letter-spacing:0;font-weight:500}
+canvas{display:block;width:100%;aspect-ratio:1/1;background:var(--sea)}
+.stats{padding:9px 12px 6px;gap:4px}
+.stats b,.stats small{display:block}
+.stats b{font-weight:650;font-size:18px}
+.stats small{font-size:12px}
+.meter{height:4px;margin:0 12px;background:#e1e9e6;border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--deep)}
+.caption{font-size:12px;padding:8px 12px 10px;gap:3px}
+.guide{padding:15px 16px;align-self:stretch}
+.guide p{font-size:14px}.guide hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.guide h3{font-size:22px}
+.legend{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px 17px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.dot,.sq,.diamond{display:inline-block;height:11px;width:11px;border-radius:50%;background:#fe8155;border:1px solid #b64a28}
+.sq{border:1px solid #436559;background:#81a58d;border-radius:1px}
+.dashed{background:transparent;border:1px dashed #62816d}
+.diamond{height:10px;width:10px;background:#fff;border:1.5px solid #91672a;transform:rotate(45deg);border-radius:0}
+section{margin:22px 0;border-top:1px solid #c1d0c8;padding:20px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.grid article{min-width:0}
+article p,details{color:#314d4e}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#ffffff85}
+td,th{border-bottom:1px solid var(--line);padding:9px;text-align:right}
+th{background:#e7eee9;font-weight:615;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+details{padding:13px 0;border-top:1px solid #bfcec6}
+summary{cursor:pointer;font-weight:650;color:var(--ink)}
+footer{padding:15px 0 28px;border-top:1px solid #bfcec6}
+@media(max-width:1030px){#stage{grid-template-columns:repeat(2,minmax(0,1fr))}#stage.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.guide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.guide hr{display:none}.guide p{margin-bottom:0}.grid{grid-template-columns:1fr}.timeline .row{gap:9px}.timeline{padding:10px}}
+@media(max-width:630px){main{padding:0 12px}header .mono{display:none}.badge{font-size:9px}.lead{font-size:14px}.settings label{font-size:12px}#stage,#stage.duo{gap:6px}.head{flex-direction:column;align-items:start;padding:7px 8px;font-size:12px;min-height:53px}.stats,.caption{padding:7px;gap:2px}.stats b{font-size:14px}.stats small{font-size:10px}.caption{font-size:11px;min-height:40px}.meter{margin:0 7px}.guide{padding:11px;display:block}.guide p{margin-bottom:9px;font-size:13px}.guide h3{font-size:20px}.time{gap:4px}#phase{min-width:0;font-size:12px}output{font-size:12px}button,select,.controls button,.controls select{font-size:12px;padding:7px 8px}.controls,nav{gap:4px}.legend{gap:6px 9px;font-size:12px}#story{font-size:13px}.settings{gap:6px}.bar{padding:3px 0}#filter{max-width:151px}#case{min-width:65px}td,th{font-size:12px;padding:7px 4px}.grid{gap:4px}h2{font-size:26px}}
+</style>
+<main>
+<header><div class="brand"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#086657"/><path fill="#a0efcf" d="M5 23 Q10 15 13 9 A5.5 5.5 0 1 1 21 16 Z"/><circle cx="16" cy="10" r="1.5" fill="#16363a"/><circle cx="21" cy="14" r="1.5" fill="#16363a"/></svg>Seed Model</div><span class="mono">v0.5 &nbsp; / &nbsp; Obstacle transfer &nbsp; / &nbsp; 64 pairs</span><span class="badge">Exploratory pilot</span></header>
+<h1>After the obstacles disappear</h1>
+<p class="lead">Both larvae hunt from birth. Only one must navigate three barriers. At step 512 the barriers disappear, both food sources refresh, and each surviving pair can exchange memories.</p>
+<div class="bar">
+<div class="settings"><select id="filter" aria-label="Filter pairs"><option value="all">All 64 pairs</option><option value="both">23 complete pairs</option><option value="flips">6 survival changes</option><option value="other">41 incomplete pairs</option></select><button id="prev" aria-label="Previous pair">‹</button><select id="case" aria-label="Pair"></select><button id="next" aria-label="Next pair">›</button></div>
+<nav id="picks"><button data-id="O02">O02 · Combined transfer</button><button data-id="O42">O42 · Place alone</button><button data-id="O11">O11 · Lost hunt</button><button data-id="O44">O44 · Blocked</button></nav>
+</div>
+<div id="story"></div>
+<div class="timeline">
+<div class="time"><span id="phase"></span><input id="step" type="range" min="0" max="1024" step="1" aria-label="Completed steps"><output id="counter" for="step"></output></div>
+<div class="row"><div class="controls"><button id="play">Play</button><button id="back">−1</button><button id="fwd">+1</button><button id="start">Birth</button><button id="fork">Remove at 512</button><button id="split">First split</button><button id="catch">Next catch</button><button id="end">End</button><select id="speed" aria-label="Steps per second"><option value="5">5/s</option><option value="15">15/s</option><option value="30" selected>30/s</option><option value="60">60/s</option></select></div>
+<div class="settings"><label>After 512 <select id="view"><option value="swap">Full exchange</option><option value="place">Place only</option><option value="cue">Associations only</option><option value="B">B · All transfers</option><option value="C">C · All transfers</option></select></label></div>
+</div></div>
+<div id="stage"></div>
+<div class="legend"><span><i class="dot"></i> Food</span><span>× Capture</span><span><i class="sq"></i> Solid obstacle</span><span><i class="sq dashed"></i> Former footprint</span><span><i class="diamond"></i> Food memory</span><label><input id="trail" type="checkbox" checked> Recent path</label><label><input id="ghost" type="checkbox" checked> Outlines after 512</label><label><input id="memory" type="checkbox" checked> Remembered place</label></div>
+<section><div class="mono">Matched results</div><h2>The same catch total can hide different lives</h2>
+<div class="grid"><article><h3>All 128 starts</h3><table><thead><tr><th>History</th><th>Early catches</th><th>Alive at 512</th><th>Alive at 1,024</th></tr></thead><tbody><tr><td>B · Barriers</td><td>276</td><td>24 / 64</td><td>20 / 64</td></tr><tr><td>C · Clear</td><td>655</td><td>63 / 64</td><td>59 / 64</td></tr></tbody></table>
+<p>Early catches cover steps 1–512. Final counts use each animal’s own memories. Only 23 pairs reached the transfer together. Of the 40 early losses in B, 15 experienced an obstacle-limited turn or advance on each of their final 64 steps. This last check was added after inspection.</p>
+</article><article><h3>46 recipients from complete pairs</h3>
+<table><thead><tr><th>Memory</th><th>Catches to +128</th><th>All later catches</th><th>Survive</th></tr></thead><tbody>
+<tr><td>Own</td><td>106</td><td>402</td><td>40 / 46</td></tr>
+<tr><td>Full exchange</td><td>106</td><td>397</td><td>38 / 46</td></tr>
+<tr><td>Place only</td><td>110</td><td>391</td><td>39 / 46</td></tr>
+<tr><td>Associations only</td><td>100</td><td>367</td><td>36 / 46</td></tr>
+</tbody></table>
+<p>Relative to keeping their memories, 14 recipients caught more by step 640 after full exchange, 13 caught fewer and 19 tied. Paths changed in 39 recipients. Two survived only after exchange and four survived only with their own memories.</p></article></div></section>
+<details open><summary>Do they still avoid the old barriers?</summary>
+<p>With their own memories, 15 of 23 barrier-trained recipients and 16 of 23 clear-water recipients entered at least one former square by step 576. The observer checks the same three regions in both arenas. None of the 46 centers started inside. With a full exchange, 18 of 23 in each group entered.</p>
+<p>Comparing memory sources within each body, barrier memory produced a mean change of −0.13 catches over the first 128 steps in open water (95% paired bootstrap interval −0.43 to +0.17). The change in entry rate was −2.2 percentage points (−10.9 to +6.5). Both intervals include zero. We found no clear general avoidance effect. The model stores a food location and cue associations. A detour alone cannot establish that it remembered an obstacle.</p>
+</details>
+<details><summary>How to read the comparison</summary>
+<p>B and C start in separate arenas with identical bodies, headings, energy, private random streams and food sequences. A barrier blocks one approach and two form a gate on the other side. Each prey returns after eight absent steps at the next location for that source. Capture timing can change later availability. The training histories differ in vision, physical contact, food access and often reserve and pose.</p>
+<p>After step 512, both arenas are clear. Only matched survivors have a donor. Copies of a single recipient retain the same body, pose, energy, short-lived reflexes, random streams and prey. The full exchange replaces both the food-place record and the visual associative state. Partial transfers replace just one of them. An empty donor record removes that record. All branches continue learning. The first new action can occur at 513.</p>
+<p>Before 512, the display shows the two original histories. At the boundary it shows the same completed pose with the refreshed prey and selected memory, before movement. Select “B · All transfers” or “C · All transfers” to compare four copies of a single body. “First split” locates the earliest change in body pose relative to that recipient’s own continuation in the selected comparison. The final teaching step is included in the early count.</p>
+<p>Food markers are enlarged. Orange denotes prey in the viewer regardless of experimental hue. The diamond marks the remembered body location. A gold diamond came from the donor. Outlines have no effect on vision or collisions. A footprint entry requires the center to cross from outside to inside. “Limited” means at least some commanded motion was blocked. Frozen images after exhaustion show the last state.</p>
+<p>The early count covers the original phase. Later catches start at 513. Reserve excludes the finite yolk supply. Each larva uses a fixed body. No developmental growth or new learning rule was added. All results apply to this simulated layout and the selected survivors.</p>
+</details>
+<details><summary>Data and provenance</summary><p>Deterministic offline replay · 164,687 simulated transitions. The primary contrast averages the two B-memory minus C-memory differences within each eligible pair. Percentiles resample the 23 complete pairs 10,000 times. Examples were selected after inspecting outcomes. See the evidence archive for the local design, code, complete traces and checks.</p>
+<nav id="exports"></nav><p><a href="@BASE@/v0_5/experiments/exp_004_crossed_lines">Parent experiment</a> · <a href="@BASE@/v0_4/seed_model/world.py">Collision solver</a> · <a href="@BASE@/docs/v0_5/README.md">Research direction</a></p></details>
+<footer><span>Seed Model · 14 December 2026</span><span>Fixed body · Food in both phases · Offline replay</span></footer>
+</main>
+<script type="application/json" id="data">@DATA@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),{db,csv}=JSON.parse($('data').textContent),ids=Object.keys(db);
+const modes=['Start','Approach','Avoid','Explore','Persist','Return','Recovery'],arms=['own','swap','place','cue'],
+labels={own:'Own',swap:'Full exchange',place:'Place only',cue:'Associations only'},
+palette={B:['#90ebce','#076957'],C:['#8bd3fa','#246594'],swap:['#c9b0ff','#7051a7'],place:['#ffd182','#976917'],cue:['#ffacbd','#ad4362']};
+const flips=k=>db[k].both&&['B','C'].some(g=>db[k][g].own.alive!==db[k][g].swap.alive);
+let current='O02',rec,cache,t=64,shown=[],timer=null,layout='',cases=ids,panels=[];
+const stories={
+ O02:'B survives only with the full transfer. Select “B · All transfers” and End to compare the four outcomes.',
+ O42:'B starts open water without a stored place. Copying the place alone reproduces the full exchange path. The first change in movement is at 521.',
+ O11:'Watch C. With its own memory it catches 11 more prey. After full transfer it catches none and exhausts at 631.',
+ O44:'B catches once, then its last 283 moves are constrained by a barrier. Only C reaches open water.'};
+function unpack(seg){
+ let raw=Uint8Array.from(atob(seg.frames),z=>z.charCodeAt(0)),v=new DataView(raw.buffer),a=[],n=0;
+ for(let i=0;i<raw.length;i+=17){
+   let flag=raw[i+16],eat=flag&24;
+   if(eat)n++;
+   a.push({x:v.getUint16(i,true)/4000,y:v.getUint16(i+2,true)/4000,h:v.getInt16(i+4,true)/1e4,
+     e:v.getUint16(i+6,true)/256,yolk:v.getUint16(i+8,true)/256,prey:[v.getUint16(i+10,true)/4000,v.getUint16(i+12,true)/4000],
+     anchor:v.getUint16(i+14,true),mode:flag&7,eat,count:n,block:flag&32,seen:flag&64,inside:flag&128});
+ }
+ return a;
+}
+function frame(g,a,time){
+ if(time<512||!cache[g][a])return cache[g].pre[Math.min(time,rec[g].pre.end)];
+ return cache[g][a][Math.min(time,rec[g][a].end)-512]
+}
+function configs(later){
+ if(!later||!rec.both)return [['B','own'],['C','own']];
+ const v=$('view').value;
+ return v==='B'||v==='C'?arms.map(a=>[v,a]):[['B','own'],['B',v],['C','own'],['C',v]];
+}
+function split(){const dif=configs(true).map(([g,a])=>rec[g][a]?.split).filter(Boolean);return dif.length?Math.min(...dif):null}
+function nextCatch(){
+ const matches=configs(true).flatMap(([g,a])=>[...rec[g].pre.meals,...(rec[g][a]?.meals??[])]).filter(x=>x>t);
+ return matches.length?Math.min(...matches):null
+}
+function build(){
+ const stage=$('stage');stage.replaceChildren();
+ stage.className=shown.length===2?'duo':'';
+ panels=shown.map(([g,a])=>{
+  let el=document.createElement('article');el.className='card';
+  const [clr,deep]=palette[a==='own'?g:a],title=g+' · '+(t<512?(g==='B'?'Obstacles + food':'Food only'):(!rec[g].own?'Early loss':labels[a]));
+  el.style.setProperty('--clr',clr);el.style.setProperty('--deep',deep);
+  el.innerHTML='<div class="head"><span>'+title+'</span><small class="mode"></small></div><canvas width="720" height="720" aria-label="'+title+'"></canvas><div class="stats"><div><small>Reserve</small><b class="energy"></b></div><div><small>Early</small><b class="early"></b></div><div><small>Later</small><b class="later"></b></div></div><div class="meter"><i></i></div><div class="caption"><span class="hint"></span><span class="note"></span></div>';
+  stage.appendChild(el);
+  const dom=Object.fromEntries(['mode','energy','early','later','meter i','hint','note'].map(k=>[k,el.querySelector('.'+k)]));
+  return {g,a,clr,dom,ctx:el.querySelector('canvas').getContext('2d')}
+ });
+ if(shown.length===2){
+  const guide=document.createElement('div');guide.className='guide';
+  guide.innerHTML='<div><span class="mono">01 · Steps 1–512</span><h3>Food on both sides</h3><p>The two larvae share a starting pose and the same sequence of prey locations. B faces one solid barrier and a gate. C has a clear path.</p></div><hr><div><span class="mono">02 · Steps 513–1,024</span><h3>Open water</h3><p>'+(rec.both?'Each larva keeps its body, energy and position. Compare copies with their own or transferred memories. New prey start at exactly the same two points.':'This pair lost a partner by step 512. Survivors continue with their own memories. No donor is substituted.')+'</p><p><b>Look for the dashed squares.</b> They show where a barrier used to be. The larvae receive no such cue.</p></div>';
+  stage.appendChild(guide);
+ }
+}
+function render({g,a,clr,dom,ctx:h}){
+ const post=t>=512&&!!rec[g][a],segment=post?rec[g][a]:rec[g].pre,dead=!segment.alive&&t>=segment.end;
+ const q=frame(g,a,t),u=Math.min(t,segment.end),X=x=>x*72,Y=y=>720-72*y;
+ const dot=(x,y,r,c)=>{h.beginPath();h.arc(x,y,r,0,Math.PI*2);h.fillStyle=c;h.fill()};
+ h.fillStyle='#0d3036';h.fillRect(0,0,720,720);
+ for(let x=1;x<10;x++)for(let y=1;y<10;y++)dot(72*x,72*y,1.9,'#31565c');
+ if(post?$('ghost').checked:g==='B'){
+  for(let [x,y] of rec.blocks){
+   h.save();h.translate(X(x),Y(y));h.lineWidth=2.4;
+   if(post){h.setLineDash([6,6]);h.strokeStyle='#96b8aa'}
+   else{
+    h.fillStyle='#527c6c';h.fillRect(-25.2,-25.2,50.4,50.4);h.strokeStyle='#93be9d';
+    h.beginPath();for(let i=-18;i<25;i+=10){h.moveTo(-22,i);h.lineTo(22,i)}h.lineWidth=1;h.stroke();h.lineWidth=2.8;h.strokeStyle='#bfd9ad'
+   }
+   h.strokeRect(-25.2,-25.2,50.4,50.4);h.restore()
+  }
+ }
+ if($('trail').checked)for(let j=Math.max(1,u-88);j<=u;j++){
+  const prev=frame(g,a,j-1),f=frame(g,a,j);
+  h.beginPath();h.moveTo(X(prev.x),Y(prev.y));h.lineTo(X(f.x),Y(f.y));h.strokeStyle=clr;h.lineWidth=3.4;h.lineCap='round';h.globalAlpha=.1+.68*(1-(u-j)/89);h.stroke()
+ }
+ h.globalAlpha=1;
+ q.prey.forEach((offset,i)=>{
+   if(!offset)return;
+   let x=X(rec.axis==='V'?5:offset),y=Y(rec.axis==='V'?offset:5);
+   dot(x,y,18,'#ff985031');dot(x,y,10,'#ffddac');dot(x,y,7.5,'#ff7348');
+   if(q.eat&(8<<i)){h.lineWidth=4;h.strokeStyle='#fff9de';h.beginPath();h.moveTo(x-17,y-17);h.lineTo(x+17,y+17);h.moveTo(x+17,y-17);h.lineTo(x-17,y+17);h.stroke()}
+ });
+ let donor=post&&(a==='swap'||a==='place')&&q.anchor&&q.anchor<=512;
+ if($('memory').checked&&q.anchor){
+  const m=donor?cache[g==='B'?'C':'B'].pre[q.anchor]:q.anchor<=512?cache[g].pre[q.anchor]:frame(g,a,q.anchor);
+  h.save();h.translate(X(m.x),Y(m.y));h.rotate(Math.PI/4);h.strokeStyle=donor?'#ffdb82':'#dee9ff';h.lineWidth=3;h.strokeRect(-14,-14,28,28);h.restore()
+ }
+ h.save();h.translate(X(q.x),Y(q.y));h.rotate(-q.h);h.fillStyle=clr;h.beginPath();h.moveTo(-36,0);
+ for(let k=0;k<=12;k++){let angle=Math.PI*(k/12-.5);h.lineTo(72*(.32+.18*Math.cos(angle)),72*.18*Math.sin(angle))}
+ h.closePath();h.fill();h.strokeStyle='#effff4';h.lineWidth=1.7;h.stroke();
+ for(let y of [-6.48,6.48]){dot(30.5,y,4.1,'#082831');dot(31.8,y-1.1,1.4,'#fff')}
+ h.restore();
+ if(dead){h.fillStyle='#071d23ba';h.fillRect(0,0,720,720);h.fillStyle='white';h.font='600 32px system-ui';h.textAlign='center';h.fillText('Exhausted at '+segment.end,360,366)}
+ dom.mode.textContent=dead?'Exhausted':t===1024?'Alive':post&&t===512?'Ready':modes[q.mode];
+ dom.energy.textContent=q.e.toFixed(3);dom.early.textContent=post?rec[g].pre.meals.length:q.count;
+ dom.later.textContent=post?q.count:'—';dom['meter i'].style.width=q.e*100+'%';
+ dom.hint.textContent=dead?'Final state':q.block?'Limited by barrier':post&&q.inside?'Inside old footprint':q.yolk?'Yolk '+q.yolk.toFixed(3):q.seen?'Barrier in view':post?'Open water':'Training';
+ dom.note.textContent=q.anchor?(donor?'Donor ':'Local ')+q.anchor:'No food memory';
+}
+function draw(){
+ const arr=configs(t>=512),stamp=JSON.stringify([t>=512,arr]);
+ if(stamp!==layout){layout=stamp;shown=arr;build()}
+ panels.forEach(render);
+ $('phase').textContent=t===0?'Birth':t<512?'Training':t===512?'Transfer':'Open water +'+(t-512);
+ $('step').value=t;$('counter').textContent=t.toLocaleString('en-US')+' / 1,024';
+ $('split').disabled=split()===null;$('catch').disabled=nextCatch()===null;
+ $('back').disabled=!t;$('fwd').disabled=t===1024;
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(z){stop();t=Math.min(1024,Math.max(0,z));draw()}
+function play(){if(timer){stop();return}if(t===1024)t=0;$('play').textContent='Pause';timer=setInterval(()=>{t++;draw();if(t===1024)stop()},1000/+$('speed').value)}
+function choose(id,when=t){
+ stop();current=id;rec=db[id];cache={};layout='';
+ for(let g of ['B','C']){cache[g]={};for(let [a,s] of Object.entries(rec[g]))cache[g][a]=unpack(s)}
+ $('case').value=id;$('view').disabled=!rec.both;
+ const caption=rec.both?'Both reached the exchange. Compare the first split and the end of each run.':'A partner exhausted before transfer. Follow any survivor with its own memory.';
+ $('story').innerHTML='<b>'+id+' · '+(rec.axis==='V'?'Vertical':'Horizontal')+' food line.</b> '+(stories[id]||caption);
+ document.querySelectorAll('[data-id]').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+ seek(when)
+}
+function filter(pick,when=t){
+ const v=$('filter').value;
+ cases=ids.filter(k=>v==='all'||(v==='both'&&db[k].both)||(v==='flips'&&flips(k))||(v==='other'&&!db[k].both));
+ $('case').innerHTML=cases.map(k=>'<option>'+k+'</option>').join('');
+ choose(pick??(cases.includes(current)?current:cases[0]),when)
+}
+$('case').onchange=()=>choose($('case').value);$('filter').onchange=()=>filter(null);
+$('prev').onclick=()=>choose(cases.at($('case').selectedIndex-1));$('next').onclick=()=>choose(cases[($('case').selectedIndex+1)%cases.length]);
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{$('filter').value='all';$('view').value=({O02:'B',O42:'B',O11:'C',O44:'swap'})[b.dataset.id];filter(b.dataset.id,b.dataset.id==='O44'?40:512)});
+$('step').oninput=()=>seek(+$('step').value);$('back').onclick=()=>seek(t-1);$('fwd').onclick=()=>seek(t+1);
+$('start').onclick=()=>seek(0);$('fork').onclick=()=>seek(512);$('split').onclick=()=>seek(split()??512);
+$('catch').onclick=()=>seek(nextCatch()??1024);$('end').onclick=()=>seek(1024);
+$('play').onclick=play;$('speed').onchange=()=>{if(timer){stop();play()}};
+$('view').onchange=()=>seek(Math.max(512,t));
+for(let id of ['trail','memory','ghost'])$(id).onchange=draw;
+for(let [k,name] of Object.entries({starters:'All starts',continuations:'Continuations',within_host:'Individual contrasts',paired_effects:'Paired effects'})){
+ const b=document.createElement('button');b.textContent=name+' · CSV';b.onclick=()=>{const url=URL.createObjectURL(new Blob([csv[k]],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=k+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)};$('exports').appendChild(b)
+}
+filter('O02',64);
+</script></html>
