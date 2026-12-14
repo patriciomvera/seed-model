@@ -10,6 +10,43 @@ between an early ambition, an implemented mechanism, a measured result and a
 future capability. The [evolution record](PROJECT_EVOLUTION.md) retains the
 longer accounts and historical qualifications.
 
+## From one eye to five larvae
+
+**July–December 2026** · [Download the interactive atlas](https://github.com/patriciomvera/seed-world-model/raw/refs/heads/main/docs/SEED_EXPERIMENT_ATLAS.html) · [Browse the version records](README.md#version-records)
+
+<picture>
+  <source media="(max-width: 740px)" srcset="figures/timeline-mobile.svg">
+  <img src="figures/timeline.svg" width="100%" alt="July to December 2026. Seed Model progressed from a single eye predicting its next view to foraging, returning to a feeding site, learning when to turn away from obstacles and adapting after a memory exchange.">
+</picture>
+
+Each version added a new question. The experiments used different worlds and time limits, so read the comparisons within each study. The drawings illustrate the tasks. The [atlas](SEED_EXPERIMENT_ATLAS.html) includes 37 milestones, corrections, setbacks and recorded paths. Download it and open it locally in a browser.
+
+### v0.1 · Seeing · July
+
+**What changes when I move?** A single eye sampled distances along 64 rays. In unfamiliar layouts, a predictor that knew the agent’s movement reduced error by 61% relative to copying the last view. The predicted ordering of difficulty held only in part. [Read the first results](V0_1_CLOSING.md).
+
+### v0.2 · Feeding · July–August
+
+**What makes movement worth the energy?** Two eyes, a limited energy reserve and inherited responses let the organism approach prey. In the instinct-only study, 24 of 40 lives reached step 192. Sixteen included more than one meal. Small obstacles could also trigger an approach. [Inspect the feeding study](../v0_2/README.md#descriptive-behavioural-results).
+
+### v0.3 · Remembering · September–October
+
+**Can a meal guide the next search?** The larva could store the place where it gained energy and steer back to it. Adding that memory and return rule to local associations raised mean energy reserves in all 64 static cases. Both groups survived to step 512 in every case. [Compare the four conditions](../v0_3/experiments/exp_003_s0_navigation/REPORT.md).
+
+### v0.4 · Choosing · October–November
+
+**Food or obstacle?** The same impulse to approach could lead to a meal or a costly collision. In controlled trials, approach rates rose from 75.6% to 95.3% for a color paired with capture and fell from 73.8% to 46.5% for a color paired with costly contact. Disabling associative learning left both rates unchanged.
+
+In one recorded encounter at step 37, the learned association tipped the decision from approaching to turning. This was a response to a visual cue. Whether the larva could generalize to unfamiliar obstacles remains open. The evidence is exploratory because two evaluation cases shared random streams with engineering probes. [See the experiment and its audit](../v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md).
+
+### v0.5 · Readapting · December
+
+**How much can one remembered place change?** After [five larvae competed for two prey](../v0_5/experiments/five_larvae/RESULTS.md), a separate study followed solitary larvae. In a post hoc replay of [case E14](v0_5/V05_OBS_001_MEMORY_AND_ACTION.md), replacing only the remembered coordinates reversed the turn at step 27. The original larva exhausted its reserves at step 398. Its copy survived to step 1,024. In E00, different memories produced identical paths.
+
+**Could they adapt to each other’s memories?** In [Crossed lines](../v0_5/experiments/exp_004_crossed_lines/RESULTS.md), larvae exchanged memories between vertical and horizontal feeding environments while staying in their own worlds. Of 120 recipients, 99 met the recovery criteria after the exchange, compared with 108 when they kept their own memories.
+
+---
+
 ## The continuing question
 
 A useful retrospective formulation is:

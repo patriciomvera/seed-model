@@ -4,6 +4,17 @@
 
 Seed began with one simulated eye in a two-dimensional world. The first agent learned to predict how its own movements would change its view. In v0.5, simulated larvae spend energy as they move, catch prey and remember where they last gained energy from food.
 
+## From one eye to five larvae
+
+<picture>
+  <source media="(max-width: 740px)" srcset="docs/figures/timeline-mobile.svg">
+  <img src="docs/figures/timeline.svg" width="100%" alt="July to December 2026. Seed Model progressed from a single eye predicting its next view to foraging, returning to a feeding site, learning when to turn away from obstacles and adapting after a memory exchange.">
+</picture>
+
+**[Explore the timeline on GitHub](docs/PROJECT_TIMELINE.md#from-one-eye-to-five-larvae)** · **[Download the interactive atlas](https://github.com/patriciomvera/seed-world-model/raw/refs/heads/main/docs/SEED_EXPERIMENT_ATLAS.html)** (HTML, 37 milestones)
+
+Open the downloaded file in a browser. In **Food or obstacle?**, switch one learned association to see why a larva turned at step 37. In **Case E14**, compare two paths after a change to one remembered location.
+
 ## [The same path can leave different memories](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md)
 
 **Featured finding · V05-OBS-001 · 2026-12-12.** Two simulated larvae reached the same place after the same captures. Both had full usable reserves. One turned −20° and the other +20°. Their energy histories had changed which place each remembered.
@@ -15,8 +26,6 @@ A post hoc analysis identified 11 pairs whose first different command came durin
 [Read the finding and see the paths](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) · [Inspect all 22 interventions](https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv) · [Questions for complexity, chaos and free will](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md#questions-for-complexity-chaos-and-free-will)
 
 ---
-
-**[Download the experiment atlas · v0.1–v0.5](https://github.com/patriciomvera/seed-world-model/raw/refs/heads/main/docs/SEED_EXPERIMENT_ATLAS.html)** · Open the self-contained HTML file to explore 37 milestones, including negative results and corrections. Scrub the recorded E14 trajectories to see where the paths separate.
 
 **[EXP-004 · Crossed lines](v0_5/experiments/exp_004_crossed_lines/RESULTS.md)** · At step 512, 60 pairs exchanged memories while staying in their original worlds. Of 120 recipients, 99 recovered quickly, compared with 108 controls. The [separate instinct follow-up](v0_5/analyses/exp_004_instinct/README.md) starts at the same checkpoint and compares which commands control movement.
 
