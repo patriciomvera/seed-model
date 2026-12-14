@@ -1,16 +1,22 @@
 # Seed Model
 
+**How little does an organism need to learn from experience?**
+
+Seed began with one simulated eye in a two-dimensional world. The first agent learned to predict how its own movements would change its view. In v0.5, simulated larvae spend energy as they move, catch prey and remember where they last gained energy from food.
+
 ## [The same path can leave different memories](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md)
 
 **Featured finding · V05-OBS-001 · 2026-12-12.** Two simulated larvae reached the same place after the same captures. Both had full usable reserves. One turned −20° and the other +20°. Their energy histories had changed which place each remembered.
 
 A post hoc analysis identified 11 pairs whose first different command came during a return. We copied just the remembered coordinates in each direction. **All 22 interventions reproduced the other larva’s next movement.** In E14, one such change took a larva from exhaustion at step 398 to survival at 1,024. In E00, different memories coexisted with identical paths for all 1,024 steps.
 
+**Watch the turn.** [Download the replay](https://github.com/patriciomvera/seed-world-model/raw/refs/heads/main/v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) and open the HTML file in a browser. Choose **E14 · Memory test**. At step 26, the larva on the left and its copy in the middle differ only in the location they remember. Press **+1** to compare their turns, then **End** to see which one survived. The right panel shows the donor.
+
 [Read the finding and see the paths](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) · [Inspect all 22 interventions](https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv) · [Questions for complexity, chaos and free will](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md#questions-for-complexity-chaos-and-free-will)
 
 ---
 
-**[Experiment atlas · v0.1–v0.5](docs/SEED_EXPERIMENT_ATLAS.html)** · Download this self-contained HTML file to explore 37 milestones, including negative results and corrections. Scrub the recorded E14 trajectories to see where the paths separate.
+**[Download the experiment atlas · v0.1–v0.5](https://github.com/patriciomvera/seed-world-model/raw/refs/heads/main/docs/SEED_EXPERIMENT_ATLAS.html)** · Open the self-contained HTML file to explore 37 milestones, including negative results and corrections. Scrub the recorded E14 trajectories to see where the paths separate.
 
 **[EXP-004 · Crossed lines](v0_5/experiments/exp_004_crossed_lines/RESULTS.md)** · At step 512, 60 pairs exchanged memories while staying in their original worlds. Of 120 recipients, 99 recovered quickly, compared with 108 controls. The [separate instinct follow-up](v0_5/analyses/exp_004_instinct/README.md) starts at the same checkpoint and compares which commands control movement.
 
@@ -29,6 +35,8 @@ A post hoc analysis identified 11 pairs whose first different command came durin
 [EXP-002 results](v0_5/experiments/exp_002_first_meal/RESULTS.md) · [Download the offline replay](v0_5/experiments/exp_002_first_meal/results/Seed-EXP002.html) · [Architecture and world-model comparisons](docs/v0_5/EXP_002_ARCHITECTURE.md) · [v0.5 research record](docs/v0_5/README.md)
 
 **v0.4 closure (2026-11-21).** Seed v0.4 is [CLOSED as a development stage](docs/v0_4/V0_4_CLOSURE.md) by Patricio Vera. Its retained organism uses acquired experience to change decisions and realized movement; autonomous feeding, including sustained hunting in some individuals, was observed. The closure records the specific unmet feeding-performance criterion and evidence limits. [v0.5 planning](docs/v0_5/README.md) now covers counterfactual capacity, learned value of future options and recognition-related behavior among several organisms. See the [evidence and playback review](docs/v0_4/review_2026_11_21/REVIEW.md). Earlier dated entries below preserve their historical status.
+
+## Earlier research notes
 
 > **v0.4 solitary feeding and conditioning completed with an integrity failure (2026-11-08).**
 > [EXP-006 findings, local playback and reproduction](v0_4/experiments/exp_006_feeding_conditioning/RESULTS.md)
@@ -75,7 +83,7 @@ A post hoc analysis identified 11 pairs whose first different command came durin
 > [Completed results and limitations](v0_4/experiments/exp_001_shared_world_pilot/corrected/RESULTS.md)
 > cover 8 bundles, 32 worlds and 48 lives; no formal evaluation was run.
 
-> **Current status (2026-10-10): v0.3 development stage CLOSED.** See the
+> **Status on 2026-10-10 · v0.3 development stage CLOSED.** See the
 > [canonical closure](docs/v0_3/V0_3_CLOSURE.md) for scoped findings, the historical
 > EXP-005 reference organism, and supplementary EXP-007 provenance limits.
 > Learned hunting and biological equivalence are not demonstrated. No v0.4
@@ -390,16 +398,16 @@ Carroll was an *input*; Abbott is a *lens*.
 
 ---
 
-## How to run (placeholder)
+## Explore and reproduce the experiments
 
-Local, Python. The substrate diagnostics and their tests run under `experiment/`. The
-predictor entry points arrive with the next phase. Every run is reproducible from a fixed seed
-and a committed config; figures regenerate from raw outputs with no manual editing.
+Start with the [version guide](docs/README.md) to find each study’s design, results and limitations. The [experiment atlas](docs/SEED_EXPERIMENT_ATLAS.html) and [EXP-003 replay](v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) work offline. On GitHub, use **Download raw file** and open the saved HTML file in a browser.
+
+To reproduce the memory comparison, follow the [EXP-003 reproduction guide](v0_5/experiments/exp_003_yolk/README.md) for the original runs and the [memory analysis guide](v0_5/analyses/exp_003_memory/README.md) for the follow-up interventions.
+
+For the v0.1 tests, use Python 3.12 with NumPy, Pillow, Matplotlib, PyTorch and `pytest==8.4.2`. The replay test compares nested coordinates using `pytest.approx`, which rejects that input in pytest 9.2.0. Run the suite from the repository root.
 
 ```bash
-# substrate diagnostics + tests
 cd experiment && python -m pytest -q
-# predictor / evaluation harness: coming with the next phase
 ```
 
 ---
@@ -422,5 +430,4 @@ their evaluation are the author's own.
 
 ## License
 
-*(to be added — choose before the repo goes public; permissive (MIT/Apache-2.0) is the usual
-default for research code you want others to replicate.)*
+Seed Model is released under the [MIT License](LICENSE).

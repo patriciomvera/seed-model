@@ -13,7 +13,7 @@ context; use the source contracts and the version README for interpretation.
 - [Online random-walk design](../../results/v0_02/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_DESIGN_PROMPT.md)
 - [Online random-walk freeze](../../results/v0_02/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_FREEZE_PROMPT.md)
 - [Online random-walk campaign](../../results/v0_02/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_CAMPAIGN_PROMPT.md)
-- [Online random-walk Colab notebook](../../results/v0_02/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_COLAB_NOTEBOOK_PROMPT.md)
+- [Online random-walk Colab notebook · English translation](ONLINE_RANDOM_WALK_COLAB_NOTEBOOK.md) · [Original authorization in Spanish](../../results/v0_02/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_COLAB_NOTEBOOK_PROMPT.md)
 
-The original prompt files are preserved as historical records. This is a reading index,
-not a new set of instructions and not a copy of the underlying records.
+The English translation covers all nine sections of the August 1 request. The original
+prompt files remain unchanged so readers can verify the wording and file hashes.
