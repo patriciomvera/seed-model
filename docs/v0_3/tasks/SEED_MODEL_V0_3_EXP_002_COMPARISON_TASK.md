@@ -2,7 +2,7 @@
 
 Prepared: 2026-09-15.
 
-Known starting reference: `cc16b5329310025f260a7ca2684ef9e991ac62c7` in `patriciomvera/seed-world-model`.
+Known starting reference: `cc16b5329310025f260a7ca2684ef9e991ac62c7` in `patriciomvera/seed-model`.
 
 Suggested task location: `docs/v0_3/tasks/SEED_MODEL_V0_3_EXP_002_COMPARISON_TASK.md`.
 

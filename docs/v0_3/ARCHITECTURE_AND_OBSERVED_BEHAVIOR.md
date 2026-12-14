@@ -153,7 +153,7 @@ The associative addition was not uniformly beneficial: `recovery_local` minus
 `recovery_rom` averaged **−0.0095810** reserve. More memory activity alone is not
 evidence of better survival behavior.
 
-Source: [frozen EXP-003 report](https://github.com/patriciomvera/seed-world-model/blob/46299ea6969978ce781c1bb5964f8d57c5733d9f/v0_3/experiments/exp_003_s0_navigation/REPORT.md).
+Source: [frozen EXP-003 report](https://github.com/patriciomvera/seed-model/blob/46299ea6969978ce781c1bb5964f8d57c5733d9f/v0_3/experiments/exp_003_s0_navigation/REPORT.md).
 
 ## Evidence from EXP-004
 
@@ -202,9 +202,9 @@ spatial arm lost about 11.6 nominal energy units per life to capping in each
 condition. Any account of food value must distinguish offered energy, absorbed
 energy and completed net energy change.
 
-Sources: [frozen EXP-004 report](https://github.com/patriciomvera/seed-world-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/REPORT.md),
-[protocol](https://github.com/patriciomvera/seed-world-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/PROTOCOL.md),
-[analysis](https://github.com/patriciomvera/seed-world-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/results/analysis.json).
+Sources: [frozen EXP-004 report](https://github.com/patriciomvera/seed-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/REPORT.md),
+[protocol](https://github.com/patriciomvera/seed-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/PROTOCOL.md),
+[analysis](https://github.com/patriciomvera/seed-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/results/analysis.json).
 
 ## Closure update and current limits
 

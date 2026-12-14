@@ -79,10 +79,10 @@ The [source study][study] and its protocol remain unchanged. The [reproduction p
 
 A prospective replication should select fresh cases and define when to probe **before** looking at the next action. Include returns with matching commands and different stored places, and cases in which no return occurs. Measure the first movement, time until paths separate or rejoin, captures and survival separately. That design can estimate how often a stored difference matters without selecting pairs because their actions already differed.
 
-[protocol]: https://github.com/patriciomvera/seed-world-model/blob/af779bb1ff847db45e5b6dd14dcc67a6ea8c73df/v0_5/experiments/exp_003_yolk/PROTOCOL.md
-[study]: https://github.com/patriciomvera/seed-world-model/blob/af779bb1ff847db45e5b6dd14dcc67a6ea8c73df/v0_5/experiments/exp_003_yolk/RESULTS.md
-[viewer]: https://github.com/patriciomvera/seed-world-model/blob/af779bb1ff847db45e5b6dd14dcc67a6ea8c73df/v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html
-[audit]: https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/README.md
-[pairs]: https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/pairs.csv
-[copies]: https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv
-[paths]: https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/continuations.json.gz
+[protocol]: https://github.com/patriciomvera/seed-model/blob/af779bb1ff847db45e5b6dd14dcc67a6ea8c73df/v0_5/experiments/exp_003_yolk/PROTOCOL.md
+[study]: https://github.com/patriciomvera/seed-model/blob/af779bb1ff847db45e5b6dd14dcc67a6ea8c73df/v0_5/experiments/exp_003_yolk/RESULTS.md
+[viewer]: https://github.com/patriciomvera/seed-model/blob/af779bb1ff847db45e5b6dd14dcc67a6ea8c73df/v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html
+[audit]: https://github.com/patriciomvera/seed-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/README.md
+[pairs]: https://github.com/patriciomvera/seed-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/pairs.csv
+[copies]: https://github.com/patriciomvera/seed-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv
+[paths]: https://github.com/patriciomvera/seed-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/continuations.json.gz

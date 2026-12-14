@@ -1,4 +1,4 @@
-# Seed World Model — v0.2 (binocular body → energy-bounded innate foraging)
+# Seed Model — v0.2 (binocular body → energy-bounded innate foraging)
 
 This directory is the complete v0.2 code tree. It is **self-contained** and does not import
 from the frozen v0.1 `experiment/seed_world` reference; it reuses v0.1 *idioms* (helper names,

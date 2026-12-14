@@ -2,7 +2,7 @@
 
 Suggested repository location: `docs/v0_3/tasks/SEED_MODEL_V0_3_EXP_003_NAVIGATION_TASK.md`.
 
-Known starting reference: `7308ec91df8387498141875976ba2ae87dbdb72f` in `patriciomvera/seed-world-model`.
+Known starting reference: `7308ec91df8387498141875976ba2ae87dbdb72f` in `patriciomvera/seed-model`.
 
 ## Authorization and objective
 

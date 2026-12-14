@@ -2,7 +2,7 @@
 
 **English reading edition · Historical authorization of 1 August 2026**
 
-[Version index](README.md) · [Original authorization at a fixed revision](https://github.com/patriciomvera/seed-world-model/blob/631184a57cc6569309986cb3901582689aff86fb/docs/results/v0_02/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_COLAB_NOTEBOOK_PROMPT.md) · [Notebook](../../../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb) · [Implementation plan](../../results/v0_02/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md)
+[Version index](README.md) · [Original authorization at a fixed revision](https://github.com/patriciomvera/seed-model/blob/631184a57cc6569309986cb3901582689aff86fb/docs/results/v0_02/CLAUDE_CODE_V0_2_ONLINE_RANDOM_WALK_COLAB_NOTEBOOK_PROMPT.md) · [Notebook](../../../notebooks/swm_online_random_walk_bridge_v1_colab.ipynb) · [Implementation plan](../../results/v0_02/V0_2_ONLINE_RANDOM_WALK_IMPLEMENTATION_PLAN.md)
 
 This translation preserves the scope of the original request. The signed-off task covered
 creating, statically checking and committing the notebook and adding section 14 to the
@@ -101,8 +101,8 @@ duplicate the runner's logic in the notebook.
 
 Reuse these operational ideas.
 
-- `REPO_DIR = "/content/seed-world-model"`
-- Repository `https://github.com/patriciomvera/seed-world-model.git`
+- `REPO_DIR = "/content/seed-model"`
+- Repository `https://github.com/patriciomvera/seed-model.git`
 - The `GITHUB_TOKEN` secret
 - Cloning without printing the token and then restoring the public remote URL
 - Execution from the repository root

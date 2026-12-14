@@ -8,9 +8,9 @@
 
 Original checkout: `C:\seed-world-model`, branch `main`, HEAD `97cff99efb3152f929780e693c0b8d543a1e85d8`, tracking the locally recorded `origin/main`. The assigned workspace was empty. The original checkout had unrelated modified v0.3 movement/memory sources and untracked v0.3 evidence, documentation and an EXP-003 patch at its root. Git reported inaccessible old pytest cache directories.
 
-GitHub `refs/heads/main` resolved to `3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3`, which is the delivery patch base. It is seven documentation commits ahead of the original checkout. The isolated patch checkout retains the EXP-007B closing observations and all November 20 project-evolution and timeline additions, and places the November 21 entry after them. [GitHub comparison](https://github.com/patriciomvera/seed-world-model/compare/97cff99efb3152f929780e693c0b8d543a1e85d8...3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3).
+GitHub `refs/heads/main` resolved to `3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3`, which is the delivery patch base. It is seven documentation commits ahead of the original checkout. The isolated patch checkout retains the EXP-007B closing observations and all November 20 project-evolution and timeline additions, and places the November 21 entry after them. [GitHub comparison](https://github.com/patriciomvera/seed-model/compare/97cff99efb3152f929780e693c0b8d543a1e85d8...3e2887f3abbc1bb84e3b98f1903ae8b126e0acf3).
 
-The website PR remained open in draft and unmerged, with head `kai/seed-site-foundation` at `602b9ea2d6777499159b061be1237285fde0b99c` in both GitHub reads. [Website draft PR](https://github.com/patriciomvera/seed-world-model/pull/3).
+The website PR remained open in draft and unmerged, with head `kai/seed-site-foundation` at `602b9ea2d6777499159b061be1237285fde0b99c` in both GitHub reads. [Website draft PR](https://github.com/patriciomvera/seed-model/pull/3).
 
 ## Artifact inventory
 

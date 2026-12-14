@@ -1,4 +1,4 @@
-"""Static 2D world and first-person perception geometry (Seed World Model v0.1).
+"""Static 2D world and first-person perception geometry (Seed Model v0.1).
 
 Flatland-inspired. A single agent lives *inside* a bounded, closed 2D plane. It
 does NOT see shapes as shapes: it perceives a 1D horizon, a vector of distances

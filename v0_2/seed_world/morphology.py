@@ -1,4 +1,4 @@
-"""Authoritative binocular morphology configuration (Seed World Model v0.2).
+"""Authoritative binocular morphology configuration (Seed Model v0.2).
 
 THE single source of truth and the single deterministic derivation path for the v0.2
 body/sensor geometry (contract §11). Primary values are fixed by

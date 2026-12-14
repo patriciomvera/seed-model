@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "seed-world-v0-2"
 version = "0.2.0"
-description = "Seed World Model v0.2 — binocular body and perceptual contract (Stage A: geometric validation)"
+description = "Seed Model v0.2 — binocular body and perceptual contract (Stage A: geometric validation)"
 requires-python = ">=3.9"
 dependencies = [
     "numpy>=1.23",

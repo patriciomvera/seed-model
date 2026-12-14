@@ -1,4 +1,4 @@
-"""Seed World Model v0.2 — binocular body and perceptual contract.
+"""Seed Model v0.2 — binocular body and perceptual contract.
 
 Stage A (this package, current state): pure geometric validation of the inherited
 binocular morphology fixed by ``docs/V0_2_BINOCULAR_CONTRACT.md``. No learning, no

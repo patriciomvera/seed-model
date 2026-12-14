@@ -2,7 +2,7 @@
 
 Prepared: 2026-09-15.
 
-Starting reference: `ce3dad254068619ce7a44cb4d84c22239cf54e9f` in `patriciomvera/seed-world-model`.
+Starting reference: `ce3dad254068619ce7a44cb4d84c22239cf54e9f` in `patriciomvera/seed-model`.
 
 Work directly on `main`, preserve unrelated changes, follow applicable `AGENTS.md` instructions, and write all project content in English. Inspect the actual checkout and remote state; do not reset to the reference SHA or duplicate newer work.
 

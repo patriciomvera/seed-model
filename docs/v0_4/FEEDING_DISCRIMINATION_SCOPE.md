@@ -33,12 +33,12 @@ Food and obstacles differ in several physical respects, but useful discriminatio
 depends on what the body can sense and the controller can retain and use.
 
 Code inspection identifies a second constraint. The
-[associative selector](https://github.com/patriciomvera/seed-world-model/blob/162f4e40a280063b76afd839c2660364877dc25e/v0_4/reference/memory_controller.py)
+[associative selector](https://github.com/patriciomvera/seed-model/blob/162f4e40a280063b76afd839c2660364877dc25e/v0_4/reference/memory_controller.py)
 ranks compact candidates only after the instinct selects approach mode.
 It cannot independently reject every candidate. With one candidate, a negative
 learned score alone does not remove that candidate from selection.
 
-The [executed configuration](https://github.com/patriciomvera/seed-world-model/blob/162f4e40a280063b76afd839c2660364877dc25e/v0_4/experiments/exp_003_food_value_obstacles/config.json)
+The [executed configuration](https://github.com/patriciomvera/seed-model/blob/162f4e40a280063b76afd839c2660364877dc25e/v0_4/experiments/exp_003_food_value_obstacles/config.json)
 uses a three-transition credit trace and a maximum association age of 12
 transitions since the last update. These limits concern the bounded associative
 memory, not every stateful mechanism: recovery and the food-place anchor are

@@ -405,7 +405,7 @@ do not establish biological equivalence for this dyadic model.
 | 2026-10-10 | D2 | Incorporate the author's request for a parameterized larval body and biologically grounded prey/body size ratio; choose nominal 0.05 from published lengths, distinguish unresolved anatomical dimensions, and require consistent physical/sensory geometry across A/B/C. Add prospective discrimination questions and an age/assay-specific behavioral comparison at closure. Historical source/configuration and published studies inspected; no v0.4 implementation or outcomes inspected for this revision. |
 | 2026-10-10 | D3 | Clarify the author's intended minimal scope: parameterize only geometric sizes/proportions within a simple Flatland outline. Retain abstract sensing, movement, capture, and energy; defer anatomy, locomotor mechanisms, environmental media, and lighting. Remove anatomical reconstruction and a general species-parameterization framework as entry requirements. Preserve the nominal 0.05 ratio and scoped behavioral comparison. Documentation clarification only; no implementation or runs performed. |
 
-D0 remains available in [its original commit](https://github.com/patriciomvera/seed-world-model/blob/c7dcc25eb8da0922eb7464809aae3a4adc172674/docs/v0_4/README.md).
+D0 remains available in [its original commit](https://github.com/patriciomvera/seed-model/blob/c7dcc25eb8da0922eb7464809aae3a4adc172674/docs/v0_4/README.md).
 D1–D3 revise the design before the planned v0.4 implementation and runs.
 They do not change v0.3 evidence or declare the proposed settings experimentally
 validated.

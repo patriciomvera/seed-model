@@ -239,10 +239,10 @@ Documentation only. The completed cohort, primary analysis, sealed execution
 record, configurations, historical pilots, and runtime remain unchanged.
 Resources are not tuned, the cohort is not extended, and v0.4 remains open.
 
-[protocol]: https://github.com/patriciomvera/seed-world-model/blob/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/PROTOCOL.md
-[results]: https://github.com/patriciomvera/seed-world-model/blob/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/RESULTS.md
-[analysis]: https://github.com/patriciomvera/seed-world-model/blob/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/results/c7616a2f68041446eb3e154cd7d2fcd957f903ffc54db778c538289cd18e3185/analysis.json
-[views]: https://github.com/patriciomvera/seed-world-model/tree/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/results/c7616a2f68041446eb3e154cd7d2fcd957f903ffc54db778c538289cd18e3185/views
+[protocol]: https://github.com/patriciomvera/seed-model/blob/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/PROTOCOL.md
+[results]: https://github.com/patriciomvera/seed-model/blob/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/RESULTS.md
+[analysis]: https://github.com/patriciomvera/seed-model/blob/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/results/c7616a2f68041446eb3e154cd7d2fcd957f903ffc54db778c538289cd18e3185/analysis.json
+[views]: https://github.com/patriciomvera/seed-model/tree/81539eb64f433793acd2a62e44da80a0b3308cd1/v0_4/experiments/exp_002_shared_world_evaluation/results/c7616a2f68041446eb3e154cd7d2fcd957f903ffc54db778c538289cd18e3185/views
 
 ## Exploratory feeding-graph follow-up — 2026-10-12
 

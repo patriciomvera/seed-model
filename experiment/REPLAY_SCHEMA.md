@@ -1,6 +1,6 @@
 # Replay Log Contract — REPLAY_SCHEMA v0.1
 
-**Milestone:** Seed World Model **v0.1** — *ego-motion subtraction*.
+**Milestone:** Seed Model **v0.1** — *ego-motion subtraction*.
 
 The Python→JS contract for the **web replay file**: the single JSON document the
 Python experiment writes and the static web visualization reads. It is a sibling

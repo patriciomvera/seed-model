@@ -39,7 +39,7 @@ observed outcomes; perceptual aliasing, credit assignment, short retention and
 physical blocking remain possible contributors.
 
 The reference for this reading is the
-[EXP-005 controller at the completed commit](https://github.com/patriciomvera/seed-world-model/blob/ceb751e79445e4a4e1334c72c2de6d46d346449d/v0_4/experiments/exp_005_color_association/controller.py).
+[EXP-005 controller at the completed commit](https://github.com/patriciomvera/seed-model/blob/ceb751e79445e4a4e1334c72c2de6d46d346449d/v0_4/experiments/exp_005_color_association/controller.py).
 The [v0.3 experience-memory contract](../v0_3/EXPERIENCE_MEMORY_DECISION_CONTRACT.md)
 also documents an implemented relative-motion action-learning path with
 approach, reorientation and wait alternatives. That separate path is not the

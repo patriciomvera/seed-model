@@ -1,4 +1,4 @@
-"""Perception: raw distance percept -> image -> embedding (Seed World Model v0.1).
+"""Perception: raw distance percept -> image -> embedding (Seed Model v0.1).
 
 This module produces the geometry H1 rests on (see README / PREREGISTRATION):
 the frozen encoder turns the agent's first-person view into the latent space in

@@ -1,4 +1,4 @@
-"""Shared static surface geometry for Seed World Model v0.2 (Stage A).
+"""Shared static surface geometry for Seed Model v0.2 (Stage A).
 
 GEOMETRY ONLY — produces *numbers*: obstacle polygons, the bounded world box, and the
 low-level ray/segment and point/segment math that both the eyes (raycasting) and the body

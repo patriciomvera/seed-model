@@ -63,9 +63,9 @@ preference, universal survival, or that extending lifetime alone improves
 learning. Existing results retain their original interpretation and scope.
 
 The evidence and component boundaries are recorded in the
-[architecture synthesis](https://github.com/patriciomvera/seed-world-model/blob/b78b0424c638ee0c67934d7eb04d8b601ee5c7f8/docs/v0_3/ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md),
-with the original [EXP-003 report](https://github.com/patriciomvera/seed-world-model/blob/46299ea6969978ce781c1bb5964f8d57c5733d9f/v0_3/experiments/exp_003_s0_navigation/REPORT.md)
-and [EXP-004 report](https://github.com/patriciomvera/seed-world-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/REPORT.md).
+[architecture synthesis](https://github.com/patriciomvera/seed-model/blob/b78b0424c638ee0c67934d7eb04d8b601ee5c7f8/docs/v0_3/ARCHITECTURE_AND_OBSERVED_BEHAVIOR.md),
+with the original [EXP-003 report](https://github.com/patriciomvera/seed-model/blob/46299ea6969978ce781c1bb5964f8d57c5733d9f/v0_3/experiments/exp_003_s0_navigation/REPORT.md)
+and [EXP-004 report](https://github.com/patriciomvera/seed-model/blob/b6f5e45a49dbfc1a6c1c78eb3e1d64fd3f5a0f3e/v0_3/experiments/exp_004_s0_food_value_response/REPORT.md).
 
 ## 3. What the external references contribute
 

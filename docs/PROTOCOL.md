@@ -289,20 +289,11 @@ in the grounding question, not the encoder choice*: the same instinct one level 
 contribution is the seed's capacity to interpret and adapt, and the world model is machinery in
 service of that.
 
-**A possible future rename, deferred by discipline.** The current name **"Seed World Model"**
-puts its weight on *"World Model,"* which — by the emphasis above — undersells the actual focus:
-the **seed's** interpretive and adaptive capacity. (The *"Seed"* half is exactly right and stays;
-it is the phylogeny/ontogeny thesis of `FRAMING.md`, "the thesis in two words.") A rename to
-**"Seed Model"** is therefore under consideration — and **deliberately deferred** until the
-system is operational and the agent's behavior against arbitrary worlds can actually be
-**observed**. The name must follow the evidence, not precede it: only once an operational agent
-shows *how* it interprets and adapts to chaotic worlds will the honest name be clear. Renaming
-now would pay real cost — broken links, arXiv priority-date continuity, the Lexical Consensus
-paper chain, `simbionte.org/swm`, the preregistration's identity — for a benefit that **cannot
-yet be evaluated**, because the behavior that would justify "Seed Model" has not been observed
-(no predictor yet, no agent-facing-a-world yet). Recorded here as a **committed direction to
-revisit at operational maturity**, with the reasoning preserved so the future decision arrives
-with its thinking already done.
+**Naming decision in July.** We considered **Seed Model** to
+emphasize the organism's capacity to interpret its surroundings and adapt.
+At this stage we wanted to observe the agent's behavior before choosing a name
+and to preserve continuity with earlier research records.
+[Original July note](https://github.com/patriciomvera/seed-model/blob/af8d7657dde644a005a91e598efea6c39eafac82/docs/PROTOCOL.md#L292-L305)
 
 ---
 
@@ -377,3 +368,12 @@ early-stopping baseline (`PREREGISTRATION.md` §9.9). That fix concerns **traini
 — whether a run reaches `run_status = ok` versus `inconclusive / inadequate_training`. It does **not**
 touch the H1 endpoint, and it does not reinterpret the observed regime PSS. The primary H1 verdict
 remains determined **exclusively** by the frozen PSS contrasts above.
+
+---
+
+## 2026-12-14 — Project name
+
+We adopted **Seed Model** and renamed the [repository](https://github.com/patriciomvera/seed-model)
+to `seed-model`. The name puts the organism at the center of the research.
+We study how inherited capacities, internal needs and individual experience
+shape behavior over a lifetime. The archived results retain their original identifiers and checksums.

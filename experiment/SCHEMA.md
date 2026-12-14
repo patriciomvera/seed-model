@@ -1,6 +1,6 @@
 # Percept Data Contract — SCHEMA v0.1
 
-**Milestone:** Seed World Model **v0.1** — *ego-motion subtraction* (static 2D
+**Milestone:** Seed Model **v0.1** — *ego-motion subtraction* (static 2D
 world, single agent, one-step action-conditioned forward model of observation).
 
 This is the versioned contract for the agent's perceptual output. It is the single
@@ -152,7 +152,7 @@ frozen field definitions above always describe the **current** version; history
 lives in this section. Add a new entry (do not rewrite old ones) for any change to
 field names, types, shapes, units, ordering, metadata, or added/removed fields.
 
-### v0.1 — 2026-07-03 — initial contract (Seed World Model v0.1, "ego-motion subtraction")
+### v0.1 — 2026-07-03 — initial contract (Seed Model v0.1, "ego-motion subtraction")
 
 - Established the frozen contract: `distances`, shape `(n_rays,)`, `float64`, **raw
   world units**, no-hit slots = `no_hit_value`, ordering **right/CW → left/CCW**.

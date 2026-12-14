@@ -1,4 +1,4 @@
-/* render.js — canvas drawing for the Seed World Model replay.
+/* render.js — canvas drawing for the Seed Model replay.
  *
  * Two views, both DERIVED (never stored): the god-view (top-down ground truth)
  * and the horizon strip (what the agent perceives). The strip reproduces the

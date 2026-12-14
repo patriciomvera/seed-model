@@ -73,14 +73,14 @@ precision; their linked analysis artifacts retain full numerical precision.
 | EXP-006 secondary | guided_local_spatial minus legacy_local_spatial | -0.145416 | [-0.233300, -0.056783] | 22 / 0 / 42 |
 | EXP-007 primary, supplementary | relative_delayed minus relative_short | -0.049811 | [-0.110324, +0.008844] | 18 / 17 / 29 |
 
-Immutable evidence: [EXP-005 report](https://github.com/patriciomvera/seed-world-model/blob/f3c545ac46b71500f303c12f6e0004c2c8480836/v0_3/experiments/exp_005_visual_prey_pursuit/REPORT.md),
-[EXP-005 analysis](https://github.com/patriciomvera/seed-world-model/blob/f3c545ac46b71500f303c12f6e0004c2c8480836/v0_3/experiments/exp_005_visual_prey_pursuit/results/analysis.json),
-[EXP-006 report](https://github.com/patriciomvera/seed-world-model/blob/4d60120a9ad53855fb6aad90d55f1a69b708d485/v0_3/experiments/exp_006_relative_motion_action_learning/REPORT.md),
-[EXP-006 analysis](https://github.com/patriciomvera/seed-world-model/blob/4d60120a9ad53855fb6aad90d55f1a69b708d485/v0_3/experiments/exp_006_relative_motion_action_learning/results/analysis.json),
-and [supplementary EXP-007 report](https://github.com/patriciomvera/seed-world-model/blob/e3759d4caba6c98470da92661dc45b04a451be54/v0_3/experiments/exp_007_delayed_energy_return/REPORT.md).
-Definitions remain in the original [EXP-005 protocol](https://github.com/patriciomvera/seed-world-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/experiments/exp_005_visual_prey_pursuit/PROTOCOL.md),
-[EXP-006 protocol](https://github.com/patriciomvera/seed-world-model/blob/4d60120a9ad53855fb6aad90d55f1a69b708d485/v0_3/experiments/exp_006_relative_motion_action_learning/PROTOCOL.md),
-and [archived EXP-007 protocol](https://github.com/patriciomvera/seed-world-model/blob/e3759d4caba6c98470da92661dc45b04a451be54/v0_3/experiments/exp_007_delayed_energy_return/PROTOCOL.md).
+Immutable evidence: [EXP-005 report](https://github.com/patriciomvera/seed-model/blob/f3c545ac46b71500f303c12f6e0004c2c8480836/v0_3/experiments/exp_005_visual_prey_pursuit/REPORT.md),
+[EXP-005 analysis](https://github.com/patriciomvera/seed-model/blob/f3c545ac46b71500f303c12f6e0004c2c8480836/v0_3/experiments/exp_005_visual_prey_pursuit/results/analysis.json),
+[EXP-006 report](https://github.com/patriciomvera/seed-model/blob/4d60120a9ad53855fb6aad90d55f1a69b708d485/v0_3/experiments/exp_006_relative_motion_action_learning/REPORT.md),
+[EXP-006 analysis](https://github.com/patriciomvera/seed-model/blob/4d60120a9ad53855fb6aad90d55f1a69b708d485/v0_3/experiments/exp_006_relative_motion_action_learning/results/analysis.json),
+and [supplementary EXP-007 report](https://github.com/patriciomvera/seed-model/blob/e3759d4caba6c98470da92661dc45b04a451be54/v0_3/experiments/exp_007_delayed_energy_return/REPORT.md).
+Definitions remain in the original [EXP-005 protocol](https://github.com/patriciomvera/seed-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/experiments/exp_005_visual_prey_pursuit/PROTOCOL.md),
+[EXP-006 protocol](https://github.com/patriciomvera/seed-model/blob/4d60120a9ad53855fb6aad90d55f1a69b708d485/v0_3/experiments/exp_006_relative_motion_action_learning/PROTOCOL.md),
+and [archived EXP-007 protocol](https://github.com/patriciomvera/seed-model/blob/e3759d4caba6c98470da92661dc45b04a451be54/v0_3/experiments/exp_007_delayed_energy_return/PROTOCOL.md).
 
 ### Attribution and counterexamples
 
@@ -170,7 +170,7 @@ executable freeze**. Historical provenance labels are unchanged; dirty productio
 files, local tests, and checkpoint caches are untouched. No missing implementation
 was reconstructed. No planned figures or separate detailed mechanism summary
 were found, and no replacements were generated. See the immutable
-[provenance archive](https://github.com/patriciomvera/seed-world-model/blob/e3759d4caba6c98470da92661dc45b04a451be54/v0_3/experiments/exp_007_delayed_energy_return/PROVENANCE_ARCHIVE.md)
+[provenance archive](https://github.com/patriciomvera/seed-model/blob/e3759d4caba6c98470da92661dc45b04a451be54/v0_3/experiments/exp_007_delayed_energy_return/PROVENANCE_ARCHIVE.md)
 for hashes and precise limits. These limitations retain EXP-007's supplementary
 placement and do not prevent closure.
 
@@ -187,14 +187,14 @@ new closure-documentation commit.
 | Associative capacity / trace / retention | 16 entries / 3 transitions, decay 0.5 / 12 transitions |
 | Associative learning rate | 0.5 |
 
-Verified against the [immutable freeze record](https://github.com/patriciomvera/seed-world-model/blob/42e0e26d0938791fab6fb06458c5f1f1962a11c2/v0_3/experiments/exp_005_visual_prey_pursuit/FREEZE_RECORD.md).
+Verified against the [immutable freeze record](https://github.com/patriciomvera/seed-model/blob/42e0e26d0938791fab6fb06458c5f1f1962a11c2/v0_3/experiments/exp_005_visual_prey_pursuit/FREEZE_RECORD.md).
 The available raw configuration, manifests, runner, and analysis hashes match
 that record; canonical JSON hashes and raw-byte hashes use different conventions.
 
 For reproduction, use the complete historical executable tree with its
-[configuration](https://github.com/patriciomvera/seed-world-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/experiments/exp_005_visual_prey_pursuit/config.json),
-[evaluation manifest](https://github.com/patriciomvera/seed-world-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/experiments/exp_005_visual_prey_pursuit/evaluation_manifest.json),
-and [runner](https://github.com/patriciomvera/seed-world-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/experiments/exp_005_visual_prey_pursuit/run.py),
+[configuration](https://github.com/patriciomvera/seed-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/experiments/exp_005_visual_prey_pursuit/config.json),
+[evaluation manifest](https://github.com/patriciomvera/seed-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/experiments/exp_005_visual_prey_pursuit/evaluation_manifest.json),
+and [runner](https://github.com/patriciomvera/seed-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/experiments/exp_005_visual_prey_pursuit/run.py),
 not a reconstruction from this prose or the dirty working tree. These immutable
 references specify the geometry, sensing, capture, energy, ties, and seed rules.
 No reproduction was executed for closure.
@@ -202,9 +202,9 @@ No reproduction was executed for closure.
 The organism combines inherited survival ROM and recovery; ideal newborn-relative
 self-orientation; bounded candidate-local associations; one acquired food-place
 anchor; and installed return/local search. Inspect its historical
-[transition](https://github.com/patriciomvera/seed-world-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/seed_model/moving_prey.py),
-[orientation](https://github.com/patriciomvera/seed-world-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/seed_model/orientation.py),
-and [spatial memory](https://github.com/patriciomvera/seed-world-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/seed_model/spatial_memory.py).
+[transition](https://github.com/patriciomvera/seed-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/seed_model/moving_prey.py),
+[orientation](https://github.com/patriciomvera/seed-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/seed_model/orientation.py),
+and [spatial memory](https://github.com/patriciomvera/seed-model/blob/e090753800d40ac90189357daa967de6edc546fe/v0_3/seed_model/spatial_memory.py).
 This reference has **no visual guidance or relative-action selector**. It uses
 ideal sensing/integration and a single anchor, not a learned food classifier,
 general map, learned interception policy, or biologically validated organism.

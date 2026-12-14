@@ -116,7 +116,7 @@ construction and the aggregation — lives in `seed_world/phase3f_innate_closure
 defined, computed or configurable here.**
 
 Contract: [`docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md`](
-https://github.com/patriciomvera/seed-world-model/blob/main/docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md)
+https://github.com/patriciomvera/seed-model/blob/main/docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md)
 
 ## What runs
 
@@ -259,9 +259,9 @@ MOUNT_DRIVE = True  # @param {type:"boolean"}
 RUN_MODE = "verify_only"  # @param ["verify_only", "closure_campaign"]
 CLOSURE_CAMPAIGN_AUTHORIZED = False  # @param {type:"boolean"}
 
-REPO_DIR = "/content/seed-world-model"
-REPO_PUBLIC_URL = "https://github.com/patriciomvera/seed-world-model.git"
-REPO_SLUG = "patriciomvera/seed-world-model"
+REPO_DIR = "/content/seed-model"
+REPO_PUBLIC_URL = "https://github.com/patriciomvera/seed-model.git"
+REPO_SLUG = "patriciomvera/seed-model"
 V0_2_DIR = REPO_DIR + "/v0_2"
 RUNNER = "tools/run_phase_3f_innate_closure.py"
 

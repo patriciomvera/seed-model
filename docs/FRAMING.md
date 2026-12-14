@@ -32,9 +32,10 @@ happens to encounter.
 - **Frozen encoder = phylogeny** — the inherited "seed."
 - **Learned world model = ontogeny** — the tuning of that seed to *this* world.
 
-The project name encodes the claim: a **seed** carries the *form* but requires a
-particular *soil and light* to become **this** plant. "Seed World Model" is not decorative
-— it is the thesis in two words.
+The name **Seed Model** reflects this distinction. A seed carries an inherited
+structure. The soil and light it encounters shape the plant it becomes. In the
+simulation, we ask how an organism's inherited capacities and individual
+experience shape its behavior.
 
 ### Position vs the engineering frontier (position, do not disparage)
 
