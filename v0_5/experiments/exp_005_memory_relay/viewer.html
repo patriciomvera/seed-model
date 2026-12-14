@@ -15,11 +15,12 @@ input{accent-color:var(--green);cursor:pointer}.slider{display:flex;align-items:
 <div class="slider"><b id="time"></b><input aria-label="Step" id="scrub" type="range" min="0" max="256" value="0"><b id="end"></b></div>
 <div class="controls" style="margin-bottom:12px"><button id="play" class="act">Play</button><button id="back">−1</button><button id="fwd">+1</button><button id="start">Birth</button><button id="fork">Transfer</button><button id="sixty">Step 64</button><button id="split">First split</button><button id="meal">Next catch</button><button id="write">First local write</button><button id="finish">End</button><select id="speed" aria-label="Speed"><option value="6">6/s</option><option value="15" selected>15/s</option><option value="30">30/s</option><option value="60">60/s</option><option value="120">120/s</option></select></div>
 <div class="panels" id="cards"></div>
-<div class="foot"><span>● Orange prey</span><span>◇ Remembered feeding place</span><span>▧ Solid obstacle</span><span>Trail shows the last 64 steps by default.</span></div>
+<div class="foot"><span>● Prey marker</span><span>○ Mouth at recorded pose</span><span>◇ Remembered feeding place</span><span>▧ Solid obstacle</span><span>Trail shows the last 64 steps by default.</span></div>
 <div id="probe"></div>
 <section class="section"><h2 id="studyTitle"></h2><div id="findings" class="findings"></div><details><summary>How to read the experiment</summary><div id="methods" class="note"></div></details></section>
 <footer style="margin-top:20px" class="mono">SEED MODEL / 14 DEC 2026 &nbsp; · &nbsp; RECORDED SIMULATIONS &nbsp; · &nbsp; OFFLINE REPLAY</footer></main>
 <script>
+/*DRAW_BODY*/
 const S=/*STUDY*/, IDs=/*IDS*/, DATA=/*DATA*/;
 const $=k=>document.getElementById(k), on=(k,fn)=>$(k).onclick=fn;
 let group='L',gen='C',d=null,seq=[],t=0,limit=0,fork=null,split=null,writing=null,ref=0,playing=false,token=0;
@@ -37,7 +38,7 @@ function hero(){
  const cells=l?[[S.contrasts['BT-BO'].split64+' / 64','B issued different commands in the first 64 steps when A had faced obstacles.'],[v.rewritten_split64+' / '+v.both_rewritten,'C changed a command even among pairs where both B donors passed a place learned by B.'],[S.probes.late.local_all.changed_sets+' / 64','C responded to removing its locally updated records at least once during steps 65–256.']]:[[u.n+' / 128','Fresh worlds met the prospective return criterion. No survival outcome was used to choose the fork.'],[u.gains+' gained · '+u.losses+' lost','Changes in U survival to step 1,024. The reverse transfer is a paired comparison.'],[S.historical.U.n+' / 128','Worlds also meeting the historical screen at their first different command. Each pair supplies two directions.']];
  $('findings').innerHTML=cells.map(([n,label])=>'<div><strong>'+n+'</strong>'+label+'</div>').join('');
  $('methods').innerHTML=l?'<p>Each set has two versions of A. They start identically in water with or without three barriers. B and C are new organisms with aligned birth frames, the same food axis and independent random streams. Each receives a food location and retained visual associations, if present. Their ages, energy, reflexes, ongoing turns and random states stay their own.</p><p>Only the three squares in A’s arena differ in the main contrast. A split in C identifies a downstream effect of that exposure. The controller stores no obstacle map. The two transfers are experimental interventions. In the additional controls, B starts blank or C starts blank. The same-state checks remove last-written records for one decision and discard that branch. Cue values may blend earlier and later credit.</p>':'<p>U starts with one usable unit. Y starts with 0.75 usable and 0.25 in yolk. Both have moving prey from the start. The two profiles create a donor pair. The replay compares a recipient with its own copy while holding everything except the stored coordinates fixed at the intervention. The screen retains equal turns. The historical screen requires the very first different command to be a simultaneous return.</p><p>Unselected worlds show only the two energy profiles. Both directions within one world are dependent. The featured case follows a predetermined selection rule. The original E14 is a control outside the 128 worlds.</p>';
- $('methods').innerHTML+='<p>Movement shows recorded poses. The prey color in this display is a marker. Arrows show the resulting heading. Angles refer to issued commands. Positions are rounded to 0.001 body length for display. The split button uses unrounded commands. Time is measured in simulation steps. The intervals describe sampling within the specified simulation.</p>';
+ $('methods').innerHTML+='<p>The outline, eye positions and gold mouth ring come from the fixed simulation body. One grid interval equals one world unit. Captures are checked along the movement, while the ring shows the mouth at the recorded pose. Eye dots and orange prey markers are enlarged for visibility. Arrows show the resulting heading. Angles refer to issued commands. Display positions and headings are rounded to 0.001 world unit and 0.001 radian. The split button uses unrounded commands. Time is measured in simulation steps. The intervals describe sampling within the specified simulation.</p>';
 }
 function stop(){playing=false;cancelAnimationFrame(ref);$('play').textContent='Play'}
 function options(el,items){el.replaceChildren(...items.map(([key,label])=>new Option(label,key)))}
@@ -93,7 +94,7 @@ function setup(){
   if(gen==='C' && k==='CT-CO'){
     const id=$('caseList').value;
     if(id==='L3-012')h='B left different places in the two histories. The two C larvae make the same moves and catch six prey each.';
-    if(id==='L3-004')h='B replaced A’s place in both histories. C turns in opposite directions at birth.';
+    if(id==='L3-004')h='In both histories B stored a new location. The two copies of C turn in opposite directions at birth.';
     if(id==='L3-000')h='B stored its own feeding place at step 80 on the left and 78 on the right. Both copies of C find food at 12.';
   }
   text=h+' '+(split?'First different command at step '+split+'.':'Both issue the same commands throughout.');
@@ -119,24 +120,32 @@ function tank(i){
  $('stat'+i).innerHTML=[['Reserve',(f[7]/1024).toFixed(3)],['Catches',f[8]],['Stored place',writer(k,p,s)],['Advance',f[11].toFixed(2)]].map(([h,b])=>'<div><span>'+h+'</span><b>'+b+'</b></div>').join('');
  const width=cv.clientWidth,height=cv.clientHeight,ratio=Math.min(2,window.devicePixelRatio||1);
  if(cv.width!==Math.round(width*ratio)||cv.height!==Math.round(height*ratio)){cv.width=Math.round(width*ratio);cv.height=Math.round(height*ratio)}
- const c=cv.getContext('2d'),unit=Math.min((height-16)/10,(width-22)/d.w),ox=(width-d.w*unit)/2,oy=(height-10*unit)/2;
- const X=x=>ox+x*unit/1000,Y=y=>oy+unit*(10-y/1000);
+ const c=cv.getContext('2d'),unit=Math.min((height-16)/a.h,(width-22)/a.w),ox=(width-a.w*unit)/2,oy=(height-a.h*unit)/2;
+ if(unit<=0)return;
+ const X=x=>ox+x*unit/1000,Y=y=>oy+unit*(a.h-y/1000);
  c.setTransform(ratio,0,0,ratio,0,0);c.fillStyle=i?'#112735':'#0b2b30';c.fillRect(0,0,width,height);
  let grad=c.createRadialGradient(width*.38,height*.22,10,width*.38,height*.22,width*.74);
  grad.addColorStop(0,i?'#233d51':'#16474b');grad.addColorStop(1,'#0c252c');c.fillStyle=grad;c.fillRect(0,0,width,height);
  const color=i?'#ceb1ff':'#85f3d1';
  function dot(x,y,r,h){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=h;c.fill()}
- c.lineWidth=1;c.strokeStyle='#bfd6cf45';c.strokeRect(ox,oy,unit*d.w,10*unit);
- for(let x=1;x<d.w;x++)for(let y=1;y<10;y++)dot(ox+x*unit,oy+y*unit,1,'#c3e4e039');
- if(k==='AT')for(let [x,y] of d.blocks){c.fillStyle='#c9dbda55';c.strokeStyle='#bed4cf';c.fillRect(X(x*1000-350),Y(y*1000+350),unit*.7,unit*.7);c.strokeRect(X(x*1000-350),Y(y*1000+350),unit*.7,unit*.7)}
+ c.lineWidth=1;c.strokeStyle='#bfd6cf45';c.strokeRect(ox,oy,unit*a.w,a.h*unit);
+ for(let x=1;x<a.w;x++)for(let y=1;y<a.h;y++)dot(ox+x*unit,oy+y*unit,1,'#c3e4e039');
+ if(k==='AT')for(const [x,y] of d.blocks){
+   const square=[X((x-d.side/2)*1000),Y((y+d.side/2)*1000),unit*d.side,unit*d.side];
+   c.fillStyle='#c9dbda55';c.strokeStyle='#bed4cf';c.fillRect(...square);c.strokeRect(...square)
+ }
  if($('trail').checked){let left=$('long').checked?0:Math.max(0,s-64);c.lineWidth=1.7;c.lineCap='round';c.strokeStyle=color;
  for(let j=left+1;j<=s;j++){let aa=frames[j-1],bb=frames[j];c.globalAlpha=.15+.75*(j-left)/(s-left);c.beginPath();c.moveTo(X(aa[0]),Y(aa[1]));c.lineTo(X(bb[0]),Y(bb[1]));c.stroke()}c.globalAlpha=1}
  for(let j of [3,5])if(f[j]>=0){let x=X(f[j]),y=Y(f[j+1]);c.shadowBlur=13;c.shadowColor='#fb8c53';dot(x,y,5.2,'#ff9567');c.shadowBlur=0;dot(x-1,y-1,2.2,'#fff6da')}
  if(p&&$('memory').checked){let x=X(p[0]),y=Y(p[1]);c.save();c.translate(x,y);c.rotate(Math.PI/4);c.strokeStyle='#ffe1a1';c.lineWidth=1.9;c.strokeRect(-8,-8,16,16);c.restore()}
- const px=X(f[0]),py=Y(f[1]);c.save();c.translate(px,py);c.rotate(-f[2]/1000);
- if(s===split&&!exhausted){c.strokeStyle=color;c.lineWidth=2.3;c.beginPath();c.moveTo(15,0);c.lineTo(36,0);c.lineTo(29,5);c.moveTo(36,0);c.lineTo(29,-5);c.stroke()}
- c.scale(Math.max(.83,unit/31),Math.max(.83,unit/31));c.fillStyle=color;c.shadowColor=color;c.shadowBlur=7;c.beginPath();c.moveTo(-19,0);c.bezierCurveTo(-10,-.6,14,-15,14,0);c.bezierCurveTo(14,15,-10,.6,-19,0);c.fill();c.shadowBlur=0;
- for(let v of [-1,1]){dot(9,3*v,2.3,'#fcfdf2');dot(9.4,3*v,1.7,'#0a2736')}c.restore();
+ const px=X(f[0]),py=Y(f[1]),heading=f[2]/1000;
+ drawBody(c,a.body,px,py,heading,unit,color);
+ if(s===split&&!exhausted){
+   const [forward,,radius]=a.body.mouth;
+   c.save();c.translate(px,py);c.rotate(-heading);c.translate((forward+radius)*unit+3,0);
+   c.strokeStyle=color;c.lineWidth=2.3;c.beginPath();c.moveTo(0,0);c.lineTo(20,0);
+   c.lineTo(13,5);c.moveTo(20,0);c.lineTo(13,-5);c.stroke();c.restore()
+ }
  if(exhausted){c.fillStyle='#05151dc4';c.fillRect(0,0,width,height);c.textAlign='center';c.fillStyle='#fcf8f0';c.font='21px Georgia';c.fillText('Exhausted at '+s,width/2,height/2+6)}
 }
 function paint(){

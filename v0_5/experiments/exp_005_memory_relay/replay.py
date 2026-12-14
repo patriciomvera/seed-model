@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 
+from .morphology import DRAW_BODY_JS, fixed_geometry
 from .replicate import HERE,sim,pilot
 from .seeds import R,L
 from v0_4.reference.spatial_memory import update, ReturnState
@@ -17,7 +18,7 @@ def code(obj):
     return base64.b64encode(gzip.compress(raw,compresslevel=3,mtime=0)).decode()
 
 
-def packed(life, origin, prey, fork=None, changed=None):
+def packed(life, origin, prey, config, fork=None, changed=None):
     # Millibody rendering resolution. Memory coordinates are rotated into the common birth frame.
     x,y,h=origin
     def project(anchor):
@@ -64,18 +65,20 @@ def packed(life, origin, prey, fork=None, changed=None):
                 places[j]=[*place,writer] if place else None
             count+=int(bool(f['caught']))
         push(f['pose'],f['prey'],f['energy'],f['issued'],f['mode'])
-    return dict(f=data,places=places,inputs=life.get('received'),outputs=life.get('leaving'))
+    return dict(f=data,places=places,inputs=life.get('received'),outputs=life.get('leaving'),
+                body=fixed_geometry(config),w=config.world.width,h=config.world.height)
 
 
 def pack_rep(d):
     c=d['case']
-    _,s,*_=sim.setup(c,'U',0)
+    starts={arm:sim.setup(c,arm,0)[:2] for arm in ('U','Y')}
     runs={}
     for k,v in {**d['base'],**d['branches']}.items():
+        cfg,s=starts[k[0]]
         t=int(k[1:]) if len(k)>1 else None
         z=d['tests'][str(t)]['U' if k[0]=='Y' else 'Y'] if t else None
-        runs[k]=packed(v,c['poses'][0],[p.position(0) for p in s.prey],t,z)
-    return dict(runs=runs,p=d['primary'],h=d['historical'],ex=d['excluded'],w=12)
+        runs[k]=packed(v,c['poses'][0],[p.position(0) for p in s.prey],cfg,t,z)
+    return dict(runs=runs,p=d['primary'],h=d['historical'],ex=d['excluded'])
 
 
 def pack_link(d,variants):
@@ -87,10 +90,10 @@ def pack_link(d,variants):
                            'entries':d['lives']['C'+k[1]]['received']['entries']}
         c=d['scenes']['C' if k in variants else k[0]]
         start=arena.birth(c,'B' if k=='AT' else 'C')
-        runs[k]=packed(v,c['poses'][0],[p.position(0,False) for p in start[1].prey])
+        runs[k]=packed(v,c['poses'][0],[p.position(0,False) for p in start[1].prey],start[0])
     probes=[[round(math.degrees(r['without_'+label][0]),2),round(r['without_'+label][1],3)]
             if r['without_'+label]!=r['issued'] else None for r in d['shadows'] for label in ('incoming','local')]
-    return dict(runs=runs,w=10,blocks=d['scenes']['A']['blocks'],probe=probes)
+    return dict(runs=runs,blocks=d['scenes']['A']['blocks'],side=arena.SIDE,probe=probes)
 
 
 def make(raw,results,output):
@@ -121,9 +124,9 @@ def make(raw,results,output):
                 note='Early split' if (rec['splits']['CT-CO'] or 257)<=64 else 'No early split'
             ids[section].append([name,note])
             packed_data[name]=code(rec)
-    template=(HERE/'viewer.html').read_text(encoding='utf8')
+    template=(HERE/'viewer.html').read_text(encoding='utf8').replace('/*DRAW_BODY*/', DRAW_BODY_JS)
     html=template.replace('/*STUDY*/',json.dumps(study)).replace('/*IDS*/',json.dumps(ids)).replace('/*DATA*/',json.dumps(packed_data,separators=(',',':')))
-    output.write_text(html,encoding='utf8')
+    output.write_text(html, encoding='utf8', newline='\n')
 
 
 if __name__=='__main__':
