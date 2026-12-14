@@ -44,7 +44,7 @@ frozen protocols, results, or version closures.
 | v0.2 | [Version documentation map](v0_2/README.md) · [Implemented organism and final closeout](../v0_2/README.md) |
 | v0.3 | [Canonical closure](v0_3/V0_3_CLOSURE.md) · [Provisional design record](v0_3/README.md) · [Implementation and evidence index](../v0_3/README.md) |
 | v0.4 | [Canonical closure — stage closed](v0_4/V0_4_CLOSURE.md) · [Local evidence and playback review](v0_4/review_2026_11_21/REVIEW.md) · [EXP-007 dyadic findings](../v0_4/experiments/exp_007_dyadic_competition/FINDINGS.md) · [EXP-007B visibility findings](../v0_4/experiments/exp_007b_peer_visibility/FINDINGS.md) · [Canonical D3 design and deviation record](v0_4/README.md) · [Corrected EXP-001 implementation and pilot](../v0_4/experiments/exp_001_shared_world_pilot/corrected/README.md) |
-| v0.5 | [Research direction](v0_5/README.md) · Development, counterfactual capacity, learned option value and recognition among several organisms. |
+| v0.5 | [Closure and growth plan](v0_5/V0_5_CLOSURE.md) · [Experiment guide](v0_5/README.md) · [EXP-005 memory relay](../v0_5/experiments/exp_005_memory_relay/README.md) |
 
 For v0.2, use [design and contracts](v0_2/design/README.md) to reconstruct decisions,
 [reports and closeouts](v0_2/reports/README.md) to inspect what happened, and

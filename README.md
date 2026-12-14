@@ -45,6 +45,9 @@ A turning point in [v0.4](docs/v0_4/V0_4_CLOSURE.md) was learning when to approa
 | [EXP-003 · Yolk](v0_5/experiments/exp_003_yolk/RESULTS.md) | After a 64-step wait for prey, 10 of 16 baseline larvae survived. All 16 survived with extra energy, whether supplied gradually or up front. |
 | [EXP-004 · Crossed lines](v0_5/experiments/exp_004_crossed_lines/RESULTS.md) | After a memory exchange, 99 of 120 larvae recovered quickly, compared with 108 keeping their own memories. [Instinct follow-up](v0_5/analyses/exp_004_instinct/README.md) |
 | [Obstacle removal · Exploratory](v0_5/analyses/obstacle_transfer/README.md) | O48 and G57 show how a food cue or an unfinished turn can affect a later hunt. In G04 a narrower search took longer. [Four offline replays](v0_5/analyses/obstacle_transfer/README.md#watch-the-four-replays-offline) |
+| [EXP-005 · Memory relay](v0_5/experiments/exp_005_memory_relay/RESULTS.md) | After two transfers, C changed a command in 55 of 64 sets. In a separate E14 replication, the coordinate swap changed survival for 3 of 86 eligible up-front recipients. [Two turns at L3-035](https://github.com/patriciomvera/seed-model/raw/7c1c2dfbfa98ab7ef34e6f0818a534cbf66f3c87/v0_5/experiments/exp_005_memory_relay/Seed-L3-035.html) |
+
+[Read the v0.5 closure](docs/v0_5/V0_5_CLOSURE.md) · [Download the full EXP-005 replay](https://github.com/patriciomvera/seed-model/raw/0cded0220a3147b696dcb51bcfb0b5289b4bc3dd/v0_5/experiments/exp_005_memory_relay/Seed-EXP005.html) · [Reproduce EXP-005](v0_5/experiments/exp_005_memory_relay/README.md)
 
 **Next question.** Could an early meal change the body available for the next hunt? The current body stays fixed. [Development during a lifetime](docs/v0_5/README.md#development-during-a-lifetime) separates proposed changes in growth and metabolism from acquired experience.
 

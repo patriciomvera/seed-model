@@ -1,9 +1,14 @@
-# Seed Model v0.5 — Research direction
+# Seed Model v0.5 · Experiments and closure
 
-**Decision date:** 2026-11-21 (America/Santiago)  
-**Update of 2026-12-12.** The five-larva pilot, first-meal intervention, solitary feeding study and reciprocal memory experiment have run. Counterfactual reasoning by the organism, learned option value and recognition remain open questions.
+**Closed on 14 December 2026.** [Read the closure and the v0.6 growth plan](V0_5_CLOSURE.md). The original research direction dates to 21 November 2026.
 
 [Interactive E14 replay](https://huggingface.co/spaces/MrPatoVera/seed-model) · [Technical sheet (PDF)](https://huggingface.co/spaces/MrPatoVera/seed-model/resolve/main/Seed-Model-Technical-Sheet.pdf) · [Reproduce and verify](../REPRODUCIBILITY.md)
+
+## [EXP-005 · The memory relay](../../v0_5/experiments/exp_005_memory_relay/RESULTS.md)
+
+After two experimental transfers of feeding records, changing A’s environment changed at least one of C’s first 64 commands in 55 of 64 sets. In a separate replication of E14, exchanging the remembered coordinates changed survival in 3 of 86 eligible up-front recipients. Two gained survival and one lost it.
+
+[Complete replay](https://github.com/patriciomvera/seed-model/raw/0cded0220a3147b696dcb51bcfb0b5289b4bc3dd/v0_5/experiments/exp_005_memory_relay/Seed-EXP005.html) · [Two turns in L3-035](https://github.com/patriciomvera/seed-model/raw/7c1c2dfbfa98ab7ef34e6f0818a534cbf66f3c87/v0_5/experiments/exp_005_memory_relay/Seed-L3-035.html) · [Code and reproduction guide](../../v0_5/experiments/exp_005_memory_relay/README.md)
 
 ## [Featured finding · V05-OBS-001](V05_OBS_001_MEMORY_AND_ACTION.md)
 
@@ -36,6 +41,8 @@ This exploratory check reuses the 120 eligible recipients. With only inherited c
 - [Architecture note and comparisons with recent world models](EXP_002_ARCHITECTURE.md). The post hoc review follows one matched history to the next prey award and separates observer interventions from decisions available to the organism.
 
 ## Development during a lifetime
+
+The [v0.6 plan](V0_5_CLOSURE.md#boundary-between-v05-and-v06) ties each larva’s visible shape to the body used by the simulator at that step.
 
 **Design direction · 2026-12-12.** The current larvae spend energy and learn with a fixed body. The next question is whether an early meal can also change the body available for a later hunt. Two larvae of the same age could then differ in size, hunger and experience. The feeding–growth relationship is a hypothesis to test. The first implementation tracks elapsed steps and a finite internal energy pool. Growth and changes in body shape remain open.
 

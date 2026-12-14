@@ -247,3 +247,9 @@ Why did nearly identical paths sometimes separate? Patricio Vera’s playback ob
 A loop in [O48](../v0_5/analyses/obstacle_transfer/pilot/follow48/README.md) suggested a larva might remember an obstacle. Replaying the path revealed that it had already crossed the old site. In the [triangle and row comparison](../v0_5/analyses/obstacle_transfer/geometry/RESULTS.md), transferring food memories changed 55 of 64 paths, with little consistent evidence of avoidance. In a separate G57 replay, canceling one pending recovery turn shortened life by 448 steps.
 
 The clear-water control raised another question. Did a narrower search help a larva reach food sooner? In [G04](../v0_5/analyses/obstacle_transfer/README.md), keeping a feeding place delayed the next catch by 37 steps. Across 64 fresh starts, 45 fed again within 64 moves with the place and 62 after removing it once. Keeping the place while changing the forward advance on returns raised the count to 59. The [exploratory supplement](../v0_5/analyses/obstacle_transfer/README.md#watch-the-four-replays-offline) includes all four offline replays.
+
+## 2026-12-14 · Closing v0.5 with the memory relay
+
+In [EXP-005](../v0_5/experiments/exp_005_memory_relay/RESULTS.md) an experimenter copied feeding records from A to B and from B to C. Changing A’s exposure to obstacles changed a command in C in 55 of 64 matched sets. A separate replication changed the remembered coordinates in 86 eligible up-front recipients. Two gained survival and one lost it.
+
+The [L3-035 close-up](../v0_5/experiments/exp_005_memory_relay/README.md) isolates two successive turns. The new viewers draw the fixed body from the simulation. The [v0.5 closure](v0_5/V0_5_CLOSURE.md) carries that requirement into v0.6, when development may change the body used for the next hunt.
