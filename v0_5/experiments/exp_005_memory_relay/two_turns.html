@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seed · L3-035 · Two turns</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;color:#153932;background:#f7f6ef;margin:auto;max-width:1190px;padding:20px}header,.bar,.top,footer{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:1px solid #bccdc6;color:#0e6757}h1{font:normal clamp(31px,5vw,51px)/1.07 Georgia,serif;letter-spacing:-1.4px;margin:19px 0 7px}em{color:#086954}p{max-width:940px;color:#445f5b;margin:6px 0 15px}.bar{justify-content:start}button{background:white;border:1px solid #cbd6ce;padding:8px 13px;font:inherit;color:inherit;border-radius:7px;cursor:pointer}button.sel,button:hover{background:#086954;color:#fff}input{flex:1;min-width:160px;accent-color:#086954}#text{background:#e1eee6;border-left:3px solid #0c6955;padding:10px 14px;margin:14px 0}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}article{background:white;border-radius:12px;border:1px solid #d5ded6;overflow:hidden}canvas{width:100%;aspect-ratio:360/310;display:block;background:#0d3036}article:first-child canvas{background:#162b3e}article:last-child canvas{background:#133141}.top{padding:12px 13px;font-size:14px}small{color:#56716c;font-size:12px}.s{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:12px}.s b{display:block;font-size:15px;font-weight:600}.s span{font-size:12px;color:#516761}footer{margin-top:18px;border-top:1px solid #c9d6cb;padding:12px 0;font-size:13px;color:#48625f}#time{min-width:72px;font-weight:bold}.hit{color:#08715a;font-weight:700}@media(max-width:850px){main{grid-template-columns:1fr}canvas{max-width:420px;margin:auto}.top,.s{padding:8px 12px}body{padding:12px}button{font-size:13px;padding:7px}input{min-width:65%}}
+</style>
+<header><b>Seed Model &nbsp; v0.5</b><small>EXP-005 &nbsp; / &nbsp; L3-035 &nbsp; / &nbsp; EXPLORATORY REPLAY</small></header>
+<h1>Two turns <em>within reach of food</em></h1>
+<p>All three panels start with the violet C from the original open-water lineage. Each alternative changes one random draw. Each copy keeps the original random stream. Later decisions can change when a draw is used.</p>
+<div id="ctrl" hidden><div class="bar"><button class="sel" id="play">Play</button><button id="back">−1</button><button id="next">+1</button><button data-t="254">Before</button><button data-t="255">255</button><button data-t="256">256</button><button data-t="281">Next meal · 281</button><span id="time"></span><input aria-label="Step" id="seek" type="range" min="247" max="281" value="256"></div></div>
+<div id="text">Step 256 · The original turns in place again. Changing the first or second draw alone leads to a catch.</div><noscript>Enable JavaScript to play this offline replay.</noscript><main><article><div class="top"><b>Original · violet C</b><span id="label0">Turn in place</span></div><canvas id="cv0" width="720" height="620" aria-label="Recorded trajectory"></canvas><div class="s"><span>Turn<b id="i0_0">+20°</b></span><span>Advance<b id="i0_1">0.00</b></span><span>Draw<b id="i0_2">0.9889</b></span><span>Reserve<b id="i0_3">0.930</b></span></div></article><article><div class="top"><b>Change step 255</b><span id="label1">Turn in place</span></div><canvas id="cv1" width="720" height="620" aria-label="Recorded trajectory"></canvas><div class="s"><span>Turn<b id="i1_0">-20°</b></span><span>Advance<b id="i1_1">0.00</b></span><span>Draw<b id="i1_2">0.9889</b></span><span>Reserve<b id="i1_3">0.996</b></span></div></article><article><div class="top"><b>Change step 256</b><span id="label2">Caught prey</span></div><canvas id="cv2" width="720" height="620" aria-label="Recorded trajectory"></canvas><div class="s"><span>Turn<b id="i2_0">-20°</b></span><span>Advance<b id="i2_1">0.20</b></span><span>Draw<b id="i2_2">0.5000*</b></span><span>Reserve<b id="i2_3">1.000</b></span></div></article></main><p><small>Orange dot = prey. A gold ring marks a capture. Advance is the commanded distance in body lengths. The camera pulls back after 257.</small></p>
+<footer><b>Why “approach” can mean zero advance</b><span>Threshold for the original at 255 and 256 · 0.95</span></footer>
+<p>The recorded controller mode was “approach” on both steps. The movement selector still allowed a turn in place. The original draws were above 0.95. An asterisk marks the single draw changed to 0.50 for each alternative. Memory, prey, energy and pose match the original up to each intervention.</p>
+<p><small>The original study stopped at 256. The original panel matches the archived history through 256. Steps 257–281 are an exploratory continuation. Alternative paths are experimental replays. They were not part of the original study. The camera pulls back after step 257. Body size stays fixed. The outline, eye positions and gold mouth ring follow the simulation geometry. Orange prey and eye dots are enlarged. Captures are checked along the movement.</small></p>
+<script>
+const records=/*RECORDS*/, geometry=/*BODY*/;
+const el=k=>document.getElementById(k);
+/*DRAW_BODY*/
+function paint([x,y,angle,trail,prey],i,step) {
+ const c=el('cv'+i).getContext('2d'),color=['#d5baff','#8eefd2','#96d6ff'][i];
+ const z=Math.max(0,Math.min(1,(step-257)/10)), u=z*z*(3-2*z);
+ const unit=102-67*u;
+ const x0=180-(2.24+2.76*u)*unit,y0=155+(5.42-.42*u)*unit;
+ c.setTransform(2,0,0,2,0,0); c.clearRect(0,0,360,310);
+ function dot(a,b,r,col){c.fillStyle=col;c.beginPath();c.arc(a,b,r,0,2*Math.PI);c.fill()}
+ for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)dot(x0+a*unit,y0-b*unit,1.1,'#bad9d93d');
+ c.lineJoin='round'; c.lineWidth=2.2; c.strokeStyle=color; c.globalAlpha=.62;
+ c.beginPath(); for(const p of trail)c.lineTo(...p); c.stroke(); c.globalAlpha=1;
+ for(const [a,b,hit] of prey){
+   dot(a,b,13,'#ff995038'); dot(a,b,6.2,'#ff9160');
+   if(hit){c.beginPath();c.arc(a,b,20,0,2*Math.PI);c.strokeStyle='#ffe197';c.stroke()}
+ }
+ drawBody(c,geometry,x,y,-angle*Math.PI/180,unit,color);
+}
+let t=256,timer=null;
+function draw(n){
+ t=Math.min(281,Math.max(247,Number(n)));el('back').disabled=t===247;el('next').disabled=t===281;el('seek').value=t;el('time').textContent='Step '+t;
+ el('text').textContent=t<255?'All three copies share the same recorded history. Watch the turn and advance at 255.':t===255?'The original turns in place. The middle copy advances 0.60 and catches the prey. The right copy still matches the original.':t===256?'The original turns in place again. The right copy advances 0.20 and catches the prey. The middle copy already ate at 255.':t===281?'Extended replay · The original finally catches a different prey on the far side.':'Extended replay · The original study ended at 256. The three histories now continue under the same rules.';
+ records[t-247].forEach((r,i)=>{paint(r[0],i,t);el('label'+i).textContent=r[1];el('label'+i).className=r[6]?'hit':'';for(let j=0;j<4;j++)el('i'+i+'_'+j).textContent=r[j+2]});
+ for(const b of document.querySelectorAll('[data-t]'))b.classList.toggle('sel',Number(b.dataset.t)===t)
+}
+function pause(){clearTimeout(timer);timer=null;el('play').textContent='Play'}
+function run(){if(t===281){pause();return}timer=setTimeout(()=>{draw(t+1);run()},t>=254&&t<=256?1400:t>=257?175:310)}
+el('play').onclick=()=>{if(timer){pause();return}if(t>=256)draw(247);el('play').textContent='Pause';run()};
+el('back').onclick=()=>{pause();draw(t-1)};el('next').onclick=()=>{pause();draw(t+1)};el('seek').oninput=e=>{pause();draw(e.target.value)};
+for(const button of document.querySelectorAll('[data-t]'))button.onclick=()=>{pause();draw(button.dataset.t)};
+draw(256);el('ctrl').hidden=false;
+</script></html>
