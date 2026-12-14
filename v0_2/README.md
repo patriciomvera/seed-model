@@ -15,8 +15,8 @@ registered closure criteria against a registered threshold of three, so **no fur
 additional seeds or additional replicates are required for the v0.2 closure**. See
 [v0.2 closure — innate survival baseline](#v02-closure--innate-survival-baseline).
 
-**Authoritative design.** [`docs/V0_2_SCOPE.md`](../docs/V0_2_SCOPE.md),
-[`docs/V0_2_BINOCULAR_CONTRACT.md`](../docs/V0_2_BINOCULAR_CONTRACT.md) and
+**Authoritative design.** [`docs/results/v0_02/V0_2_SCOPE.md`](../docs/results/v0_02/V0_2_SCOPE.md),
+[`docs/results/v0_02/V0_2_BINOCULAR_CONTRACT.md`](../docs/results/v0_02/V0_2_BINOCULAR_CONTRACT.md) and
 [`docs/INSTINCT.md`](../docs/INSTINCT.md). This README **summarizes** those documents; they
 remain authoritative. If code and contract disagree, the contract wins.
 
@@ -131,12 +131,12 @@ Responsibility → module. Detail lives in the authoritative documents linked be
 | Runner / CLI | `tools/run_phase_3f_energy.py` |
 
 Authoritative records:
-[protocol](../docs/V0_2_PHASE_3F_ENERGY_FORAGING_PROTOCOL.md) ·
-[amendment](../docs/V0_2_PHASE_3F_ENERGY_FORAGING_AMENDMENT.md) ·
-[local probe](../docs/V0_2_PHASE_3F_ENERGY_FORAGING_LOCAL_PROBE.md) ·
-[retention result](../docs/V0_2_PHASE_3F_ENERGY_FORAGING_RETENTION_RESULT.md) ·
-[food-memory result](../docs/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md) ·
-[innate-foraging result](../docs/V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md).
+[protocol](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_PROTOCOL.md) ·
+[amendment](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_AMENDMENT.md) ·
+[local probe](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_LOCAL_PROBE.md) ·
+[retention result](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_RETENTION_RESULT.md) ·
+[food-memory result](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md) ·
+[innate-foraging result](../docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md).
 
 ### The food contract used by the innate probe
 
@@ -155,7 +155,7 @@ This does **not** replace the historical **`FED` / `STARVED`** terminal contract
 a contact ends the bout. That contract is unchanged and still governs the earlier Phase 3-F
 diagnostics — the local probe, the retention probe and the food-memory probe. The
 continuing-life contract belongs to the innate condition alone and is governed by
-[`docs/V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md`](../docs/V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md)
+[`docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md`](../docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md)
 and the 2026-08-30 amendment in [`docs/INSTINCT.md`](../docs/INSTINCT.md).
 
 ### The three Phase 3-F findings
@@ -163,7 +163,7 @@ and the 2026-08-30 amendment in [`docs/INSTINCT.md`](../docs/INSTINCT.md).
 All three are `EXPLORATORY_DIAGNOSTIC_ONLY` with `verdict: null`. None resolves **O7** or
 **O8**, and none authorizes a formal campaign.
 
-**1. Retention diagnostic** — [full record](../docs/V0_2_PHASE_3F_ENERGY_FORAGING_RETENTION_RESULT.md)
+**1. Retention diagnostic** — [full record](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_RETENTION_RESULT.md)
 
 Natural food value **could** be written: ten naturally `FED` trajectories produced writes.
 Later `STARVED` learning **usually erased it** — 145 of 197 post-`STARVED` observations
@@ -172,7 +172,7 @@ write surviving to the end of learned training. **Action coupling remained unres
 lived food-reaching action sat at chance rank (8.209 against 8.0), but the value had largely
 vanished, so "uncoupled" and "gone before it could couple" could not be separated.
 
-**2. One-slot food-memory experiment** — [full record](../docs/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md)
+**2. One-slot food-memory experiment** — [full record](../docs/results/v0_02/V0_2_PHASE_3F_ENERGY_FORAGING_FOOD_MEMORY_RESULT.md)
 
 Stored food traces **survived** later `STARVED` episodes: 0 of 223 post-`STARVED` observations
 decreased a trace, against the control's 145 of 197, and all 10 material writes ended learned
@@ -181,7 +181,7 @@ against a chance level of 8.0, marginally worse than the control's 8.209. The me
 **improved retention and did not create food-seeking behavior**, which makes the negative a
 cleaner one: the value demonstrably persists and the actions are still at chance.
 
-**3. Innate-foraging probe** — [full record](../docs/V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md)
+**3. Innate-foraging probe** — [full record](../docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_RESULT.md)
 
 One integrated exploratory run, real frozen encoder, one registered seed, 8 bouts × 192
 transitions, 529.5 s. No seed search, no tuning, no retry, no memory mechanism.
@@ -212,7 +212,7 @@ competence.
 **Closed 2026-08-31.** The registered campaign
 `swm-p3f-0.4-innate-foraging-colab-closure-v1` ran from the pinned implementation commit
 `11e5255` on one Colab A100, under
-[`docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md`](../docs/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md).
+[`docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md`](../docs/results/v0_02/V0_2_PHASE_3F_INNATE_FORAGING_COLAB_CLOSURE.md).
 Every value in this section is copied from the campaign's own artifacts — `campaign_summary.json`,
 `campaign_validation.json` and `archive_record.json`. Nothing here is recomputed.
 
@@ -594,7 +594,7 @@ stack (torch 2.12.0+cpu, transformers 5.9.0); determinism is within-stack only.
 ## Stage B — minimal binocular predictor (first look)
 
 The smallest learned action-conditioned predictor that consumes the two ordered eye latents.
-Authoritative design: [`docs/V0_2_STAGE_B_CONTRACT.md`](../docs/V0_2_STAGE_B_CONTRACT.md). It
+Authoritative design: [`docs/results/v0_02/V0_2_STAGE_B_CONTRACT.md`](../docs/results/v0_02/V0_2_STAGE_B_CONTRACT.md). It
 changes no body, perception, encoder, policy, layout or emitted datum — Stage A is read-only
 input.
 
@@ -633,8 +633,8 @@ Stage B outputs land in `experiments/stage_b_first_look_v1/` — never inside
 
 Both experiments are frozen and reproducible; neither is rewritten in place. The project-level
 consequences are recorded in
-[`docs/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`](../docs/V0_2_ADAPTATION_EFFICIENCY_NOTE.md) and
-summarized in the 2026-07-27 project note in [`docs/V0_2_SCOPE.md`](../docs/V0_2_SCOPE.md).
+[`docs/results/v0_02/V0_2_ADAPTATION_EFFICIENCY_NOTE.md`](../docs/results/v0_02/V0_2_ADAPTATION_EFFICIENCY_NOTE.md) and
+summarized in the 2026-07-27 project note in [`docs/results/v0_02/V0_2_SCOPE.md`](../docs/results/v0_02/V0_2_SCOPE.md).
 
 ## Online random-walk bridge (`online_random_walk_bridge_v1`) — **closed**
 
@@ -644,7 +644,7 @@ eyes, 768-d ordered latent) under a common **online-generated random-walk** regi
 **static** world.
 
 Authoritative design:
-[`docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`](../docs/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md) —
+[`docs/results/v0_02/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md`](../docs/results/v0_02/V0_2_ONLINE_RANDOM_WALK_PROTOCOL.md) —
 **frozen 2026-08-01**, protocol version `swm-orw-1.0`.
 
 | Module | Role |
@@ -679,7 +679,7 @@ python tools/run_online_bridge.py capacity   # 256-stream feasibility check
 
 The formal campaign completed on 2026-08-08 — 10/10 runs, five paired replicates, one valid
 attempt per job, no replay. The closing record is
-[`docs/V0_2_ONLINE_BRIDGE_CLOSING.md`](../docs/V0_2_ONLINE_BRIDGE_CLOSING.md). The one
+[`docs/results/v0_02/V0_2_ONLINE_BRIDGE_CLOSING.md`](../docs/results/v0_02/V0_2_ONLINE_BRIDGE_CLOSING.md). The one
 permitted reading is that the v0.2 binocular package makes the perceptual consequences of
 ego-motion legible to the predictor **much earlier** under paired fresh online experience — a
 statement about adaptive efficiency within the observed budget, **not** about eventual quality,
@@ -696,9 +696,9 @@ static binocular world, is evaluated on matched static/moving counterfactuals to
 structure appears in its residual when part of the world changes autonomously.
 
 Authoritative design:
-[`docs/V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md`](../docs/V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md)
+[`docs/results/v0_02/V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md`](../docs/results/v0_02/V0_2_PHASE_3D_DISCOVERY_PROTOCOL_DRAFT.md)
 — a **DRAFT, not frozen, not a preregistration**, which cannot authorize a run. Build details:
-[`docs/V0_2_PHASE_3D_IMPLEMENTATION_PLAN.md`](../docs/V0_2_PHASE_3D_IMPLEMENTATION_PLAN.md).
+[`docs/results/v0_02/V0_2_PHASE_3D_IMPLEMENTATION_PLAN.md`](../docs/results/v0_02/V0_2_PHASE_3D_IMPLEMENTATION_PLAN.md).
 
 | Module | Role |
 |---|---|
@@ -741,10 +741,10 @@ are **not present in this repository**. Green infrastructure is not a reason to 
 
 ## Phase 3-E — online accommodation (`phase_3e_online_accommodation_v1`) — **closed**
 
-Closing record: [`docs/V0_2_PHASE_3E_CLOSING.md`](../docs/V0_2_PHASE_3E_CLOSING.md) —
+Closing record: [`docs/results/v0_02/V0_2_PHASE_3E_CLOSING.md`](../docs/results/v0_02/V0_2_PHASE_3E_CLOSING.md) —
 2026-08-15, protocol `swm-p3e-0.1-exploratory`, arm `v02_binocular`, **exploratory throughout**.
 Protocol and full results narrative:
-[`docs/V0_2_PHASE_3E_ONLINE_ACCOMMODATION.md`](../docs/V0_2_PHASE_3E_ONLINE_ACCOMMODATION.md).
+[`docs/results/v0_02/V0_2_PHASE_3E_ONLINE_ACCOMMODATION.md`](../docs/results/v0_02/V0_2_PHASE_3E_ONLINE_ACCOMMODATION.md).
 
 Modules: `phase3e_config.py`, `phase3e_sensory.py`, `phase3e_world.py`, `phase3e_online.py`,
 `phase3e_report.py`, `phase3e_run.py`. Runner: `tools/run_phase_3e.py`.

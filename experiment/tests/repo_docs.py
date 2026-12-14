@@ -1,17 +1,7 @@
-"""Canonical locations of the frozen historical v0.1 documents, for the doc tests.
+"""Find the v0.1 preregistration, protocol and archived README.
 
-The project documentation was moved under ``docs/`` in commit ``b55d918``
-("docs: move project documentation under docs"). ``PREREGISTRATION.md`` and ``PROTOCOL.md``
-now live in ``docs/`` while ``README.md`` remained at the repository root. The documentation
-tests previously hard-coded the repository root for all three, so they failed at *collection*
-time with ``FileNotFoundError`` — an infrastructure defect, not a documentation regression.
-
-This module is the one place that resolves those paths. It searches the repository root and
-then ``docs/``, so the tests keep working wherever a frozen historical document lives, and a
-future move needs no test edits.
-
-Read-only by construction: it only locates and reads. The historical documents themselves are
-frozen and are never modified by any test.
+The version-specific claims live in docs/HISTORY_V0_1.md. The root README
+describes the current research release. These helpers only read documents.
 """
 
 from __future__ import annotations

@@ -7,7 +7,7 @@ the current direction toward Seed 1.0. It is a retrospective interpretation and
 a prospective research horizon, not a preregistration, new experimental result,
 or amendment to frozen hypotheses and endpoints.
 
-The [original roadmap](../README.md#roadmap-horizon-not-promises) remains intact.
+The [original roadmap](HISTORY_V0_1.md#roadmap-horizon-not-promises) remains intact.
 Its version labels describe the horizon at the time of writing. They should not
 be read as a checklist of capabilities delivered by the versions bearing those
 numbers. Later decisions changed the development sequence.

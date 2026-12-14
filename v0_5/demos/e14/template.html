@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How little does an organism need to learn from experience? Compare two recorded lives of a simulated larva after changing one remembered feeding place.">
+<meta property="og:title" content="Seed Model · What if one memory changed?">
+<meta property="og:description" content="Explore a simulated larva’s memory, the turn it chooses and the next meal it finds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huggingface.co/spaces/MrPatoVera/seed-model">
+<title>Seed Model · What if one memory changed?</title>
+<style>
+:root{color-scheme:light;--ink:#102e2c;--muted:#516965;--green:#075f4e;--paper:#f6f6ef;--border:#d1dbd3;--a:#8ff0ce;--b:#d7b6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1090px;padding:0 28px;margin:auto}button,select{font:inherit;color:inherit;cursor:pointer}button,select{min-height:36px;border:1px solid #c6d3ca;border-radius:7px;padding:6px 12px;background:white;font-size:13px;font-weight:550}button:hover,select:hover{background:#e4efe8}button:focus-visible,a:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #cf7435;outline-offset:3px}button.active,#play{background:var(--green);border-color:var(--green);color:white}button:disabled{opacity:.52;cursor:default}a{color:var(--green);text-underline-offset:3px}header,.flex,.controls,.switch,.tools,footer,.read{display:flex;align-items:center;gap:8px}header,footer,.flex{justify-content:space-between}header{height:58px;border-bottom:1px solid var(--border)}header b{font-size:17px;font-weight:680;display:flex;align-items:center;gap:7px;letter-spacing:-.6px}.id,small,.tag,header a{font-size:12px;font-weight:600;color:var(--muted)}.id{margin-left:8px;font-weight:500;letter-spacing:0}header a{text-decoration:none}h1,h2{font:normal clamp(32px,4.1vw,48px)/1.06 Georgia,serif;letter-spacing:-.044em;margin:0}h2{font-size:31px}p{margin:0}.intro{padding:21px 0 18px}.intro p{margin-top:8px;color:#385550}.switch{gap:0;background:#e8ede7;border-radius:9px;padding:3px;flex-shrink:0}.switch button{min-height:33px;background:none;border:0;color:#405853;font-size:13px}.switch .active{color:var(--green);background:white;box-shadow:0 1px 4px #244f4122}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{border-radius:13px;overflow:hidden;background:#0c292e;color:white;position:relative;--light:var(--a)}article+article{--light:var(--b)}.heading{position:absolute;left:16px;right:16px;top:12px;color:var(--light);font-weight:640;font-size:15px;z-index:1;pointer-events:none;text-shadow:0 1px 5px #052126}.heading small{color:#f4ffff;font-weight:500;font-variant-numeric:tabular-nums}canvas{display:block;width:100%;height:auto}article canvas{margin:auto;max-width:460px}article .read{border-top:1px solid #345357;gap:18px;padding:11px 17px;background:#123439;font-size:12px;color:#c8dcdb;font-variant-numeric:tabular-nums}article .read b{font-size:16px;color:#fff;margin-left:5px}meter{display:block;flex:1;min-width:0;border:0;height:6px;appearance:none;background:#335358;border-radius:5px}meter::-webkit-meter-bar{border:0;background:#335358}meter::-webkit-meter-optimum-value{background:var(--light)}meter::-moz-meter-bar{background:var(--light)}
+.controls{flex-wrap:wrap;justify-content:space-between;padding:14px 0 10px}.tools{gap:5px}#play{min-width:73px}#t{min-width:100px;font-variant-numeric:tabular-nums;font-size:13px;text-align:center}input[type=range]{flex:1;min-width:90px;cursor:pointer;accent-color:var(--green)}.scale{display:flex;align-items:center;justify-content:center;gap:17px;padding:8px 0;color:#49615c;font-size:12px}.key{width:9px;height:9px;background:#f87555;border-radius:50%;display:inline-block;margin-right:6px}.place{transform:rotate(45deg);border:1.5px solid #294d49;background:transparent;border-radius:1px}.line{width:16px;height:2px;border-radius:2px;background:#508f79;vertical-align:middle}
+#story{border-left:3px solid #0e7059;background:#e5eee6;padding:12px 16px;font-size:14px;min-height:66px;display:flex;align-items:center}#story b{color:var(--green)}section{margin-top:25px;border-top:1px solid var(--border);padding-top:25px}.lab{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}section p{color:#37524f;margin-top:10px;font-size:15px;max-width:70ch}.tag{letter-spacing:.11em;text-transform:uppercase;color:#24755e;margin-bottom:9px;font-size:11px}.pad{border-radius:12px;overflow:hidden;background:#0c292e;color:white}.pad canvas{cursor:crosshair;touch-action:none}.pad .flex{padding:12px 18px;border-top:1px solid #355756;font-size:13px}.pad output{color:#8ff0ce;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}.preset{margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap}.note{font-size:13px;color:#49615c}summary{font-weight:650;cursor:pointer}details{margin:25px 0 18px}details p{margin:10px 0 0;font-size:14px;max-width:94ch;color:#334c49}footer{border-top:1px solid var(--border);padding:17px 0 26px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+@media(max-width:930px){.intro{flex-wrap:wrap;gap:12px}.controls{gap:8px}.jumps{flex-basis:100%;justify-content:center}.heading{left:12px;right:12px;top:9px}.lab{gap:17px}article .read{gap:10px;padding:10px 12px}}
+@media(max-width:660px){main{padding:0 12px}header{height:47px}.id{font-size:10px;margin-left:1px}.intro{padding:16px 0 12px}.intro p{font-size:14px}.panes{gap:6px}.heading{position:static;align-items:start;flex-direction:column;gap:2px;padding:9px 9px 0;font-size:12px}.heading small{font-size:11px}article .read{font-size:10px;align-items:start;gap:7px;padding:7px 10px;justify-content:space-between}article .read b{display:block;margin:0;font-size:15px}meter{display:none}.tools button,.tools select{padding:4px 9px;font-size:12px;min-height:35px}.controls{gap:4px;padding-top:9px}.jumps{gap:4px;flex-wrap:wrap;margin-top:5px}#t{min-width:85px;font-size:12px}#play{min-width:55px}input[type=range]{min-width:35px;margin:0 2px;width:30px}#speed{padding:4px 2px;font-size:12px;width:56px}#t{min-width:74px;font-size:11px}.controls{column-gap:4px}.controls .tools:not(.jumps) button{padding:4px 6px}.scale{gap:13px;font-size:11px}#story{min-height:95px;padding:10px 12px;font-size:13px}.lab{grid-template-columns:1fr}section{margin-top:20px;padding-top:20px}section p{font-size:14px}.switch{width:100%}.switch button{flex:1}.key{margin-right:4px}.tag{font-size:10px}header a{font-size:11px}h1{font-size:clamp(27px,7.8vw,35px)}}
+header nav{display:flex;gap:18px;align-items:center}header nav a{color:var(--green)}header nav a:hover{text-decoration:underline}header nav span{font-size:10px;background:#dfece6;border-radius:4px;padding:2px 5px;margin-left:3px}@media(max-width:580px){header nav{gap:9px}header nav span{display:none}}@media(max-width:375px){header .id{display:none}}
+.question{color:var(--green);font-size:15px;font-weight:650;line-height:1.35;margin-bottom:7px}.scope{font-size:13px;line-height:1.4;color:#405752;padding:8px 0 3px}.scope b{color:var(--green)}
+@media(max-width:660px){.question{font-size:13px}.scope{font-size:12px}.intro{gap:10px}}
+</style></head>
+<body>
+<main>
+<header><b><svg width="25" height="25" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#075f4e"/><path d="M6 21Q11 3 21 7Q27 12 19 17Q15 20 6 21" fill="#99f1ca"/><circle cx="18" cy="10" r="1.6" fill="#073832"/><circle cx="21" cy="13" r="1.6" fill="#073832"/></svg>Seed Model <span class="id">v0.5 &nbsp; / &nbsp; E14</span></b><nav aria-label="Research resources"><a href="https://huggingface.co/spaces/MrPatoVera/seed-model/resolve/main/Seed-Model-Technical-Sheet.pdf" target="_blank" rel="noopener">Technical sheet <span>PDF</span></a><a href="https://github.com/patriciomvera/seed-model/blob/e0b3229e041b99d587a05aeb7ba6fda62f9a1a98/docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md" target="_blank" rel="noopener">Study ↗</a></nav></header>
+<div class="intro flex"><div><div class="question">How little does an organism need to learn from experience?</div><h1>What if one memory changed?</h1><p>At step 26, one copy of a simulated larva gets a different remembered feeding place.</p></div>
+<div class="switch" role="group" aria-label="Choose which larva receives the memory"><button id="U" aria-pressed="true" class="active">Energy up front</button><button id="Y" aria-pressed="false">With yolk</button></div></div>
+<div class="panes">
+<article><div class="heading flex">Original memory <small id="mode0"></small></div><canvas width="960" height="800" id="c0" aria-label="Original larva in the recorded arena"></canvas><div class="read"><span>Reserve <b id="e0"></b></span><meter value="1" id="r0" aria-label="Original energy"></meter><span>Catches <b id="n0"></b></span></div></article>
+<article><div class="heading flex">Copied location <small id="mode1"></small></div><canvas width="960" height="800" id="c1" aria-label="Same larva with the other remembered location"></canvas><div class="read"><span>Reserve <b id="e1"></b></span><meter value="1" id="r1" aria-label="Altered energy"></meter><span>Catches <b id="n1"></b></span></div></article>
+</div>
+<div class="controls"><div class="tools"><button id="play">▶︎ Play</button><button id="prev" aria-label="Step back">−1</button><button id="next" aria-label="Step forward">+1</button></div>
+<output id="t"></output><input type="range" min="0" max="1024" value="26" aria-label="Replay step" id="seek"><select id="speed" aria-label="Steps per second"><option value="4">4/s</option><option value="24" selected>24/s</option><option value="80">80/s</option></select>
+<div class="tools jumps"><button data-t="0">Birth</button><button data-t="26">Memory</button><button data-t="27">First turn</button><button data-t="42">Next meals</button><button data-t="1024">End</button></div></div>
+<div id="story"><p id="words"></p></div>
+<p class="scope"><b>Exploratory result</b> · In 11 selected pairs, all 22 transfers changed the next movement. Only one changed survival.</p>
+<div class="scale"><span><i class="key"></i>Prey</span><span><i class="key place"></i>Food memory</span><span><i class="key line"></i>Recent path</span></div>
+<section class="lab">
+<div><div class="tag">Live calculation &nbsp; / &nbsp; Step 27</div><h2>Where should it turn?</h2>
+<p>Move the diamond to give the larva a different remembered place. The arrow shows the heading it would request from its position at step 26.</p>
+<div class="preset"><button id="first">First catch · 13</button><button id="second">Second catch · 26</button></div>
+<p class="note">Tap the arena or use the arrow keys. The return rule turns up to 20° toward a remembered place. Within half a body length it always turns +20°. Each request includes a forward movement of 0.2 body lengths.</p>
+<p class="note">This panel calculates one command in your browser. The two replays above show recorded lives. Moving the diamond leaves them unchanged.</p></div>
+<div class="pad"><canvas width="960" height="800" id="pad" tabindex="0" aria-label="Choose a remembered location with a pointer or the arrow keys"></canvas><div class="flex">Requested turn <output id="angle" aria-live="polite"></output></div></div>
+</section>
+<details><summary>What changed, and how often did it matter?</summary>
+<p>The original larvae both caught prey at steps 13 and 26. The larva with energy up front stored the second feeding location. The other still had yolk covering its costs and a full reserve. Its second catch yielded no usable energy, so it kept the first location. Each animal had visited both places.</p>
+<p>In the right replay, a researcher copied just the other larva’s remembered coordinates. The timestamp, reward, pose, energy, learned associations and random states stayed with the recipient at the intervention. Later encounters can differ. Switch the recipient above to see the reciprocal test.</p>
+<p>We selected 11 pairs after reviewing their paths. Across 22 transfers the next movement matched the donor’s in all 22, while survival changed only once. E14 shows that one case. These are paired, selected comparisons within a simulation. They do not measure a general survival advantage.</p>
+</details>
+<footer><span>EXP-003 · Exploratory follow-up · Replay from archived trajectories</span><a target="_blank" rel="noopener" href="https://github.com/patriciomvera/seed-model/tree/e0b3229e041b99d587a05aeb7ba6fda62f9a1a98/v0_5/experiments/exp_003_yolk">Source and data ↗</a></footer>
+</main>
+<script>
+'use strict';
+const DATA=/*TRACE*/,MODES=/*MODES*/;
+const $=id=>document.getElementById(id),tau=2*Math.PI,rad=Math.PI/180;
+const colors=['#86efcc','#d9b7ff'],cf=n=>n.toLocaleString('en-US');
+function decode(key){
+ const buf=Uint8Array.from(atob(DATA[key]),v=>v.charCodeAt(0)),view=new DataView(buf.buffer),frames=[];
+ let spot=null,count=0,left=0;
+ for(let t=0;t<buf.length/20;t++){
+   const off=t*20,u=k=>view.getUint16(off+k,true),s=k=>view.getInt16(off+k,true);
+   const bits=u(16)&255,hit=bits&3,mode=MODES[view.getUint8(off+17)],x=u(0)/4000,y=u(2)/4000;
+   if(hit)count++;
+   if(bits&4){spot={x,y,t};left=0}
+   else if(spot){
+     if(t-spot.t>256)spot=null;
+     else if(left>0){if(--left===0)spot=null}
+     else if(mode==='return')left=63;
+   }
+   if(t===26&&key.endsWith('x')){const p=key==='Ux'?frames[13]:{x,y};spot={x:p.x,y:p.y,t:spot.t}}
+   frames.push({x,y,a:s(4)/10000,prey:[6,10].map(k=>u(k)===65535?null:[u(k)/4000,u(k+2)/4000]),e:u(14)/256,mode,turn:s(18)/100,hit,count,spot});
+ }
+ return frames;
+}
+const traces=Object.fromEntries(['U','Ux','Y','Yx'].map(k=>[k,decode(k)]));
+let arm='U',step=26,timer=0;
+function dot(c,x,y,r,color,stroke=false,w=.03){c.beginPath();c.arc(x,y,r,0,tau);if(stroke){c.strokeStyle=color;c.lineWidth=w;c.stroke()}else{c.fillStyle=color;c.fill()}}
+function line(c,a,b,x,y,color,w=.03){c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function arena(canvas){
+ const c=canvas.getContext('2d');c.setTransform(80,0,0,-80,0,800);c.fillStyle='#0c292e';c.fillRect(0,0,12,10);
+ const glow=c.createRadialGradient(6,5,0,6,5,6);glow.addColorStop(0,'#123b3f');glow.addColorStop(1,'#0c292e');c.fillStyle=glow;c.fillRect(0,0,12,10);
+ for(let x=1;x<12;x++)for(let y=1;y<10;y++)dot(c,x,y,.022,'#376164');
+ return c;
+}
+function diamond(c,p){c.save();c.translate(p.x,p.y);c.rotate(Math.PI/4);c.strokeStyle='#fff6d3';c.lineWidth=.045;c.strokeRect(-.29,-.29,.58,.58);c.restore()}
+function body(c,f,ink,yolk=0){
+ c.save();c.translate(f.x,f.y);c.rotate(f.a);c.fillStyle=ink;c.strokeStyle='#f6fffa';c.lineWidth=.018;
+ c.beginPath();c.moveTo(-.54,0);c.bezierCurveTo(-.17,.02,.06,.19,.29,.19);c.arc(.29,0,.19,Math.PI/2,-Math.PI/2,true);c.bezierCurveTo(.06,-.19,-.17,-.02,-.54,0);c.fill();c.stroke();
+ for(const side of [-1,1]){dot(c,.35,.096*side,.052,'#0c292e');dot(c,.37,.098*side,.014,'white')}
+ if(yolk>0)dot(c,.1,0,.107*Math.sqrt(yolk),'#ffd577');
+ c.restore();
+}
+function label(c,x,y,txt,ink,size=26){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=ink;c.font='550 '+size+'px system-ui';c.textAlign='center';c.fillText(txt,x*80,800-y*80);c.restore()}
+function trail(c,arr,j,ink){
+ const start=Math.max(0,j-86);
+ c.lineCap='round';
+ for(let k=start+1;k<=j;k++){const p=arr[k-1],q=arr[k];c.globalAlpha=.12+.69*(k-start)/(j-start);line(c,p.x,p.y,q.x,q.y,ink,.046)}
+ c.globalAlpha=1;
+}
+function deg(v){return (v>0?'+':'')+v.toFixed(1).replace(/\.0$/,'')+'°'}
+function draw(i){
+ const arr=traces[arm+(i?'x':'')],j=Math.min(step,arr.length-1),f=arr[j],dead=!f.e,c=arena($('c'+i)),ink=colors[i];
+ trail(c,arr,j,ink);
+ f.prey.forEach((p,k)=>{if(!p)return;dot(c,...p,.22,'#fe775137');dot(c,...p,.11,'#ff795c');dot(c,...p,.115,'#ffe6c8',true,.021);if(f.hit&(1<<k))dot(c,...p,.38,'#ffd986',true,.025)});
+ if(f.spot)diamond(c,f.spot);
+ body(c,f,ink,arm==='Y'?(64-j)/64:0);
+ if(step===26&&f.spot){let p=f.spot;const endX=p.x+(p.y>6?-1.35:1.35),endY=p.y+(p.y>6?.85:-.85);line(c,p.x+(p.y>6?-.25:.25),p.y+(p.y>6?.18:-.18),endX,endY,'#faf2cd95',.02);label(c,endX,endY+(p.y>6?.16:-.54),'Catch '+(p.y>6?'2':'1'),'#fff6d3',innerWidth<660?54:30)}
+ if(step===27){
+  c.save();c.translate(f.x,f.y);c.rotate(f.a);
+  line(c,.5,0,1.7,0,ink,.055);for(const side of [-1,1])line(c,1.7,0,1.42,.16*side,ink,.055);
+  c.restore()
+ }
+ if(dead){c.fillStyle='#091e23ab';c.fillRect(0,0,12,10);label(c,6,4.85,'Exhausted at '+j,'white',innerWidth<660?60:44)}
+ $('mode'+i).textContent=dead?'Exhausted':step===26?'After catch 2':f.mode+' '+deg(f.turn);
+ $('e'+i).textContent=f.e.toFixed(3);$('r'+i).value=f.e;$('n'+i).textContent=f.count;
+}
+function update(n){
+ step=Math.max(0,Math.min(1024,n));$('seek').value=step;$('t').textContent=cf(step)+' / 1,024';
+ draw(0);draw(1);
+ $('prev').disabled=!step;$('next').disabled=step===1024;
+ for(const el of document.querySelectorAll('[data-t]'))el.classList.toggle('active',step===+el.dataset.t);
+ const u=arm==='U',first=u?'second':'first',other=u?'first':'second';
+ let msg=step<13?'Both copies start with the same body, energy, prey and random states. The first catch comes at step 13.':
+ step<26?'The larva stored the first feeding place. The paths still match. Watch the next catch at step 26.':
+ step===26?'<b>Same position, different memory.</b> The original remembers the '+first+' catch. The copy remembers the '+other+'. Choose <b>First turn</b> to advance one step.':
+ step<39?'<b>Opposite turns.</b> The original turns '+(u?'+20°':'−20°')+' at step 27 and the copy turns '+(u?'−20°':'+20°')+'. Both use the same rule to return to a feeding place.':
+ step<42?'The '+(u?'original':'copy')+' catches prey at 39. Its counterpart is still searching.':
+ step<398?'<b>Three steps apart.</b> The '+(u?'original':'copy')+' fed at 39 and the '+(u?'copy':'original')+' at 42. Choose <b>End</b> to compare survival.':
+ step<1024?(u?'The original ran out of energy at 398 after seven captures. The copy is still alive.':'Both copies are still alive. The transfer changed their paths.'):
+ u?'<b>The copy survived.</b> It caught 41 prey. The original ran out at step 398 after seven catches. This was the only survival change in 22 transfers. Try <b>With yolk</b>.':'<b>Both survived.</b> Reversing the transfer changed the total from 36 to 39 captures. Only one of the 22 transfers changed survival.';
+ $('words').innerHTML=msg;
+}
+function pause(){clearInterval(timer);timer=0;$('play').textContent=step===1024?'↻ Replay':'▶︎ Play'}
+function jump(t){update(t);pause()}
+function play(){if(timer){pause();return}if(step>=1024)update(0);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{update(step+1);if(step===1024)pause()},1000/(+$('speed').value))}
+$('play').onclick=play;$('prev').onclick=()=>jump(step-1);$('next').onclick=()=>jump(step+1);$('seek').oninput=e=>jump(+e.target.value);
+$('speed').onchange=()=>{if(timer){pause();play()}};
+document.querySelectorAll('[data-t]').forEach(btn=>btn.onclick=()=>jump(+btn.dataset.t));
+for(const a of ['U','Y'])$(a).onclick=()=>{arm=a;for(const k of ['U','Y']){$(k).setAttribute('aria-pressed',String(k===a));$(k).classList.toggle('active',k===a)}jump(26)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const loc={x:0,y:0},[bx,by,ba]=DATA.f26;
+// BEGIN RETURN RULE
+// A binary64 distance can round to 0.5 in Python while V8 rounds up.
+// Near the threshold, compare the exact sum of squares with the squared
+// midpoint between 0.5 and its successor. The tie rounds to 0.5 (even).
+// A binary64 number is an integer multiple of 2^-1074, including subnormals.
+function units(v){
+ const raw=new DataView(new ArrayBuffer(8));
+ raw.setFloat64(0,Math.abs(v));
+ const b=raw.getBigUint64(0), exp=b>>52n, fraction=b&((1n<<52n)-1n);
+ return exp===0n?fraction:((1n<<52n)+fraction)<<(exp-1n);
+}
+function arrived(dx,dy){
+ const d=Math.hypot(dx,dy);
+ if(Math.abs(d-.5)>Number.EPSILON)return d<=.5;
+ const x=units(dx), y=units(dy), mid=(1n<<1073n)+(1n<<1020n);
+ return x*x+y*y<=mid*mid;
+}
+function turn(x,y){
+ const dx=x-bx,dy=y-by;
+ if(arrived(dx,dy))return 20;
+ const a=Math.atan2(dy,dx)-ba;
+ const offset=((a+Math.PI)%tau+tau)%tau-Math.PI;
+ return Math.max(-20,Math.min(20,offset/rad));
+}
+// END RETURN RULE
+function pad(x,y){
+ const c=arena($('pad'));
+ loc.x=Math.max(0,Math.min(12,x));loc.y=Math.max(0,Math.min(10,y));
+ const angle=turn(loc.x,loc.y),a=ba+angle*rad;
+ c.setLineDash([.11,.095]);line(c,bx,by,loc.x,loc.y,'#ebd9ad95');line(c,bx,by,bx+2.65*Math.cos(ba),by+2.65*Math.sin(ba),'#89acaa');c.setLineDash([]);
+ dot(c,bx,by,.5,'#78908e',true,.021);
+ c.save();c.translate(bx,by);c.rotate(a);
+ line(c,.5,0,2.45,0,colors[0],.066);for(const d of [-1,1])line(c,2.45,0,2.12,d*.2,colors[0],.066);
+ c.restore();diamond(c,loc);body(c,{x:bx,y:by,a:ba},colors[0]);
+ $('angle').textContent=deg(angle);
+ for(const [id,p] of [['first',DATA.f13],['second',DATA.f26]])$(id).classList.toggle('active',p[0]===loc.x&&p[1]===loc.y);
+}
+function point(e){const r=$('pad').getBoundingClientRect();pad(12*(e.clientX-r.left)/r.width,10*(r.bottom-e.clientY)/r.height)}
+$('pad').onpointerdown=e=>{$('pad').setPointerCapture(e.pointerId);point(e)};
+$('pad').onpointermove=e=>{if($('pad').hasPointerCapture(e.pointerId))point(e)};
+$('pad').onkeydown=e=>{const move={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(move){e.preventDefault();pad(loc.x+move[0],loc.y+move[1])}};
+$('first').onclick=()=>pad(...DATA.f13);$('second').onclick=()=>pad(...DATA.f26);
+pad(...DATA.f13);jump(26);
+</script><!--
+/*LICENSE*/-->
+</body></html>

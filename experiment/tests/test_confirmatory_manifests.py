@@ -321,7 +321,7 @@ from repo_docs import REPO_ROOT, read_doc
 
 ROOT = REPO_ROOT
 PREREG = read_doc("PREREGISTRATION.md")
-README = read_doc("README.md")
+README = read_doc("HISTORY_V0_1.md")
 PROTOCOL = read_doc("PROTOCOL.md")
 
 

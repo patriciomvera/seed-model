@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite Seed Model as software and include the exact commit used for your analysis."
+title: "Seed Model"
+type: software
+authors:
+  - family-names: Vera
+    given-names: Patricio
+version: "0.5"
+repository-code: "https://github.com/patriciomvera/seed-model"
+url: "https://huggingface.co/spaces/MrPatoVera/seed-model"
+license: MIT
+abstract: "Seed Model studies how inherited behavior, energy and acquired memory shape decisions in a minimal simulated organism."
+keywords:
+  - artificial life
+  - computational ethology
+  - memory
+  - foraging

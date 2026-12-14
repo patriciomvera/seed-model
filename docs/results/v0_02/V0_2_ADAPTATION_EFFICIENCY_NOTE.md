@@ -25,10 +25,10 @@ their contents are not current authority.
 | v2 protocol (frozen pre-run) | [`V0_2_STAGE_B_V2_PROTOCOL.md`](V0_2_STAGE_B_V2_PROTOCOL.md) |
 | v2 authorization (provenance) | [`CLAUDE_CODE_STAGE_B_FIRST_LOOK_V2_EXECUTION_PROMPT.md`](CLAUDE_CODE_STAGE_B_FIRST_LOOK_V2_EXECUTION_PROMPT.md) |
 | v2 report | [`../v0_2/experiments/stage_b_first_look_v2/STAGE_B_FIRST_LOOK_V2.md`](../../../v0_2/experiments/stage_b_first_look_v2/STAGE_B_FIRST_LOOK_V2.md) |
-| v2 machine-readable metrics | [`../v0_2/experiments/stage_b_first_look_v2/stage_b_v2_metrics.json`](../v0_2/experiments/stage_b_first_look_v2/stage_b_v2_metrics.json) |
-| v2 frozen manifest | [`../v0_2/experiments/stage_b_first_look_v2/stage_b_v2_experiment_manifest.json`](../v0_2/experiments/stage_b_first_look_v2/stage_b_v2_experiment_manifest.json) |
+| v2 machine-readable metrics | [`../v0_2/experiments/stage_b_first_look_v2/stage_b_v2_metrics.json`](../../../v0_2/experiments/stage_b_first_look_v2/stage_b_v2_metrics.json) |
+| v2 frozen manifest | [`../v0_2/experiments/stage_b_first_look_v2/stage_b_v2_experiment_manifest.json`](../../../v0_2/experiments/stage_b_first_look_v2/stage_b_v2_experiment_manifest.json) |
 | v1 report (parity reference) | [`../v0_2/experiments/stage_b_first_look_v1/STAGE_B_FIRST_LOOK.md`](../../../v0_2/experiments/stage_b_first_look_v1/STAGE_B_FIRST_LOOK.md) |
-| v1 machine-readable metrics | [`../v0_2/experiments/stage_b_first_look_v1/stage_b_metrics.json`](../v0_2/experiments/stage_b_first_look_v1/stage_b_metrics.json) |
+| v1 machine-readable metrics | [`../v0_2/experiments/stage_b_first_look_v1/stage_b_metrics.json`](../../../v0_2/experiments/stage_b_first_look_v1/stage_b_metrics.json) |
 | v0.1 closing report | [`V0_1_CLOSING.md`](../../V0_1_CLOSING.md) |
 | Binocular morphology contract | [`V0_2_BINOCULAR_CONTRACT.md`](V0_2_BINOCULAR_CONTRACT.md) |
 | This note's authorization | [`CLAUDE_CODE_V0_2_ADAPTATION_EFFICIENCY_DOCS.md`](CLAUDE_CODE_V0_2_ADAPTATION_EFFICIENCY_DOCS.md) |

@@ -18,7 +18,7 @@ from repo_docs import REPO_ROOT, read_doc
 
 ROOT = REPO_ROOT
 PREREG = read_doc("PREREGISTRATION.md")
-README = read_doc("README.md")
+README = read_doc("HISTORY_V0_1.md")
 NOTEBOOK = (ROOT / "experiment" / "colab" / "swm_dinov2_substrate_gate.ipynb").read_text(
     encoding="utf-8")
 

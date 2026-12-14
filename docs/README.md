@@ -4,6 +4,8 @@ Start here to understand the project. Version-specific protocols, run reports an
 execution prompts are separate reading paths; they are not the project's foundations.
 This map is navigation only: it introduces no new scope, claim or scientific authority.
 
+[Try E14 in the browser](https://huggingface.co/spaces/MrPatoVera/seed-model) · [Reproduction and tests](REPRODUCIBILITY.md) · [v0.1 historical README](HISTORY_V0_1.md) · [v0.3 and v0.4 research notes](EARLIER_RESEARCH_NOTES.md)
+
 ## Featured observation
 
 [V05-OBS-001 · The same path can leave different memories](v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) follows two cases from identical encounters through memory formation, movement and survival. It links the complete records of 22 post hoc interventions.

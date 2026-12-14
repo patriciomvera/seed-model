@@ -225,9 +225,49 @@ def test_complete_checkpoint_with_terminal_zero_numeric_types(tmp_path):
         with pytest.raises(RuntimeError,match='ledger mismatch'):run.validate(path,req,c,case)
 
 
+def contact_checkpoint_case():
+    c = run.config()
+    c['horizon'] = 128
+    return c, run.prior.prior.make_case(c, 0, c['engineering_domain'])
+
+
+def test_archived_contact_fixture_preserves_behavior():
+    """Compare the historical run without treating it as a local resume file."""
+    path = run.HERE / 'engineering_smoke/000_K1.json.gz'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
+        '0672391361affd8db1c36f70d3cca9956921648a24bec74f1dcdbde4265e6099'
+    )
+    old = run.read(path)
+    config, case = contact_checkpoint_case()
+    new = run.life(config, case, 'K1')
+    assert len(new['trace']) == len(old['trace']) == 128
+    for current, archived in zip(new['trace'], old['trace']):
+        for field in ('step', 'solver_events', 'episode_starts', 'environment'):
+            assert run.sha(current[field]) == run.sha(archived[field])
+        # Only continuous, derived measurements may vary between math libraries.
+        # Release decisions, counters, poses, actions and energy must agree exactly.
+        for row in (current, archived):
+            assert len(row['organisms']) == 2
+        for own, ref in zip(current['organisms'], archived['organisms']):
+            for key in ('pose', 'mode', 'authority', 'issued', 'effective', 'ledger',
+                        'fed_ids', 'terminal', 'energy', 'contact_requests'):
+                assert run.sha(own[key]) == run.sha(ref[key])
+        assert len(current['episode_ends']) == len(archived['episode_ends'])
+        for end, ref in zip(current['episode_ends'], archived['episode_ends']):
+            assert end['separation'] == pytest.approx(ref['separation'], abs=1e-14, rel=0)
+            assert {**end, 'separation': ref['separation']} == ref
+        for gaps, ref in zip(current['polygon_separations'], archived['polygon_separations'], strict=True):
+            assert gaps == pytest.approx(ref, abs=1e-14, rel=0)
+    for field in ('outcomes', 'final_environment', 'geometry_hash'):
+        assert run.sha(new[field]) == run.sha(old[field])
+    for field in ('organism_rngs', 'allocation_rng'):
+        assert run.sha(new['final_signature'][field]) == run.sha(old['final_signature'][field])
+
+
 def test_actual_cost_episode_checkpoint_reuse_and_latch_corruption(tmp_path):
-    c=run.config();c['horizon']=128;case=run.prior.prior.make_case(c,0,c['engineering_domain'])
-    r=run.read(run.HERE/'engineering_smoke/000_K1.json.gz')
+    # Resume validation requires exact hashes from the same numerical runtime.
+    c, case = contact_checkpoint_case()
+    r = run.life(c, case, 'K1')
     assert sum(len(row['episode_starts']) for row in r['trace'])>0
     m=run.manifest(c);f={'input_identity':'cost-engineering','executable_commit':'fixture'}
     req=run.required(c,m,f,case,'K1');path=tmp_path/'cost.json.gz'
