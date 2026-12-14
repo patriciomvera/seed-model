@@ -96,7 +96,11 @@ def pack_link(d,variants):
     return dict(runs=runs,blocks=d['scenes']['A']['blocks'],side=arena.SIDE,probe=probes)
 
 
-def make(raw,results,output):
+# Selected after inspection. Keep the full denominators in the study summary.
+EXAMPLES = {"L3-000", "L3-004", "L3-012", "L3-035", "R002", "R044", "R078"}
+
+
+def make(raw,results,output,examples=False):
     study=json.loads((results/'summary.json').read_bytes())
     hashes=json.loads((results/'raw_sha256.json').read_bytes())
     packed_data={}
@@ -104,6 +108,8 @@ def make(raw,results,output):
     for section,n in [('L',L),('R',R)]:
         for i in range(n):
             name=('R' if section=='R' else 'L3-')+f'{i:03}'
+            if examples and name not in EXAMPLES:
+                continue
             d=json.loads(gzip.decompress((raw/section/(name+'.json.gz')).read_bytes()))
             assert pilot.digest(d)==hashes[name]
             variants={}
@@ -126,6 +132,11 @@ def make(raw,results,output):
             packed_data[name]=code(rec)
     template=(HERE/'viewer.html').read_text(encoding='utf8').replace('/*DRAW_BODY*/', DRAW_BODY_JS)
     html=template.replace('/*STUDY*/',json.dumps(study)).replace('/*IDS*/',json.dumps(ids)).replace('/*DATA*/',json.dumps(packed_data,separators=(',',':')))
+    if examples:
+        assert set(packed_data) == EXAMPLES
+        note = ('<p class="micro">Selected replay · Four relay sets and three survival switches. '
+                'Summary figures cover the full study.</p>')
+        html = html.replace('</header>', '</header>' + note, 1)
     output.write_text(html, encoding='utf8', newline='\n')
 
 
@@ -134,5 +145,6 @@ if __name__=='__main__':
     p.add_argument('--raw',type=Path,required=True)
     p.add_argument('--results',type=Path,default=HERE/'results')
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--examples', action='store_true', help='Pack seven illustrative cases only')
     a=p.parse_args()
-    make(a.raw,a.results,a.out)
+    make(a.raw,a.results,a.out,a.examples)
