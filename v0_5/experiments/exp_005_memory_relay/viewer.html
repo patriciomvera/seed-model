@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed Model · The memory relay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#133834;background:#f6f5ee;font:15px/1.44 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;--green:#086953;--line:#d5ddd3}main{max-width:1190px;margin:auto;padding:15px 28px 42px}header,.row,.between,.controls,.options,.titles,.stats,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between,header,.titles{justify-content:space-between}.brand{display:flex;align-items:center;gap:8px;font-weight:750;font-size:19px;letter-spacing:-.6px}.micro,small,.mono{font:12px/1.5 'SFMono-Regular',Consolas,monospace;color:#476660}header{border-bottom:1px solid #b9cbc2;padding-bottom:13px}button,select{background:white;color:inherit;font:inherit;font-size:14px;border:1px solid #c8d4d0;padding:9px 13px;border-radius:7px;cursor:pointer;min-height:38px}button:hover:not(:disabled){border-color:var(--green);background:#e8f2eb}button.act,button.act:hover:not(:disabled){color:white;background:var(--green);border-color:var(--green)}button:disabled{opacity:.43;cursor:default}select{padding:7px 8px}h1,h2{font:normal clamp(30px,3.5vw,49px)/1.09 Georgia,serif;letter-spacing:-1.6px;margin:0}em{color:var(--green)}h2{font-size:27px;letter-spacing:-.6px}.deck{margin:8px 0 0;color:#48605c;font-size:16px;max-width:738px}.hero{padding:20px 0;display:flex;gap:18px;align-items:center;justify-content:space-between}.measure{border-left:2px solid var(--green);padding-left:16px;min-width:264px;max-width:305px;font-size:14px;line-height:1.35}.measure strong{display:block;color:var(--green);font:normal 32px Georgia,serif;letter-spacing:-.8px}.measure small{display:block;margin-top:4px}.tools{border:1px solid var(--line);background:#ffffffb5;padding:12px 15px;border-radius:12px}.tools .between+.between{margin-top:12px}#context{font-size:14px;line-height:1.42;padding:10px 14px;border-left:3px solid var(--green);margin:12px 0;background:#e4efe8}#context b{color:#064d40}
+input{accent-color:var(--green);cursor:pointer}.slider{display:flex;align-items:center;gap:12px;margin:12px 1px}#scrub{width:100%;flex:1;min-width:80px}.slider b{font:600 14px/1.3 Consolas,monospace}.controls{gap:6px}.controls button,.controls select{font-size:13px;min-height:33px;padding:6px 10px}label{font-size:13px;display:flex;align-items:center;gap:3px}.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border-radius:13px;border:1px solid var(--line);background:white;overflow:hidden;min-width:0}.titles{padding:11px 15px}.titles b{font-weight:680;font-size:16px}.titles span{font-size:13px}.left{color:#086856}.right{color:#66509c}canvas{width:100%;aspect-ratio:1.63;display:block;background:#0d2e34}.stats{padding:12px 15px;gap:20px;justify-content:space-between;align-items:flex-start}.stats span{display:block;font-size:12px;color:#54726c;margin-bottom:3px}.stats b{font-weight:620;font-size:16px}.foot{font-size:13px;color:#435c58;display:flex;gap:18px;flex-wrap:wrap;margin:9px 1px}#probe{padding:11px 15px;background:#eeeaf6;border-left:3px solid #725397;margin:12px 0;font-size:14px}.section{border-top:1px solid #bdcdc4;margin-top:18px;padding-top:19px}.note{font-size:14px;color:#4b6360;max-width:920px}.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:16px 0}.findings>div{border-top:1px solid #aabdb5;padding:10px 0}.findings strong{font:normal 28px Georgia,serif;color:var(--green);display:block;margin-bottom:3px}#mode{max-width:100%}#arms button{padding:8px 12px}summary{cursor:pointer;font-weight:bold}details{border-top:1px solid var(--line);padding-top:14px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e8a460;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:870px){main{padding:12px}.hero{flex-wrap:wrap;gap:12px}.measure{max-width:none}.measure strong{display:inline-block;font-size:24px;margin-right:10px}.panels{gap:8px}.stats{gap:9px}.titles{padding:10px}.stats{padding:10px}.titles b,.stats b{font-size:14px}canvas{aspect-ratio:1.1}.findings{grid-template-columns:1fr}.findings>div{padding:8px 0}.tools{padding:9px}.controls{gap:5px}.tabs button{padding:8px}#other,#third{font-size:12px;padding:6px}.micro{font-size:11px}}
+@media(max-width:530px){.panels{grid-template-columns:1fr}canvas{aspect-ratio:1.65}.hero{padding:14px 0}header{gap:12px}.measure{padding-left:10px}.stats{padding:8px 11px}.titles{padding:7px 10px}.foot{gap:8px}#arms button{font-size:12px;padding:6px}#mode{font-size:13px}.deck{font-size:14px}.tabs{gap:6px}.tools .between+.between{margin-top:8px}#context{font-size:13px}}
+</style></head><body><main>
+<header><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#086953"/><path fill="#91f6cf" d="M6 23Q9 7 19 6C28 6 23 19 14 18Q9 18 6 23"/><circle cx="19" cy="10" r="1.5" fill="#086953"/></svg>Seed Model <span class="micro">v0.5 &nbsp; / &nbsp; EXP-005</span></div>
+<div class="tabs"><button id="link" class="act">Two transfers</button><button id="rep">E14 replication</button></div></header>
+<div class="hero"><div><h1 id="title">The memory <em>relay</em></h1><p class="deck" id="deck"></p></div><div id="measure" class="measure"></div></div>
+<div class="tools"><div class="between"><div class="row"><button id="prev" aria-label="Previous case">‹</button><select id="caseList" aria-label="Case"></select><button id="next" aria-label="Next case">›</button><button id="sample">Featured case</button><button id="other"></button><button id="third"></button></div><div class="row" id="arms"></div></div>
+<div class="between"><select id="mode" aria-label="Contrast"></select><div class="options"><label><input type="checkbox" id="trail" checked>Trail</label><label><input type="checkbox" id="memory" checked>Feeding place</label><label><input type="checkbox" id="long">Full path</label></div></div></div>
+<div id="context" role="status"></div>
+<div class="slider"><b id="time"></b><input aria-label="Step" id="scrub" type="range" min="0" max="256" value="0"><b id="end"></b></div>
+<div class="controls" style="margin-bottom:12px"><button id="play" class="act">Play</button><button id="back">−1</button><button id="fwd">+1</button><button id="start">Birth</button><button id="fork">Transfer</button><button id="sixty">Step 64</button><button id="split">First split</button><button id="meal">Next catch</button><button id="write">First local write</button><button id="finish">End</button><select id="speed" aria-label="Speed"><option value="6">6/s</option><option value="15" selected>15/s</option><option value="30">30/s</option><option value="60">60/s</option><option value="120">120/s</option></select></div>
+<div class="panels" id="cards"></div>
+<div class="foot"><span>● Orange prey</span><span>◇ Remembered feeding place</span><span>▧ Solid obstacle</span><span>Trail shows the last 64 steps by default.</span></div>
+<div id="probe"></div>
+<section class="section"><h2 id="studyTitle"></h2><div id="findings" class="findings"></div><details><summary>How to read the experiment</summary><div id="methods" class="note"></div></details></section>
+<footer style="margin-top:20px" class="mono">SEED MODEL / 14 DEC 2026 &nbsp; · &nbsp; RECORDED SIMULATIONS &nbsp; · &nbsp; OFFLINE REPLAY</footer></main>
+<script>
+const S=/*STUDY*/, IDs=/*IDS*/, DATA=/*DATA*/;
+const $=k=>document.getElementById(k), on=(k,fn)=>$(k).onclick=fn;
+let group='L',gen='C',d=null,seq=[],t=0,limit=0,fork=null,split=null,writing=null,ref=0,playing=false,token=0;
+const pair=['left','right'],fmt=n=>n.toLocaleString('en-US'),pct=y=>(100*y).toFixed(1)+'%',angle=a=>(a>0?'+':'')+a+'°';
+$('cards').innerHTML=pair.map((side,i)=>'<article class="card"><div class="titles"><b class="'+side+'" id="name'+i+'"></b><span id="action'+i+'"></span></div><canvas id="cv'+i+'" aria-label="Recorded trajectory"></canvas><div class="stats" id="stat'+i+'"></div></article>').join('');
+function hero(){
+ const l=group==='L',q=l?S.L_rate:S.R_rate,v=S.contrasts['CT-CO'],u=S.primary.U;
+ $('other').textContent=l?'L3-004 · Opposite turns':'R078 · Rescue';
+ $('third').textContent=l?'L3-012 · No split':'R044 · Loss';
+ $('link').classList.toggle('act',l);$('rep').classList.toggle('act',!l);
+ $('title').innerHTML=l?'Does A’s experience <em>reach C?</em>':'Can one place <em>change survival?</em>';
+ $('deck').textContent=l?'Only A encounters the obstacles. B gets A’s records and hunts for 128 steps. C starts with the records B has left.':'Two energy profiles hunt from birth. At the first shared return to different places, we swap just the remembered coordinates.';
+ $('measure').innerHTML='<strong>'+q.k+' / '+q.n+' · '+pct(q.rate)+'</strong>'+(l?'sets where C issued a different command within 64 steps':'eligible U larvae had a different survival outcome')+'<small>95% Wilson interval  '+pct(q.low)+' – '+pct(q.high)+'</small>';
+ $('studyTitle').textContent=l?'Follow the records across three lives':'Follow every screened world';
+ const cells=l?[[S.contrasts['BT-BO'].split64+' / 64','B issued different commands in the first 64 steps when A had faced obstacles.'],[v.rewritten_split64+' / '+v.both_rewritten,'C changed a command even among pairs where both B donors passed a place learned by B.'],[S.probes.late.local_all.changed_sets+' / 64','C responded to removing its locally updated records at least once during steps 65–256.']]:[[u.n+' / 128','Fresh worlds met the prospective return criterion. No survival outcome was used to choose the fork.'],[u.gains+' gained · '+u.losses+' lost','Changes in U survival to step 1,024. The reverse transfer is a paired comparison.'],[S.historical.U.n+' / 128','Worlds also meeting the historical screen at their first different command. Each pair supplies two directions.']];
+ $('findings').innerHTML=cells.map(([n,label])=>'<div><strong>'+n+'</strong>'+label+'</div>').join('');
+ $('methods').innerHTML=l?'<p>Each set has two versions of A. They start identically in water with or without three barriers. B and C are new organisms with aligned birth frames, the same food axis and independent random streams. Each receives a food location and retained visual associations, if present. Their ages, energy, reflexes, ongoing turns and random states stay their own.</p><p>Only the three squares in A’s arena differ in the main contrast. A split in C identifies a downstream effect of that exposure. The controller stores no obstacle map. The two transfers are experimental interventions. In the additional controls, B starts blank or C starts blank. The same-state checks remove last-written records for one decision and discard that branch. Cue values may blend earlier and later credit.</p>':'<p>U starts with one usable unit. Y starts with 0.75 usable and 0.25 in yolk. Both have moving prey from the start. The two profiles create a donor pair. The replay compares a recipient with its own copy while holding everything except the stored coordinates fixed at the intervention. The screen retains equal turns. The historical screen requires the very first different command to be a simultaneous return.</p><p>Unselected worlds show only the two energy profiles. Both directions within one world are dependent. The featured case follows a predetermined selection rule. The original E14 is a control outside the 128 worlds.</p>';
+ $('methods').innerHTML+='<p>Movement shows recorded poses. The prey color in this display is a marker. Arrows show the resulting heading. Angles refer to issued commands. Positions are rounded to 0.001 body length for display. The split button uses unrounded commands. Time is measured in simulation steps. The intervals describe sampling within the specified simulation.</p>';
+}
+function stop(){playing=false;cancelAnimationFrame(ref);$('play').textContent='Play'}
+function options(el,items){el.replaceChildren(...items.map(([key,label])=>new Option(label,key)))}
+function init(g){
+ group=g;gen='C';hero();options($('caseList'),IDs[group].map(([key,note])=>[key,key+' · '+note]));feature();
+}
+function feature(){gen='C';$('caseList').value=S[group+'_example']||IDs[group][0][0];load()}
+async function load(){
+ stop();let cur=++token;const key=$('caseList').value;
+ $('context').textContent='Opening '+key+'…';
+ const bytes=Uint8Array.from(atob(DATA[key]),c=>c.charCodeAt(0));
+ const unpack=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const data=await new Response(unpack).json();if(cur!==token)return;d=data;
+ $('prev').disabled=$('caseList').selectedIndex===0;$('next').disabled=$('caseList').selectedIndex===IDs[group].length-1;
+ switchgen(gen)
+}
+function switchgen(g){
+ gen=g;
+ const relay=group==='L';
+ $('arms').replaceChildren();
+ if(relay){
+  for(const [k,l] of [['A','A · Exposure'],['B','B · Learning'],['C','C · Test']]){
+   const b=document.createElement('button');b.textContent=l;b.className=g===k?'act':'';b.onclick=()=>switchgen(k);$('arms').append(b);
+  }
+  options($('mode'),g==='A'?[['AT-AO','Three obstacles vs clear water']]:g==='B'?[['BT-BO','A with vs without obstacles'],['BT-BN','A with obstacles vs a blank start']]:[['CT-CO','A with vs without obstacles'],['CT-CN','With vs without input from A'],['CN-CZ','B learned alone vs blank C'],['CT-CZ','Full relay vs blank C'],['CT-OT','Place only · keep T cues'],['TO-CO','Place only · keep O cues'],['CT-TO','Visual cues only · keep T place'],['OT-CO','Visual cues only · keep O place']]);
+ }else{
+  const opts=[];
+  for(const [method,label] of [['p','First opportunity'],['h','Historical rule']])if(d[method])for(const a of ['U','Y'])opts.push([method+a,label+' · '+(a==='U'?'Up front':'With yolk')]);
+  opts.push(['base','Screen · U vs Y before intervention']);options($('mode'),opts)
+ }
+ setup()
+}
+const names={AT:'A · With obstacles',AO:'A · Open water',BT:'B · From A with obstacles',BO:'B · From A in open water',BN:'B · Blank start',CT:'C · A faced obstacles',CO:'C · A had clear water',CN:'C · B started blank',CZ:'C · Blank start',TO:'C · T place, O cues',OT:'C · O place, T cues',U:'U · Up front',Y:'Y · With yolk'};
+function setup(){
+ stop();const k=$('mode').value,isLink=group==='L';
+ fork=null;
+ if(isLink)seq=k.split('-');
+ else if(k==='base')seq=['U','Y'];
+ else {fork=d[k[0]];seq=[k[1],k[1]+fork]}
+ const two=d.runs[seq[0]],other=d.runs[seq[1]];
+ limit=isLink?Math.min(two.f.length,other.f.length)-1:1024;
+ split=d.splits[seq.join('-')];
+ writing=Object.keys(two.places).map(Number).find(t=>t>0&&t<=limit&&two.places[t]&&two.places[t][2]===t);
+ for(let i=0;i<2;i++){
+  $('name'+i).textContent=fork?(i?seq[0]+' · Copied place':seq[0]+' · Original'):(names[seq[i]]||seq[i]);
+ }
+ $('scrub').max=limit;$('end').textContent=fmt(limit);
+ $('fork').hidden=!fork;$('sixty').hidden=!isLink||limit===64;$('write').hidden=!isLink;$('write').disabled=!writing;
+ $('split').disabled=!split;
+ let text;
+ if(isLink){
+  let h=gen==='A'?'A hunts for 192 steps. Only the left tank contains barriers.':gen==='B'?'B starts in open water. Watch for its first local feeding memory.':limit===64?'Exploratory check. T refers to A with obstacles and O to A in open water. Only one part of B’s record differs.':'C hunts in open water. The primary test covers steps 1–64.';
+  if(gen==='C' && k==='CT-CO'){
+    const id=$('caseList').value;
+    if(id==='L3-012')h='B left different places in the two histories. The two C larvae make the same moves and catch six prey each.';
+    if(id==='L3-004')h='B replaced A’s place in both histories. C turns in opposite directions at birth.';
+    if(id==='L3-000')h='B stored its own feeding place at step 80 on the left and 78 on the right. Both copies of C find food at 12.';
+  }
+  text=h+' '+(split?'First different command at step '+split+'.':'Both issue the same commands throughout.');
+ }else if(fork)text='After step '+(fork-1)+', only the right copy receives the other location. '+(split?'First different command at step '+split+'.':'The commands never split.');
+ else text=(d.p?'Original profiles. No coordinates have been exchanged in this view.':'No eligible return. These are the two original energy profiles.')+' '+(split?'First different command at step '+split+'.':'No command split in shared steps.');
+ $('context').innerHTML='<b>'+$('caseList').value+' &nbsp;·&nbsp; </b>'+text;
+ jump(fork?fork-1:isLink?(split||Math.min(64,limit)):Math.min(64,split||64));
+}
+function current(run,s){
+ let a=null;for(const k in run.places){if(+k>s)break;a=run.places[k]}return a
+}
+function writer(k,p,s){
+ if(!p)return 'Empty';
+ if(group==='R')return fork&&k.length>1&&s>=fork-1&&p[2]<fork?'Copied':'Step '+p[2];
+ if(p[2]>0)return gen+' · step '+p[2];
+ if(gen==='B')return 'A · step '+(192+p[2]);
+ return p[2]>-128?'B · step '+(128+p[2]):'A · step '+(320+p[2])
+}
+function tank(i){
+ const k=seq[i],a=d.runs[k],frames=a.f,s=Math.min(t,frames.length-1),f=frames[s],p=current(a,s),cv=$('cv'+i);
+ const exhausted=f[7]===0;
+ $('action'+i).textContent=exhausted?'Exhausted at '+s:(s===1024?'Alive · ':'')+f[10]+(s?' '+angle(f[9]):'');
+ $('stat'+i).innerHTML=[['Reserve',(f[7]/1024).toFixed(3)],['Catches',f[8]],['Stored place',writer(k,p,s)],['Advance',f[11].toFixed(2)]].map(([h,b])=>'<div><span>'+h+'</span><b>'+b+'</b></div>').join('');
+ const width=cv.clientWidth,height=cv.clientHeight,ratio=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(width*ratio)||cv.height!==Math.round(height*ratio)){cv.width=Math.round(width*ratio);cv.height=Math.round(height*ratio)}
+ const c=cv.getContext('2d'),unit=Math.min((height-16)/10,(width-22)/d.w),ox=(width-d.w*unit)/2,oy=(height-10*unit)/2;
+ const X=x=>ox+x*unit/1000,Y=y=>oy+unit*(10-y/1000);
+ c.setTransform(ratio,0,0,ratio,0,0);c.fillStyle=i?'#112735':'#0b2b30';c.fillRect(0,0,width,height);
+ let grad=c.createRadialGradient(width*.38,height*.22,10,width*.38,height*.22,width*.74);
+ grad.addColorStop(0,i?'#233d51':'#16474b');grad.addColorStop(1,'#0c252c');c.fillStyle=grad;c.fillRect(0,0,width,height);
+ const color=i?'#ceb1ff':'#85f3d1';
+ function dot(x,y,r,h){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=h;c.fill()}
+ c.lineWidth=1;c.strokeStyle='#bfd6cf45';c.strokeRect(ox,oy,unit*d.w,10*unit);
+ for(let x=1;x<d.w;x++)for(let y=1;y<10;y++)dot(ox+x*unit,oy+y*unit,1,'#c3e4e039');
+ if(k==='AT')for(let [x,y] of d.blocks){c.fillStyle='#c9dbda55';c.strokeStyle='#bed4cf';c.fillRect(X(x*1000-350),Y(y*1000+350),unit*.7,unit*.7);c.strokeRect(X(x*1000-350),Y(y*1000+350),unit*.7,unit*.7)}
+ if($('trail').checked){let left=$('long').checked?0:Math.max(0,s-64);c.lineWidth=1.7;c.lineCap='round';c.strokeStyle=color;
+ for(let j=left+1;j<=s;j++){let aa=frames[j-1],bb=frames[j];c.globalAlpha=.15+.75*(j-left)/(s-left);c.beginPath();c.moveTo(X(aa[0]),Y(aa[1]));c.lineTo(X(bb[0]),Y(bb[1]));c.stroke()}c.globalAlpha=1}
+ for(let j of [3,5])if(f[j]>=0){let x=X(f[j]),y=Y(f[j+1]);c.shadowBlur=13;c.shadowColor='#fb8c53';dot(x,y,5.2,'#ff9567');c.shadowBlur=0;dot(x-1,y-1,2.2,'#fff6da')}
+ if(p&&$('memory').checked){let x=X(p[0]),y=Y(p[1]);c.save();c.translate(x,y);c.rotate(Math.PI/4);c.strokeStyle='#ffe1a1';c.lineWidth=1.9;c.strokeRect(-8,-8,16,16);c.restore()}
+ const px=X(f[0]),py=Y(f[1]);c.save();c.translate(px,py);c.rotate(-f[2]/1000);
+ if(s===split&&!exhausted){c.strokeStyle=color;c.lineWidth=2.3;c.beginPath();c.moveTo(15,0);c.lineTo(36,0);c.lineTo(29,5);c.moveTo(36,0);c.lineTo(29,-5);c.stroke()}
+ c.scale(Math.max(.83,unit/31),Math.max(.83,unit/31));c.fillStyle=color;c.shadowColor=color;c.shadowBlur=7;c.beginPath();c.moveTo(-19,0);c.bezierCurveTo(-10,-.6,14,-15,14,0);c.bezierCurveTo(14,15,-10,.6,-19,0);c.fill();c.shadowBlur=0;
+ for(let v of [-1,1]){dot(9,3*v,2.3,'#fcfdf2');dot(9.4,3*v,1.7,'#0a2736')}c.restore();
+ if(exhausted){c.fillStyle='#05151dc4';c.fillRect(0,0,width,height);c.textAlign='center';c.fillStyle='#fcf8f0';c.font='21px Georgia';c.fillText('Exhausted at '+s,width/2,height/2+6)}
+}
+function paint(){
+ $('time').textContent='Step '+fmt(t);$('scrub').value=t;$('back').disabled=t===0;$('fwd').disabled=t>=limit;
+ for(const i of [0,1])tank(i);
+ $('probe').hidden=seq[0]!=='CT'||!t;
+ if(!$('probe').hidden){
+ let res=d.probe.slice(2*(t-1),2*t);
+ const explain=r=>r?angle(r[0])+' / '+r[1].toFixed(2):'same command';
+ $('probe').innerHTML='<b>Left C · One decision replayed at step '+t+'</b>&nbsp; &nbsp; Without incoming records → '+explain(res[0])+' &nbsp; · &nbsp; Without records updated by C → '+explain(res[1])+'.<br><span class="micro">Turn / advance. Both probes reuse the same scene and random draw. Neither changes the timeline.</span>'
+ }
+}
+function jump(n,pause=true){if(pause)stop();t=Math.min(limit,Math.max(0,n));paint()}
+on('play',()=>{if(playing)return stop();if(t===limit)t=0;playing=true;$('play').textContent='Pause';let last=performance.now();function tick(now){if(!playing)return;let dt=1000/+$('speed').value,step=Math.floor((now-last)/dt);if(step){jump(t+step,false);last+=dt*step}if(t>=limit)return stop();ref=requestAnimationFrame(tick)}ref=requestAnimationFrame(tick)});
+on('sixty',()=>jump(64));on('back',()=>jump(t-1));on('fwd',()=>jump(t+1));on('start',()=>jump(0));on('finish',()=>jump(limit));on('split',()=>jump(split));on('fork',()=>jump(fork-1));on('write',()=>jump(writing));
+on('meal',()=>{for(let j=t+1;j<=limit;j++)for(let k of seq){const f=d.runs[k].f;if(f[j]&&f[j][8]>f[j-1][8])return jump(j)}jump(limit)});
+on('link',()=>init('L'));on('rep',()=>init('R'));on('sample',feature);function selectCase(k){$('caseList').value=k;gen='C';load()}
+on('other',()=>selectCase(group==='L'?'L3-004':'R078'));on('third',()=>selectCase(group==='L'?'L3-012':'R044'));on('prev',()=>{$('caseList').selectedIndex--;load()});on('next',()=>{$('caseList').selectedIndex++;load()});
+$('caseList').onchange=load;$('mode').onchange=setup;$('scrub').oninput=()=>jump(+$('scrub').value);
+for(let k of ['trail','memory','long'])$(k).onchange=paint;
+window.onresize=()=>{if(seq.length)paint()};init('L');
+</script></body></html>

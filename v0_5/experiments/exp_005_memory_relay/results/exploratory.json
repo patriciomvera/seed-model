@@ -1,0 +1,14 @@
+{
+  "all_places": 26,
+  "all_places_split": 25,
+  "cue_O": 25,
+  "cue_T": 21,
+  "cue_any": 33,
+  "early_catch_history_difference": 55,
+  "over_one_length_at_256": 47,
+  "over_one_length_in_64": 52,
+  "place_O": 53,
+  "place_T": 54,
+  "place_any": 55,
+  "sets": 64
+}
