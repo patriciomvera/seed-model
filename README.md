@@ -6,6 +6,12 @@ Seed began with one simulated eye in a two-dimensional world. In v0.5, a larva s
 
 **[Try the interactive replay on Hugging Face](https://huggingface.co/spaces/MrPatoVera/seed-model)** · [Technical sheet (PDF)](https://huggingface.co/spaces/MrPatoVera/seed-model/resolve/main/Seed-Model-Technical-Sheet.pdf) · [Reproduce the results](docs/REPRODUCIBILITY.md)
 
+[Run the organism on CPU](https://huggingface.co/MrPatoVera/seed-model-v0.5) · [Explore 384 original lives and 22 memory transfers](https://huggingface.co/datasets/MrPatoVera/seed-model-foraging)
+
+**Publication status** · Manuscript in preparation for arXiv.
+
+Working title · *Seed Model: Emergence and Persistence of Individual Behavioral Differences in a Minimal Artificial Organism*
+
 ## What if one memory changed?
 
 Open **Energy up front** at step 26. The two copies have the same body, energy, prey and random states. We changed only the coordinates of the remembered feeding place in one copy. Select **First turn** to see the opposite turns, then **Next meals** and **End**.

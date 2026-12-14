@@ -8,6 +8,10 @@ app_file: index.html
 pinned: false
 license: mit
 short_description: Change one remembered place and compare two simulated lives.
+models:
+  - MrPatoVera/seed-model-v0.5
+datasets:
+  - MrPatoVera/seed-model-foraging
 tags:
   - artificial-life
   - computational-ethology
@@ -22,6 +26,12 @@ tags:
 **Patricio Vera · 14 December 2026 · MIT License**
 
 How little does an organism need to learn from experience? In Seed Model, a simulated larva can store the place where it last gained usable energy. A single change to that record can alter its next turn.
+
+[Run a full life on CPU](https://huggingface.co/MrPatoVera/seed-model-v0.5) · [Explore the six data tables](https://huggingface.co/datasets/MrPatoVera/seed-model-foraging)
+
+**Publication status** · Manuscript in preparation for arXiv.
+
+Working title · *Seed Model: Emergence and Persistence of Individual Behavioral Differences in a Minimal Artificial Organism*
 
 ## Try it
 
@@ -68,6 +78,8 @@ This is a post hoc analysis of EXP-003. Among 128 matched Y/U comparisons, 115 h
 
 The two directions share a history and some cases recur at multiple food delays. These selected comparisons demonstrate a mechanism in a simulation. They do not estimate a general survival benefit or validate a biological model of animal cognition. Use the Space for teaching, inspection and hypothesis generation.
 
+A [follow-up comparison](https://huggingface.co/datasets/MrPatoVera/seed-model-foraging/blob/main/analysis/README.md) tracked agreement with the original donor after the transfer. In 10 of 22 directions the command, pose and captured prey IDs matched through the end. The other 12 matched for 10 to 52 steps before the first difference. This comparison measures agreement with the donor. A separate comparison with the recipient’s original life measures the effect of changing the location.
+
 ## Verification and resource use
 
 The [turn verifier](https://huggingface.co/spaces/MrPatoVera/seed-model/blob/main/verify_turn.py) reads the live JavaScript rule from this Space and compares it with the [Python reference](https://github.com/patriciomvera/seed-model/blob/e0b3229e041b99d587a05aeb7ba6fda62f9a1a98/v0_4/reference/spatial_memory.py). It checks both the arrival decision and the requested turn at the step 26 pose.
@@ -106,6 +118,8 @@ python -B -m v0_5.analyses.exp_003_memory.audit
 The first script compares all four embedded replays with the archived trajectories and checks the live presets. The optional benchmark reconstructs the original Y life and compares every frame and the terminal signature. The turn verifier uses Node to execute the JavaScript in the local HTML. Use a trusted copy. The final two commands check the experiment files and reconstruct the 22 interventions. Different numerical environments can affect exact replay.
 
 ## Evidence
+
+The replay uses the frozen records in GitHub revision `e0b3229`. The [runtime and verification source](https://github.com/patriciomvera/seed-model/tree/main/v0_5/demos/e14) is maintained on main. The downloadable model and tabular dataset use the same underlying experiment records from revision `da90af6`.
 
 - [Seed Model repository](https://github.com/patriciomvera/seed-model) · [Timeline](https://github.com/patriciomvera/seed-model/blob/main/docs/PROJECT_TIMELINE.md) · [How to cite the software](https://github.com/patriciomvera/seed-model/blob/main/CITATION.cff)
 - [Study and interpretation](https://github.com/patriciomvera/seed-model/blob/e0b3229e041b99d587a05aeb7ba6fda62f9a1a98/docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md)
