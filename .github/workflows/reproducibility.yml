@@ -1,0 +1,50 @@
+name: Seed reproducibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-replay-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install the numerical dependencies
+        run: python -m pip install -r requirements-repro.txt pytest==8.4.2
+      - name: Check Markdown paths and the archived v0.1 claims
+        run: |
+          python scripts/check_docs.py
+          (cd experiment && python -m pytest -q tests/test_docs_consistency.py)
+      - name: Check checkpoint integrity and all four E14 continuations
+        run: |
+          python -m pytest -q v0_4/tests/test_contact_cost.py::test_archived_contact_fixture_preserves_behavior v0_4/tests/test_contact_cost.py::test_actual_cost_episode_checkpoint_reuse_and_latch_corruption
+          python -m pytest -q v0_5/tests
+      - name: Verify the archived studies and reproduce the memory audit
+        run: |
+          python -m v0_5.experiments.exp_003_yolk.verify
+          python -m v0_5.experiments.exp_004_crossed_lines.verify
+          python v0_5/analyses/obstacle_transfer/verify.py
+          python -m v0_5.analyses.exp_003_memory.audit
