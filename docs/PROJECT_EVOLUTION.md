@@ -573,7 +573,7 @@ sealed experiments.
 **Status:** external-work note and **future infrastructure option**, not an approved
 integration, deployment, science experiment, or change to the organism. This
 follows the separate 2026-11-20 website-foundation planning issue
-[#2](https://github.com/patriciomvera/seed-world-model/issues/2).
+[#2](https://github.com/patriciomvera/seed-model/issues/2).
 
 **Source:** [*A Society of AI Scientists*](https://www.alphaxiv.org/abs/2611.society-ai-scientists),
 an exploratory twelve-week report from alphaXiv (public announcement November
@@ -661,7 +661,7 @@ A [post hoc review](v0_5/EXP_002_ARCHITECTURE.md) found that 14 comparisons chan
 
 ## 2026-12-12 — Development within an individual life
 
-The [first-meal study](https://github.com/patriciomvera/seed-world-model/blob/4b5315f5182a8721714a50542b3fa022a3a6b4e5/v0_5/experiments/exp_002_first_meal/RESULTS.md) changed the starting position of one shared prey item while keeping body dimensions fixed. It leaves open whether nutrition can alter later opportunities through growth. The [five-part design](v0_5/README.md#development-during-a-lifetime) adds development to the configurable organism. A researcher could hold instinct and memory mechanisms constant while varying how the organism pays for growth. The comparison with zebrafish will help constrain those choices.
+The [first-meal study](https://github.com/patriciomvera/seed-model/blob/4b5315f5182a8721714a50542b3fa022a3a6b4e5/v0_5/experiments/exp_002_first_meal/RESULTS.md) changed the starting position of one shared prey item while keeping body dimensions fixed. It leaves open whether nutrition can alter later opportunities through growth. The [five-part design](v0_5/README.md#development-during-a-lifetime) adds development to the configurable organism. A researcher could hold instinct and memory mechanisms constant while varying how the organism pays for growth. The comparison with zebrafish will help constrain those choices.
 
 ### Proposed scope for Seed 1.0
 

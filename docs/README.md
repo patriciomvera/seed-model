@@ -23,7 +23,7 @@ preregistration and measured results have different roles; none substitutes for 
 
 ## Project evolution
 
-[From one eye to five larvae](PROJECT_TIMELINE.md#from-one-eye-to-five-larvae) traces the five versions from July to December 2026. [Download the interactive atlas](https://github.com/patriciomvera/seed-world-model/raw/refs/heads/main/docs/SEED_EXPERIMENT_ATLAS.html) to explore 37 milestones offline, including the food and obstacle comparison and the E14 memory intervention.
+[From one eye to five larvae](PROJECT_TIMELINE.md#from-one-eye-to-five-larvae) traces the five versions from July to December 2026. [Download the interactive atlas](https://github.com/patriciomvera/seed-model/raw/refs/heads/main/docs/SEED_EXPERIMENT_ATLAS.html) to explore 37 milestones offline, including the food and obstacle comparison and the E14 memory intervention.
 
 The [dated project evolution note](PROJECT_EVOLUTION.md) connects the preserved
 original roadmap to the completed v0.4 stage, selected v0.5 questions and

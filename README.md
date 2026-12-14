@@ -11,7 +11,7 @@ Seed began with one simulated eye in a two-dimensional world. The first agent le
   <img src="docs/figures/timeline.svg" width="100%" alt="July to December 2026. Seed Model progressed from a single eye predicting its next view to foraging, returning to a feeding site, learning when to turn away from obstacles and adapting after a memory exchange.">
 </picture>
 
-**[Explore the timeline on GitHub](docs/PROJECT_TIMELINE.md#from-one-eye-to-five-larvae)** · **[Download the interactive atlas](https://github.com/patriciomvera/seed-world-model/raw/refs/heads/main/docs/SEED_EXPERIMENT_ATLAS.html)** (HTML, 37 milestones)
+**[Explore the timeline on GitHub](docs/PROJECT_TIMELINE.md#from-one-eye-to-five-larvae)** · **[Download the interactive atlas](https://github.com/patriciomvera/seed-model/raw/refs/heads/main/docs/SEED_EXPERIMENT_ATLAS.html)** (HTML, 37 milestones)
 
 Open the downloaded file in a browser. In **Food or obstacle?**, switch one learned association to see why a larva turned at step 37. In **Case E14**, compare two paths after a change to one remembered location.
 
@@ -21,9 +21,9 @@ Open the downloaded file in a browser. In **Food or obstacle?**, switch one lear
 
 A post hoc analysis identified 11 pairs whose first different command came during a return. We copied just the remembered coordinates in each direction. **All 22 interventions reproduced the other larva’s next movement.** In E14, one such change took a larva from exhaustion at step 398 to survival at 1,024. In E00, different memories coexisted with identical paths for all 1,024 steps.
 
-**Watch the turn.** [Download the replay](https://github.com/patriciomvera/seed-world-model/raw/refs/heads/main/v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) and open the HTML file in a browser. Choose **E14 · Memory test**. At step 26, the larva on the left and its copy in the middle differ only in the location they remember. Press **+1** to compare their turns, then **End** to see which one survived. The right panel shows the donor.
+**Watch the turn.** [Download the replay](https://github.com/patriciomvera/seed-model/raw/refs/heads/main/v0_5/experiments/exp_003_yolk/results/Seed-EXP003.html) and open the HTML file in a browser. Choose **E14 · Memory test**. At step 26, the larva on the left and its copy in the middle differ only in the location they remember. Press **+1** to compare their turns, then **End** to see which one survived. The right panel shows the donor.
 
-[Read the finding and see the paths](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) · [Inspect all 22 interventions](https://github.com/patriciomvera/seed-world-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv) · [Questions for complexity, chaos and free will](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md#questions-for-complexity-chaos-and-free-will)
+[Read the finding and see the paths](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md) · [Inspect all 22 interventions](https://github.com/patriciomvera/seed-model/blob/82496f85eb80b02f3f12012980a3c4b348ad9f12/v0_5/analyses/exp_003_memory/evidence/interventions.csv) · [Questions for complexity, chaos and free will](docs/v0_5/V05_OBS_001_MEMORY_AND_ACTION.md#questions-for-complexity-chaos-and-free-will)
 
 ---
 
@@ -286,7 +286,7 @@ predictive layer must never mix, so it stays clear which result came from the in
 representation and which from the new layer.
 
 ```
-seed-world-model/
+seed-model/
 ├── README.md                 # this file
 ├── PREREGISTRATION.md        # empirical hypotheses/gates/decision table — the primary claim
 ├── PROTOCOL.md               # north-star / program direction (not a claim)
